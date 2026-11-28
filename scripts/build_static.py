@@ -97,8 +97,19 @@ thumbs_mark = False
 try:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import make_thumbs
-    _req = urllib.request.Request(make_thumbs.MEDIA + "/t/index.txt", headers={"User-Agent": "realhunt-static/1.0", "Cache-Control": "no-cache"})
-    _have = set(urllib.request.urlopen(_req, timeout=60).read().decode().split())
+    # 28-nov-2026: the list is asked to realhunt-img (the project that publishes the copies) and then to realhunt-media,
+    # each time under a new address (?v=<now>). Without that the edge kept answering a copy of the list from days
+    # before (Cache-Control of /t/*: a day, plus a week of stale-while-revalidate), so 459 of 1,058 homes that had
+    # their copies were marked as not having them and their cards loaded the full photos. The list only grows, so the
+    # longest answer is the newest.
+    _have = set()
+    for _host in ("https://realhunt-img.pages.dev", make_thumbs.MEDIA):
+        try:
+            _req = urllib.request.Request(f"{_host}/t/index.txt?v={int(time.time())}", headers={"User-Agent": "realhunt-static/1.0", "Cache-Control": "no-cache"})
+            _got = set(urllib.request.urlopen(_req, timeout=60).read().decode().split())
+            if len(_got) > len(_have): _have = _got
+        except Exception as _e2:
+            print("photo copy list:", _host, _e2)
     if len(_have) < 100: raise RuntimeError(f"only {len(_have)} lines")
     make_thumbs.mark_rows(rows, _have)
     thumbs_mark = True
