@@ -273,3 +273,7 @@ Checks: `npx tsc --noEmit -p tsconfig.app.json` clean, `npx vite build` with its
 Not done, for later rounds: the page asks for your rent twice ("This home in your numbers" and "What it really costs") with two different saved values, they should be one; "What it costs every month" appears twice (the box and the written part); the first similar home of the one I tested looks like the same house from another advert (not touched, homes are out of scope here); dark mode of this round not looked at; the cookie notice still covers the bottom of the page until answered.
 
 How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 4. The changes were applied there to the repo's copies, and every file was checked against the local git hash before the commit.
+
+## Round 6 - 2026-11-29 22:39 UTC
+status: started
+theme: videos: play button on homes with a real listing video, lazy player, photo slideshow made from the home's own photos, a row of homes with video on the home page
