@@ -1,0 +1,92 @@
+/* Round 6 (29-nov-2026): videos. The play pill over the photos of a home, the row of quick tours on the home page,
+   the "Video" mark on a card and the photo preview under the mouse. The player has its own file, loaded on tap
+   (round06player.css). Tokens from ds.css; dark mode comes through them. Loaded after round05.css. */
+
+/* ---------------------------------------------------------------- the play pill over a home's photos */
+.hunt .hv-gallery .r6-play {
+  position: absolute; left: 14px; bottom: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 9px;
+  min-height: 44px; padding: 5px 16px 5px 5px; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(17, 18, 20, .78); color: #fff; font: 700 14.5px/1 var(--f-body);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .28); transition: transform .16s ease, background .16s ease;
+}
+.hunt .hv-gallery .r6-play-ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #111; padding-left: 2px; flex: none; }
+.hunt .hv-gallery .r6-play.is-video .r6-play-ic { background: var(--c-accent); color: #fff; }
+.hunt .hv-gallery .r6-play-s { font-weight: 600; font-variant-numeric: tabular-nums; opacity: .78; padding-left: 9px; border-left: 1px solid rgba(255, 255, 255, .3); }
+.hunt .hv-gallery .r6-play:active { transform: scale(.97); }
+.hunt .hv-gallery .r6-play:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (hover: hover) {
+  .hunt .hv-gallery .r6-play:hover { background: rgba(17, 18, 20, .92); transform: translateY(-1px); }
+  .hunt .hv-gallery .r6-play:hover .r6-play-ic { transform: scale(1.06); }
+  .hunt .hv-gallery .r6-play-ic { transition: transform .16s ease; }
+}
+@media (min-width: 700.02px) { .hunt .hv-gallery .r6-play { left: 18px; bottom: 18px; min-height: 48px; font-size: 15px; } .hunt .hv-gallery .r6-play-ic { width: 38px; height: 38px; } }
+/* phone: the thin progress bar of round 4 runs along the bottom edge; the pill sits clear of it */
+@media (max-width: 700px) { .hunt .hv-gallery .r6-play { left: 12px; bottom: 16px; } }
+@media print { .r6-play, .r6-row { display: none !important; } }
+
+/* while the player downloads (a fraction of a second): the dark veil is there at once, so the tap is answered */
+.r6-veil { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: rgba(8, 9, 11, .94); }
+.r6-veil i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .28); border-top-color: #fff; animation: r6veil .8s linear infinite; }
+@keyframes r6veil { to { transform: rotate(360deg); } }
+
+/* ---------------------------------------------------------------- home page: the row of quick tours */
+.hunt .r6-row { margin: 6px 0 10px; padding: 18px 0 4px; border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
+.hunt .r6-row-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.hunt .r6-row-head h2 { margin: 0; font-family: var(--f-display); font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--c-ink); }
+.hunt .r6-row-head p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.35; color: var(--c-ink-3); max-width: 60ch; }
+.hunt .r6-row-nav { display: none; gap: 8px; flex: none; }
+.hunt .r6-row-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--c-line-2); background: var(--c-surface); color: var(--c-ink); display: grid; place-items: center; cursor: pointer; transition: background .15s ease, opacity .15s ease; }
+.hunt .r6-row-nav button:hover { background: var(--c-surface-2); }
+.hunt .r6-row-nav button:disabled { opacity: .35; cursor: default; }
+@media (hover: hover) and (pointer: fine) and (min-width: 700.02px) { .hunt .r6-row-nav { display: flex; } }
+.hunt .r6-row-track { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px 2px 14px; margin: 0 -2px; -webkit-overflow-scrolling: touch; }
+.hunt .r6-row-track::-webkit-scrollbar { display: none; }
+.hunt .r6-tile { position: relative; flex: 0 0 auto; width: 138px; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 16px; overflow: hidden; cursor: pointer; scroll-snap-align: start; background: var(--c-surface-3); color: #fff; text-align: left; isolation: isolate; }
+.hunt .r6-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.hunt .r6-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .28) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 48%, rgba(0, 0, 0, .78) 100%); pointer-events: none; }
+.hunt .r6-tile-top { position: absolute; left: 8px; top: 8px; z-index: 1; }
+.hunt .r6-tile-kind { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 999px; background: rgba(17, 18, 20, .66); font: 700 11.5px/1 var(--f-body); font-variant-numeric: tabular-nums; }
+.hunt .r6-tile-kind.is-video { background: var(--c-accent); }
+.hunt .r6-tile-play { position: absolute; left: 50%; top: 44%; z-index: 1; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; display: grid; place-items: center; padding-left: 3px; background: rgba(255, 255, 255, .94); color: #111; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); transition: transform .18s ease; }
+.hunt .r6-tile-cap { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hunt .r6-tile-cap b { font-family: var(--f-display); font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; text-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
+.hunt .r6-tile-cap small { font-size: 12.5px; font-weight: 600; line-height: 1.2; opacity: .94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hunt .r6-tile:focus-visible { outline: 3px solid var(--c-focus, var(--c-accent)); outline-offset: 2px; }
+.hunt .r6-tile:active .r6-tile-play { transform: scale(.92); }
+@media (hover: hover) {
+  .hunt .r6-tile:hover img { transform: scale(1.06); }
+  .hunt .r6-tile:hover .r6-tile-play { transform: scale(1.1); }
+}
+@media (min-width: 700.02px) {
+  .hunt .r6-row { padding-top: 22px; }
+  .hunt .r6-row-head h2 { font-size: 24px; }
+  .hunt .r6-tile { width: 176px; border-radius: 18px; }
+  .hunt .r6-tile-cap b { font-size: 19px; }
+  .hunt .r6-row-track { gap: 14px; }
+}
+
+/* ---------------------------------------------------------------- cards */
+/* a home whose listing has a real video says so where the photo count was */
+.hx-wrap .hx-photos.r6-vid { background: var(--c-accent); }
+/* laptop: the photos of a card play under the mouse; small dots say which one is showing */
+.hx-wrap .r6-dots { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 2; display: none; gap: 4px; pointer-events: none; }
+.hx-wrap .r6-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, .5); transition: background .2s ease, transform .2s ease; }
+.hx-wrap .r6-dots i.is-on { background: #fff; transform: scale(1.3); }
+@media (hover: hover) and (pointer: fine) { .hx-wrap:hover .r6-dots { display: flex; } }
+
+/* the old feed card: the video button is a real button, sized for a thumb */
+.hunt .hunt-media .hunt-video { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(17, 18, 20, .78); color: #fff; font: 700 13px/1 var(--f-body); cursor: pointer; }
+.hunt .hunt-media .hunt-video:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- "save the tour as a video" (the older recorder) */
+.hunt .hv-tour-actions .hunt-primary { min-height: 48px; }
+.hunt .hv-tour-actions .hunt-fine { text-align: center; max-width: 34ch; }
+.hv-tour-x { width: 44px !important; height: 44px !important; }
+.hv-tour-x:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hunt .hv-gallery .r6-play, .hunt .hv-gallery .r6-play-ic, .hunt .r6-tile img, .hunt .r6-tile-play, .hx-wrap .r6-dots i { transition: none !important; }
+  .hunt .r6-tile:hover img, .hunt .r6-tile:hover .r6-tile-play, .hunt .hv-gallery .r6-play:hover { transform: none; }
+  .r6-veil i { animation-duration: 2s; }
+}

@@ -275,5 +275,68 @@ Not done, for later rounds: the page asks for your rent twice ("This home in you
 How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 4. The changes were applied there to the repo's copies, and every file was checked against the local git hash before the commit.
 
 ## Round 6 - 2026-11-29 22:39 UTC
-status: started
-theme: videos: play button on homes with a real listing video, lazy player, photo slideshow made from the home's own photos, a row of homes with video on the home page
+status: done
+theme: videos: a play button on homes whose listing has a real video, a lazy player, a tour made from the home's own photos, a row on the home page
+commit: the commit that carries this section ("RealHunt round 6: videos and photo tours")
+improvements: 30. Read the first note before counting on real videos.
+
+The audit: screenshots of the home page and of a home at 390 and 1366 px, English and Spanish. There was nothing to play anywhere a visitor looks. A home had a "Photo slideshow" button deep in the page, after the price history, which opened a canvas with one English button ("Save video for Reels / TikTok") and no way to pause, go back or see how long it lasts. The home page had no video or tour at all. The only real-video code was a "▶ Video tour" label in English on the old feed card, which would have put a YouTube address into a <video> tag.
+
+The fact that matters: **no home has a real video today.** `video_url` is empty for every home (the build reports it too: `"video_pages":0` and a video sitemap with 0 entries), and these rounds may not add data to homes. So what a visitor sees after this round is the photo tour, made from the listing's own photos and always called a photo tour, never a video. Everything for real videos is built and tested with made-up addresses in unit tests (file, YouTube, Vimeo), but I have not seen it with a real home because there is none. When the task that adds homes fills `video_url`, the pill, the card mark and the row pick it up with no more work.
+
+New files: `src/community/tour.ts` (what can be played for a home, pure functions), `round06.tsx` (the pill and the row), `round06player.tsx` + `round06player.css` (the player, a separate chunk of 10.2 KB of JS and 8.7 KB of CSS before gzip, downloaded only after a tap), `round06.css`, `src/test/tour.test.ts`. Changes in `Community.tsx` (the row, the old card), `v6.tsx` (the pill in the gallery, the recorder) and `homecards.tsx` (the card).
+
+On a home:
+1. A play pill on the photos, bottom left, on phones and laptops: "Photo tour · 13 s" ("Tour de fotos · 13 s"). The seconds are the real length: 2.5 s per photo, 8 photos at most.
+2. If the listing has a real video the pill says "Play video" ("Ver el vídeo") with an orange play button, and the video opens instead of the photos.
+3. A real video can be the listing's own file, or its own YouTube or Vimeo video. YouTube and Vimeo play in their privacy embeds (no cookie before play, no related videos), with "Open on YouTube" under it.
+4. Nothing is loaded before the tap: no video bytes, no third-party frame, not even the player's own code. The player is asked for when the mouse or the keyboard reaches the pill, so the tap feels instant.
+5. The tap is answered at once with a dark screen and a spinner while the player arrives.
+
+The photo tour:
+6. One bar per photo across the top, filling as the photo plays, like a story.
+7. Phone: tap the right side for the next photo, the left third to go back, hold to pause ("Paused").
+8. Laptop: arrows on the photo, the arrow keys, space to pause, Esc to close. The hint under the buttons says the right thing for a finger or for a mouse.
+9. Each photo moves slowly (four different moves) and fades into the next one.
+10. The edges are filled with a blurred copy of the same photo instead of black bars.
+11. Under the photo: the price, size and bedrooms, the title, the place and "2 / 8".
+12. A pause and play button, 48 px.
+13. At the end: "That is the whole tour", "Watch again", and from the home page "Next home: Bytom, €57,120".
+14. A share button: it shares or copies a link (`/deal/<slug>?tour=1`) that opens the home with the tour already playing.
+15. Laptop: the photo on the left and the words on the right in one rounded window, with the photos as small squares you can click to jump.
+16. With "reduce motion" nothing moves or advances by itself: the tour starts paused, the photos do not zoom, and the hint says to use the arrows.
+17. The keyboard stays inside the player, focus goes back to the button that opened it, the page behind does not scroll, and the tour pauses when the tab goes to the background.
+18. A slow photo shows a spinner and its bar waits for it; the next photo is fetched ahead; a photo that fails is skipped.
+19. It says what it is: "Photo tour · the listing's own photos" ("Tour de fotos · con las fotos del propio anuncio"). Each photo is shown once even if the listing repeats it.
+20. If a real video fails to load, the photos play instead with a line that says so, and a home with both has a Video / Photos switch.
+
+Home page:
+21. A new row after the first three homes: "See a home in 20 seconds" ("Mira la casa en 20 segundos"), twelve homes, without leaving the list. Only on the plain ranking (no search, no filter).
+22. Each tile: the photo, a play button, the length ("15 s") or "Video", the price and the town. Homes with a real video go first; the rest need at least five photos.
+23. Phone: the row slides with the finger and stops on a tile. Laptop: two round arrows that grey out at each end.
+24. From the row the player has "See this home" and plays the next home of the row at the end, so you can watch several in a row.
+
+Cards:
+25. Laptop: while the mouse stays on a card its photos play one after the other (five at most, the small copies, each fetched when its turn comes), with dots that say which one. Before, only the second photo showed. This also reaches the country, price band and Top 100 pages, which use the same card.
+26. A home with a real video says "Video" in orange where the photo count was, and the card's name for screen readers says it too.
+27. The old feed card: "Play video" is a real button with a play icon, in Spanish too, and only a real video file plays there.
+
+Saving a video for social networks (the older recorder):
+28. "Photo slideshow" is now "Save the tour as a video" ("Guardar el tour como vídeo") with a download icon, because that is what it does. Its window was English only: every text is now in Spanish too, a line says what you get ("a 13-second vertical video of the listing's photos, with the price and the place"), Esc closes it and the close button is 44 px.
+
+Under the hood, measurable:
+29. Only https addresses (or files of this site) are ever played or framed: `javascript:`, `http:` and `//host` addresses, YouTube channel pages and Vimeo pages that are not a video are refused. Five unit tests cover this and the tour rules.
+30. The player and its styles are outside the first load: route JS went from 382.6 to 384.6 KB (limit 467) for the pill, the row and the card preview; blocking CSS 23.3 KB, same; HTML of a home 13.7 KB, same.
+
+Also true of all of the above: Spanish written by hand next to the English and checked on `/es/` and `/es/deal/...` at both widths; no sideways scroll at 390 and 1366 px on the home page and on a home; no console errors on /, /es/, a home, /homes/spain and /map. Checked by script in a real browser: the row opens the player, the tour moves on by itself from 1 / 8 to 2 / 8, the arrow keys reach the end card, Esc closes and focus returns to the tile, and the card preview goes through photos 2, 3, 4 and back to the first.
+
+Not checked: a real video (none exists, see above); dark mode (the row uses the tokens of ds.css, the player is dark in both themes, but I did not look at it); a real phone (only a 390 px browser window with touch); "reduce motion" was written and read, not run in a browser. The consent-gated analytics events `tour_open` are sent but I did not verify them arriving.
+
+Checks: `npx tsc --noEmit -p tsconfig.app.json` clean, `npx vite build` with its tech checks and file budget passing (6,183 files).
+`npx vitest run`: 785 pass, 10 fail, in the same 6 files as rounds 2 to 5 (texts and place names of imported homes: lang-pages, lang-nl-pl, listings-families, listings-n20, listings-t2, home-kind). None is in a file this round touched; I did not re-run them without my changes this time.
+`rh-auto-publish`: the run of round 5 (7b1ec73) is red only in "Check the live site in a browser (console errors, 404s, photos, weight, bundled home pages)", the step ROADMAP leaves aside; every other step is green. I did not open that step's log to see which of its checks failed.
+While this round was being made, `main` moved once (f505546, the daily data commit: three files in `public/data`, none of mine). The work was put on top of it and built again there: the build and its checks pass. The tests and the screenshots were run before that data commit, not after.
+
+Not done, for later rounds: no play button on the home page cards themselves for the photo tour (the card already carries rank, new, photos, save, price and score; the row does that job); the tour is not offered inside the photo lightbox; the phone's sticky bar has no play button; the recorder still makes its own canvas slideshow instead of recording the new tour.
+
+How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 5. git in this session has no push access to `calory89/score-insight-rank` (the proxy refuses it). Every file was checked against the local git hash before the commit.

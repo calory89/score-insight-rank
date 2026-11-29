@@ -22,7 +22,6 @@ import {
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { EBC } from "@/lib/rh";
-import { listingVideo } from "@/lib/listing-media";
 import OriginalListingLink from "@/components/realhunt/OriginalListingLink";
 import { thumb, onThumbError } from "@/lib/thumbs";
 import { FeedFilters, FooterLinks, DealSkeleton } from "./mobile-ux";
@@ -126,6 +125,7 @@ import {
   ChevronRight,
   Loader2,
   MapPin,
+  Play,
 } from "lucide-react";
 import {
   api,
@@ -155,6 +155,9 @@ import "./round03.css"; // 29-nov-2026 round 3: buttons and calls to action
 import "./round04.css"; // 29-nov-2026 round 4: top of a home page (gallery, price, score, key facts, view listing)
 import "./round05.css"; // 29-nov-2026 round 5: body of a home page (costs, taxes, area, your numbers, similar homes)
 import { JumpNav } from "./round05";
+import "./round06.css"; // 29-nov-2026 round 6: videos (play pill, quick tours row; the player is loaded on tap)
+import { TourRow } from "./round06";
+import { realVideo } from "./tour";
 // Imported titles often repeat the price ("€35,000 · Your own home") right under the big price, or
 // say nothing at all ("Property - Japan"). Show something a person would actually write.
 function cleanTitle(d: Pick<Deal, "title" | "location_name" | "country" | "sqm">) {
@@ -399,7 +402,9 @@ function Media({ deal, detail = false, scope = "all" }: { deal: Deal; detail?: b
   const [play, setPlay] = useState(false);
   const [lb, setLb] = useState(false);
   const imgs = deal.image_urls || [];
-  const videoUrl = deal.video_url || listingVideo(deal.slug)?.src;
+  // round 6: only a real file plays here (https or a file of this site); a YouTube or Vimeo address is not a <video> source
+  const rv = realVideo(deal);
+  const videoUrl = rv?.kind === "file" ? rv.src : undefined;
   return (
     <div className={"hunt-media" + (detail ? " hunt-media-detail" : "")}>
       {play && videoUrl ? (
@@ -410,7 +415,7 @@ function Media({ deal, detail = false, scope = "all" }: { deal: Deal; detail?: b
           preload="metadata"
           poster={imgs[0]}
           src={videoUrl}
-          aria-label={`${deal.title} property video`}
+          aria-label={isEs() ? `Vídeo del anuncio: ${deal.title}` : `Video from the listing: ${deal.title}`}
         />
       ) : (
         <Link to={`/deal/${deal.slug}${scope === "all" ? "?tab=all" : ""}`} tabIndex={detail ? -1 : 0}>
@@ -429,8 +434,8 @@ function Media({ deal, detail = false, scope = "all" }: { deal: Deal; detail?: b
         </Link>
       )}
       {!play && videoUrl && (
-        <button className="hunt-video" onClick={() => setPlay(true)}>
-          ▶ Video tour
+        <button type="button" className="hunt-video" onClick={() => setPlay(true)} aria-label={isEs() ? `Ver el vídeo del anuncio: ${deal.title}` : `Play the listing's video: ${deal.title}`}>
+          <Play size={14} fill="currentColor" strokeWidth={0} aria-hidden="true" /> <span translate="no">{isEs() ? "Ver el vídeo" : "Play video"}</span>
         </button>
       )}
       {!play && imgs.length > 1 && (
@@ -931,6 +936,8 @@ function Home() {
           : displayedRows?.map((d: any, index: number) => (
             <Fragment key={d.id}>
               <HomeCard deal={d} pos={index + 1} />
+              {/* 29-nov-2026 (round 6): homes you can watch without leaving the list, after the first three */}
+              {index === 2 && plain && !q && sort === "score" && <div className="hx-span"><TourRow rows={feed?.rows || []} /></div>}
               {index === 5 && !q && <div className="hx-span"><Vibes rows={feed?.rows||[]} isOn={vibeOn} onToggle={toggleVibe} /></div>}
               {index === 8 && <div className="hx-span"><InlineAlert countries={Object.keys(feed?.countries_count || {})} country={country && !country.includes(",") ? country : undefined} /></div>}
               {index === 11 && <div className="hx-span"><FindHomeCTA place={q || (country && !country.includes(",") ? country : undefined)} /></div>}

@@ -1,5 +1,6 @@
 import { byCar } from "./n10/logic";
 import { isEs } from "@/lib/lang";
+import { TourPlay } from "./round06";
 import {feed} from "./extras";
 import { thumb, midSrcSet, MID_SIZES } from "@/lib/thumbs";
 import {PropertyImage} from "./BuyerTools";
@@ -203,6 +204,8 @@ export function DetailGallery({ deal }: { deal: Deal }) {
       {/* 29-nov-2026 (round 4): the counter is a button that opens every photo, and a thin bar shows how far along you are */}
       {imgs.length > 1 && <button type="button" className="hv-carousel-count r4-count" onClick={() => open(i)} aria-label={es ? `Foto ${i + 1} de ${imgs.length}. Ver todas las fotos` : `Photo ${i + 1} of ${imgs.length}. See all the photos`}><Camera size={13} aria-hidden="true" /> {i + 1} / {imgs.length}</button>}
       {imgs.length > 1 && <span className="r4-prog" aria-hidden="true"><i style={{ width: `${((i + 1) / imgs.length) * 100}%` }} /></span>}
+      {/* 29-nov-2026 (round 6): play the listing's real video, or a short tour of its own photos */}
+      <TourPlay deal={deal} />
       {lb !== null && <Lightbox images={imgs} start={lb} title={niceTitle(deal)} onClose={() => setLb(null)} />}
     </div>
   );
@@ -288,7 +291,7 @@ export function VideoTour({ deal }: { deal: Deal }) {
   if (imgs.length < 2) return null;
   return (
     <>
-      <button className="hv-share has-label" onClick={() => { setOpen(true); bumpIx(); }}><Play size={17} /><span>{t("Photo slideshow")}</span></button>
+      <button className="hv-share has-label" onClick={() => { setOpen(true); bumpIx(); }}><Download size={17} /><span translate="no">{isEs() ? "Guardar el tour como vídeo" : "Save the tour as a video"}</span></button>
       {open && <TourPlayer deal={deal} imgs={imgs} onClose={() => setOpen(false)} />}
     </>
   );
@@ -298,6 +301,9 @@ function TourPlayer({ deal, imgs, onClose }: { deal: Deal; imgs: string[]; onClo
   const [state, setState] = useState<"" | "recording" | "done" | "error">("");
   const [pics, setPics] = useState<HTMLImageElement[]>([]);
   useEffect(() => { Promise.all(imgs.map((u) => loadImg(u).catch(() => null))).then((l) => setPics(l.filter(Boolean) as HTMLImageElement[])); }, []);
+  // 29-nov-2026 (round 6): Escape closes it, and the texts are in the page's language
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
+  const es = isEs();
   const PER = 2600;
   const draw = (t: number) => {
     const c = canvas.current; if (!c || !pics.length) return;
@@ -349,15 +355,16 @@ function TourPlayer({ deal, imgs, onClose }: { deal: Deal; imgs: string[]; onClo
   }
   return (
     <div className="hv-sheet-veil hv-tour" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="hv-tour-box" role="dialog" aria-modal="true" aria-label="Video tour">
-        <button className="hv-tour-x" aria-label="Close" onClick={onClose}><X size={20} /></button>
+      <div className="hv-tour-box" role="dialog" aria-modal="true" aria-label={es ? "Guardar el tour como vídeo" : "Save the tour as a video"}>
+        <button className="hv-tour-x" aria-label={es ? "Cerrar" : "Close"} onClick={onClose}><X size={20} /></button>
         <canvas ref={canvas} width={720} height={1280} />
         <div className="hv-tour-actions">
           <button className="hunt-primary" onClick={record} disabled={state === "recording" || !pics.length}>
-            {state === "recording" ? "Making your video…" : <><Download size={16} /> Save video for Reels / TikTok</>}
+            {state === "recording" ? <span translate="no">{es ? "Creando tu vídeo…" : "Making your video…"}</span> : <><Download size={16} /> <span translate="no">{es ? "Guardar vídeo para Reels / TikTok" : "Save video for Reels / TikTok"}</span></>}
           </button>
-          {state === "error" && <p className="hunt-fine">This browser cannot record video. Try Chrome or Safari on your phone.</p>}
-          {state === "done" && <p className="hunt-fine">Saved. Add your own music in the app when you post it.</p>}
+          {state === "" && pics.length > 0 && <p className="hunt-fine" translate="no">{es ? `Un vídeo vertical de ${Math.round((Math.min(pics.length, 5) * PER) / 1000)} segundos con las fotos del anuncio, el precio y el lugar.` : `A ${Math.round((Math.min(pics.length, 5) * PER) / 1000)}-second vertical video of the listing's photos, with the price and the place.`}</p>}
+          {state === "error" && <p className="hunt-fine" role="status" translate="no">{es ? "Este navegador no puede grabar vídeo. Prueba con Chrome o Safari en el móvil." : "This browser cannot record video. Try Chrome or Safari on your phone."}</p>}
+          {state === "done" && <p className="hunt-fine" role="status" translate="no">{es ? "Guardado. Ponle tu música en la app cuando lo publiques." : "Saved. Add your own music in the app when you post it."}</p>}
         </div>
       </div>
     </div>

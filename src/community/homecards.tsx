@@ -6,14 +6,15 @@ import { money } from "./api";
 import { useScore } from "./scores";
 import { getLang, t } from "./i18n";
 import { isEs } from "@/lib/lang";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SaveHeart, prefetchDetail, preloadImages } from "./v4";
 import { useCommunity } from "./ctx";
 import { GroupBadge } from "./n10/inline";
 import { thumb, onThumbError, cardSrcSet, CARD_SIZES } from "@/lib/thumbs";
 import { CardCheck } from "./check";
 import { CompareToggle } from "./compareTools";
-import { Sparkles, MapPin, Camera } from "lucide-react";
+import { Sparkles, MapPin, Camera, Play } from "lucide-react";
+import { realVideo } from "./tour";
 import { FLAG_LABEL } from "../../supabase/functions/realhunt-live-search/flags";
 import { isGone } from "./n9/status";
 import "./aicheck.css";
@@ -69,6 +70,22 @@ export function HomeCard({ deal, pos, href: ext, origPrice, rent, dist, noRank }
   const es = isEs();
   const photos: string[] = Array.isArray(deal.image_urls) ? deal.image_urls : [];
   const [peek, setPeek] = useState(false); // desktop: the second photo is only asked for once the mouse is on the card
+  // 29-nov-2026 (round 6): while the mouse stays on a card its photos play one after the other (five at most, the
+  // small copies, each asked for only when its turn comes). Not with "reduce motion", never on a touch screen.
+  const [peekN, setPeekN] = useState(1);
+  const cycle = useRef(0);
+  const peekMax = Math.min(photos.length, 5);
+  useEffect(() => () => window.clearInterval(cycle.current), []);
+  const startPeek = () => {
+    if (photos.length < 2 || !canHover()) return;
+    if (!peek) setPeek(true);
+    let calm = false; try { calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { /* ignore */ }
+    if (calm || peekMax < 3) return;
+    window.clearInterval(cycle.current);
+    cycle.current = window.setInterval(() => setPeekN((n) => (n + 1) % peekMax), 1500);
+  };
+  const stopPeek = () => { window.clearInterval(cycle.current); setPeekN(1); };
+  const video = !ext && !!realVideo(deal);
   const wasSeen = !ext && !!deal.slug && seenSet().has(deal.slug);
   const baths = Number(deal.bathrooms) || 0;
   const drop = Number(deal.price_drop) > 0 ? Number(deal.price_drop) : 0;
@@ -81,16 +98,17 @@ export function HomeCard({ deal, pos, href: ext, origPrice, rent, dist, noRank }
   const warm = ext ? undefined : () => { prefetchDetail(deal.slug, call); preloadImages((deal.image_urls || []).slice(0, 1)); };
   const gone = isGone(deal);
   return (
-    <div className={"hx-wrap" + (gone ? " is-gone" : "")} onMouseEnter={() => { warm?.(); if (!peek && photos.length > 1 && canHover()) setPeek(true); }} onTouchStart={warm} onFocus={warm}>
-      <Tag {...linkProps} className={"hx-card" + (pos <= 3 && !noRank ? " is-podium is-p" + pos : "") + (wasSeen ? " is-seen" : "")} aria-label={label} onClick={() => { if (!ext) markSeen(deal.slug); }}>
+    <div className={"hx-wrap" + (gone ? " is-gone" : "")} onMouseEnter={() => { warm?.(); startPeek(); }} onMouseLeave={stopPeek} onTouchStart={warm} onFocus={warm}>
+      <Tag {...linkProps} className={"hx-card" + (pos <= 3 && !noRank ? " is-podium is-p" + pos : "") + (wasSeen ? " is-seen" : "")} aria-label={label + (video ? (es ? ", el anuncio tiene vídeo" : ", the listing has a video") : "")} onClick={() => { if (!ext) markSeen(deal.slug); }}>
         <span className="hx-img">
           {img ? <img src={thumb(img)} srcSet={cardSrcSet(img)} sizes={cardSrcSet(img) ? CARD_SIZES : undefined} alt={`${title}, ${where(deal)}`} width={480} height={360} loading={pos <= 3 ? "eager" : "lazy"} fetchPriority={pos === 1 ? "high" : "auto"} decoding="async" onError={(e) => onThumbError(e.currentTarget, img)} /> : null}
-          {peek && photos[1] ? <img className="hx-img2" src={thumb(photos[1])} alt="" width={480} height={360} loading="lazy" decoding="async" onLoad={(e) => e.currentTarget.classList.add("is-in")} onError={(e) => onThumbError(e.currentTarget, photos[1])} /> : null}
+          {peek && photos[peekN] ? <img className="hx-img2" src={thumb(photos[peekN])} alt="" width={480} height={360} loading="lazy" decoding="async" onLoad={(e) => e.currentTarget.classList.add("is-in")} onError={(e) => onThumbError(e.currentTarget, photos[peekN])} /> : null}
+          {peek && peekMax >= 3 ? <span className="r6-dots" aria-hidden="true">{Array.from({ length: peekMax }, (_, n) => <i key={n} className={n === peekN ? "is-on" : ""} />)}</span> : null}
           <span className="hx-tl">
             {!noRank && <span className="hx-pos" title={es ? "Puesto en el ranking" : "Place in the ranking"}>#{pos}</span>}
             {gone ? <span className="hx-new is-gone">{t("Advert gone")}</span> : isNew(deal) && !ai ? <span className="hx-new">{t("New today")}</span> : drop ? <span className="hx-new is-drop">{t("Price dropped")}</span> : null}
             {wasSeen && <span className="hx-seen">{es ? "Vista" : "Seen"}</span>}
-            {photos.length > 1 && <span className="hx-photos" title={es ? `${photos.length} fotos` : `${photos.length} photos`}><Camera size={13} strokeWidth={2.4} aria-hidden="true" />{photos.length}</span>}
+            {video ? <span className="hx-photos r6-vid" title={es ? "El anuncio tiene vídeo" : "The listing has a video"} translate="no"><Play size={12} fill="currentColor" strokeWidth={0} aria-hidden="true" />{es ? "Vídeo" : "Video"}</span> : photos.length > 1 && <span className="hx-photos" title={es ? `${photos.length} fotos` : `${photos.length} photos`}><Camera size={13} strokeWidth={2.4} aria-hidden="true" />{photos.length}</span>}
           </span>
           {s && <span className={"hx-score " + gtone(s.n)} style={{ ["--s" as any]: s.n }} aria-hidden="true"><b>{s.n}</b></span>}
           <span className="hx-price">
