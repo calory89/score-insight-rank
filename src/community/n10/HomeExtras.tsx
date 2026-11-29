@@ -118,6 +118,7 @@ export function YourNumbers({ d }: { d: { slug: string; price_eur?: number | nul
       <label className="n10-yours-rent" htmlFor={"n10-rent-" + d.slug}>{L("Rent you pay now, per month", "Alquiler que pagas ahora, al mes")}
         <input id={"n10-rent-" + d.slug} type="number" inputMode="decimal" min={0} step={50} value={String(rent ?? "")} placeholder="1000" onChange={(e) => setRent(e.target.value.slice(0, 9))} onBlur={() => { if (r > 0) ev("home_rent_years"); }} />
       </label>
+      <div className="r5-rent-chips" role="group" aria-label={L("Try a rent", "Prueba con un alquiler")}>{[600, 900, 1200, 1500].map((v) => <button key={v} type="button" aria-pressed={r === v} onClick={() => { setRent(String(v)); ev("home_rent_years"); }}>{money(v)}</button>)}</div>
       {years > 0 && <p className="n10-yours-out" aria-live="polite"><b>{one(years)}</b> {L(`years of your rent pay the asking price of ${money(price)}.`, `años de tu alquiler pagan el precio de ${money(price)}.`)}</p>}
       <ul className="n10-yours-links">
         <li><a className="hunt-link" href={`${pre}/tools/years-of-rent?p=${price}${r > 0 ? `&rent=${r}` : ""}`}>{L("Count it with taxes and fees", "Calcúlalo con impuestos y gastos")}</a></li>

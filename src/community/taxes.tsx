@@ -72,6 +72,7 @@ const LABELS: [string, string, string][] = [
 /** Full taxes panel for the home page. */
 export function TaxPanel({ deal }: { deal: Row }) {
   const tx = useTaxes();
+  const [all, setAll] = useState(false);
   const c = tx?.countries[deal.country];
   if (!tx || !c) return null;
   const isEs = es();
@@ -80,21 +81,25 @@ export function TaxPanel({ deal }: { deal: Row }) {
   const r = reg ? tx.spain_regions[reg] : null;
   const st = deal.country === "United States" ? usState(tx, deal) : null;
   const stText = st ? ((isEs && c.states?.es?.[st]) || c.states?.en?.[st]) : null;
+  // round 5: on a phone the first three cards (what you pay to buy) show, one tap opens the rest; each source site once
+  const shown = LABELS.filter(([k]) => d[k]);
+  const hosts = Array.from(new Map((c.sources || []).map((u) => { try { return [new URL(u).hostname.replace(/^www\./, ""), u] as [string, string]; } catch { return ["", ""] as [string, string]; } }).filter(([h]) => h)).entries()).slice(0, 3);
   return (
     <section className="rh-taxes" translate="no" aria-label={isEs ? "Impuestos" : "Taxes"}>
-      <h2>🧾 {isEs ? `Impuestos en ${ES_NAME[deal.country] || deal.country}` : `Taxes in ${deal.country}`}</h2>
+      <h2>{isEs ? `Impuestos en ${ES_NAME[deal.country] || deal.country}` : `Taxes in ${deal.country}`}</h2>
       {r && <p className="rh-taxes-local"><strong>{reg}:</strong> {isEs ? `ITP (impuesto de compra) ${r.itp} · ${r.wealth_es}` : `transfer tax (ITP) ${r.itp} · ${r.wealth_en}`}</p>}
       {st && stText && <p className="rh-taxes-local"><strong>{st}:</strong> {stText}</p>}
-      <dl className="rh-taxes-grid">
-        {LABELS.filter(([k]) => d[k]).map(([k, en, esL]) => (
-          <div key={k}><dt>{isEs ? esL : en}</dt><dd>{d[k]}</dd></div>
+      <dl className={"rh-taxes-grid" + (all ? " is-all" : "")} id="r5-tax-grid">
+        {shown.map(([k, en, esL]) => (
+          <div key={k} className={"is-" + k.replace(/_pct$/, "").replace(/_/g, "-")}><dt>{isEs ? esL : en}</dt><dd>{d[k]}</dd></div>
         ))}
       </dl>
+      {shown.length > 3 && !all && <button type="button" className="hunt-secondary r5-tax-more" aria-controls="r5-tax-grid" aria-expanded={false} onClick={() => setAll(true)}>{isEs ? `Ver los otros ${shown.length - 3}: cada año, al vender, si la alquilas` : `Show the other ${shown.length - 3}: every year, when you sell, if you rent it out`}</button>}
       <p className="rh-taxes-note">
         {isEs
           ? `Información orientativa actualizada en ${tx.updated.slice(0, 7)}. Los impuestos cambian y dependen de tu residencia fiscal: confírmalo con un asesor o abogado local antes de comprar.`
           : `Guide information updated ${tx.updated.slice(0, 7)}. Taxes change and depend on where you are tax resident: confirm with a local adviser or lawyer before buying.`}
-        {c.sources?.length ? <> {isEs ? "Fuentes:" : "Sources:"} {c.sources.slice(0, 3).map((u, i) => <a key={u} href={u} target="_blank" rel="noopener noreferrer nofollow">{i ? ", " : ""}{new URL(u).hostname.replace(/^www\./, "")}</a>)}</> : null}
+        {hosts.length ? <> {isEs ? "Fuentes:" : "Sources:"} {hosts.map(([h, u], i) => <span key={u}>{i ? ", " : ""}<a href={u} target="_blank" rel="noopener noreferrer nofollow">{h}</a></span>)}</> : null}
       </p>
     </section>
   );

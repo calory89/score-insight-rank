@@ -24,6 +24,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { COSTS, totalCost, bumpIx } from "@/lib/rh";
 import { categories, money, type Deal } from "./api";
 import { useCommunity } from "./ctx";
+import { isEs } from "@/lib/lang";
 import { t, LANGS, getLang, setLang, type Lang } from "./i18n";
 import { Byline } from "./byline";
 
@@ -277,13 +278,16 @@ export function Lightbox({ images, start = 0, title, onClose }: { images: string
 }
 
 // ---------------------------------------------------------------- small cards, similar homes
-export function MiniCard({ d }: { d: Row }) {
+export function MiniCard({ d, base }: { d: Row; base?: number | null }) {
   const { call } = useCommunity() || {};
+  // round 5: next to a home, a card says how much less or more it costs than that home, and its size and bedrooms
+  const diff = base != null && d.price_eur != null ? Number(d.price_eur) - Number(base) : null;
+  const facts = [d.sqm ? `${d.sqm} m²` : null, d.bedrooms != null ? `${d.bedrooms} ${isEs() ? "hab." : d.bedrooms === 1 ? "bed" : "beds"}` : null].filter(Boolean).join(" · ");
   const warm = () => { prefetchDetail(d.slug, call); preloadImages((d.image_urls || []).slice(0, 1)); };
   return (
     <Link className="hunt-minicard" to={`/deal/${d.slug}`} onMouseEnter={warm} onTouchStart={warm} onFocus={warm}>
       <PropertyImage src={thumb(d.image_urls?.[0])} fallback={thumb(d.image_urls?.[0]) !== d.image_urls?.[0] ? d.image_urls?.[0] : d.image_urls?.[1]} alt={niceTitle(d)} loading="lazy" width={480} height={360} />
-      <div><strong>{money(d.price_eur)}</strong><CardCheck d={d as any} /><span>{niceTitle(d)}</span><small><MapPin size={11} /> {d.location_name || d.country}</small></div>
+      <div><strong>{money(d.price_eur)}{diff != null && Math.abs(diff) >= 500 && <em className={"r5-diff " + (diff < 0 ? "is-less" : "is-more")} title={isEs() ? (diff < 0 ? "Menos que esta casa" : "Más que esta casa") : (diff < 0 ? "Less than this home" : "More than this home")}>{diff < 0 ? "−" : "+"}{money(Math.abs(diff))}</em>}</strong><CardCheck d={d as any} /><span>{niceTitle(d)}</span>{facts && <small className="r5-mf">{facts}</small>}<small><MapPin size={11} /> {d.location_name || d.country}</small></div>
     </Link>
   );
 }
@@ -305,13 +309,15 @@ export function SimilarHomes({ slug, deal }: { slug: string; deal?: Row }) {
   const modes = SIM_MODES.filter(([m]) => (alt[m] || []).length > 0);
   if (!rows?.length && !modes.length) return null;
   return (
-    <section className="hunt-similar">
+    <section className="hunt-similar" id="similar">
       <h2>{t("Similar homes")}</h2>
       {modes.length > 0 && <div className="hunt-chips rh-sim-modes" role="group" aria-label={t("Show similar homes that are")}>
         <button type="button" aria-pressed={!mode} onClick={() => setMode("")}>{t("Most alike")}</button>
         {modes.map(([m, label]) => <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(mode === m ? "" : m)}>{t(label)}</button>)}
       </div>}
-      <div className="hunt-minigrid">{shown.map((d) => <MiniCard key={d.id} d={d} />)}</div>
+      {deal?.price_eur != null && <p className="r5-sim-sub">{isEs() ? "Puntuadas por RealHunt con el mismo método. La cifra pequeña es lo que cuesta de menos o de más que esta casa." : "Scored by RealHunt the same way. The small figure is how much less or more it costs than this home."}</p>}
+      <div className="hunt-minigrid" onTouchStart={(e) => e.stopPropagation()}>{shown.map((d) => <MiniCard key={d.id} d={d} base={deal?.price_eur} />)}</div>
+      {deal?.country && <Link className="hunt-secondary r5-sim-all" to={`/homes/${encodeURIComponent(String(deal.country).toLowerCase().replace(/ /g, "-"))}`}>{isEs() ? "Ver todas las casas de este país" : `See every home in ${deal.country}`} <ChevronRight size={16} aria-hidden="true" /></Link>}
     </section>
   );
 }

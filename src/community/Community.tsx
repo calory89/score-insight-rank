@@ -153,6 +153,8 @@ import "./rh2-design.css"; // 21-nov-2026 list 2: key facts, action bar, contras
 import "./round01.css"; // 29-nov-2026 round 1: home page, first screen
 import "./round03.css"; // 29-nov-2026 round 3: buttons and calls to action
 import "./round04.css"; // 29-nov-2026 round 4: top of a home page (gallery, price, score, key facts, view listing)
+import "./round05.css"; // 29-nov-2026 round 5: body of a home page (costs, taxes, area, your numbers, similar homes)
+import { JumpNav } from "./round05";
 // Imported titles often repeat the price ("€35,000 · Your own home") right under the big price, or
 // say nothing at all ("Property - Japan"). Show something a person would actually write.
 function cleanTitle(d: Pick<Deal, "title" | "location_name" | "country" | "sqm">) {
@@ -1095,6 +1097,7 @@ function Detail() {
           <Amenities deal={d} noFacts={d.price_eur != null} />
           {d.why_great && <blockquote>{d.why_great}</blockquote>}
           {!isEs() && <TranslateBar text={[cleanTitle(d), d.why_great].filter(Boolean).join("\n\n")} />}
+          <JumpNav slug={d.slug} />
           <CheckLayer d={d as any} />
           <Suspense fallback={null}><Unknowns d={d as any} /></Suspense>
           <Suspense fallback={null}><HomeArticle d={d} /></Suspense>
@@ -1123,6 +1126,8 @@ function Detail() {
           <CostPanel deal={d as Row} />
           {d.price_eur ? <MortgageCalc price={d.price_eur} /> : null}
           <RemoteWorkStrip place={d.location_name || d.country} slug={d.slug} />
+          <div className="r5-help">
+          <h2>{isEs() ? "¿Necesitas ayuda con esta casa?" : "Need help with this home?"}</h2>
           {!(d as any).developer && <InfoRequest deal={d as Row} />}
           <ClaimListing deal={d as Row} />
           <p className="hunt-fine">Buying from abroad? <Link to={`/help-buying?country=${encodeURIComponent(d.country || "")}`}>Get a local lawyer, translator or survey</Link>{GUIDES[slugCountryKey(d.country)] && <> · <Link to={`/guide/${slugCountryKey(d.country)}`}>How to buy in {d.country}</Link></>}</p>
@@ -1141,6 +1146,7 @@ function Detail() {
             Agent or owner of this home?{" "}
             <a href={`mailto:carlos@equinoxinvestmentgroup.com?subject=${encodeURIComponent("Feature my listing: " + d.slug)}`}>Feature it or correct the details</a>
           </p>
+          </div>
         </section>
         <DetailAside deal={d as Row} listing={listing} site={sourceSite(d)} />
       </div>

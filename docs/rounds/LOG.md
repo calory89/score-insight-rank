@@ -205,4 +205,71 @@ Not done, for later rounds: the photo viewer itself (swipe, zoom, thumbnails) is
 How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 3. The five edited files were rebuilt there from the repo's copies with the same replacements and checked against the local git hashes before the commit.
 
 ## Round 5 - 2026-11-29 21:41 UTC
-status: started
+status: done
+theme: home (deal) page, body: buying costs, taxes, nearby, "this home in your numbers", related homes
+commit: the commit that carries this section ("RealHunt round 5: body of a home page")
+improvements: 30. A few lines group two small things so the count stays honest.
+
+The audit: full-page screenshots of a home at 390 and 1366 px, English and Spanish. The body of a home is about 12,000 px on a phone with nothing that says what is in it; part titles went from 16 to 24 px; the eight tax cards alone were 1,200 px of scroll; "This home in your numbers" was an input and three underlined links (the plane icon sat alone on its own line); the distance to the airport wrapped over three bold lines; the page ended in six loose lines of small text; on a laptop the similar homes ran off the right edge with very tall photos. Styles are in the new `src/community/round05.css`, the chips in the new `src/community/round05.tsx`; the markup changes are in `Community.tsx` (Detail), `taxes.tsx`, `v6.tsx` (Nearby), `n10/HomeExtras.tsx` (YourNumbers) and `extras.tsx` (MiniCard, SimilarHomes).
+
+Finding your way in a long page:
+1. A row of chips after the description says what is on the page: Costs, Good price?, Your numbers, Score, Taxes, Area, Similar homes ("Costes, ¿Buen precio?, Tus números, Nota, Impuestos, Zona, Casas parecidas"). One tap takes you there. A chip shows only when its part exists for that home.
+2. The row stays at the top of the screen while you read the body, on phones and laptops.
+3. The chip of the part you are reading is marked, and on a phone the row slides so it stays in view.
+4. A jump stops under the chips, not behind them. The same goes for the "Total with buying costs" link of round 4. With reduced motion the jump is instant.
+5. Every part title has one size and one font (they went from 16 to 24 px), and every boxed part has the same corner and line.
+
+Buying costs:
+6. "Total to buy" has its own tinted band and a bigger figure: it is the answer of that box.
+7. The box where you type an offer lights up when you are in it, and its figure is bold.
+8. "What it costs every month": each line has a rule under it and the value is balanced on the right. "Not stated in the listing" no longer breaks after one word.
+9. "What it really costs": the monthly upkeep is bold and aligned, and the rent question sits in its own shaded line with a bigger box to type in.
+10. The mortgage calculator is a row with an arrow that turns when it opens, with hover and focus, and its result is in a tinted box.
+
+The written part and its questions:
+11. "In short: 27% above the median..." is set apart as the answer; the rest reads at 15.5 px with lines of 66 characters at most.
+12. "Questions about this home": a plus on the right that turns into a cross instead of the browser's triangle, taller rows for a thumb, a focus ring.
+
+This home in your numbers:
+13. The rent label is above its box (it was centred over a full-width box) and the box is bigger.
+14. Four chips (600, 900, 1,200, 1,500 a month) fill the rent with one tap, so you see the result without typing. They are only values to try, not data about the home.
+15. The result is a big figure in a tinted box: "8.8 years of your rent pay the asking price".
+16. The three links are rows with an arrow (taxes and fees, sell your home and buy this one, flights to the nearest airport). The plane no longer sits alone on a line.
+
+Before you decide and the score:
+17. The three cards have a colour: green for why it stands out, amber for things to consider, grey for what is still to confirm.
+
+Taxes:
+18. Phones: the three cards about buying show first and one button opens the other five ("every year, when you sell, if you rent it out"). About 700 px less scroll. Laptops and print show all eight.
+19. The line of the home's region (for example "Andalucía: transfer tax (ITP) 7%") is a green callout, and each card has a dot by kind: buying, every year, selling or renting. The emoji in the title is gone.
+20. Sources: each site is named once (one site appeared twice) and the comma is outside the link.
+
+Where it is:
+21. "Open the big map" is a button under the map. It was an underlined link broken over two lines.
+22. Distances: the icon in a circle, the name on one line and the distance under it. On a phone the airport distance wrapped over three bold lines.
+23. While the map loads there is a soft sheen with a pin instead of a flat grey box (no movement with reduced motion).
+24. "Is it still for sale?": two buttons of the same width side by side.
+
+The end of the page:
+25. "Need help with this home?" ("¿Necesitas ayuda con esta casa?"): one card that holds what were six loose lines (ask about it, claim the listing, lawyer and guide, the price note, report a problem, correct the details), as rows with a rule between them. "Ask about this home" is full width on a phone.
+26. "Was this page useful?": Yes and No stay on one line on a phone.
+
+Similar homes:
+27. Laptops: a grid inside the page, three or four across, with 4:3 photos and a card that lifts under the mouse. Before, the row ran off the right edge with tall 4:5 photos.
+28. Each card says the size and the bedrooms when the advert gives them ("82 m2 · 2 beds", "82 m2 · 2 hab.").
+29. Each card says how much less or more it costs than the home you are looking at (green when it is less), from the two real prices, and a line above explains the small figure. Differences under 500 are not shown. The first homes next to the one I tested cost the same, so I did not see the figure in a screenshot.
+30. Phones: the chips (Most alike, Cheaper, Bigger, Nearer the sea) wrap instead of being cut, a sideways swipe on the cards or on the chips can no longer change home, and "See every home in Spain" closes the part (full width on a phone).
+
+Also true of all of the above: Spanish written by hand next to the English and checked on `/es/deal/...` at both widths; reduced motion respected; no sideways scroll at 390 and 1366 px on a home, /, /es/, /homes/spain and /map; no console errors on those pages. The colours come from the tokens of ds.css, but I did not look at this round in dark mode.
+
+Measured, local build:
+- route JS 381.1 KB before, 382.6 KB after (limit 467). Blocking CSS 23.3 KB, same. HTML of a home 13.7 KB, same.
+- a home on a phone: 12,418 px tall before, 12,314 px after, with the chips, the rent chips and the help card added.
+
+Checks: `npx tsc --noEmit -p tsconfig.app.json` clean, `npx vite build` with its tech checks and file budget passing. `npm ci` needs `--legacy-peer-deps` (react-leaflet 5 asks for React 19) and the build needs `NODE_OPTIONS=--max-old-space-size=7000` in a small sandbox, or it runs out of memory after the prerender.
+`npx vitest run`: 779 pass, 11 fail, in the same 6 files as rounds 2 to 4 (texts and place names of homes imported today). They were 9 in round 4; the same 11 fail without this round's changes (checked with `git stash`).
+`rh-auto-publish`: the last finished run (1b78481) is red only in "Check the live site in a browser", the step ROADMAP leaves aside; the run of round 4 was still going when this round started.
+
+Not done, for later rounds: the page asks for your rent twice ("This home in your numbers" and "What it really costs") with two different saved values, they should be one; "What it costs every month" appears twice (the box and the written part); the first similar home of the one I tested looks like the same house from another advert (not touched, homes are out of scope here); dark mode of this round not looked at; the cookie notice still covers the bottom of the page until answered.
+
+How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 4. The changes were applied there to the repo's copies, and every file was checked against the local git hash before the commit.

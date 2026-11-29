@@ -270,7 +270,8 @@ export function Nearby({ deal }: { deal: Deal }) {
           <HomesMap params={{ scope: "all", country: deal.country }} focus={deal.slug} openFocus={false} around={{ lat: n.lat, lng: n.lng, zoom: regionOnly ? 7 : 11 }} embedded className="hm-detail" />
         </Suspense>
       </WhenVisible>
-      <p className="hunt-fine"><MapPin size={13} /> {deal.location_name}{regionOnly ? " · the seller only gives the region" : " · approximate area, not the exact house"} · <Link to={`/map?country=${encodeURIComponent(deal.country)}&focus=${encodeURIComponent(deal.slug)}`}>{t("Open the big map")}</Link></p>
+      <p className="hunt-fine"><MapPin size={13} /> {deal.location_name}{regionOnly ? " · the seller only gives the region" : " · approximate area, not the exact house"}</p>
+      <Link className="hunt-secondary r5-bigmap" to={`/map?country=${encodeURIComponent(deal.country)}&focus=${encodeURIComponent(deal.slug)}`}><MapPin size={16} aria-hidden="true" /> {t("Open the big map")}</Link>
       {items.length > 0 && <ul>{items.map(([i, a, b]) => <li key={a}>{i}<span>{a}</span><b>{b}</b></li>)}</ul>}
       <p className="hunt-fine">{car ? t("Distances are straight lines, measured from the town. The drive to the airport is an estimate: roads about a third longer, at about 70 km/h.") : t("Distances are straight lines, measured from the town.")}</p>
     </section>

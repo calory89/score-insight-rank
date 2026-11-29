@@ -1,0 +1,197 @@
+/* Round 5 (29-nov-2026): the body of a home page. Buying costs, taxes, where it is, "this home in your numbers",
+   the score, similar homes and the help links at the end: what a visitor reads after the first screen.
+   Loaded after round04.css. Tokens from ds.css; dark mode comes through them. Markup: round05.tsx (the chips),
+   Community.tsx (Detail), taxes.tsx, v6.tsx (Nearby), n10/HomeExtras.tsx (YourNumbers), extras.tsx (similar homes). */
+
+/* ---------------------------------------------------------------- "on this page" chips */
+.hunt .r5-jump { position: sticky; top: 0; z-index: 6; margin: 14px calc(var(--gutter, 16px) * -1) 6px; padding: 8px 0; background: var(--c-bg); border-bottom: 1px solid var(--c-line); }
+.hunt .r5-jump-row { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 var(--gutter, 16px); scroll-padding: 0 var(--gutter, 16px); -webkit-overflow-scrolling: touch; }
+.hunt .r5-jump-row::-webkit-scrollbar { display: none; }
+.hunt .r5-jump button { flex: none; min-height: 36px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--c-surface-2); color: var(--c-ink); font: 600 14px/1 var(--f-body); cursor: pointer; white-space: nowrap; transition: background-color .15s ease, color .15s ease; }
+.hunt .r5-jump button:hover { background: var(--c-surface-3); }
+.hunt .r5-jump button[aria-current="true"] { background: var(--c-ink); color: var(--c-bg); }
+.hunt .r5-jump button:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+@media (max-width: 700px) { .hunt .r5-jump button { min-height: 40px; } }
+@media (min-width: 700.02px) { .hunt .r5-jump { margin-left: 0; margin-right: 0; } .hunt .r5-jump-row { padding: 0; } }
+/* a part of the page reached from a chip (or from "Total with buying costs") stops under the chips, not behind them */
+.hunt .hv-detail :is(.rh-chk-total, .rh-home-article, .n10-yours, #rh-score, .rh-taxes, .hv-nearby, .hunt-similar, .rh-costs, .hunt-cost) { scroll-margin-top: 68px; }
+@media print { .hunt .r5-jump { display: none; } }
+
+/* ---------------------------------------------------------------- one rhythm for the body */
+/* every part title is the same size and weight; before, they went from 16 to 24 px */
+.hunt .hv-detail :is(.rh-chk-total, .rh-costs, .rh-decision, .rh-taxes, .hv-nearby, .n9-checked, .rh-faq, .rh-home-article, .hunt-similar, .r5-help) > h2,
+.hunt .hv-detail .rh-home-article > div > h2,
+.hunt .hv-detail .n10-box > h2,
+.hunt .hv-detail .hunt-cost > h3,
+.hunt .hv-detail .hunt-discussion > h2 { font: 700 21px/1.2 var(--f-display); letter-spacing: -.015em; text-wrap: balance; }
+@media (min-width: 700.02px) {
+  .hunt .hv-detail :is(.rh-chk-total, .rh-costs, .rh-decision, .rh-taxes, .hv-nearby, .n9-checked, .rh-faq, .rh-home-article, .hunt-similar, .r5-help) > h2,
+  .hunt .hv-detail .rh-home-article > div > h2,
+  .hunt .hv-detail .n10-box > h2,
+  .hunt .hv-detail .hunt-cost > h3,
+  .hunt .hv-detail .hunt-discussion > h2 { font-size: 23px; }
+}
+/* boxed parts share one corner, one line and one inner space */
+.hunt .hv-detail :is(.n10-box, .rh-watch, .hunt-cost, .hunt-avail, .rh-mortgage, .n9-checked, .rh-scores, .r5-help) { border-radius: var(--r-lg); border-color: var(--c-line); }
+.hunt .hv-detail :is(.hunt-cost, .hunt-avail, .rh-mortgage) { background: var(--c-surface); }
+
+/* ---------------------------------------------------------------- buying costs */
+/* the total is the answer: it gets its own band */
+.hunt .rh-chk-total dl > .rh-chk-sum { margin: 6px -10px 0; padding: 12px 10px; border-top: 0; border-radius: var(--r-md); background: var(--c-accent-soft); align-items: center; }
+.hunt .rh-chk-total dl > .rh-chk-sum dd { font-size: 21px; color: var(--c-accent-ink); }
+.hunt .rh-chk-total dl > .rh-chk-month { margin-top: 4px; }
+/* the offer box reads as the thing to type in */
+.hunt .rh-chk-offer-in { border-radius: var(--r-md); transition: box-shadow .15s ease, border-color .15s ease; }
+.hunt .rh-chk-offer-in:focus-within { border-color: var(--c-accent); box-shadow: 0 0 0 3px var(--c-accent-soft); }
+.hunt .rh-chk-offer-in input { font-weight: 650; font-variant-numeric: tabular-nums; }
+/* "What it costs every month": two tidy lines, the value never squeezed into three */
+.hunt .rh-costs dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--c-line); }
+.hunt .rh-costs dl > div:last-child { border-bottom: 0; }
+.hunt .rh-costs dd { margin: 0; text-align: right; text-wrap: balance; max-width: 60%; }
+
+/* "What it really costs": the rent question is a form line, not a sentence with a hole in it */
+.hunt .hunt-cost { padding: 18px; }
+.hunt .hunt-cost dl > div { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.hunt .hunt-cost dl dd { margin: 0; flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hunt .hunt-cost .hunt-rent { margin-top: 14px; padding: 12px 14px; border-radius: var(--r-md); background: var(--c-surface-2); font-size: 14.5px; line-height: 1.9; }
+.hunt .hunt-cost .hunt-rent input { width: 104px; min-height: 40px; margin: 0 6px; border: 1px solid var(--c-line-2); border-radius: var(--r-sm); background: var(--c-surface); color: var(--c-ink); font-weight: 650; text-align: right; padding: 0 10px; }
+.hunt .hunt-cost .hunt-rent input:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 1px; }
+.hunt .hunt-cost .hunt-rent strong { color: var(--c-accent-ink); font-size: 16px; }
+
+/* mortgage calculator: it is a row that opens, so it says so */
+.hunt .rh-mortgage { padding: 0; overflow: hidden; }
+.hunt .rh-mortgage > summary { list-style: none; padding: 14px 16px; min-height: 52px; justify-content: flex-start; transition: background-color .15s ease; }
+.hunt .rh-mortgage > summary::-webkit-details-marker { display: none; }
+.hunt .rh-mortgage > summary::after { content: ""; margin-left: auto; width: 9px; height: 9px; border-right: 2px solid var(--c-ink-3); border-bottom: 2px solid var(--c-ink-3); transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s ease; }
+.hunt .rh-mortgage[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.hunt .rh-mortgage > summary:hover { background: var(--c-surface-2); }
+.hunt .rh-mortgage > summary:focus-visible { outline: 3px solid var(--c-focus); outline-offset: -3px; }
+.hunt .rh-mortgage > :not(summary) { margin-left: 16px; margin-right: 16px; }
+.hunt .rh-mortgage > .hunt-fine:last-child { margin-bottom: 14px; }
+.hunt .rh-mortgage-out { padding: 10px 12px; border-radius: var(--r-md); background: var(--c-accent-soft); }
+.hunt .rh-mortgage-out strong { font-size: 17px; }
+
+/* ---------------------------------------------------------------- the written part and its questions */
+.hunt .rh-home-article > div > p { font-size: 15.5px; line-height: 1.6; max-width: 66ch; }
+.hunt .rh-home-article > div:first-child > h2 + p { font-size: 16.5px; font-weight: 600; color: var(--c-ink); padding: 10px 14px; border-radius: var(--r-md); background: var(--c-surface-2); }
+.hunt .rh-home-article > div + div { margin-top: 22px; }
+/* questions: a plus on the right instead of the browser's triangle, and the open one is shaded */
+.hunt .rh-faq details { padding: 0; border-bottom: 1px solid var(--c-line); }
+.hunt .rh-faq details > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 4px; min-height: 52px; font-size: 15.5px; }
+.hunt .rh-faq details > summary::-webkit-details-marker { display: none; }
+.hunt .rh-faq details > summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--c-surface-2); color: var(--c-ink); font: 500 19px/1 var(--f-body); transition: transform .2s ease, background-color .15s ease; }
+.hunt .rh-faq details[open] > summary::after { transform: rotate(45deg); background: var(--c-ink); color: var(--c-bg); }
+.hunt .rh-faq details > summary:hover::after { background: var(--c-surface-3); }
+.hunt .rh-faq details[open] > summary:hover::after { background: var(--c-ink); }
+.hunt .rh-faq details > summary:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; border-radius: var(--r-sm); }
+.hunt .rh-faq details > p { margin: 0 44px 16px 4px; font-size: 15px; line-height: 1.6; color: var(--c-ink-2); }
+
+/* ---------------------------------------------------------------- this home in your numbers */
+.hunt .n10-yours { padding: 18px; }
+.hunt .n10-yours-rent { display: grid; justify-items: start; gap: 8px; font-weight: 600; margin-top: 10px; }
+.hunt .n10-yours-rent input { width: min(100%, 220px); min-height: 48px; font-size: 17px; font-weight: 650; border-color: var(--c-line-2); border-radius: var(--r-md); }
+.hunt .n10-yours-rent input:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 1px; }
+.hunt .r5-rent-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.hunt .r5-rent-chips button { min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--c-surface-2); color: var(--c-ink); font: 600 14px/1 var(--f-body); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .15s ease; }
+.hunt .r5-rent-chips button:hover { background: var(--c-surface-3); }
+.hunt .r5-rent-chips button[aria-pressed="true"] { background: var(--c-ink); color: var(--c-bg); }
+.hunt .r5-rent-chips button:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.hunt .n10-yours-out { margin-top: 14px; padding: 12px 14px; border-radius: var(--r-md); background: var(--c-accent-soft); font-size: 15px; line-height: 1.45; }
+.hunt .n10-yours-out b { font: 800 30px/1 var(--f-display); letter-spacing: -.02em; color: var(--c-accent-ink); margin-right: 4px; }
+/* the three links are rows you can hit with a thumb, with an arrow, like the side panel */
+.hunt .n10-yours-links { gap: 8px; margin-top: 14px; }
+.hunt .n10-yours-links a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px; border: 1px solid var(--c-line); border-radius: var(--r-md); color: var(--c-ink); font-weight: 600; text-decoration: none; line-height: 1.3; transition: border-color .15s ease, background-color .15s ease; }
+.hunt .n10-yours-links a svg { flex: none; margin: 0; color: var(--c-accent); }
+.hunt .n10-yours-links a::after { content: "→"; margin-left: auto; padding-left: 10px; color: var(--c-ink-3); transition: transform .15s ease, color .15s ease; }
+.hunt .n10-yours-links a:hover { border-color: var(--c-ink); background: var(--c-surface-2); }
+.hunt .n10-yours-links a:hover::after { transform: translateX(3px); color: var(--c-ink); }
+.hunt .n10-yours-links a:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- before you decide */
+.hunt .rh-fact-grid > div { border-color: var(--c-line); border-radius: var(--r-lg); border-top: 3px solid var(--c-line-2); }
+.hunt .rh-fact-grid > div:nth-child(1) { border-top-color: var(--c-good); }
+.hunt .rh-fact-grid > div:nth-child(2) { border-top-color: var(--c-warn); }
+.hunt .rh-fact-grid > div h3 { display: flex; align-items: center; gap: 8px; }
+.hunt .rh-fact-grid > div h3::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c-line-2); }
+.hunt .rh-fact-grid > div:nth-child(1) h3::before { background: var(--c-good); }
+.hunt .rh-fact-grid > div:nth-child(2) h3::before { background: var(--c-warn); }
+
+/* ---------------------------------------------------------------- taxes */
+.hunt .rh-taxes-local { border-left: 3px solid var(--c-good); border-radius: 0 var(--r-md) var(--r-md) 0; background: var(--c-good-soft); color: var(--c-ink); line-height: 1.45; }
+.hunt .rh-taxes-grid > div { border-color: var(--c-line); border-radius: var(--r-lg); }
+.hunt .rh-taxes-grid dt { display: flex; align-items: center; gap: 8px; }
+.hunt .rh-taxes-grid dt::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--c-line-2); }
+.hunt .rh-taxes-grid > :is(.is-buy-resale, .is-buy-new, .is-buy-fees) dt::before { background: var(--c-accent); }
+.hunt .rh-taxes-grid > :is(.is-yearly, .is-wealth) dt::before { background: var(--c-warn); }
+.hunt .rh-taxes-grid > :is(.is-sell, .is-rent) dt::before { background: var(--c-good); }
+.hunt .rh-taxes-grid dd { color: var(--c-ink-2); }
+.hunt .r5-tax-more { display: none; }
+@media (max-width: 700px) {
+  .hunt .rh-taxes-grid { grid-template-columns: 1fr; gap: 10px; }
+  .hunt .rh-taxes-grid:not(.is-all) > div:nth-child(n + 4) { display: none; }
+  .hunt .r5-tax-more { display: flex; width: 100%; margin-top: 10px; min-height: 48px; height: auto; padding: 8px 14px; white-space: normal; text-align: center; line-height: 1.3; justify-content: center; }
+}
+@media print { .hunt .rh-taxes-grid > div { display: block !important; } .hunt .r5-tax-more { display: none !important; } }
+
+/* ---------------------------------------------------------------- where it is */
+/* while the map loads: a soft moving sheen with a pin, not a flat grey box */
+.hunt .hm-detail .hm-map:empty { background: linear-gradient(100deg, var(--c-surface-2) 30%, var(--c-surface-3) 50%, var(--c-surface-2) 70%); background-size: 220% 100%; animation: r5-sheen 1.4s linear infinite; position: relative; }
+.hunt .hm-detail .hm-map:empty::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -18px 0 0 -9px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--c-accent); opacity: .55; }
+@keyframes r5-sheen { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .hunt .hm-detail .hm-map:empty { animation: none; } }
+.hunt .hv-nearby .r5-bigmap { display: inline-flex; margin-top: 10px; text-decoration: none; }
+/* distances: name on one line, the distance under it. On a phone the bold value wrapped over three lines */
+.hunt .hv-nearby ul > li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 2px; align-items: center; padding: 12px 2px; border-color: var(--c-line); }
+.hunt .hv-nearby ul > li > svg { grid-row: 1 / span 2; width: 36px; height: 36px; padding: 9px; box-sizing: border-box; border-radius: 50%; background: var(--c-accent-soft); color: var(--c-accent); }
+.hunt .hv-nearby ul > li > span { font-weight: 600; white-space: normal; }
+.hunt .hv-nearby ul > li > b { grid-column: 2; max-width: none; text-align: left; font-weight: 500; font-size: 14px; color: var(--c-ink-2); font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- is it still for sale */
+.hunt .hunt-avail { padding: 16px 18px; }
+.hunt .hunt-avail > div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.hunt .hunt-avail > div > button { width: 100%; justify-content: center; text-align: center; }
+@media (min-width: 700.02px) { .hunt .hunt-avail > div { grid-template-columns: repeat(2, minmax(0, 200px)); } }
+
+/* ---------------------------------------------------------------- help with this home (the loose lines at the end) */
+.hunt .r5-help { margin: 22px 0 8px; padding: 18px; border: 1px solid var(--c-line); background: var(--c-surface); display: grid; gap: 0; }
+.hunt .r5-help > h2 { margin: 0 0 12px; }
+.hunt .r5-help > .hunt-info { margin: 0 0 6px; }
+.hunt .r5-help > .hunt-info > button { width: 100%; justify-content: center; min-height: 48px; }
+.hunt .r5-help > :is(.hv-claim, p.hunt-fine, .hunt-report) { margin: 0; padding: 12px 0; border-top: 1px solid var(--c-line); font-size: 14px; line-height: 1.5; text-align: left; }
+.hunt .r5-help > .hv-claim > button { text-align: left; padding: 0; min-height: 0; line-height: 1.4; }
+.hunt .r5-help > .hunt-report { display: flex; align-items: center; gap: 8px; width: 100%; background: none; border-width: 1px 0 0; border-radius: 0; color: var(--c-ink); font-weight: 600; cursor: pointer; min-height: 48px; }
+.hunt .r5-help > .hunt-report:hover { color: var(--c-accent-ink); }
+.hunt .r5-help > :last-child { padding-bottom: 0; }
+@media (min-width: 700.02px) { .hunt .r5-help > .hunt-info > button { width: auto; } }
+
+/* ---------------------------------------------------------------- similar homes */
+.hunt .hunt-similar { margin-top: 40px; }
+.hunt .r5-sim-sub { margin: 4px 0 12px; font-size: 14px; line-height: 1.45; color: var(--c-ink-3); max-width: 62ch; }
+.hunt .hunt-similar .rh-sim-modes { flex-wrap: wrap; row-gap: 8px; margin-bottom: 14px; }
+.hunt .hunt-similar .hunt-minicard { border-color: var(--c-line); transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease; }
+.hunt .hunt-similar .hunt-minicard img { aspect-ratio: 4 / 3; }
+.hunt .hunt-similar .hunt-minicard strong { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; font-family: var(--f-display); letter-spacing: -.01em; }
+.hunt .hunt-minicard .r5-diff { font: 600 12px/1 var(--f-body); letter-spacing: 0; padding: 4px 7px; border-radius: var(--r-pill); font-variant-numeric: tabular-nums; }
+.hunt .hunt-minicard .r5-diff.is-less { background: var(--c-good-soft); color: var(--c-good); }
+.hunt .hunt-minicard .r5-diff.is-more { background: var(--c-surface-2); color: var(--c-ink-3); }
+.hunt .hunt-minicard .r5-mf { color: var(--c-ink-2); font-weight: 600; }
+.hunt .hunt-similar .hunt-minicard:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+@media (hover: hover) { .hunt .hunt-similar .hunt-minicard:hover { box-shadow: var(--e-2); transform: translateY(-2px); border-color: var(--c-line-2); } }
+@media (prefers-reduced-motion: reduce) { .hunt .hunt-similar .hunt-minicard { transition: none; } .hunt .hunt-similar .hunt-minicard:hover { transform: none; } }
+/* phone: cards you swipe, the next one peeking; laptop: a grid inside the page, three across, no sideways scroll */
+@media (max-width: 700px) {
+  .hunt .hunt-similar .hunt-minigrid { margin: 0 calc(var(--gutter, 16px) * -1); padding: 2px var(--gutter, 16px) 8px; scroll-padding: 0 var(--gutter, 16px); gap: 12px; }
+  .hunt .hunt-similar .hunt-minicard { flex: 0 0 min(250px, 70vw); border-radius: var(--r-lg); }
+}
+@media (min-width: 700.02px) {
+  .hunt .hunt-similar .hunt-minigrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; gap: 16px; padding-bottom: 0; }
+  .hunt .hunt-similar .hunt-minicard { border-radius: var(--r-lg); }
+}
+@media (min-width: 1100px) { .hunt .hunt-similar .hunt-minigrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .hunt .hunt-similar .hunt-minigrid > :nth-child(n + 5) { display: none; } }
+.hunt .r5-sim-all { display: inline-flex; margin-top: 16px; text-decoration: none; }
+@media (max-width: 700px) { .hunt .r5-sim-all { display: flex; width: 100%; justify-content: center; min-height: 48px; } }
+
+/* ---------------------------------------------------------------- was this page useful */
+.hunt .n9-helpful { flex-wrap: nowrap; gap: 8px; }
+.hunt .n9-helpful p { flex: 1 1 auto; min-width: 0; }
+.hunt .n9-helpful button { flex: none; min-width: 68px; padding: 0 14px; }
