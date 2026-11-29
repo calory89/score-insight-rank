@@ -203,3 +203,6 @@ Checks: `npx tsc --noEmit -p tsconfig.app.json` clean, `npx vite build` with its
 Not done, for later rounds: the photo viewer itself (swipe, zoom, thumbnails) is round 14; on phones nothing says which site "View listing" opens (the bar has no room, maybe under the description); the first tile row still shows square metres only (square feet are added for US and UK homes); the cookie notice still covers the bottom bar area until answered.
 
 How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 3. The five edited files were rebuilt there from the repo's copies with the same replacements and checked against the local git hashes before the commit.
+
+## Round 5 - 2026-11-29 21:41 UTC
+status: started
