@@ -143,4 +143,63 @@ Not done, for later rounds: the links under "View listing" in the side panel of 
 How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 and 2.
 
 ## Round 4 - 2026-11-29 21:12 UTC
-status: started
+status: done
+theme: home (deal) page, top: gallery, price, score, key facts, the "see the listing" button
+commit: the commit that carries this section ("RealHunt round 4: top of a home page")
+improvements: 30. A few lines group two small things so the count stays honest.
+
+The audit: screenshots of a home at 390, 768 and 1366 px, English and Spanish, light and dark. What looked weak: on a phone no way back from the photo, the currency switch and the place of the home sat far under the price, four tiles with a wrapping label, a score with no "/100", and on a laptop a side panel whose links were plain underlined words (left over from round 3). Styles are in the new `src/community/round04.css`; the markup changes are in `Community.tsx` (Detail), `v6.tsx` (DetailGallery), `pricehead.tsx`, `keyfacts.tsx` and `aside.tsx`.
+
+Gallery:
+1. Phones: a round back button on the photo takes you back to your results. The "Back to your results" link was hidden on phones.
+2. Phones: the photo counter ("1 / 8") is now a button with a camera that opens every photo, with a thumb-sized target. Before it was a label you could not tap.
+3. Phones: a thin white bar under the photo shows how far along the photos you are while you swipe.
+4. Phones: the bottom edge of the photo is shaded, so the counter and the bar read on a bright sky or a white wall.
+5. Laptops: a photo grows a little and brightens under the mouse, with a zoom cursor. Before it only went darker.
+6. Laptops: a soft shade behind "Show all N photos", so the white pill reads on a white kitchen.
+7. Keyboard: the focused photo has an orange ring drawn inside it (mosaic and carousel).
+8. Screen readers: each photo button says "Open photo 2 of 8", and in Spanish "Abrir la foto 2 de 8" (it was English only, with no total).
+9. Tablets (701 to 1099 px): "Back to your results" is shown (it was hidden there too), and on every wide screen it is a quiet pill with a hover instead of a grey line.
+
+Title and price:
+10. The title lines are balanced (no lonely last word), and the country and region links above it lose their underline until you point at them.
+11. Euro, dollar, pound: the switch sits beside the price. It was five lines below, after the cost lines.
+12. The place of the home (flag, town, area) is right under the price. It was about eight lines down.
+13. "New", "Price dropped" and "Verified by RealHunt" come right under the place, inside the first screen. They were after the cost lines.
+14. A home whose price dropped shows the old price struck through beside the new one, when its record carries the drop (same rule as the cards of round 2). I could not see one live today: the home I tried from the price-drops feed no longer carries it.
+15. "Total with buying costs" and "Monthly costs" are one bordered block with a rule between them, as wide as the tiles. The long "not stated" text is balanced over two lines on a phone instead of breaking after one word.
+16. "Total with buying costs" is a link (dotted underline) that scrolls to its breakdown, "Total cost to buy".
+17. "82% above the median in Spain" is a small pill with an arrow; green with a down arrow when the home is below the median. It was grey text in a row of dots.
+
+Key facts and score:
+18. Tiles have their icon (size, price per m2, bedrooms, bathrooms) on tablets and laptops.
+19. The score tile says "/100" next to the number, so a first-time visitor knows what 81 means.
+20. The score tile says "see why" with an arrow on tablets and laptops (it opens the score breakdown) and has hover, pressed and focus states.
+21. Phones: the price tile says "per m2" ("por m2"), so no label wraps and the four tiles have the same height. The score badge is slimmer there so "/100" fits on its line.
+22. The loading page of a home has four tiles of the real size instead of three small pills, so the text under them does not jump.
+
+The lines under the price:
+23. "Original advert found online on 28 Nov 2026" has a green dot: it is the proof that the advert is still up.
+24. "Spotted on fotocasa.es" is a quiet line with the site in bold.
+25. What the home has (Terrace, Pool, Views): pills as wide as their word. On a laptop they were three wide grey boxes.
+26. The description is at reading size (16 px, 16.5 on wide screens, lines of 66 characters at most) with an orange rule on the left, instead of small text in a grey box.
+
+Side panel (laptops) and the bar (phones):
+27. The score in the panel is bigger, says "/100" under it, and a click takes you to the breakdown.
+28. Under "View listing" a line says where it takes you: "Opens on fotocasa.es, in a new tab" ("Se abre en fotocasa.es, en otra pestaña"). The button is taller (52 px), the price is in the display font, the facts line adds the bathrooms when the advert gives them, and the card has a soft shadow.
+29. WhatsApp, Email, Street View and Buying costs are rows with an icon, a clear label ("Send on WhatsApp", "Send by email") and an arrow on hover, with a focus ring. They were four underlined words. "Get new homes like this by email" is a soft orange button.
+30. Phones: the bar at the bottom has a shadow that lifts it off the page and a taller "View listing" (46 px).
+
+Also true of all of the above: Spanish written by hand next to the English, checked on `/es/deal/...` at both widths; dark mode checked on a home at 1366 px; reduced motion respected (no zoom, no bar slide); no sideways scroll at 390, 768 and 1366 px. The top of the page keeps the order of the prerendered shell (photo, country line, title, price), so nothing jumps when the app takes over.
+
+Measured, local build:
+- route JS 380.2 KB before, 381.1 KB after (limit 467). Blocking CSS 23.3 KB, same. Home page HTML of a home 13.7 KB, same.
+
+Checks: `npx tsc --noEmit -p tsconfig.app.json` clean, `npx vite build` with its tech checks and file budget passing (run again after rebasing on the data commit 2dcb0e1), no console errors on a home (EN and ES), /, /es/, /homes/spain and /map.
+`npx vitest run`: 781 pass, 9 fail, the same 9 in the same 6 files as in rounds 2 and 3 (homes imported today without Dutch, Polish, German and Russian texts). Not from this round.
+`rh-auto-publish`: the runs of rounds 1 and 2 are red only in "Check the live site in a browser", the step ROADMAP leaves aside; the run of round 3 was still going when this round started.
+`npx vite` (the dev server) fails on a home with "Cannot access 'lazy' before initialization" in v4.tsx, also without this round's changes. The build is fine. Whoever touches v4.tsx next: use the build to look at pages.
+
+Not done, for later rounds: the photo viewer itself (swipe, zoom, thumbnails) is round 14; on phones nothing says which site "View listing" opens (the bar has no room, maybe under the description); the first tile row still shows square metres only (square feet are added for US and UK homes); the cookie notice still covers the bottom bar area until answered.
+
+How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 3. The five edited files were rebuilt there from the repo's copies with the same replacements and checked against the local git hashes before the commit.

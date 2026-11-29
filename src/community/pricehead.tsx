@@ -55,12 +55,12 @@ export function PriceHead({ d, hidePer = false, after }: { d: CheckRow & { sqm?:
   if (d.price_eur == null) return null;
   return (
     <div className="rh-ph">
-      <div className="hunt-price" aria-label={`${t("Asking price")} ${money(d.price_eur)}`}>{money(d.price_eur)}</div>
+      <div className="hunt-price" aria-label={`${t("Asking price")} ${money(d.price_eur)}`}>{money(d.price_eur)}{/* 29-nov-2026 (round 4): a price that dropped shows the price it had, struck through */}{Number((d as any).price_drop) > 0 ? <s className="r4-was" aria-label={(es ? "Antes " : "Was ") + money(d.price_eur + Number((d as any).price_drop))}>{money(d.price_eur + Number((d as any).price_drop))}</s> : null}</div>
       {/* the key facts row sits right under the price, above the lines that arrive later (currency, rent), so it never moves */}
       {after}
       {/* idea 75: the monthly line is always there; without a stated fee or tax it says so instead of being blank */}
       <dl className="rh-ph-lines">
-          {s.total != null && <div><dt>{t("Total with buying costs")}</dt><dd>≈ {money(s.total)}</dd></div>}
+          {s.total != null && <div><dt><a className="r4-jump" href="#rh-chk-total-h" onClick={(e) => { const el = document.getElementById("rh-chk-total-h"); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); } }} title={es ? "Ver el desglose de los gastos de compra" : "See the breakdown of the buying costs"}>{t("Total with buying costs")}</a></dt><dd>≈ {money(s.total)}</dd></div>}
           {s.monthly != null && s.monthlyWhat && <div><dt>{t("Monthly costs")}</dt><dd>≈ {money(s.monthly)} <small>{s.monthlyLocal ? `${fmt(s.monthlyLocal.amount, s.monthlyLocal.currency)} · ` : ""}{t(MONTHLY_LABEL[s.monthlyWhat])}</small></dd></div>}
           {s.monthly == null && <div><dt>{t("Monthly costs")}</dt><dd className="is-unknown">{t(NOT_STATED_LABEL[costsNotStated(d as any) || "both"])}</dd></div>}
       </dl>
@@ -68,7 +68,7 @@ export function PriceHead({ d, hidePer = false, after }: { d: CheckRow & { sqm?:
       {(per || local) && (
         <p className="rh-ph-quiet">
           {per ? <span>{`${money(per)}/m²`}</span> : null}
-          {vs ? <span className={vs.includes("below") ? "is-below" : undefined}>{vs}</span> : null}
+          {vs ? <span className={"r4-vs " + (vs.includes("below") ? "is-below" : "is-above")}>{vs}</span> : null}
           {local ? <span>{choice && choice !== own ? local : es ? `${local} en tu moneda` : `${local} in your currency`}</span> : null}
         </p>
       )}

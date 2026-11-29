@@ -152,6 +152,7 @@ import "./minimal.css"; // 8-nov-2026 minimal pass: lighter buttons, one-row hea
 import "./rh2-design.css"; // 21-nov-2026 list 2: key facts, action bar, contrast
 import "./round01.css"; // 29-nov-2026 round 1: home page, first screen
 import "./round03.css"; // 29-nov-2026 round 3: buttons and calls to action
+import "./round04.css"; // 29-nov-2026 round 4: top of a home page (gallery, price, score, key facts, view listing)
 // Imported titles often repeat the price ("€35,000 · Your own home") right under the big price, or
 // say nothing at all ("Property - Japan"). Show something a person would actually write.
 function cleanTitle(d: Pick<Deal, "title" | "location_name" | "country" | "sqm">) {
@@ -1078,15 +1079,15 @@ function Detail() {
           </nav>
           <h1>{cleanTitle(d)}</h1>
           <GroupBadge d={d as any} />
-          <PriceHead d={d as any} hidePer={!!(d.sqm && d.price_eur)} after={<KeyFacts deal={d} />} />
-          <StatusTags deal={d as Row} />
+          <PriceHead d={d as any} hidePer={!!(d.sqm && d.price_eur)} after={<><p className="hv-detail-where r4-where">{FLAG_[d.country] || "📍"} {d.location_name}</p><StatusTags deal={d as Row} /><KeyFacts deal={d} /></>} />
+          {d.price_eur == null && <StatusTags deal={d as Row} />}
           <VerifiedLine deal={d as Row} /><CheckedLine d={d as any} />
           <AiCheckNote d={d as any} />
           {isGone(d as any) && <div className="n9-gone-slot"><Suspense fallback={null}><GoneNotice deal={d as any} /></Suspense></div>}
           {isUnconfirmed(d as any) && <div className="n9-gone-slot"><Suspense fallback={null}><UnconfirmedNotice deal={d as any} /></Suspense></div>}
           {(d as any).developer && <DevBlock deal={d as Row} />}
-          <p className="hv-detail-where">{FLAG_[d.country] || "📍"} {d.location_name}</p>
-          <p>
+          {d.price_eur == null && <p className="hv-detail-where">{FLAG_[d.country] || "📍"} {d.location_name}</p>}
+          <p className="r4-src">
             {isImported(d) ? "Spotted on" : "Found by"}{" "}
             {sourceSite(d) ? <a href={`https://www.${sourceSite(d)}/`} target="_blank" rel="noopener noreferrer nofollow">{sourceSite(d)}</a> : <Link to={`/hunter/${d.hunter_handle}`}>@{d.hunter_handle}</Link>}
             {d.is_editorial_pick ? " · ✦ RealHunt Pick" : ""}
@@ -1141,7 +1142,7 @@ function Detail() {
             <a href={`mailto:carlos@equinoxinvestmentgroup.com?subject=${encodeURIComponent("Feature my listing: " + d.slug)}`}>Feature it or correct the details</a>
           </p>
         </section>
-        <DetailAside deal={d as Row} listing={listing} />
+        <DetailAside deal={d as Row} listing={listing} site={sourceSite(d)} />
       </div>
       {report && (
         <form

@@ -1,0 +1,185 @@
+/* Round 4 (29-nov-2026): the top of a home page. Gallery, title, price, score, key facts and the "View listing"
+   button: what a visitor sees before the first scroll, on a phone and on a laptop. Loaded after round03.css.
+   Tokens from ds.css; dark mode comes through them. */
+
+/* ---------------------------------------------------------------- gallery */
+/* laptop: a photo answers the mouse (it opens bigger), and the keyboard ring is drawn inside the photo */
+.hunt .hv-mosaic > button:not(.hv-mosaic-all) { overflow: hidden; }
+@media (hover: hover) and (min-width: 700.02px) {
+  .hunt .hv-mosaic > button:not(.hv-mosaic-all) { cursor: zoom-in; }
+  .hunt .hv-mosaic > button:not(.hv-mosaic-all) img { transition: transform .4s cubic-bezier(.2, .7, .2, 1), filter .2s; }
+  .hunt .hv-mosaic > button:not(.hv-mosaic-all):hover img { transform: scale(1.035); filter: brightness(1.06); }
+}
+.hunt .hv-mosaic > button:not(.hv-mosaic-all):focus-visible,
+.hunt .hv-carousel > button:focus-visible { outline: 3px solid var(--c-accent); outline-offset: -3px; }
+/* a soft shade under the "show all photos" pill, so it reads on a white kitchen */
+@media (min-width: 700.02px) {
+  .hunt .hv-mosaic { position: relative; }
+  .hunt .hv-mosaic::after { content: ""; position: absolute; right: 0; bottom: 0; width: 46%; height: 34%; pointer-events: none; border-bottom-right-radius: inherit; background: radial-gradient(120% 120% at 100% 100%, rgba(0, 0, 0, .34), rgba(0, 0, 0, 0) 62%); }
+  .hunt .hv-mosaic.n1::after { display: none; }
+  .hunt .hv-mosaic-all { z-index: 1; }
+}
+/* phone: the counter is a button (camera, "3 / 8") that opens every photo, and a thin bar shows how far along you are */
+.hunt .r4-prog, .hunt .hv-gallery .r4-count { display: none; }
+@media (max-width: 700px) {
+  .hunt .hv-gallery { position: relative; }
+  .hunt .hv-gallery .r4-count {
+    display: inline-flex; align-items: center; gap: 6px; right: 12px; bottom: 14px; min-height: 30px; padding: 0 11px; border: 0; cursor: pointer;
+    background: rgba(17, 18, 20, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    color: #fff; font: 650 13px/1 var(--f-body, inherit); font-variant-numeric: tabular-nums; border-radius: 999px;
+  }
+  .hunt .hv-gallery .r4-count::before { content: ""; position: absolute; inset: -9px -8px; } /* a thumb-sized target */
+  .hunt .hv-gallery .r4-count:active { background: rgba(17, 18, 20, .8); }
+  .hunt .hv-gallery .r4-count:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .hunt .hv-gallery .r4-prog { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .3); pointer-events: none; }
+  .hunt .hv-gallery .r4-prog i { display: block; height: 100%; background: #fff; border-radius: 0 2px 2px 0; transition: width .22s ease; }
+  /* the photo's bottom edge is shaded so counter and bar read on a bright photo */
+  .hunt .hv-gallery::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; pointer-events: none; background: linear-gradient(to top, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0)); }
+  .hunt .hv-gallery .r4-count, .hunt .hv-gallery .r4-prog { z-index: 1; }
+}
+/* phone: a round "back to your results" button on the photo (the text link was hidden on phones) */
+@media (max-width: 700px) {
+  .hunt .hv-detail { position: relative; }
+  .hunt .hv-detail > .hunt-back {
+    display: grid !important; place-items: center; position: absolute; z-index: 3; top: 12px; left: 12px; width: 40px; height: 40px; margin: 0;
+    border-radius: 50%; background: rgba(255, 255, 255, .94); color: #111214 !important; box-shadow: 0 2px 10px rgba(0, 0, 0, .22);
+    font-size: 0; text-decoration: none; overflow: hidden;
+  }
+  .hunt .hv-detail > .hunt-back::before { content: ""; width: 10px; height: 10px; margin-left: 4px; border-left: 2.2px solid currentColor; border-bottom: 2.2px solid currentColor; transform: rotate(45deg); }
+  .hunt .hv-detail > .hunt-back::after { content: ""; position: absolute; inset: -4px; }
+  .hunt .hv-detail > .hunt-back:active { transform: scale(.94); }
+  .hunt .hv-detail > .hunt-back:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+}
+/* laptop: "Back to your results" is a quiet pill with a hover, not a grey line of text */
+@media (min-width: 700.02px) {
+  .hunt .hv-detail > .hunt-back { display: inline-flex !important; align-items: center; min-height: 34px; padding: 0 12px 0 10px; margin: 6px 0 10px -10px; border-radius: 999px; text-decoration: none; transition: background-color .15s, color .15s; }
+  .hunt .hv-detail > .hunt-back:hover { background: var(--c-fill); }
+  .hunt .hv-detail > .hunt-back:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+}
+
+/* ---------------------------------------------------------------- country, region and kind above the title */
+.hunt .hunt-detail-grid > section > .rh-crumbs { align-items: center; font-size: 13px; font-weight: 550; letter-spacing: .01em; }
+.hunt .hunt-detail-grid > section > .rh-crumbs a { text-decoration: none; padding: 4px 0; }
+.hunt .hunt-detail-grid > section > .rh-crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------------------------------------------------------------- title */
+.hunt .hunt-detail-grid > section > h1 { text-wrap: balance; }
+
+/* ---------------------------------------------------------------- price */
+/* euro, dollar or pound sits beside the price instead of five lines below it */
+.hunt .rh-ph { position: relative; max-width: 620px; }
+.hunt .rh-ph:has(.rh-kf.n5) { max-width: 760px; }
+.hunt .rh-ph > .rh-ph-ccy { position: absolute; top: 0; right: 0; margin: 0; background: var(--c-surface); }
+.hunt .rh-ph > .rh-ph-ccy button { min-width: 40px; min-height: 34px; }
+.hunt .rh-ph > .hunt-price { padding-right: 140px; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+@media (pointer: coarse) { .hunt .rh-ph > .rh-ph-ccy button { min-width: 42px; min-height: 40px; } .hunt .rh-ph > .rh-ph-ccy { top: -3px; } }
+/* where the home is, right under the price (it was eight lines down, after the cost lines) */
+.hunt .rh-ph > .r4-where { margin: 0 0 12px; font-size: 15px; line-height: 1.35; font-weight: 500; color: var(--c-ink-2); }
+/* total and monthly costs: one bordered block with a rule between the two lines */
+.hunt .rh-ph-lines { max-width: none; gap: 0; padding: 2px 14px; border: 1px solid var(--c-line); border-radius: 14px; }
+.hunt .rh-ph-lines > div { padding: 10px 0; }
+.hunt .rh-ph-lines > div + div { border-top: 1px solid var(--c-line); }
+.hunt .rh-ph-lines dd.is-unknown { max-width: 62%; font-size: 13.5px; line-height: 1.3; text-wrap: balance; }
+/* cheaper or dearer than the area: a small pill with an arrow, green when it is below */
+.hunt .rh-ph-quiet { align-items: center; gap: 4px 0; }
+.hunt .rh-ph-quiet > .r4-vs { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; padding: 3px 10px 3px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; line-height: 1.3; background: var(--c-fill); color: var(--c-ink-2); }
+.hunt .rh-ph-quiet > .r4-vs::before { content: "\2191"; font-weight: 700; }
+.hunt .rh-ph-quiet > .r4-vs.is-below { background: color-mix(in srgb, var(--c-good) 13%, transparent); color: var(--c-good); }
+.hunt .rh-ph-quiet > .r4-vs.is-below::before { content: "\2193"; }
+.hunt .rh-ph-quiet > .r4-vs::after { content: none !important; }
+
+/* ---------------------------------------------------------------- key facts */
+.hunt .rh-kf { margin: 0 0 12px; }
+.hunt .rh-kf > li { position: relative; }
+.hunt .rh-kf .r4-ic { position: absolute; top: 10px; right: 10px; color: var(--c-ink-3); opacity: .75; }
+.hunt .rh-kf .r4-s { display: none; }
+/* the score tile: the number, "/100", and "see why" (it opens the breakdown) */
+.hunt .rh-kf > li.is-score > button { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; align-content: center; column-gap: 4px; row-gap: 3px; transition: background-color .15s, box-shadow .15s, transform .1s; }
+.hunt .rh-kf > li.is-score > button > span { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; }
+.hunt .rh-kf .r4-of { font: 650 12px/1 var(--f-body, inherit); font-style: normal; color: var(--c-ink-3); }
+.hunt .rh-kf .r4-why { display: inline-flex; align-items: center; gap: 1px; font-style: normal; font-weight: 600; color: var(--c-accent-ink, var(--c-accent)); white-space: nowrap; }
+.hunt .rh-kf > li.is-score > button:hover { box-shadow: inset 0 0 0 1.5px var(--c-line-2, var(--c-line)); }
+.hunt .rh-kf > li.is-score > button:active { transform: scale(.98); }
+.hunt .rh-kf > li.is-score > button:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .hunt .rh-kf .r4-ic { display: none; } /* four tiles in 350 px: the numbers need the room */
+  .hunt .rh-kf .is-score strong { min-width: 0; padding: 1px 6px; }
+  .hunt .rh-kf .r4-of { font-size: 11px; }
+  .hunt .rh-kf > li.is-score > button { column-gap: 3px; }
+  .hunt .rh-kf .r4-l { display: none; }
+  .hunt .rh-kf .r4-s { display: inline; }
+  .hunt .rh-kf span { white-space: nowrap; }
+  .hunt .rh-kf .r4-why { display: none; } /* four tiles in 350 px: the tile keeps "81 /100 Score" */
+  .hunt .rh-kf.n4 > li.is-per strong, .hunt .rh-kf.n5 > li.is-per strong { letter-spacing: -.5px; }
+}
+
+/* ---------------------------------------------------------------- the lines under the price */
+/* "Original advert found online on ..." carries a green dot: it is the proof the advert is still up */
+.hunt .rh-ph-checked { margin: 0 0 6px; font-size: 13px; color: var(--c-ink-2); }
+.hunt .rh-ph-checked::before { content: ""; display: inline-block; vertical-align: 1px; margin: 0 9px 0 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--c-good); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-good) 18%, transparent); }
+.hunt .hunt-detail-grid > section > .r4-src { margin: 0 0 12px; font-size: 13px; color: var(--c-ink-3); }
+.hunt .hunt-detail-grid > section > .r4-src a { color: var(--c-ink-2); font-weight: 600; text-underline-offset: 3px; }
+/* what the home has: pills as wide as their word, not three wide boxes */
+.hunt .hv-detail .hv-amenities { display: flex; flex-wrap: wrap; gap: 8px; }
+.hunt .hv-detail .hv-amenities li { flex: none; width: auto; min-height: 36px; padding: 0 14px 0 11px; gap: 7px; border-radius: 999px; font-size: 14px; }
+.hunt .hv-detail .hv-amenities li svg { width: 16px; height: 16px; }
+/* the description: reading size, an accent rule on the left instead of a grey box */
+.hunt .hunt-detail-grid > section > blockquote { margin: 16px 0 12px; padding: 2px 0 2px 16px; background: none; border: 0; border-left: 3px solid var(--c-accent); border-radius: 0; font-size: 16px; line-height: 1.6; color: var(--c-ink); max-width: 66ch; }
+@media (min-width: 700.02px) { .hunt .hunt-detail-grid > section > blockquote { font-size: 16.5px; } }
+
+/* ---------------------------------------------------------------- laptop: the panel beside the text */
+@media (min-width: 1100px) {
+  .hunt .hv-aside-card { box-shadow: 0 1px 2px rgba(17, 18, 20, .04), 0 12px 32px -18px rgba(17, 18, 20, .22) !important; gap: 14px; }
+  .hunt.is-dark .hv-aside-card { box-shadow: none !important; }
+  .hunt .hv-aside-price { font-family: var(--f-display); font-size: 30px; }
+  .hunt .hv-aside-top small { display: block; margin-top: 3px; }
+  /* the score: bigger, "/100" under it, and it opens the breakdown */
+  .hunt .r4-aside-score { display: grid; justify-items: center; gap: 3px; margin: -4px -4px 0 0; padding: 4px; border: 0; border-radius: 14px; background: none; cursor: pointer; color: var(--c-ink-3); transition: background-color .15s; }
+  .hunt .r4-aside-score .hv-score { width: 46px; height: 46px; font-size: 19px; border-radius: 13px; display: grid; place-items: center; }
+  .hunt .r4-aside-score small { font: 650 11px/1 var(--f-body, inherit); color: var(--c-ink-3); }
+  .hunt .r4-aside-score:hover { background: var(--c-fill); }
+  .hunt .r4-aside-score:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+  /* the main button: taller, and a line under it says where it takes you */
+  .hunt .hv-aside-cta .hunt-primary { min-height: 52px; font-size: 16.5px; }
+  .hunt .hv-aside-cta .r4-opens { display: block; margin-top: 8px; text-align: center; font-size: 12.5px; line-height: 1.35; color: var(--c-ink-3); }
+  .hunt .hv-aside-cta .r4-opens b { font-weight: 650; color: var(--c-ink-2); }
+  /* send it, see the street, the buying costs: rows with an icon and an arrow */
+  .hunt .hv-aside-links.r4-links { display: grid; gap: 0; margin: 0 -8px; font-size: 14px; border-top: 1px solid var(--c-line); padding-top: 6px; }
+  .hunt .hv-aside-links.r4-links > a { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 8px; border-radius: 10px; text-decoration: none; font-weight: 550; color: var(--c-ink); transition: background-color .15s; }
+  .hunt .hv-aside-links.r4-links > a > span { flex: 1; min-width: 0; }
+  .hunt .hv-aside-links.r4-links > a > svg { flex: none; color: var(--c-ink-3); }
+  .hunt .hv-aside-links.r4-links > a > svg:last-child { opacity: 0; transform: translateX(-3px); transition: opacity .15s, transform .15s; }
+  .hunt .hv-aside-links.r4-links > a:hover { background: var(--c-fill); }
+  .hunt .hv-aside-links.r4-links > a:hover > svg:last-child, .hunt .hv-aside-links.r4-links > a:focus-visible > svg:last-child { opacity: 1; transform: none; }
+  .hunt .hv-aside-links.r4-links > a:focus-visible { outline: 3px solid var(--c-accent); outline-offset: -2px; }
+  .hunt .hv-aside-card > a.hv-aside-alert { min-height: 40px; padding: 0 12px; margin: 0 -4px; border-radius: 10px; background: var(--c-accent-soft); color: var(--c-accent-ink) !important; text-decoration: none; justify-content: center; }
+  .hunt .hv-aside-card > a.hv-aside-alert:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* ---------------------------------------------------------------- phone: the bar at the bottom */
+@media (max-width: 1099.98px) {
+  .hunt .hv-detailbar { box-shadow: 0 -8px 24px -18px rgba(17, 18, 20, .45); }
+  .hunt .hv-detailbar-price strong { font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .hunt .hv-detailbar .hunt-primary { min-height: 46px; padding-inline: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hunt .hv-mosaic > button img, .hunt .r4-prog i, .hunt .rh-kf > li.is-score > button, .hunt .hv-aside-links.r4-links > a > svg { transition: none !important; }
+  .hunt .hv-mosaic > button:hover img { transform: none !important; }
+}
+@media print { .hunt .r4-count, .hunt .r4-prog, .hunt .r4-opens { display: none !important; } }
+
+/* ---------------------------------------------------------------- added after the first look */
+/* a price that dropped: the old price, struck through, beside the new one */
+.hunt .rh-ph > .hunt-price .r4-was { margin-left: 10px; font: 550 16px/1 var(--f-body, inherit); letter-spacing: 0; color: var(--c-ink-3); text-decoration-thickness: 1.5px; white-space: nowrap; }
+/* "New", "Price dropped", "Verified by RealHunt": right under the place, inside the first screen */
+.hunt .rh-ph > .hunt-tags { margin: -4px 0 12px; }
+/* "Total with buying costs" jumps to its breakdown */
+.hunt .rh-ph-lines dt > .r4-jump { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--c-ink-3); text-underline-offset: 4px; }
+.hunt .rh-ph-lines dt > .r4-jump:hover { color: var(--c-ink); text-decoration-style: solid; }
+.hunt .rh-ph-lines dt > .r4-jump:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 3px; border-radius: 4px; }
+/* the loading page has the four tiles of the real one, so the text under them does not jump */
+.hunt .rh-sk-deal .rh-sk-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 620px; }
+.hunt .rh-sk-deal .rh-sk-pills > i { width: auto; height: 64px; border-radius: 14px; }
+.hunt .rh-sk-deal .rh-sk-pills::after { content: ""; height: 64px; border-radius: 14px; background: var(--c-fill); }
+@media (max-width: 560px) { .hunt .rh-sk-deal .rh-sk-pills { gap: 6px; } .hunt .rh-sk-deal .rh-sk-pills > i, .hunt .rh-sk-deal .rh-sk-pills::after { height: 60px; } }

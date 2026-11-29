@@ -4,6 +4,11 @@ import { keyFacts } from "./keyfactsLogic";
 import { useScore } from "./scores";
 import { t } from "./i18n";
 import { isEs } from "@/lib/lang";
+import { Ruler, Tag, BedDouble, Bath, ChevronRight } from "lucide-react";
+
+// 29-nov-2026 (round 4): each tile has its icon, the score says it is out of 100 and that it opens the breakdown,
+// and on a phone the price per m² tile says "per m²" so no label wraps.
+const ICON = { sqm: Ruler, per: Tag, beds: BedDouble, baths: Bath } as const;
 
 export function KeyFacts({ deal }: { deal: any }) {
   const s = useScore(deal);
@@ -15,11 +20,11 @@ export function KeyFacts({ deal }: { deal: any }) {
       {list.map((f) => f.k === "score" ? (
         <li key={f.k} className="is-score">
           <button type="button" onClick={toScore} aria-label={`${f.value} ${isEs() ? "Nota" : t(f.label)}. ${isEs() ? "Mira qué mide cada parte" : "See what each part measures"}`}>
-            <strong className={(s && s.n >= 90 ? "is-top" : s && s.n >= 80 ? "is-great" : "is-good")}>{f.value}</strong>{" "}<span>{t(f.label)}</span>
+            <strong className={(s && s.n >= 90 ? "is-top" : s && s.n >= 80 ? "is-great" : "is-good")}>{f.value}</strong><i className="r4-of" aria-hidden="true">/100</i>{" "}<span>{t(f.label)}<em className="r4-why" aria-hidden="true">{isEs() ? "ver por qué" : "see why"}<ChevronRight size={12} /></em></span>
           </button>
         </li>
       ) : (
-        <li key={f.k}><strong>{f.value}</strong>{" "}<span>{t(f.label)}</span>{f.sqft ? <span>{f.sqft.toLocaleString(isEs() ? "es-ES" : "en")} {isEs() ? "pies²" : "sq ft"}</span> : null}</li>
+        <li key={f.k} className={"is-" + f.k}>{(() => { const I = ICON[f.k as keyof typeof ICON]; return I ? <I className="r4-ic" size={15} aria-hidden="true" /> : null; })()}<strong>{f.value}</strong>{" "}{f.k === "per" ? <><span className="r4-l">{t(f.label)}</span><span className="r4-s" aria-hidden="true">{isEs() ? "por m²" : "per m²"}</span></> : <span>{t(f.label)}</span>}{f.sqft ? <span>{f.sqft.toLocaleString(isEs() ? "es-ES" : "en")} {isEs() ? "pies²" : "sq ft"}</span> : null}</li>
       ))}
     </ul>
   );

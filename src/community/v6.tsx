@@ -10,7 +10,7 @@ import {t} from "./i18n";
 // tour, confetti and haptics, search suggestions with photos, friendly empty states.
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Heart, Search, X, Plane, Waves, ShoppingBasket, TrainFront, Trees, Play, Download, BedDouble, Ruler, Sun, Flower2, Flame, Car, Sofa, KeyRound, Mountain, Droplets, Bath, Grid2x2, Share2, MapPin, Sparkles } from "lucide-react";
+import { Heart, Search, X, Plane, Waves, ShoppingBasket, TrainFront, Trees, Play, Download, BedDouble, Ruler, Sun, Flower2, Flame, Car, Sofa, KeyRound, Mountain, Droplets, Bath, Grid2x2, Share2, MapPin, Sparkles, Camera } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { FLAG, bumpIx } from "@/lib/rh";
 import { money, type Deal } from "./api";
@@ -194,13 +194,15 @@ export function DetailGallery({ deal }: { deal: Deal }) {
   return (
     <div className="hv-gallery" style={{ backgroundColor: cardColor(deal.slug) }}>
       <div className={"hv-mosaic n" + Math.min(imgs.length, 5)}>
-        {imgs.slice(0, 5).map((u, n) => <button key={u + n} style={lq(u, n)} onClick={() => open(n)} aria-label={`Open photo ${n + 1}`}><PropertyImage {...offer(u, n)} src={u} fallback={imgs.find(x=>x!==u)} alt={alt(n)} loading={n===0?"eager":"lazy"} /></button>)}
+        {imgs.slice(0, 5).map((u, n) => <button key={u + n} style={lq(u, n)} onClick={() => open(n)} aria-label={es ? `Abrir la foto ${n + 1} de ${imgs.length}` : `Open photo ${n + 1} of ${imgs.length}`}><PropertyImage {...offer(u, n)} src={u} fallback={imgs.find(x=>x!==u)} alt={alt(n)} loading={n===0?"eager":"lazy"} /></button>)}
         {imgs.length > 1 && <button className="hv-mosaic-all" onClick={() => open(0)}><Grid2x2 size={16} /> <span translate="no">{isEs() ? `Ver las ${imgs.length} fotos` : `Show all ${imgs.length} photos`}</span></button>}
       </div>
       <div className="hv-carousel" ref={track} onScroll={(e) => setI(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
-        {imgs.map((u, n) => <button key={u + n} style={lq(u, n)} onClick={() => open(n)} aria-label={`Open photo ${n + 1}`}><PropertyImage {...offer(u, n)} src={u} fallback={imgs.find(x=>x!==u)} alt={alt(n)} loading={n===0?"eager":"lazy"} /></button>)}
+        {imgs.map((u, n) => <button key={u + n} style={lq(u, n)} onClick={() => open(n)} aria-label={es ? `Abrir la foto ${n + 1} de ${imgs.length}` : `Open photo ${n + 1} of ${imgs.length}`}><PropertyImage {...offer(u, n)} src={u} fallback={imgs.find(x=>x!==u)} alt={alt(n)} loading={n===0?"eager":"lazy"} /></button>)}
       </div>
-      {imgs.length > 1 && <span className="hv-carousel-count">{i + 1} / {imgs.length}</span>}
+      {/* 29-nov-2026 (round 4): the counter is a button that opens every photo, and a thin bar shows how far along you are */}
+      {imgs.length > 1 && <button type="button" className="hv-carousel-count r4-count" onClick={() => open(i)} aria-label={es ? `Foto ${i + 1} de ${imgs.length}. Ver todas las fotos` : `Photo ${i + 1} of ${imgs.length}. See all the photos`}><Camera size={13} aria-hidden="true" /> {i + 1} / {imgs.length}</button>}
+      {imgs.length > 1 && <span className="r4-prog" aria-hidden="true"><i style={{ width: `${((i + 1) / imgs.length) * 100}%` }} /></span>}
       {lb !== null && <Lightbox images={imgs} start={lb} title={niceTitle(deal)} onClose={() => setLb(null)} />}
     </div>
   );
