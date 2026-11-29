@@ -17,7 +17,7 @@ realhunt.co: the best homes of every country, ranked by score, each card linking
 
 ## How to run a round
 1. `git clone --depth 1 https://github.com/calory89/score-insight-rank && cd score-insight-rank && npm ci` (or `npm install` if there is no lockfile match).
-2. Read `docs/rounds/LOG.md`. The round to do is the last `## Round N` plus one. If the last section says `status: started` and is younger than 25 minutes, another session is on it: stop quietly. If it is older, take it over.
+2. Read `docs/rounds/LOG.md`. The round to do is the last `## Round N` plus one. If the last section says `status: started` and is younger than 75 minutes, another session is on it: stop quietly and do not message Carlos. If it is older, take it over. (A round takes about 45 minutes. The first limit was 25 minutes and a second session redid round 1 while the first was still working, 29 Nov 2026. So in practice a new round starts every 60 minutes, not every 30.)
 3. Claim it: append `## Round N - <UTC date and time>` and `status: started` to `docs/rounds/LOG.md` and push that one file (docs do not publish the site).
 4. Check the last `rh-auto-publish` run on GitHub. If a step other than the browser weight check is red because of the previous round, fix that first and count it as improvement 1.
 5. Audit: `npx vite build`, serve `dist/` (see `seo/tech/serve.mjs`) and take screenshots with Playwright at 390 px and 1366 px of the home page, a `/deal/...` page, `/homes/spain`, a price band page, `/map`, `/tools`, and whatever the theme is about. Look at them and write down what looks weak.
