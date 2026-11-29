@@ -150,6 +150,7 @@ import "./homecards.css";
 import "./ds.css"; // design system, last so it settles the older layers
 import "./minimal.css"; // 8-nov-2026 minimal pass: lighter buttons, one-row header, quieter cards
 import "./rh2-design.css"; // 21-nov-2026 list 2: key facts, action bar, contrast
+import "./round01.css"; // 29-nov-2026 round 1: home page, first screen
 // Imported titles often repeat the price ("€35,000 · Your own home") right under the big price, or
 // say nothing at all ("Property - Japan"). Show something a person would actually write.
 function cleanTitle(d: Pick<Deal, "title" | "location_name" | "country" | "sqm">) {
@@ -890,7 +891,15 @@ function Home() {
       <MapFab search={location.search} />
       <section className="hv-hero hx-hero">
         <h1>{t("The best homes abroad, checked and scored")}</h1>
-        {feed?.countries_count && <p className="hx-sub">{(() => { const v = Object.values(feed.countries_count as Record<string, number>); return <>{num(v.reduce((a, b) => a + b, 0))} {t("homes in")} {v.length} {t("countries, each checked by a person and given a score out of 100. We send you to the seller; we never sell.")}</>; })()} <Link to="/method">{t("How the score works")}</Link></p>}
+        {/* Round 1 (29-nov-2026): the promise no longer waits for the list, and phones get the three facts too */}
+        <p className="hx-sub">{isEs() ? "Cada casa la revisa una persona y recibe una nota sobre 100. Te llevamos al vendedor; nunca vendemos." : "Each home is checked by a person and given a score out of 100. We send you to the seller; we never sell."} <Link to="/method">{t("How the score works")}</Link></p>
+        <ul className="r1-stats" aria-label={isEs() ? "RealHunt en cifras" : "RealHunt in numbers"}>
+          {(() => { const v = Object.values((feed?.countries_count || {}) as Record<string, number>); const n = v.reduce((a, b) => a + b, 0); return <>
+            <li><b>{n ? num(n) : "\u2013"}</b> <span>{t("homes")}</span></li>
+            <li><Link to="/homes" className="r1-stat-link"><b>{v.length || "\u2013"}</b> <span>{t("countries")}</span></Link></li>
+            <li><b>/100</b> <span>{isEs() ? "nota en cada casa" : "score on every home"}</span></li>
+          </>; })()}
+        </ul>
         <FindSearch value={q} inputRef={searchRef} />
       </section>
       <FeedFilters countries={feed?.countries_count || {}} value={{ scope, country, category, max_price: maxPrice, min_price: minPrice, min_beds: minBeds, price_drop: priceDrop, min_sqm: minSqm, sort, q, min_score: minScore, need, dim_min: dimMin, costs: costsF, fresh: freshF, ...extraF }} onChange={setFilters} total={feed?.total} busy={busy} />
@@ -909,6 +918,9 @@ function Home() {
         </Suspense>
       )}
       {error && <ErrorBox error={error} retry={() => load()} />}
+      {plain && sort === "score" && !maxPrice && !minPrice && !minBeds && !priceDrop && !minSqm && !minScore && !need.length && !costsF && !freshF && !extraOn && !showMap && (
+        <p className="r1-rankline"><span className="r1-rank-dot" aria-hidden="true" /><strong>{isEs() ? "Ordenadas por nota, la mejor primero" : "Ranked by score, best first"}</strong><span className="r1-rank-key r1-rank-pos"><i aria-hidden="true">#1</i> {isEs() ? "puesto en el ranking" : "place in the ranking"}</span><Link className="r1-rank-key r1-rank-link" to="/method"><i className="is-score" aria-hidden="true">98</i> {isEs() ? "nota sobre 100" : "score out of 100"}</Link></p>
+      )}
       <div className="hx-grid" aria-busy={!feed && busy}>
         {!feed && busy
           ? [0, 1, 2, 3, 4, 5].map((n) => <HomeCardSkeleton key={n} />)

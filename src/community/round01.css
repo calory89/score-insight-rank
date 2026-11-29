@@ -1,0 +1,94 @@
+/* Round 1 (29-nov-2026): home page, first screen. Loaded last, so it settles the older hero layers.
+   Colours and spacing come from the design tokens in ds.css, so dark mode follows by itself. */
+
+/* The promise: one clear sentence on wide screens, three facts on phones (it was hidden there). */
+.hunt .hv-home .hx-hero { max-width: none; }
+.hunt .hv-home .hx-hero h1 { text-wrap: balance; }
+.hunt .hv-home .hx-hero .hx-sub { display: block; font-size: 16px; line-height: 1.5; color: var(--c-ink-2); max-width: 58ch; margin: 0 0 var(--s-4); }
+.hunt .r1-stats { list-style: none; margin: 0 0 var(--s-3); padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: 14px; line-height: 1.3; color: var(--c-ink-3); min-height: 19px; }
+.hunt .r1-stats li { display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+.hunt .r1-stats li + li::before { content: ""; width: 3px; height: 3px; border-radius: 50%; background: var(--c-line-2); align-self: center; margin-right: 9px; flex: none; }
+.hunt .r1-stats b { color: var(--c-ink); font-weight: 750; font-variant-numeric: tabular-nums; }
+@media (max-width: 599.98px) {
+  .hunt .hv-home .hx-hero .hx-sub { display: none; }
+  .hunt .hv-home .hx-hero h1 { margin-bottom: 6px; }
+  .hunt .r1-stats { flex-wrap: nowrap; gap: 0; font-size: 13px; overflow: hidden; margin-bottom: 0; }
+  .hunt .r1-stats li { gap: 4px; }
+  .hunt .r1-stats li + li::before { margin: 0 7px; }
+  .hunt .hv-home .hv-search { margin-top: 12px; }
+}
+
+/* Wide screens: the facts sit to the right of the headline as three tiles instead of leaving that half empty. */
+@media (min-width: 1200px) {
+  .hunt .hv-home .hx-hero { display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 1fr); column-gap: var(--s-10); align-items: end; padding: var(--s-2) 0 0; }
+  .hunt .hv-home .hx-hero > * { grid-column: 1; }
+  .hunt .hv-home .hx-hero > .r1-stats { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin: 0; width: 100%; max-width: 400px; }
+  .hunt .hv-home .hx-hero > .r1-stats li { flex-direction: column; align-items: flex-start; gap: 4px; white-space: normal; padding: var(--s-4) var(--s-3); background: var(--c-surface-2); border: 1px solid var(--c-line); border-radius: var(--r-lg); font-size: 13px; line-height: 1.3; }
+  .hunt .hv-home .hx-hero > .r1-stats li::before { display: none; }
+  .hunt .hv-home .hx-hero > .r1-stats b { font-size: 26px; line-height: 1; letter-spacing: -0.02em; }
+  .hunt .hv-home .hx-hero > .r1-stats li:nth-child(3) b { color: var(--c-accent-ink); }
+  .hunt .hv-home .hx-hero h1 { margin-bottom: var(--s-3); }
+  .hunt .hv-home .hx-hero .hx-sub { margin-bottom: 0; }
+  .hunt .hv-home .hv-search { margin-top: var(--s-3); }
+  .hunt .hv-home .hx-hero h1 { font-size: clamp(40px, 4.2vw, 54px); }
+  /* less air between the search and the first row of homes */
+  .hunt .hv-home .rh-sticky-filters { padding: 0; }
+  .hunt .hv-home .rh-sticky-filters .hunt-filters { row-gap: 6px; }
+  .hunt .hv-home .rf-bar { margin: 2px 0 0; }
+  .hunt .hv-home .hx-hero + .rh-sticky-filters { margin-top: var(--s-2); }
+  .hunt .hv-home .hx-grid { margin-top: var(--s-3); }
+}
+
+/* Search box: a real button to press, an accent ring on focus, and the "/" shortcut shown on keyboards. */
+.hunt .hv-home .hv-search { padding-right: 6px; transition: border-color .15s, box-shadow .15s, background-color .15s; }
+.hunt .hv-home .hv-search:focus-within,
+.hunt.is-dark .hv-home .hv-search:focus-within { border-color: var(--c-accent) !important; box-shadow: 0 0 0 3px var(--c-accent-line) !important; }
+.hunt .hv-search button.rf-go,
+.hunt.is-dark .hv-search button.rf-go { width: auto; height: 40px; padding: 0 16px; margin: 0; border-radius: var(--r-pill); background: var(--c-ink) !important; background-clip: border-box; color: var(--c-surface); display: inline-flex; align-items: center; gap: 6px; font: 650 14.5px/1 var(--f-body, inherit); cursor: pointer; flex: none; transition: background-color .15s, transform .1s; }
+.hunt .hv-search button.rf-go:hover { background: var(--c-accent) !important; color: #fff; }
+.hunt .hv-search button.rf-go:active { transform: scale(.97); }
+.hunt .hv-search button.rf-go:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+.hunt .hv-search button.rf-go svg { display: none; }
+.hunt .rf-kbd { flex: none; font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--c-ink-3); border: 1px solid var(--c-line-2); border-radius: 6px; padding: 4px 7px; background: var(--c-surface); }
+.hunt .hv-search:focus-within .rf-kbd { display: none; }
+@media (hover: none), (max-width: 899.98px) { .hunt .rf-kbd { display: none; } }
+@media (max-width: 599.98px) {
+  .hunt .hv-search button.rf-go, .hunt.is-dark .hv-search button.rf-go { width: 40px; padding: 0; justify-content: center; }
+  .hunt .hv-search button.rf-go span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hunt .hv-search button.rf-go svg { display: block; }
+  .hunt .hv-home .hv-search > svg { display: none; }
+  .hunt .hv-home .hv-search { padding-left: 16px; }
+}
+
+/* The line that explains the two badges on every photo before the first card. */
+.hunt .r1-rankline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: var(--s-2) 0 0; font-size: 13.5px; line-height: 1.3; color: var(--c-ink-3); }
+.hunt .r1-rankline strong { color: var(--c-ink); font-weight: 650; }
+.hunt .r1-rank-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-accent); margin-right: -6px; flex: none; }
+.hunt .r1-rank-key { display: inline-flex; align-items: center; gap: 6px; }
+.hunt .r1-rank-key i { font: 800 11px/1 var(--f-body, inherit); font-style: normal; padding: 4px 6px; border-radius: var(--r-pill); background: #FFD43B; color: #111214; }
+.hunt .r1-rank-key i.is-score { background: #14713F; color: #fff; border-radius: 50%; padding: 5px 4px; }
+.hunt .r1-rankline + .hx-grid { margin-top: 10px; }
+@media (max-width: 599.98px) { .hunt .r1-rankline { font-size: 13px; gap: 4px 12px; margin-top: var(--s-1); } .hunt .r1-rank-pos { display: none; } .hunt .r1-rankline + .hx-grid { margin-top: var(--s-2); } }
+
+/* Phones: the type chips run off the right edge; a soft fade says "there is more, swipe". */
+@media (max-width: 759.98px) {
+  .hunt .hv-home .rf-bar { position: relative; }
+  .hunt .hv-home .rf-bar::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 36px; pointer-events: none; background: linear-gradient(to right, transparent, var(--c-bg, var(--c-surface))); }
+}
+@media (prefers-reduced-motion: reduce) { .hunt .hv-search button.rf-go, .hunt .hv-home .hv-search { transition: none; } .hunt .hv-search button.rf-go:active { transform: none; } }
+.hunt a.r1-rank-link { color: inherit; text-decoration: underline; text-decoration-color: var(--c-line-2); text-underline-offset: 3px; min-height: 28px; }
+.hunt a.r1-rank-link:hover { color: var(--c-ink); text-decoration-color: var(--c-ink-3); }
+
+/* Header, Spanish, 1100 to 1279 px: the four section links are longer in Spanish and ran into each other.
+   They wait for a wider screen; the same sections are in the footer and under "Más". */
+@media (min-width: 1100px) and (max-width: 1279.98px) { html:is([lang="es"], [data-lang="es"]) .hunt .hunt-header nav .hunt-sec { display: none !important; } }
+
+/* The countries figure is a way in: it opens the list of countries. */
+.hunt .r1-stats a.r1-stat-link { display: inline-flex; align-items: baseline; gap: inherit; color: inherit; text-decoration: none; }
+.hunt .r1-stats a.r1-stat-link span { text-decoration: underline; text-decoration-color: var(--c-line-2); text-underline-offset: 3px; }
+.hunt .r1-stats a.r1-stat-link:hover span { color: var(--c-ink); text-decoration-color: var(--c-ink-3); }
+@media (min-width: 1200px) {
+  .hunt .hv-home .hx-hero > .r1-stats a.r1-stat-link { flex-direction: column; align-items: flex-start; gap: 4px; margin: calc(var(--s-4) * -1) calc(var(--s-3) * -1); padding: var(--s-4) var(--s-3); border-radius: var(--r-lg); align-self: stretch; }
+  .hunt .hv-home .hx-hero > .r1-stats li:has(a.r1-stat-link) { transition: border-color .15s, background-color .15s; }
+  .hunt .hv-home .hx-hero > .r1-stats li:has(a.r1-stat-link:hover) { border-color: var(--c-ink-3); background: var(--c-surface); }
+}

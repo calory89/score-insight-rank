@@ -64,6 +64,18 @@ export function FindSearch({ value, inputRef }: { value: string; inputRef?: RefO
   const listId = "rh-find-list-" + uid;
   const blurT = useRef<ReturnType<typeof setTimeout>>();
   useEffect(() => setText(value), [value]);
+  // Round 1 (29-nov-2026): "/" jumps to the search box from anywhere on the page, unless the visitor is already typing
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const el = e.target as HTMLElement | null;
+      if (el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return;
+      if (!inputRef?.current) return;
+      e.preventDefault(); inputRef.current.focus();
+    };
+    window.addEventListener("keydown", on);
+    return () => window.removeEventListener("keydown", on);
+  }, [inputRef]);
 
   const places = data?.places || [];
   const q = text.trim();
@@ -170,8 +182,10 @@ export function FindSearch({ value, inputRef }: { value: string; inputRef?: RefO
           aria-activedescendant={showList && active >= 0 && opts[active] ? `${listId}-${active}` : undefined}
           onFocus={() => { clearTimeout(blurT.current); setOpen(true); }} onBlur={() => { blurT.current = setTimeout(() => setOpen(false), 160); }}
           onKeyDown={onKey} onChange={(e) => { setText(e.target.value); setOpen(true); }}
-          placeholder={t("Try: 2 bed by the sea under €150k")} aria-label={t("Search homes")} enterKeyHint="search" autoComplete="off" spellCheck={false} />
+          placeholder={t("Try: 2 bed by the sea under €150k")} aria-label={t("Search homes")} aria-keyshortcuts="/" enterKeyHint="search" autoComplete="off" spellCheck={false} />
         {text && <button type="button" aria-label={t("Clear search")} onClick={() => { setText(""); inputRef?.current?.focus(); }}><X size={16} /></button>}
+        {!text && <kbd className="rf-kbd" aria-hidden="true">/</kbd>}
+        <button type="submit" className="rf-go"><Search size={18} aria-hidden="true" /><span>{t("Search")}</span></button>
       </form>
       {showList && (q.length < 2 ? (
         <div className="hv-sugg rf-sugg" id={listId} onMouseDown={(e) => e.preventDefault()}>
