@@ -340,3 +340,7 @@ While this round was being made, `main` moved once (f505546, the daily data comm
 Not done, for later rounds: no play button on the home page cards themselves for the photo tour (the card already carries rank, new, photos, save, price and score; the row does that job); the tour is not offered inside the photo lightbox; the phone's sticky bar has no play button; the recorder still makes its own canvas slideshow instead of recording the new tour.
 
 How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 5. git in this session has no push access to `calory89/score-insight-rank` (the proxy refuses it). Every file was checked against the local git hash before the commit.
+
+## Round 7 - 2026-11-29 23:39 UTC
+status: started
+theme: search and filters: speed, chips, sorting, saved searches, what happens with zero results
