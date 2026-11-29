@@ -87,4 +87,57 @@ Not done, for later rounds: on screens 900 px tall and up the three rows of stic
 How this was pushed: git push is refused for this repo in the scheduled sessions, so the commit went through the GitHub connector (Composio), fast-forward only. `npm ci` needs `--legacy-peer-deps`, and `vite build` needs `NODE_OPTIONS=--max-old-space-size=6144` in these sessions.
 
 ## Round 3 - 2026-11-29 20:41 UTC
-status: started
+status: done
+theme: buttons and calls to action across the site (one system, sizes for thumbs, loading and disabled states, clearer labels)
+commit: the commit that carries this section ("RealHunt round 3: buttons and calls to action")
+improvements: 30. Numbers 23 and 24 are small ones grouped together so the count stays honest.
+
+The audit: I listed every button of the home page, a home, a country page, the map, alerts and compare with its real size, shape and colour at 390 and 1366 px. The pill system of November was already on most of them; what was left were the odd ones out, the missing states and a few labels. All of it is in the new `src/community/round03.css` unless a file is named.
+
+The system (four kinds: primary, secondary, ghost, icon):
+1. Primary (orange) buttons lift with a soft shadow under the mouse and go darker and sink when pressed. Before they only changed colour.
+2. Secondary (grey) buttons have a pressed state. They had none.
+3. A new ghost kind (`.hunt-ghost`): looks like text with an icon, becomes a grey pill when you point at it. Used for "Share" on the city cards and "Add a private note" on a home, which were underlined orange links although they are actions.
+4. Loading state: a button that is sending shows a spinner next to its label (sign-in link, comment, report, profile, post a home, submit for review). `aria-busy` is set, so screen readers hear it too (`Community.tsx`).
+5. "Send report" and "Save profile" now say "Sending…" and "Saving…" while they work. Their label did not change before, so a slow connection looked like nothing happened.
+6. Disabled buttons look the same everywhere (faded, no hover, no shadow, "not allowed" cursor), on every kind of button.
+7. "Post comment" stays disabled until something is written, instead of answering a tap with a browser warning.
+8. Done state: "Copy link" on the country and price pages turns green with a tick while it says "Link copied" (`n9/ListingTools.tsx`).
+9. Keyboard: one focus ring (orange with a gap in the page colour) on every kind of button, including the ones on photos and the map.
+10. Phones: no grey flash when a button is tapped and no double-tap zoom delay on buttons.
+
+One shape (the last buttons that were not pills):
+11. Cookie notice: both buttons are pills like the rest, with a pressed state and a focus ring. Still the same weight for both choices (`cookie-banner.css`).
+12. Compare page: "Add home" was a rounded rectangle next to pills. Now a pill.
+13. Home page of a home, desktop: "Show all N photos" is a pill with a hover state.
+14. Home, desktop side panel: the save button was a lone bookmark in a wide box. It now says "Save" / "Saved" ("Guardar" / "Guardada") and takes the soft orange when the home is saved.
+15. "Is it still for sale?": the two answers are system chips, your own answer gets a tick, and on phones they share the row half and half at 44 px.
+16. "Was this page useful?": Yes and No have the weight and the pressed state of the other secondary buttons.
+17. The translate chips under a description were 27 px tall on desktop. Now 36 px.
+18. Share row of country and price pages: 14 px semibold in ink like every secondary button (it was 16 px regular, with WhatsApp in orange).
+19. Pagination of the country and price pages: round pills with hover and pressed states instead of grey squares (`seo/listings/listing.css`, all languages).
+20. "Show only the N by the sea" and "Download this table (CSV)": hover and pressed states, and 44 px on touch screens (`seo/listings/listing.css`).
+21. Map: zoom in and out are two round buttons with a shadow instead of the default square block, and the map tools use the same 14 px as the rest.
+22. Sign-in dialog: the main button is a 48 px pill with pressed and disabled states (it was a rounded rectangle).
+23. Small ones together: the clear and voice icons of the search are round, the buttons of the extension page are pills, "Report" on the Top 100 is 40 px (44 on touch).
+24. Small ones together: the remote-jobs strip button is a pill at 14 px, and the official flood map link has a hover state.
+
+Calls to action and labels:
+25. "Live an hour from the city" cards: "See the homes" is the grey button with an arrow. Four orange buttons in one row were fighting each other and the real next step. A screen reader now hears "See the homes near Madrid" instead of the same name four times (`scores.tsx`).
+26. "Share" on those cards has an icon, and on a computer it now answers: it says "Link copied" in green for a moment. Before it copied the link and showed nothing.
+27. Phones: the three actions of a city card fit. "Find me one" was wrapping to three lines and "Share" was cut at the edge of the card.
+28. "Show more homes" says how many are left ("1,059 left", "quedan 1.059") and is a full-width 48 px button on phones.
+29. Phones: the button of a form is as wide as its fields and 48 px tall (alerts "Email me new matches", the sign-in link, the comment).
+30. Home page: the price chips ("Under €30,000"...) were orange outlined links. They are the same grey chips as every filter, so orange keeps meaning "the next step". Chips, the tab bar and "back to the top" also got the pressed and hover states they lacked, and the arrow of "View listing" leans to the right under the mouse.
+
+Also true of all of the above: Spanish by hand (new entries in `public/i18n/es-extra.json` for the new texts), dark mode through the tokens (checked on a home), reduced motion respected (no spinner turn, no lift), no layout shift.
+
+Measured, local build:
+- route JS 380.0 KB before, 380.2 KB after (limit 467). Blocking CSS 23.3 KB, same. Home HTML 9.8 KB, same. Country 24.5 KB, band 14.4 to 14.5 KB.
+
+Checks: `npx tsc --noEmit -p tsconfig.app.json` clean, `npx vite build` with its tech checks and file budget passing, no console errors on /, /es/, a home (EN and ES), /homes/spain, /map and /alerts at 390 and 1366 px.
+`npx vitest run`: 781 pass, 9 fail, the same 9 in the same 6 files as in round 2 (homes imported today without Dutch, Polish, German and Russian texts). One test of mine broke on the way (I had changed "Continue →" to an icon) and I put the label back instead of touching the test.
+
+Not done, for later rounds: the links under "View listing" in the side panel of a home (WhatsApp, Email, Street View) are still plain underlined text (round 4); the selects of the alert form still use the browser arrow (round 16); the cookie notice still covers the bottom of the first card on phones.
+
+How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 and 2.

@@ -88,7 +88,7 @@ export function HomeNote({ slug }: { slug: string }) {
   useEffect(() => { setText(notes[slug]?.text || ""); setOpen(!!notes[slug]); }, [slug]);
   useEffect(() => { if (!done) return; const t0 = setTimeout(() => setDone(false), 2000); return () => clearTimeout(t0); }, [done]);
   const id = "n10-note-" + slug;
-  if (!open) return <button type="button" className="hunt-link n10-note-add" onClick={() => setOpen(true)}><NotebookPen size={15} aria-hidden="true" /> {L("Add a private note", "Añadir una nota privada")}</button>;
+  if (!open) return <button type="button" className="hunt-ghost n10-note-add" onClick={() => setOpen(true)}><NotebookPen size={15} aria-hidden="true" /> {L("Add a private note", "Añadir una nota privada")}</button>;
   return (
     <form className="n10-note" onSubmit={(e) => { e.preventDefault(); setRaw(setNote(notes, slug, text)); setDone(true); ev("home_note_saved"); }}>
       <label htmlFor={id}><NotebookPen size={15} aria-hidden="true" /> {L("Your private note", "Tu nota privada")} <small>{L("only on this device", "solo en este dispositivo")}</small></label>

@@ -114,11 +114,16 @@
 .rh-static[data-ls] .ls-pick { background: var(--c-accent, #D4420C); }
 .rh-static[data-ls] .ls-order { font-size: 14px; color: var(--c-ink-2, #3D4047); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: -6px 0 16px; max-width: none; }
 .rh-static[data-ls] .ls-seabtn, .rh-static[data-ls] .ls-csv { font: 600 14px/1 var(--f-body, system-ui, sans-serif); min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--c-line, #E4E5E8); background: var(--c-bg, #fff); color: var(--c-ink, #111214); cursor: pointer; }
+.rh-static[data-ls] :is(.ls-seabtn, .ls-csv):hover { border-color: var(--c-ink, #111214); }
+.rh-static[data-ls] :is(.ls-seabtn, .ls-csv):active { background: var(--c-fill, #F2F3F5); }
+@media (pointer: coarse) { .rh-static[data-ls] :is(.ls-seabtn, .ls-csv) { min-height: 44px; } }
 .rh-static[data-ls] .ls-seabtn[aria-pressed="true"] { background: var(--c-ink, #111214); color: var(--c-bg, #fff); border-color: transparent; }
 .rh-static[data-ls][data-ls-sea] .ls-grid:not(.ls-top3) li:not([data-sea]) { display: none; }
 .rh-static[data-ls] .ls-b .ls-fee { white-space: normal; }
 .rh-static[data-ls] .ls-pager { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 0; }
-.rh-static[data-ls] .ls-pager a, .rh-static[data-ls] .ls-pager span { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: var(--c-fill, #F2F3F5); color: var(--c-ink, #111214); text-decoration: none; font-weight: 600; }
+.rh-static[data-ls] .ls-pager a, .rh-static[data-ls] .ls-pager span { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--c-fill, #F2F3F5); color: var(--c-ink, #111214); text-decoration: none; font-weight: 600; font-size: 14px; }
+.rh-static[data-ls] .ls-pager a:hover { background: var(--c-fill-hover, #E8E9EC); }
+.rh-static[data-ls] .ls-pager a:active { transform: scale(.96); }
 .rh-static[data-ls] .ls-pager [aria-current] { background: var(--c-ink, #111214); color: var(--c-bg, #fff); }
 .rh-static[data-ls] .ls-chosen { margin-top: 32px; }
 .hunt.is-dark .rh-static[data-ls] .ls-seabtn, .hunt.is-dark .rh-static[data-ls] .ls-csv { background: transparent; color: inherit; }

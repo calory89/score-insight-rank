@@ -1,0 +1,150 @@
+/* Round 3 (29-nov-2026): buttons and calls to action. Loaded last by Community.tsx.
+   Four kinds, one look: primary (orange, the next step), secondary (grey fill), ghost (text until you point at it),
+   icon (44 px circle). Colours come from the tokens of ds.css and minimal.css, so dark mode follows. */
+
+/* ---- every button: no grey flash on tap, the label never gets selected by a long press */
+.hunt :is(button, a.hunt-primary, a.hunt-secondary, summary) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* ---- primary: lifts under the mouse, sinks when pressed */
+.hunt :is(.hunt-primary, .rh-btn-primary, .lv-go):not(.hunt-header nav *) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16); }
+@media (hover: hover) {
+  .hunt :is(.hunt-primary, .rh-btn-primary, .lv-go):not(.hunt-header nav *):hover:not(:disabled):not([aria-disabled="true"]) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 6px 16px -6px rgba(212, 66, 12, .6); transform: translateY(-1px); }
+}
+.hunt :is(.hunt-primary, .rh-btn-primary, .lv-go):not(.hunt-header nav *):active:not(:disabled) { background: #A8320A !important; border-color: #A8320A !important; box-shadow: none; transform: translateY(0) scale(.98); }
+
+/* ---- secondary: a pressed state it did not have */
+.hunt :is(.hunt-secondary, .rh-btn-secondary, .rf-alert, .rf-save, .hunt-more, .hv-share, .rh-card-tool):active:not(:disabled) { background: var(--c-surface-3) !important; transform: scale(.98); }
+
+/* ---- ghost: reads as text, becomes a button when you point at it or tab to it */
+.hunt .hunt-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--r-btn); background: transparent; color: var(--c-ink); font: 600 14px/1.2 var(--f-body); text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color .15s ease; }
+.hunt .hunt-ghost:hover { background: var(--c-fill); }
+.hunt .hunt-ghost:active { background: var(--c-fill-hover); }
+.hunt .hunt-ghost > svg { flex: none; color: var(--c-ink-3); }
+@media (pointer: coarse) { .hunt .hunt-ghost { min-height: 44px; } }
+
+/* ---- disabled: the same everywhere, and no hover */
+.hunt :is(.hunt-primary, .hunt-secondary, .hunt-ghost, .hunt-more, .rh-btn-primary, .rh-btn-secondary, .rh-chk-copy, .hunt-upvote):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none; }
+
+/* ---- loading: a spinner next to the label while the request is on its way */
+.hunt :is(button, a)[aria-busy="true"] { position: relative; opacity: 1; cursor: progress; pointer-events: none; }
+.hunt :is(.hunt-primary, .hunt-secondary, .hunt-more, .rh-btn-primary)[aria-busy="true"]::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; opacity: .9; animation: r3-spin .7s linear infinite; }
+.hunt .hunt-primary[aria-busy="true"] { background: var(--c-accent-hover) !important; border-color: var(--c-accent-hover) !important; }
+@keyframes r3-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .hunt :is(.hunt-primary, .hunt-secondary, .hunt-more, .rh-btn-primary)[aria-busy="true"]::before { animation: none; border-right-color: currentColor; opacity: .5; }
+  .hunt :is(.hunt-primary, .rh-btn-primary, .lv-go):hover { transform: none !important; }
+}
+
+/* ---- done: "Copied" and friends turn green for a moment */
+.hunt :is(.hunt-secondary, .n9-ltools button, .hunt-ghost).is-done { background: var(--c-good-soft) !important; color: var(--c-good) !important; border-color: transparent !important; }
+.hunt.is-dark :is(.hunt-secondary, .n9-ltools button, .hunt-ghost).is-done { background: #12301F !important; color: #7FD6A4 !important; }
+
+/* ---- one shape: the last square and odd buttons become pills */
+.hunt .rh-cmp-tools :is(.hunt-primary, .hunt-secondary) { border-radius: var(--r-btn); }
+.hunt .hv-mosaic-all { border-radius: var(--r-btn) !important; padding: 0 16px !important; min-height: 40px; gap: 8px; }
+.hunt .hv-mosaic-all:hover { background: var(--c-fill) !important; }
+.hunt .rh-jb-strip-cta { border-radius: 999px; padding: 0 16px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.hunt .rh-risk-map { border-radius: var(--r-lg); transition: border-color .15s ease, background-color .15s ease; }
+.hunt .rh-risk-map:hover { border-color: var(--c-ink); background: var(--c-surface-2); }
+
+/* "Save" next to "View listing" on desktop: the same grey pill as "Share" beside it, not a white square */
+.hunt .hv-save-inline, .hunt.is-dark .hv-save-inline { border: 0 !important; background: var(--c-fill) !important; border-radius: var(--r-btn) !important; min-width: 44px; min-height: 44px; color: var(--c-ink) !important; font-weight: 600; transition: background-color .15s ease; }
+.hunt .hv-save-inline:hover { background: var(--c-fill-hover) !important; }
+
+/* "Still available" / "Sold or gone": system chips, with a tick on your own answer */
+.hunt .hunt-avail button { min-height: 40px; padding: 0 16px; border: 0; background: var(--c-fill); color: var(--c-ink); font: 600 14px/1.2 var(--f-body); transition: background-color .15s ease; }
+.hunt .hunt-avail button:hover { background: var(--c-fill-hover); }
+.hunt .hunt-avail button[aria-pressed="true"] { background: var(--c-ink); color: var(--c-bg); }
+.hunt .hunt-avail button[aria-pressed="true"]::before { content: "\2713"; margin-right: 6px; font-weight: 700; }
+.hunt.is-dark .hunt-avail button:not([aria-pressed="true"]) { background: var(--c-fill) !important; }
+
+/* "Was this page useful?": Yes and No are real secondary buttons */
+.hunt .n9-helpful button { border: 0; background: var(--c-surface); font: 600 14px/1.2 var(--f-body); color: var(--c-ink); box-shadow: 0 0 0 1px var(--c-line-2) inset; transition: box-shadow .15s ease, background-color .15s ease; }
+.hunt .n9-helpful button:hover { box-shadow: 0 0 0 1px var(--c-ink) inset; }
+.hunt .n9-helpful button:active { background: var(--c-fill); }
+
+/* translate chips under the description were 27 px tall on desktop */
+.hunt .hv-translate button { min-height: 36px; padding: 0 14px; font-size: 13.5px; font-weight: 600; }
+.hunt .hv-translate button:hover { background: var(--c-fill-hover) !important; }
+
+/* share row of the country and price pages: same weight and size as every other secondary button */
+.hunt .n9-ltools :is(a, button) { font: 600 14px/1.2 var(--f-body); color: var(--c-ink); padding: 0 16px; transition: border-color .15s ease, background-color .15s ease; }
+.hunt .n9-ltools :is(a, button):active { background: var(--c-fill); }
+
+/* map: zoom is two round buttons, and the map tools match the 14 px of the rest */
+.hunt .hm .leaflet-control-zoom { box-shadow: none; overflow: visible; display: grid; gap: 6px; border-radius: 0; background: none; }
+.hunt .hm .leaflet-control-zoom a { border-radius: 50% !important; border: 0; background: var(--c-surface); color: var(--c-ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 4px 12px rgba(0, 0, 0, .16); font: 500 22px/40px var(--f-body); transition: background-color .15s ease; }
+.hunt .hm .leaflet-control-zoom a:hover { background: var(--c-surface-2); }
+.hunt .hm .leaflet-control-zoom a.leaflet-disabled { opacity: .45; cursor: not-allowed; }
+@media (pointer: coarse) { .hunt .hm .leaflet-control-zoom a { line-height: 44px; } }
+.hunt .hm-tools button { font-size: 14px; }
+
+/* "Near Valencia" cards: the grey button, so four orange ones do not fight on one screen */
+.hunt .rh-nc-actions { gap: 4px 10px; }
+.hunt .rh-nc-actions .hunt-secondary { min-height: 40px; padding: 0 16px; font-size: 14px; }
+.hunt .rh-nc-actions .hunt-secondary > svg { transition: transform .15s ease; }
+.hunt .rh-nc-actions .hunt-secondary:hover > svg { transform: translateX(2px); }
+
+/* "Show more homes" says how many are left */
+.hunt .hunt-more > small { font-size: 13px; font-weight: 500; color: var(--c-ink-3); }
+
+/* ---- thumbs: on a phone the button of a form is as wide as its fields */
+@media (max-width: 599.98px) {
+  .hunt .hunt-alertform .hunt-row > .hunt-primary,
+  .hunt .hunt-quick-row > .hunt-primary,
+  .hunt .hunt-discussion form > .hunt-primary,
+  .hunt .hunt-more { width: 100%; }
+  .hunt .hunt-alertform .hunt-row > .hunt-primary, .hunt .hunt-quick-row > .hunt-primary { min-height: 48px; font-size: 16px; }
+  .hunt .hunt-more { min-height: 48px; }
+  .hunt .hunt-avail > div { display: grid; grid-template-columns: 1fr 1fr; }
+  .hunt .hunt-avail button { min-height: 44px; padding: 0 10px; }
+  .hunt .rh-nc-actions .hunt-secondary { min-height: 44px; }
+}
+
+/* ---- keyboard: one ring for every kind of button, with a white gap so it shows on photos and on orange */
+.hunt :is(.hunt-primary, .hunt-secondary, .hunt-ghost, .hunt-more, .rh-btn-primary, .rh-btn-secondary, .hv-share, .rh-card-tool, .rh-chk-copy, .hv-mosaic-all, .hv-save-inline, .hunt-avail button, .n9-helpful button, .n9-ltools :is(a, button), .hv-translate button, .rh-to-top, .hm-tools button, .leaflet-control-zoom a):focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--c-bg); }
+
+/* ---- the price chips of the home page were orange outlined links: now the same grey chips as every filter */
+.hunt .rh-hsec-chips a { border-color: transparent; background: var(--c-fill); color: var(--c-ink); transition: background-color .15s ease; }
+.hunt .rh-hsec-chips a:hover { border-color: transparent; background: var(--c-fill-hover); }
+html.rh-dark .hunt .rh-hsec-chips a { border-color: transparent; }
+
+/* ---- press states that were missing: chips, the tab bar, back to the top */
+.hunt :is(.hunt-chips > button, .hunt-chips > a, .rf-life-chip, .rh-mf-chip, .hunt-mapfilters, .rh-hsec-chips a, .ls-chip, .hm-regions button):active { transform: scale(.97); background-color: var(--c-fill-hover); }
+.hunt :is(.hunt-chips > button, .rf-life-chip)[aria-pressed="true"]:active { background-color: var(--c-ink); }
+.hunt .hv-tabbar :is(a, button):active { background: var(--c-fill); }
+.hunt .rh-to-top { transition: background-color .15s ease, transform .15s ease; }
+.hunt .rh-to-top:hover { background: var(--c-surface-2); transform: translateY(-2px); }
+.hunt .rh-to-top:active { transform: scale(.94); }
+
+/* ---- a button that leaves the page or moves on: its arrow leans the way you are going */
+.hunt :is(.hunt-primary, .hunt-secondary) > svg:last-child { transition: transform .15s ease; }
+@media (hover: hover) { .hunt :is(a.hunt-primary, a.hunt-secondary, button.hunt-primary):hover > svg:last-child:not(:only-child) { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) { .hunt :is(.hunt-primary, .hunt-secondary):hover > svg, .hunt .rh-to-top:hover, .hunt :is(.hunt-chips > button, .rf-life-chip, .ls-chip):active { transform: none !important; } }
+
+/* ---- the last square buttons: sign-in dialog, the clear and voice icons of the search, the extension page */
+.rh-auth .rh-btn-primary { border-radius: 999px !important; min-height: 48px; transition: background-color .15s ease, transform .08s ease; }
+.rh-auth .rh-btn-primary:active { transform: scale(.98); }
+.rh-auth .rh-btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+.hunt .rf-icon-btn { border-radius: 50%; transition: background-color .15s ease; }
+.hunt .rf-icon-btn:active { background: var(--c-fill-hover); }
+.hunt .xs-cta a { border-radius: 999px; }
+.hunt .tp-report-btn { min-height: 40px; padding: 0 14px; transition: border-color .15s ease; }
+.hunt .tp-report-btn:hover { border-color: var(--c-ink); }
+@media (pointer: coarse) { .hunt .tp-report-btn { min-height: 44px; } }
+
+/* ---- "Near Madrid" cards on phones: the three actions fit (the link wrapped to three lines and "Share" was cut) */
+.hunt .rh-nc-actions { flex-wrap: wrap; }
+.hunt .rh-nc-actions .hunt-link { white-space: nowrap; }
+@media (max-width: 599.98px) {
+  .hunt .rh-nc-actions .hunt-secondary { flex: 1 1 100%; }
+  .hunt .rh-nc-actions .hunt-ghost { margin-left: auto; }
+}
+
+/* ---- desktop side panel of a home: the save button says what it does instead of being a lone icon in a wide pill */
+.hunt .hv-aside-row .hv-save-inline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.hunt .hv-aside-row .hv-save-inline::after { content: "Save"; font: 600 15px/1.2 var(--f-body); }
+.hunt .hv-aside-row .hv-save-inline.is-on::after { content: "Saved"; }
+html[lang="es"] .hunt .hv-aside-row .hv-save-inline::after { content: "Guardar"; }
+html[lang="es"] .hunt .hv-aside-row .hv-save-inline.is-on::after { content: "Guardada"; }
+.hunt .hv-aside-row .hv-save-inline.is-on { background: var(--c-accent-soft) !important; color: var(--c-accent-ink) !important; }

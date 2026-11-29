@@ -4,7 +4,10 @@
    bar (three layout shifts, about 0.08 of CLS on every first visit). They now come with the notice itself, so it
    is drawn once at its final size, and it moves above the bottom bars with a transform, which is not a layout shift. */
 .rh-cookie-banner > div { border-radius: 16px !important; }
-.rh-cookie-banner button { min-height: 44px; border-radius: 12px !important; font-weight: 600; font-size: 14px !important; }
+.rh-cookie-banner button { min-height: 44px; border-radius: 999px !important; font-weight: 600; font-size: 14px !important; -webkit-tap-highlight-color: transparent; transition: background-color .15s ease, border-color .15s ease; }
+.rh-cookie-banner :is(.rh-cb-accept, .rh-cb-essential):active { background: #ECEDEF !important; }
+html.rh-dark .rh-cookie-banner :is(.rh-cb-accept, .rh-cb-essential):active { background: #2A2C30 !important; }
+.rh-cookie-banner button:focus-visible { outline: 3px solid #D4420C; outline-offset: 2px; }
 /* both choices carry the same weight (consent must not be nudged) */
 .rh-cookie-banner :is(.rh-cb-accept, .rh-cb-essential) { background: #fff !important; color: #111214 !important; border: 1px solid #D3D5D9 !important; }
 .rh-cookie-banner :is(.rh-cb-accept, .rh-cb-essential):hover { border-color: #111214 !important; }

@@ -151,6 +151,7 @@ import "./ds.css"; // design system, last so it settles the older layers
 import "./minimal.css"; // 8-nov-2026 minimal pass: lighter buttons, one-row header, quieter cards
 import "./rh2-design.css"; // 21-nov-2026 list 2: key facts, action bar, contrast
 import "./round01.css"; // 29-nov-2026 round 1: home page, first screen
+import "./round03.css"; // 29-nov-2026 round 3: buttons and calls to action
 // Imported titles often repeat the price ("€35,000 · Your own home") right under the big price, or
 // say nothing at all ("Property - Japan"). Show something a person would actually write.
 function cleanTitle(d: Pick<Deal, "title" | "location_name" | "country" | "sqm">) {
@@ -694,7 +695,7 @@ function QuickSubmission({ initialUrl = "", standalone = false }: { initialUrl?:
     </div> : <form onSubmit={send}>
       <div className="hunt-quick-row">
         <label><span className="sr-only">Property listing URL</span><input type="url" name="property_url" required maxLength={2000} placeholder="Paste a listing link" value={url} onChange={e => setUrl(e.target.value)} /></label>
-        <button type="submit" className="hunt-primary" disabled={busy || (!!user && !session)}>{busy ? t("Sending…") : t("Send link")}</button>
+        <button type="submit" className="hunt-primary" aria-busy={busy || undefined} disabled={busy || (!!user && !session)}>{busy ? t("Sending…") : t("Send link")}</button>
       </div>
       {standalone && user && <label className="hunt-quick-note">Anything we should know? <span>(optional)</span><textarea maxLength={800} value={note} onChange={e => setNote(e.target.value)} /></label>}
       <label className="hunt-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={e => setHoneypot(e.target.value)} /></label>
@@ -949,7 +950,7 @@ function Home() {
           action={<div className="hunt-row"><Link to="/" className="hunt-primary">See all homes</Link><Link to={`/alerts?${new URLSearchParams({ ...(country && !country.includes(",") ? { country } : {}), ...(maxPrice ? { max: String(maxPrice) } : {}) }).toString()}`} className="hunt-secondary">{t("Email me when one appears")}</Link><Link to="/submit" className="hunt-link">{t("Post a home")}</Link><EmptyAlternatives params={{scope,country,category,max_price:maxPrice,min_sqm:minSqm,sort,q}}/></div>} />
       )}
       {feed && feed.rows.length < feed.total && !busy && (
-        <button className="hunt-more" onClick={() => load(true)}>{t("Show more homes")}</button>
+        <button className="hunt-more" onClick={() => load(true)}>{t("Show more homes")} <small>{`${num(feed.total - feed.rows.length)} left`}</small></button>
       )}
       {plain && !q && <HomeFaq />}
       <section className="hunt-join hv-join">
@@ -1179,8 +1180,8 @@ function Detail() {
             placeholder="Optional details"
             aria-label="Report details"
           />
-          <button className="hunt-primary" disabled={busy}>
-            Send report
+          <button className="hunt-primary" aria-busy={busy || undefined} disabled={busy}>
+            {busy ? "Sending…" : "Send report"}
           </button>
           <button type="button" onClick={() => setReport(false)}>
             Cancel
@@ -1219,7 +1220,7 @@ function Detail() {
             required
             placeholder="What should a buyer know about this home or the area?"
           />
-          <button className="hunt-primary" disabled={busy}>
+          <button className="hunt-primary" aria-busy={busy || undefined} disabled={busy || text.trim().length < 2}>
             {busy ? "Posting…" : "Post comment"}
           </button>
         </form>
@@ -1310,8 +1311,8 @@ function ProfileEditor() {
             defaultValue={session.hunter.bio}
           />
         </label>
-        <button className="hunt-primary" disabled={busy}>
-          Save profile
+        <button className="hunt-primary" aria-busy={busy || undefined} disabled={busy}>
+          {busy ? "Saving…" : "Save profile"}
         </button>
       </form>
     </details>
@@ -1419,7 +1420,7 @@ function Submit() {
             value={draft.url || ""}
             onChange={(e) => field("url", e.target.value)}
           />
-          <button disabled={busy || !session} className="hunt-primary">
+          <button disabled={busy || !session} aria-busy={busy || undefined} className="hunt-primary">
             {busy ? "Checking the listing…" : "Continue →"}
           </button>
           <p className="hunt-fine">
@@ -1551,7 +1552,7 @@ function Submit() {
               placeholder="What makes this opportunity stand out?"
             />
           </label>
-          <button className="hunt-primary" disabled={busy}>
+          <button className="hunt-primary" aria-busy={busy || undefined} disabled={busy}>
             {busy ? "Submitting…" : "Submit for review"}
           </button>
           <p className="hunt-fine">
@@ -1873,7 +1874,7 @@ function Admin() {
       <h1>Community moderation</h1>
       <p>Review the source, price and photos before approving a discovery.</p>
       {error && <ErrorBox error={error} retry={load} />}
-      <button className="hunt-more" onClick={load} disabled={busy}>Refresh submissions</button>
+      <button className="hunt-more" onClick={load} aria-busy={busy || undefined} disabled={busy}>Refresh submissions</button>
       <label className="hunt-crm-search hunt-crm-admin-search"><Search size={17}/><input type="search" aria-label="Search admin submissions" placeholder="Search property, source or hunter" value={query} onChange={e=>setQuery(e.target.value)}/></label>
       {!data && !error && <Loading />}
       <h2>Pending submissions ({data?.pending.length || 0})</h2>

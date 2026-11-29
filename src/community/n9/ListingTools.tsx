@@ -98,7 +98,7 @@ export default function ListingTools({ host, path, spanish }: { host: RefObject<
       <span>{es ? "Compartir esta lista" : "Share this list"}</span>
       <a href={s.whatsapp} target="_blank" rel="noopener noreferrer nofollow" onClick={() => ev("listing_share_wa")}><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
       <a href={s.email} onClick={() => ev("listing_share_mail")}><Mail size={16} aria-hidden="true" /> {es ? "Correo" : "Email"}</a>
-      <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch { /* clipboard blocked */ } ev("listing_share_copy"); }}>
+      <button type="button" className={copied ? "is-done" : undefined} onClick={async () => { try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch { /* clipboard blocked */ } ev("listing_share_copy"); }}>
         {copied ? <Check size={16} aria-hidden="true" /> : <Link2 size={16} aria-hidden="true" />} <span aria-live="polite">{copied ? (es ? "Enlace copiado" : "Link copied") : (es ? "Copiar enlace" : "Copy link")}</span>
       </button>
     </div>

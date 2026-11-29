@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { money } from "./api";
 import { supabase } from "@/integrations/supabase/client";
-import { Check } from "lucide-react";
+import { ArrowRight, Check, Share2 } from "lucide-react";
 import { t } from "./i18n";
 
 export type Score = { n: number; d: Record<string, number>; a: string[] };
@@ -213,11 +213,12 @@ export function NearCity() {
       .then(({ data: d }: any) => { if (on) setData((x) => ({ ...x, [c]: (d?.rows || []).filter((r: any) => r.km <= 110) })); }).catch(() => {}));
     return () => { on = false; };
   }, []);
+  const [copied, setCopied] = useState("");
   const share = (c: string) => {
     const url = `${location.origin}/?q=${encodeURIComponent(c)}`;
     const text = `${t("Homes about an hour from")} ${c}. ${t("Keep your city job online and live with space, garden or pool.")}`;
     if ((navigator as any).share) (navigator as any).share({ title: "RealHunt", text, url }).catch(() => {});
-    else navigator.clipboard?.writeText(`${text} ${url}`);
+    else navigator.clipboard?.writeText(`${text} ${url}`).then(() => { setCopied(c); setTimeout(() => setCopied(""), 2500); }).catch(() => {});
   };
   const ready = CITIES.filter(([c]) => data[c]?.length);
   if (!ready.length) return null;
@@ -233,7 +234,7 @@ export function NearCity() {
               <div className="rh-nc-body">
                 <b>{`${t("Near")} ${c}`}</b>
                 <small>{`${t("From")} ${money(min)} · ${t("best score")} ${Math.max(...rows.map((r) => r.nota || 0))}`}</small>
-                <div className="rh-nc-actions"><a className="hunt-primary" href={`/?q=${encodeURIComponent(c)}`}>{t("See the homes")}</a><a className="hunt-link" href={`/find-my-home/${encodeURIComponent(c.toLowerCase())}?near=1`}>{t("Find me one")}</a><button type="button" className="hunt-link" onClick={() => share(c)}>{t("Share")}</button></div>
+                <div className="rh-nc-actions"><a className="hunt-secondary" href={`/?q=${encodeURIComponent(c)}`} aria-label={`See the homes near ${c}`}>{t("See the homes")} <ArrowRight size={15} aria-hidden="true" /></a><a className="hunt-link" href={`/find-my-home/${encodeURIComponent(c.toLowerCase())}?near=1`}>{t("Find me one")}</a><button type="button" className={"hunt-ghost" + (copied === c ? " is-done" : "")} aria-label={`Share the homes near ${c}`} onClick={() => share(c)}>{copied === c ? <Check size={15} aria-hidden="true" /> : <Share2 size={15} aria-hidden="true" />} <span aria-live="polite">{copied === c ? "Link copied" : t("Share")}</span></button></div>
               </div>
             </article>
           );
