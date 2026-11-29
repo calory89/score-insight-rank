@@ -85,3 +85,6 @@ Checks: `npx tsc --noEmit -p tsconfig.app.json` clean, `npx vite build` with its
 Not done, for later rounds: on screens 900 px tall and up the three rows of sticky filters cover the top 170 px of the cards while you scroll (round 7); the cookie notice still covers the bottom of the first card on phones until it is answered.
 
 How this was pushed: git push is refused for this repo in the scheduled sessions, so the commit went through the GitHub connector (Composio), fast-forward only. `npm ci` needs `--legacy-peer-deps`, and `vite build` needs `NODE_OPTIONS=--max-old-space-size=6144` in these sessions.
+
+## Round 3 - 2026-11-29 20:41 UTC
+status: started
