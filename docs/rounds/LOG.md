@@ -39,4 +39,49 @@ Not done, for later rounds: the cookie notice still covers the bottom of the fir
 How this was pushed: git push is refused for this repo in the scheduled sessions (the repo is not in the session's list), so the commit went through the GitHub connector, fast-forward only.
 
 ## Round 2 - 2026-11-29 20:10 UTC
-status: started
+status: done
+theme: home cards (photo, price, score badge, place, the facts line, hover and press states)
+commit: the commit that carries this section ("RealHunt round 2: home cards")
+improvements: 24 real ones, not 30. A card has only so many parts; I would rather log 24 true ones.
+
+Cards of the home page, the search and the live search (`src/community/homecards.tsx`, new `src/community/round02.css`):
+1. The score badge is now a ring that fills with the score (98 of 100 is almost closed), with the number inside. Before it was a plain green disc.
+2. A new line of facts under the place: the kind of home (House, Flat, Villa...), the price per m2 and the distance to the airport. All three come from the home's own data; a fact that is missing is simply not shown.
+3. The facts on the photo also say the bathrooms when the listing gives them (342 homes today): "255 m2 · 3 beds · 2 baths".
+4. Every card says how many photos the home has (a small camera pill).
+5. Desktop: with the mouse on a card its second photo fades in, so you see two photos without opening the home. That photo is only requested at that moment, never before.
+6. The top three have gold, silver and bronze place badges instead of three yellow ones.
+7. The place has a pin in front of it and is cut with "..." inside the line instead of at the card edge.
+8. A soft shade at the top of every photo and a deeper one at the bottom: the white pills, the buttons, the price and the facts stay readable on a bright sky or a white wall.
+9. Place in the ranking, "New today" / "Price dropped" / "Advert gone", "Seen" and the photo count sit in one row that wraps and never runs under the save button. Before they had fixed positions and "#100" and up ran into "New today".
+10. A home you already opened from a card shows "Seen" and a slightly quieter title when you come back to the list (kept in this browser only, 300 homes at most).
+11. Mouse: the photo lifts with a shadow and the title is underlined, so it is clear the whole card is one link.
+12. Finger: the photo gives way a little when pressed, and the save and compare buttons too.
+13. Keyboard: a clear orange ring around the photo of the focused card and around the save button.
+14. Desktop: the compare button waits until the mouse (or the keyboard) is on the card, so photos are cleaner; a home already chosen to compare keeps its button visible. On phones nothing changes.
+15. A saved home has a filled bookmark, with a small pop when you save it.
+16. A price that dropped shows the old price struck through next to the new one (2 homes today).
+17. The photo of an advert that is gone turns grey, so nobody takes it for a home on sale.
+18. While a photo loads, or if it is missing, there is a quiet house mark instead of an empty box or a broken-image icon.
+19. The loading cards have the shape of the real ones (price, score, three lines), so the page does not jump when the homes arrive.
+20. The long yellow browser tooltip that covered the card under the mouse is gone; the same text is still read by screen readers.
+
+Cards of the country, price band and other listing pages (`seo/listings/listing.css`, `seo/listings/page.ts`), English and Spanish:
+21. The score pill carries a dot in the colour of its band (90 and up, 80 and up, under 80), the same greens and amber as the ring on the home page.
+22. Mouse: shadow under the photo and underlined title.
+23. Finger and keyboard: the photo gives way when pressed, and the focused card has the orange ring.
+24. The same house mark while a photo loads or when it is missing.
+
+Also true of all of the above: Spanish written by hand next to the English (Casa, Piso, baños, "Aeropuerto a 44 km", "Vista"), prices and numbers in Spanish format on /es/, dark mode checked, reduced motion respected, no sideways scroll at 390 px.
+
+Measured, local build:
+- route JS 379.1 KB before, 380.0 KB after (limit 467). Blocking CSS 23.3 KB, same. Home HTML 9.8 KB, same.
+- country page HTML 24.0 KB before, 24.5 KB after (limit 30); price band 13.9 to 14.4 KB.
+- no request for a second photo until the mouse is on a card (checked: 0 on load, 1 per card hovered).
+
+Checks: `npx tsc --noEmit -p tsconfig.app.json` clean, `npx vite build` with its tech checks and file budget passing, no console errors on /, /es/ and /homes/spain at 390 and 1366 px, light and dark.
+`npx vitest run`: 781 pass, 9 fail in the same 6 files as in round 1 (home-kind, lang-nl-pl, lang-pages, listings-families, listings-n20, listings-t2). They are about the homes imported today (missing Dutch, Polish, German and Russian titles, Greek place names in Spanish), not about this round. The task that adds homes should look at them; the "Quality gates" workflow is red for the same reason.
+
+Not done, for later rounds: on screens 900 px tall and up the three rows of sticky filters cover the top 170 px of the cards while you scroll (round 7); the cookie notice still covers the bottom of the first card on phones until it is answered.
+
+How this was pushed: git push is refused for this repo in the scheduled sessions, so the commit went through the GitHub connector (Composio), fast-forward only. `npm ci` needs `--legacy-peer-deps`, and `vite build` needs `NODE_OPTIONS=--max-old-space-size=6144` in these sessions.

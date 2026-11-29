@@ -378,7 +378,7 @@ export function renderBody(T: Text, P: Pack, o: RenderOpts): string {
       : `<span class="ls-noph">${esc(P.card.noPhoto)}</span>`;
     // idea 97: the title of each home is an H3 under the section's H2 (H1 > H2 sections > H3 homes)
     return `<li${t2 && bySea(h) ? " data-sea" : ""}><a class="ls-card" href="${href(`/deal/${h.slug}`)}"><span class="ls-ph"${o.colors?.[h.slug] ? ` style="background:${esc(o.colors[h.slug])}"` : ""}>${img}`
-      + (badge ? `<b class="ls-score ls-pick">${esc(badge)}</b>` : h.nota != null ? `<b class="ls-score">${esc(P.card.score)} ${esc(h.nota)}</b>` : "")
+      + (badge ? `<b class="ls-score ls-pick">${esc(badge)}</b>` : h.nota != null ? `<b class="ls-score ${Number(h.nota) >= 90 ? "is-top" : Number(h.nota) >= 80 ? "is-great" : "is-good"}">${esc(P.card.score)} ${esc(h.nota)}</b>` : "")
       + (drop >= 1 ? `<i class="ls-tag ls-drop">${esc(P.card.drop(drop))}</i>` : isNew(h) ? `<i class="ls-tag">${esc(P.card.isNew)}</i>` : "")
       + `</span><span class="ls-b"><strong>${esc(P.money(h.price_eur))}${approx(h)}</strong><h3 class="ls-t">${esc(title)}</h3><small>${esc(placeOf(h))}</small>`
       + (meta(h) ? `<small class="ls-m">${esc(meta(h))}</small>` : "") + (fee(h) ? `<small class="ls-fee">${esc(fee(h))}</small>` : "") + (why && !badge ? `<em>${esc(why)}</em>` : "") + `</span></a></li>`;

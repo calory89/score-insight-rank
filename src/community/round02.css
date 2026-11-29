@@ -1,0 +1,82 @@
+/* 29-nov-2026 (round 2 of docs/rounds/ROADMAP.md): home cards. Photo, price, score badge, place, the facts line,
+   hover and press states. Loaded with the card (src/community/homecards.tsx), so every list of cards gets it. */
+
+/* photo: a quiet house mark while the photo loads or if it is missing, never a broken-image icon */
+.hx-wrap .hx-card .hx-img { background: var(--c-surface-3, #ece9e3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9a59c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5'/%3E%3Cpath d='M5 9.5V21h14V9.5'/%3E%3Cpath d='M10 21v-6h4v6'/%3E%3C/svg%3E") center / 56px no-repeat; transition: box-shadow .2s ease, transform .15s ease; }
+.hx-wrap .hx-card .hx-img img { color: transparent; font-size: 0; }
+/* a soft shade at the top, so the white pills and buttons read on a bright sky */
+.hx-wrap .hx-card:not(.hx-skel) .hx-img::before { content: ""; position: absolute; inset: 0 0 68% 0; z-index: 1; background: linear-gradient(to bottom, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0)); pointer-events: none; }
+.hx-wrap .hx-card .hx-img::after { inset: 48% 0 0 0; background: linear-gradient(to top, rgba(0, 0, 0, .78), rgba(0, 0, 0, .34) 45%, rgba(0, 0, 0, 0)); }
+/* desktop: the second photo of the home fades in under the mouse (asked for only then) */
+.hx-wrap .hx-card .hx-img .hx-img2 { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease, transform .5s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) { .hx-wrap:hover .hx-card .hx-img .hx-img2.is-in { opacity: 1; } }
+
+/* top left: place in the ranking, state, seen, number of photos, in one row that never runs under the buttons */
+.hx-wrap .hx-tl { position: absolute; left: 14px; top: 14px; right: 68px; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.hx-wrap .hx-tl > * { position: static !important; flex: none; }
+.hx-wrap .hx-tl .hx-pos { box-shadow: 0 1px 4px rgba(0, 0, 0, .18); font-variant-numeric: tabular-nums; }
+.hx-wrap .hx-card.is-p1 .hx-pos { background: #FFD84D; color: #3d2f00; }
+.hx-wrap .hx-card.is-p2 .hx-pos { background: #E6E9ED; color: #2b3138; }
+.hx-wrap .hx-card.is-p3 .hx-pos { background: #F2C7A0; color: #4a2a0c; }
+.hx-wrap .hx-photos, .hx-wrap .hx-seen { display: inline-flex; align-items: center; gap: 4px; padding: 5px 8px; border-radius: 999px; background: rgba(17, 18, 20, .62); color: #fff; font: 700 12px/1 var(--f-body, system-ui, sans-serif); font-variant-numeric: tabular-nums; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.hx-wrap .hx-seen { background: rgba(255, 255, 255, .9); color: #3b3e44; }
+
+/* price: steady figures, the price before a drop struck through next to it, facts with baths */
+.hx-wrap .hx-card .hx-price { right: 72px; }
+.hx-wrap .hx-card .hx-price b { font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hx-wrap .hx-card .hx-price .hx-was { margin-left: 8px; font-size: .48em; font-weight: 600; letter-spacing: 0; opacity: .88; text-decoration: line-through; }
+.hx-wrap .hx-card .hx-price small { display: flex; flex-wrap: wrap; font-size: 13.5px; font-weight: 600; opacity: 1; }
+.hx-wrap .hx-card .hx-price small span + span::before, .hx-wrap .hx-card .hx-facts span + span::before { content: "\00a0·\00a0"; opacity: .7; }
+
+/* score: a ring that fills with the score (98 of 100 is almost closed), the number inside */
+.hx-wrap .hx-card .hx-score { --tone: #2E9E5B; border: 0; padding: 3px; background: conic-gradient(#fff calc(var(--s, 100) * 1%), rgba(255, 255, 255, .38) 0); box-shadow: 0 4px 14px rgba(0, 0, 0, .32); }
+.hx-wrap .hx-card .hx-score.is-top { --tone: #0F6B34; }
+.hx-wrap .hx-card .hx-score.is-good { --tone: #B07A00; }
+.hx-wrap .hx-card .hx-score b { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--tone); font: inherit; font-variant-numeric: tabular-nums; }
+
+/* text: place with a pin, then one line of facts (kind of home, price per m2, airport) */
+.hx-wrap .hx-card .hx-text .hx-where { display: flex; align-items: center; gap: 4px; }
+.hx-wrap .hx-card .hx-text .hx-where svg { flex: none; opacity: .75; }
+.hx-wrap .hx-card .hx-text .hx-where span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.hx-wrap .hx-card .hx-text .hx-facts { display: flex; font-size: 13.5px; color: var(--c-ink-3, #6b6f75); font-variant-numeric: tabular-nums; }
+.hx-wrap .hx-card .hx-text .hx-facts span { flex: none; }
+.hx-wrap .hx-card .hx-text .hx-facts span:first-child { color: var(--c-ink-2, #3b3e44); font-weight: 600; }
+.hx-wrap .hx-card .hx-text .hx-facts span:last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.hx-wrap .hx-card.is-seen .hx-text strong { color: var(--c-ink-2, #3b3e44); }
+
+/* hover (mouse), press (finger) and keyboard focus */
+@media (hover: hover) {
+  .hx-wrap:hover .hx-card .hx-img { box-shadow: 0 14px 32px rgba(17, 18, 20, .18); }
+  .hx-wrap:hover .hx-card .hx-text strong { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  .hx-wrap :is(.hx-save, .rh-cmp-toggle) { transition: transform .15s ease, opacity .15s ease, background-color .15s ease; }
+  .hx-wrap :is(.hx-save, .rh-cmp-toggle):hover { transform: scale(1.08); }
+  /* the compare button waits for the mouse (or the keyboard), so the photo stays clean; once chosen it stays */
+  .hx-wrap .rh-cmp-toggle:not(.is-on) { opacity: 0; }
+  .hx-wrap:hover .rh-cmp-toggle, .hx-wrap:focus-within .rh-cmp-toggle { opacity: 1; }
+}
+.hx-wrap .hx-card:active .hx-img { transform: scale(.985); }
+.hx-wrap :is(.hx-save, .rh-cmp-toggle):active { transform: scale(.92); }
+.hx-wrap .hx-card:focus-visible { outline: none; }
+.hx-wrap .hx-card:focus-visible .hx-img { outline: 3px solid var(--c-accent, #E8551F); outline-offset: 3px; }
+.hx-wrap .hx-save:focus-visible { outline: 3px solid var(--c-accent, #E8551F); outline-offset: 2px; }
+/* saved: the bookmark fills and gives a small pop */
+.hx-wrap .hx-save.is-on svg { fill: currentColor; animation: hx2pop .32s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes hx2pop { from { transform: scale(.6); } to { transform: scale(1); } }
+/* an advert that is gone: the photo goes grey, so it is not taken for a home on sale */
+.hx-wrap.is-gone .hx-card .hx-img img { filter: grayscale(1) contrast(.92); opacity: .82; }
+
+/* loading cards have the shape of the real ones: price, score, three lines */
+.hx-skel .hx-skel-price { position: absolute; left: 16px; bottom: 16px; width: 42%; height: 26px; border-radius: 8px; background: rgba(255, 255, 255, .6); }
+.hx-skel .hx-skel-score { position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, .6); }
+.hx-skel .hx-text i:first-child { height: 16px; width: 86%; }
+.hx-skel .hx-text i:nth-child(3) { width: 58%; }
+.hunt.is-dark .hx-skel :is(.hx-skel-price, .hx-skel-score) { background: rgba(255, 255, 255, .1); }
+
+.hunt.is-dark .hx-wrap .hx-seen { background: rgba(23, 24, 26, .88); color: #DDDEE1; }
+.hunt.is-dark .hx-wrap:hover .hx-card .hx-img { box-shadow: 0 14px 32px rgba(0, 0, 0, .55); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-wrap .hx-card .hx-img, .hx-wrap .hx-card .hx-img .hx-img2, .hx-wrap :is(.hx-save, .rh-cmp-toggle) { transition: none !important; }
+  .hx-wrap .hx-save.is-on svg { animation: none; }
+  .hx-wrap .hx-card:active .hx-img, .hx-wrap :is(.hx-save, .rh-cmp-toggle):is(:hover, :active) { transform: none; }
+}
