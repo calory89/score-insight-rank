@@ -141,3 +141,6 @@ Checks: `npx tsc --noEmit -p tsconfig.app.json` clean, `npx vite build` with its
 Not done, for later rounds: the links under "View listing" in the side panel of a home (WhatsApp, Email, Street View) are still plain underlined text (round 4); the selects of the alert form still use the browser arrow (round 16); the cookie notice still covers the bottom of the first card on phones.
 
 How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 and 2.
+
+## Round 4 - 2026-11-29 21:12 UTC
+status: started
