@@ -157,3 +157,12 @@
 .rh-static[data-ls] .ls-watch li { border-left: 4px solid #E0A100; border-radius: 4px 12px 12px 4px; }
 @media (min-width: 900px) { .rh-static[data-ls] .ls-facts2 { grid-template-columns: 1fr 1fr; max-width: none; } }
 @media (prefers-reduced-motion: reduce) { .rh-static[data-ls] :is(.ls-pill, .ls-btn, .ls-bands a):active { transform: none; } }
+/* 30-nov-2026 (round 9): the buttons over the homes (by the sea, the map) are one group; on a phone it is a row
+   that slides instead of three rows. */
+.rh-static[data-ls] .ls-order > .ls-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) {
+  .rh-static[data-ls] .ls-order > .ls-acts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; }
+  .rh-static[data-ls] .ls-order > .ls-acts::-webkit-scrollbar { display: none; }
+  .rh-static[data-ls] .ls-order > .ls-acts > * { flex: none; white-space: nowrap; }
+  .rh-staticwrap .rh-static[data-ls] .ls-order > .ls-acts { margin-inline: 0; padding-inline: 0; }
+}

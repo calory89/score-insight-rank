@@ -329,6 +329,8 @@ describe("what the new pages say", () => {
   it("the hub shows what is in season and every family", () => {
     const hub = out.get("/cheap-houses")!.body;
     expect(hub).toContain("<h2>In season</h2>"); expect(hub).toMatch(/For the winter<\/b> <a class="ls-chip" href="\/cheap-houses\/with-fireplace"/);
-    for (const label of ["In pounds and dollars", "Rankings", "Near a city"]) expect(hub).toContain(`<b>${label}</b>`);
+    for (const label of ["Rankings", "Near a city"]) expect(hub).toContain(`<b>${label}</b>`);
+    // round 9: the budgets are cards under their own small heading
+    expect(hub).toContain('<h3 class="ls-h3">In pounds and dollars</h3>');
   });
 });

@@ -480,4 +480,77 @@ Checks: `npx tsc --noEmit -p tsconfig.app.json` clean; `npx vite build` with its
 How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 7. git in this session has no push access to `calory89/score-insight-rank`. Every file was checked against the local git hash before the commit.
 
 ## Round 9 - 2026-11-30 01:39 UTC
-status: started
+status: done
+theme: price band pages (`/homes/<country>/under-<n>`) and cheap-houses pages
+commit: the commit that carries this section ("RealHunt round 9: budget pages and cheap houses")
+improvements: 31 in the list. Numbers 9, 16 and 22 are small; without them it is 28.
+
+Which pages: every page with a budget in its address (407 in each language: `/homes/spain/under-100000`, `/homes/spain/3-bedroom/under-100000`, `/cheap-houses/under-50000`, `/cheap-houses/with-pool-under-100000-in-spain`...), the rest of the `/cheap-houses/...` family (526 pages in each language with the ones above) and the page `/cheap-houses` itself. English and Spanish. The pages in German, French, Dutch, Polish and Russian keep the page they had, plus number 12.
+
+The audit: screenshots of `/homes/spain/under-100000`, its Spanish twin, `/cheap-houses`, `/cheap-houses/under-50000`, `/cheap-houses/under-50000-pounds`, `/cheap-houses/with-sea-view-under-100000` and the home page at 390 and 1366 px. What was weak: a budget page was 25,673 px high on a phone, thirty homes in one column, and the only way down was one link, "Jump to the homes"; six grey tiles in three rows; the budgets were a row of chips and the one of the page was cut off by the edge of the phone; three buttons stacked over the homes; nothing at the end of the list to try a higher or a lower budget (the sentence "Raising the budget to €150,000 adds 36 more homes" was plain text further down); the all-in sentence, the one a buyer with a fixed budget needs, was a paragraph like the others; six links to calculators in a line with dots; questions all open; the page ended in a line of links. `/cheap-houses` was a wall of chips: 24,935 px on a phone, every country with 60 to 80 chips in a row, the budgets the same size as everything else, "1146 homes" without its comma.
+
+New files: `seo/listings/round09.ts` (the blocks), `seo/listings/round09.css` (their styles; only these pages carry it, with `round08.css`), `src/test/round09.test.ts`. Changes in `seo/listings/page.ts` (the hooks), `seo/listings/build.ts` (the sheet and the page `/cheap-houses`), `seo/listings/listing.css` (number 12), `seo/listings/round08.ts` (two scripts exported to use them again).
+
+Under the title (budget pages and the cheap-houses family):
+1. One line with the numbers that matter: "77 homes, from €39,000, median €85,000".
+2. A row of links to the sections: By budget, Homes, Compare, In numbers, Buying costs, Questions, More searches. It replaces the lone "Jump to the homes".
+3. The row stays at the top of the screen while you scroll and the section you are reading is dark.
+4. The three picks have their heading on screen ("Three picks from this list").
+
+The numbers:
+5. Phones: the tiles are one row that slides, instead of three rows of two.
+6. "From €39,000" opens the cheapest home; "Homes" and "Top score" go to the list; "Median per m²" and "Median size" go to the table. The tiles that lead somewhere have a border and an arrow.
+
+The budgets:
+7. A block with its own heading, "By budget", and a card per budget with its homes and a bar (the widest bar is the budget with most homes). They were chips.
+8. The card of the page you are on is the dark one and says "This page".
+9. Phones: two cards per row, the odd one out takes the whole row, and no name breaks in two lines.
+
+The homes:
+10. Each photo carries its place in the ranking, 1 to 30.
+11. Phones: the first ten homes and a button, "Show 20 more homes". `/homes/spain/under-100000` goes from 25,673 to 17,043 px.
+12. The buttons over the homes (only by the sea, all homes by the sea, the map) are one row that slides on a phone; they were three rows. Every listing page that has them, every language.
+13. After the homes, a box "Change the budget" with a step down: "Lower: under €80,000, 35 homes".
+14. And a step up in orange that says what it adds: "Raise it: under €150,000, 36 more homes". The number is the count of the next budget minus the count of this one.
+
+The table:
+15. Under each price a thin bar shows how much of the budget it takes (€39,000 of €100,000 is 39%); the same number is the tooltip. Only on budgets in euros.
+16. The line above the table says what the bar is.
+
+The costs:
+17. The all-in sentence ("To keep the whole purchase within €100,000, look at asking prices up to about €87,700: 42 of these 77 homes fit") is a box with an orange edge.
+18. The links to the calculators and guides are six buttons, not a line of links with dots.
+
+Questions, more searches, the end:
+19. The questions open and close; the first one starts open.
+20. A group of other searches with more than 13 links shows ten and "Show all 24".
+21. The page ends with buttons: "Email me new homes in Spain" in orange, "Filter and sort these homes", "All 170 homes in Spain" and the map. A page with no country has no alert of its own and keeps its links.
+
+The page `/cheap-houses`:
+22. "1,146 homes" and "1.146 viviendas": the counts have their thousands separator.
+23. Three tiles under the first paragraph: homes, countries, searches.
+24. The budgets come first, as cards with their homes and a bar: under €20,000, €30,000, €50,000, €75,000, €100,000.
+25. The budgets in pounds and dollars are cards too, under their own small heading.
+26. A long group shows twelve searches and a button: "By feature" was 36 chips, now 12 and "Show all 36".
+27. A row with every country that stays at the top of the screen, with the country you are reading in dark.
+28. Each country is its own block: its name bigger, how many homes, a line between countries.
+29. Each country has a button to its whole list: "All 307 homes in France".
+30. The searches of a country show twelve and "Show all 58". The page goes from 24,935 to 14,570 px on a phone and from 9,802 to 7,490 px on a laptop (Spanish on a phone: 17,155 px).
+31. The page ends with four buttons: the alert in orange, the map, homes by country, every region.
+
+Measured, local build: HTML of the budget page of the speed check (`/homes/bulgaria/under-80000`) 15.4 KB before, 18.3 KB after (limit 30); the country page 27.3 to 27.4 KB; route JS 387.7 KB, blocking CSS 23.3 KB, both the same. No script was added to the app: the blocks are HTML and CSS in the page, plus the two small scripts of round 8. No limit was changed.
+The price of it, said plainly: the styles travel inside each of these pages, so the build warning about uncompressed HTML over 100 KB goes from 405 to 532 listing pages of 2,259 (the biggest 147.4 to 149.5 KB). It is a warning, not a failure.
+
+Checked by script in a real browser at 390 and 1366 px on `/homes/spain/under-100000`, `/es/homes/italy/under-50000`, `/cheap-houses/under-50000`, `/cheap-houses/with-sea-view`, `/cheap-houses`, `/es/cheap-houses`, `/homes/spain/andalusia` and `/de/homes/spain`: ten homes and then thirty after the button on a phone, thirty on a laptop; the step down and the step up with their numbers (Italy under €50,000 in Spanish: "Bajar: menos de 40.000 €, 22 viviendas", "Subir: menos de 60.000 €, 5 viviendas más"); the card of the page marked; a bar on each of the 60 prices; a folded group that opens; the row at the top of the screen with its link lit; one question open; no sideways scroll; no console errors. The region page and the German page have none of the new blocks.
+
+Not checked: dark mode (the blocks use the tokens of ds.css; the orange and the rank number have fixed colours); a real phone (a 390 px window with touch); a screen reader; Safari; arriving at one of these pages from another page inside the app (the small script that lights the section only runs on a first visit, as in round 8; the links work). The live weight and requests of a budget page, which need the publish.
+
+Seen and left: the cookie notice covers the tiles on a first visit. On a phone the six cost buttons take one row each. `/cheap-houses` in Spanish is still 17,155 px on a phone (the chips are wider). The sentence "Raising the budget to €150,000 adds 36 more homes" is still in "In numbers" as well as in the new box. A family page that is not a budget (`/cheap-houses/with-pool`) shows the budgets of all countries with none marked. The other five languages do not have these blocks. Those are for a later round.
+
+Checks: `npx tsc --noEmit -p tsconfig.app.json` clean; `npx vite build` with its tech checks and file budget passing (6,221 files). The build needs `NODE_OPTIONS=--max-old-space-size=6000` here, and `npm ci` needs `--legacy-peer-deps` (react-leaflet 5 asks for React 19).
+`npx vitest run`: 814 pass, 10 fail, the same 10 tests in the same 6 files as before this round. Fourteen new tests pass. Three older tests said what this round changes on purpose and were updated: round 8's "a budget page has no blocks" now checks a region page, the hub test looks for "In pounds and dollars" as a heading, and the count test accepts "1,146".
+`rh-auto-publish`: the run of round 8 (09b5e70) ended as failure; red steps: Check the live site in a browser (console errors, 404s, photos, weight, bundled home pages).
+`Quality gates` is still red for the two data tests of `src/test/listings-n20.test.ts`, not touched.
+`main` did not move while this round was made, apart from the line that claimed it.
+
+How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 8. git in this session has no push access to `calory89/score-insight-rank`. Every file was checked against the local git hash before the commit.

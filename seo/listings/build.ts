@@ -23,6 +23,8 @@ import { es } from "./pack.es";
 import { loadFx } from "./fx";
 import { season } from "./traits";
 import { notesFor } from "./notes";
+import { words8 } from "./round08";
+import { words9, hubBands, hubChips, hubNav, type HubItem } from "./round09";
 
 export type PageFn = (url: string, title: string, desc: string, image: string, body?: string, ld?: object[], o?: Record<string, any>) => void;
 const read = (f: string, d: any = {}) => { const p = path.resolve(process.cwd(), f); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : d; };
@@ -31,6 +33,9 @@ let cssCache = "";
 export const listingCss = () => (cssCache ||= minify(fs.readFileSync(path.resolve(process.cwd(), "seo/listings/listing.css"), "utf8")));
 /** Round 8: the styles of the page of a whole country; only those pages carry them (seo/listings/round08.css). */
 let css8Cache = "";
+/** Round 9: the styles of the budget pages and of /cheap-houses (seo/listings/round09.css). */
+let css9Cache = "";
+export const budgetCss = () => (css9Cache ||= minify(fs.readFileSync(path.resolve(process.cwd(), "seo/listings/round09.css"), "utf8")));
 export const countryCss = () => (css8Cache ||= minify(fs.readFileSync(path.resolve(process.cwd(), "seo/listings/round08.css"), "utf8")));
 
 /** The plan for this build: pages, redirects and the lookups the rest of the prerender needs to link only to pages
@@ -106,7 +111,7 @@ export function listingPages(plan: ListingPlan, rows: Home[], page: PageFn, lang
     const T = texts.get(f.path); if (!T) continue;
     const url = SITE + f.path;
     const pager = T.t2?.pager;
-    page(url, T.title, T.desc, T.image, renderBody(T, P, { css, css8: countryCss(), colors: W.colors, updated: W.ctx.updated }), renderLd(T, P, (p) => SITE + p),
+    page(url, T.title, T.desc, T.image, renderBody(T, P, { css, css8: countryCss(), css9: budgetCss(), colors: W.colors, updated: W.ctx.updated }), renderLd(T, P, (p) => SITE + p),
       { noindex: !!f.thin, lastmod: T.lastmod, group: "places", images: T.cards.slice(0, 5).map(abs).filter(Boolean), ...(pager ? { head: `<link rel="next" href="${esc(SITE + pager.base)}/page/2" />` } : {}) });
     n++;
     // idea 66: the numbered pages of a big country, so every home of it has a link from a list
@@ -125,8 +130,8 @@ export function listingPages(plan: ListingPlan, rows: Home[], page: PageFn, lang
 function hub(plan: ListingPlan, P: Pack, updated: string) {
   const esL = P.lang === "es";
   const t = esL
-    ? { h1: "Casas baratas en venta, por lo que buscas", title: "Casas baratas en venta por país, precio y tipo", lede: (n: number, c: number, s: number) => `${n} viviendas en ${c} países, repartidas en ${s} búsquedas: por presupuesto, junto al mar, de pueblo, con jardín o piscina y por país. Cada página lista viviendas reales con foto, precio, tamaño y nota.`, all: "En todos los países", by: "Por país", homes: "viviendas" }
-    : { h1: "Cheap houses for sale, by what you are looking for", title: "Cheap houses for sale by country, price and type", lede: (n: number, c: number, s: number) => `${n} homes in ${c} countries, split into ${s} searches: by budget, by the sea, in villages, with a garden or a pool, and by country. Every page lists real homes with photo, price, size and score.`, all: "In every country", by: "By country", homes: "homes" };
+    ? { h1: "Casas baratas en venta, por lo que buscas", title: "Casas baratas en venta por país, precio y tipo", lede: (n: string, c: number, s: string) => `${n} viviendas en ${c} países, repartidas en ${s} búsquedas: por presupuesto, junto al mar, de pueblo, con jardín o piscina y por país. Cada página lista viviendas reales con foto, precio, tamaño y nota.`, all: "En todos los países", by: "Por país", homes: "viviendas" }
+    : { h1: "Cheap houses for sale, by what you are looking for", title: "Cheap houses for sale by country, price and type", lede: (n: string, c: number, s: string) => `${n} homes in ${c} countries, split into ${s} searches: by budget, by the sea, in villages, with a garden or a pool, and by country. Every page lists real homes with photo, price, size and score.`, all: "In every country", by: "By country", homes: "homes" };
   const global = plan.pages.filter((p) => !p.cc);
   const hubs = plan.pages.filter((p) => p.kind === "country" && !p.thin).sort((a, b) => b.homes.length - a.homes.length);
   const total = new Set(plan.pages.flatMap((p) => p.homes.map((h) => h.slug))).size;
@@ -139,14 +144,37 @@ function hub(plan: ListingPlan, P: Pack, updated: string) {
   };
   // idea 52: the count of the whole site, from the same rule as llms.txt and the home page
   const sc = siteCountsNow();
-  const lede = t.lede(sc.homes || total, sc.countries || hubs.length, plan.pages.filter((p) => !p.thin).length);
+  const nf = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, esL ? "." : ",");
+  const nHomes = sc.homes || total, nCountries = sc.countries || hubs.length, nSearches = plan.pages.filter((p) => !p.thin).length;
+  const lede = t.lede(nf(nHomes), nCountries, nf(nSearches));
+  // round 9: the budgets as cards, the long groups folded, a row of countries that stays in view, buttons at the end
+  const w8 = words8(P.lang), w9 = words9(P.lang);
+  const item = (p: Facet): HubItem => ({ label: P.label(p), path: p.path, n: p.homes.length });
+  const kids = (c: Facet) => {
+    const order = ["band", "ccyBand", "setting", "area", "ptype", "beds", "bedsBand", "feature", "combo"];
+    const list = plan.pages.filter((p) => p.cc === c.cc && p !== c && !p.thin && order.includes(p.kind));
+    return list.sort((x, y) => order.indexOf(x.kind) - order.indexOf(y.kind) || (x.cap || 0) - (y.cap || 0) || (x.beds || 0) - (y.beds || 0));
+  };
+  const g = (kind: string, f: (p: Facet) => boolean = () => true) => global.filter((p) => p.kind === kind && f(p));
+  const body9 = (css: string) => {
+    const W8 = w8!, W9 = w9!;
+    const groups: [string, Facet[]][] = [[P.more.feature, g("gfeature", (p) => !p.ranked)], [P.more.combo, g("combo")], [P.more.ranked, g("gfeature", (p) => !!p.ranked)], [P.more.near, g("near")]];
+    return `<main class="rh-static" data-rh-keep data-rh-static data-ls data-ls-h><nav class="ls-crumbs" aria-label="Breadcrumb"><a href="/">${P.crumbRoot}</a> › <span>${P.crumbCheap}</span></nav><style>${css}${countryCss()}${budgetCss()}</style>${WAIT}<h1>${t.h1}</h1><p class="ls-lede">${lede}</p>`
+      + `<dl class="ls-kpi"><div><dt>${esc(W9.allHomes)}</dt><dd>${nf(nHomes)}</dd></div><div><dt>${esc(W9.countries)}</dt><dd>${nCountries}</dd></div><div><dt>${esc(W9.searches)}</dt><dd>${nf(nSearches)}</dd></div></dl>`
+      + `<h2 id="budget">${esc(P.more.budget)}</h2>${hubBands(esL ? "En euros" : "In euros", g("gband").map(item), W9)}${hubBands(P.more.ccy, g("ccyBand").map(item), W9)}`
+      + (sn && inSeason.length ? `<h2>${esc(P.season.title)}</h2><div class="ls-more ls-season">${chips(P.season[sn.name], inSeason)}</div>` : "")
+      + `<h2 id="all">${t.all}</h2><div class="ls-more">${groups.map(([l, list], i) => hubChips(`ls-hg-${i}`, l, list.map(item), W8)).join("")}</div>`
+      + `<h2 id="countries">${t.by}</h2>${hubNav(t.by, hubs.map((c) => [`#c-${c.cc}`, P.country(c.country!)]))}<div class="ls-more">`
+      + hubs.map((c) => `<section class="ls-hc" id="c-${c.cc}"><h3><a href="${c.path}">${esc(P.country(c.country!))}</a> <small>${esc(W9.homes(c.homes.length))}</small><a class="ls-pill" href="${c.path}">${esc(W9.allOf(P.country(c.country!), c.homes.length))}</a></h3>${hubChips(`ls-hc-${c.cc}`, "", kids(c).map(item), W8)}</section>`).join("")
+      + `</div><p class="ls-cta"><a class="ls-btn is-primary" href="/alerts">${esc(W9.alert)}</a><a class="ls-btn" href="/map">${esc(W9.map)}</a><a class="ls-btn" href="/homes">${esc(W9.byCountry)}</a><a class="ls-btn" href="/regions">${esL ? "Todas las regiones" : "Every region"}</a></p></main>`;
+  };
   // what is in season: the families of the coming season, two months ahead (seo/listings/traits.ts)
   const sn = season(Number(updated.slice(5, 7)));
   const inSeason = sn ? sn.keys.map((k) => global.find((p) => p.kind === "gfeature" && p.key === k)).filter((p): p is Facet => !!p) : [];
   const chips = (label: string, list: Facet[]) => (list.length ? `<p><b>${esc(label)}</b> ${list.map((p) => a(p)).join(" ")}</p>` : "");
   return {
     title: t.title, desc: lede.slice(0, 300),
-    body: (css: string) => `<main class="rh-static" data-rh-keep data-rh-static data-ls><nav class="ls-crumbs" aria-label="Breadcrumb"><a href="/">${P.crumbRoot}</a> › <span>${P.crumbCheap}</span></nav><style>${css}</style>${WAIT}<h1>${t.h1}</h1><p class="ls-lede">${lede}</p>`
+    body: (css: string) => w8 && w9 ? body9(css) : `<main class="rh-static" data-rh-keep data-rh-static data-ls><nav class="ls-crumbs" aria-label="Breadcrumb"><a href="/">${P.crumbRoot}</a> › <span>${P.crumbCheap}</span></nav><style>${css}</style>${WAIT}<h1>${t.h1}</h1><p class="ls-lede">${lede}</p>`
       + (sn && inSeason.length ? `<h2>${esc(P.season.title)}</h2><div class="ls-more ls-season">${chips(P.season[sn.name], inSeason)}</div>` : "")
       + `<h2>${t.all}</h2><div class="ls-more">${chips(P.more.budget, global.filter((p) => p.kind === "gband"))}${chips(P.more.ccy, global.filter((p) => p.kind === "ccyBand"))}${chips(P.more.feature, global.filter((p) => p.kind === "gfeature" && !p.ranked))}`
       + `${chips(P.more.combo, global.filter((p) => p.kind === "combo"))}${chips(P.more.ranked, global.filter((p) => p.kind === "gfeature" && p.ranked))}${chips(P.more.near, global.filter((p) => p.kind === "near"))}</div>`

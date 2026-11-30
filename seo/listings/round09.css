@@ -1,0 +1,60 @@
+/* 30-nov-2026 (round 9): the pages with a budget in their address, the /cheap-houses family and the /cheap-houses page
+   (markup in seo/listings/round09.ts). They carry round08.css too (the row of section links, the budget cards, the
+   folded lists, the questions); this sheet is what only they need. [data-ls-b] is a budget or family page in English
+   or Spanish, [data-ls-h] the /cheap-houses page. */
+.rh-static[data-ls-b] .ls-skip { display: none; }
+.rh-static[data-ls-b] #ls-top-h { position: static; width: auto; height: auto; clip: auto; overflow: visible; margin: 0 0 10px; font: 700 13px/1.2 var(--f-body, system-ui, sans-serif); letter-spacing: .06em; text-transform: uppercase; color: var(--c-ink-3, #62666E); }
+/* the tiles that lead somewhere */
+.rh-static[data-ls-b] .ls-kpi div { position: relative; }
+.rh-static[data-ls-b] .ls-kpi dd a { color: inherit; text-decoration: none !important; }
+.rh-static[data-ls-b] .ls-kpi a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.rh-static[data-ls-b] .ls-kpi .is-link { box-shadow: inset 0 0 0 1px var(--c-line, #E4E5E8); background: var(--c-bg, #fff); transition: box-shadow .15s ease; }
+.rh-static[data-ls-b] .ls-kpi .is-link:hover { box-shadow: inset 0 0 0 1.5px var(--c-ink, #111214); }
+.rh-static[data-ls-b] .ls-kpi .is-link dt::after { content: " ›"; }
+.rh-static[data-ls-b] .ls-kpi a:focus-visible { outline: none; }
+.rh-static[data-ls-b] .ls-kpi a:focus-visible::after { outline: 3px solid var(--c-accent, #E8551F); outline-offset: 2px; }
+/* the budgets as a ladder: the step of this page is the dark one */
+.rh-static[data-ls] .ls-ladder a[aria-current] { border-color: var(--c-ink, #111214); box-shadow: inset 0 0 0 1px var(--c-ink, #111214); background: var(--c-fill, #F2F3F5); }
+.rh-static[data-ls] .ls-ladder a[aria-current] span { color: var(--c-ink, #111214); font-weight: 600; }
+.rh-static[data-ls] .ls-ladder { margin-bottom: 6px; }
+/* a step down and a step up, after the homes */
+.rh-static[data-ls] .ls-step { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin: 22px 0 6px; padding: 16px; border-radius: 16px; background: var(--c-fill, #F2F3F5); }
+.rh-static[data-ls] .ls-step > b { flex: 1 1 100%; font: 800 16px/1.3 var(--f-display, system-ui, sans-serif); }
+.rh-static[data-ls] .ls-step .ls-btn { flex: 1 1 220px; flex-direction: column; align-items: flex-start; gap: 3px; min-height: 60px; padding: 10px 18px; border-radius: 14px; text-align: left; font-size: 15px; }
+.rh-static[data-ls] .ls-step .ls-btn:not(.is-primary) { color: var(--c-ink, #111214); }
+.rh-static[data-ls] .ls-step { max-width: 760px; }
+.rh-static[data-ls] .ls-step .ls-btn small { font-weight: 500; font-size: 13px; opacity: .8; }
+.rh-static[data-ls] .ls-step .ls-btn.is-primary span::after { content: " →"; }
+/* the table: how much of the budget each price takes */
+.rh-static[data-ls] td.ls-pb { padding-bottom: 18px; background: linear-gradient(var(--c-accent, #D4420C), var(--c-accent, #D4420C)) left calc(100% + 8px) / var(--w) 3px no-repeat content-box border-box, linear-gradient(var(--c-line, #E4E5E8), var(--c-line, #E4E5E8)) left calc(100% + 8px) / 100% 3px no-repeat content-box border-box; }
+/* the costs: the all-in sentence as a box, the links as pills */
+.rh-static[data-ls] .ls-callout { max-width: 640px; padding: 14px 16px; border-radius: 14px; border-left: 4px solid var(--c-accent, #D4420C); background: var(--c-fill, #F2F3F5); font-weight: 600; }
+.rh-static[data-ls] .ls-pills { display: flex; flex-wrap: wrap; gap: 8px; line-height: 1.2; max-width: none; }
+.rh-static[data-ls] .ls-pills .ls-pill { text-decoration: none; }
+/* /cheap-houses */
+.rh-static[data-ls-h] .ls-kpi { grid-template-columns: repeat(3, minmax(0, 200px)); }
+.rh-static[data-ls-h] .ls-h3 { margin: 18px 0 8px; font: 600 13px/1.2 var(--f-body, system-ui, sans-serif); color: var(--c-ink-3, #62666E); }
+.rh-static[data-ls-h] .ls-bands { margin-bottom: 4px; }
+.rh-static[data-ls-h] .ls-hc { margin: 0; padding: 18px 0 6px; border-top: 1px solid var(--c-line, #E4E5E8); scroll-margin-top: 64px; }
+.rh-static[data-ls-h] .ls-hc h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 10px; font: 800 20px/1.25 var(--f-display, system-ui, sans-serif); }
+.rh-static[data-ls-h] .ls-hc h3 a:not(.ls-pill) { color: inherit; text-decoration: none; background: none; padding: 0; min-height: 0; font: inherit; }
+.rh-static[data-ls-h] .ls-hc h3 a:not(.ls-pill):hover { text-decoration: underline; }
+.rh-static[data-ls-h] .ls-hc h3 small { font: 500 14px/1.2 var(--f-body, system-ui, sans-serif); color: var(--c-ink-3, #62666E); }
+.rh-static[data-ls-h] .ls-hc h3 .ls-pill { margin-left: auto; min-height: 40px; font-size: 13.5px; background: var(--c-bg, #fff); border: 1px solid var(--c-line, #E4E5E8); }
+.rh-static[data-ls-h] .ls-more p[data-cut] a:nth-of-type(n+13) { display: none; }
+.rh-static[data-ls-h] .ls-more p[data-cut] a:nth-of-type(-n+12) { display: inline-flex; }
+@media (max-width: 640px) {
+  .rh-static[data-ls-b] .ls-kpi { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -16px 16px; padding: 0 16px 2px; }
+  .rh-static[data-ls-b] .ls-kpi::-webkit-scrollbar { display: none; }
+  .rh-static[data-ls-b] .ls-kpi div { flex: none; min-width: 132px; scroll-snap-align: start; }
+  .rh-staticwrap .rh-static[data-ls-b] .ls-kpi { margin-inline: 0; padding-inline: 0; }
+  .rh-static[data-ls-b]:not([data-ls-all]):not([data-ls-sea]) .ls-rank > li:nth-child(n+11) { display: none; }
+  .rh-static[data-ls-b]:not([data-ls-all]):not([data-ls-sea]) .ls-allbtn { display: flex; width: 100%; margin-top: 22px; min-height: 52px; font-size: 15.5px; }
+  .rh-static[data-ls] .ls-step .ls-btn { flex: 1 1 100%; }
+  .rh-static:is([data-ls-b], [data-ls-h]) .ls-bands b { font-size: 15px; white-space: nowrap; }
+  .rh-static:is([data-ls-b], [data-ls-h]) .ls-bands a { padding: 12px 12px 16px; }
+  .rh-static:is([data-ls-b], [data-ls-h]) .ls-bands a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .rh-static[data-ls-h] .ls-kpi { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .rh-static[data-ls-h] .ls-kpi div { padding: 10px 12px; }
+  .rh-static[data-ls-h] .ls-hc h3 .ls-pill { margin-left: 0; }
+}

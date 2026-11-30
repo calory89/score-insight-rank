@@ -40,7 +40,8 @@ describe("one count for the whole site (idea 52)", () => {
     const site = live.filter((p) => !p.cc && !p.ranked).map((p) => E.texts.get(p.path)!).filter((T) => T.lede.some((x) => plain(x).includes("homes on RealHunt in")));
     expect(site.length).toBeGreaterThan(0);
     for (const T of site) expect(T.lede.map(plain).join(" "), T.path).toContain(words);
-    expect(text(out.get("/cheap-houses")!.body)).toContain(`${want.homes} homes in ${want.countries} countries`);
+    // round 9: the hub writes the count with its thousands separator ("1,146 homes")
+    expect(text(out.get("/cheap-houses")!.body)).toContain(`${String(want.homes).replace(/\B(?=(\d{3})+(?!\d))/g, ",")} homes in ${want.countries} countries`);
     expect(out.get("/homes")!.title).toBe(`Homes for sale by country: ${want.homes} homes in ${want.countries} countries`);
     expect(text(outEs.get("/homes")!)).toContain(`${want.homes} viviendas en ${want.countries} países`);
   });

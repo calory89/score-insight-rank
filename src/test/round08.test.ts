@@ -64,9 +64,11 @@ describe("round 8: country pages", () => {
     expect(s).not.toContain("—");
   }, 60000);
   it("other pages and other languages do not get the country blocks", () => {
+    // round 9 gave the budget pages their own blocks (data-ls-b); a region page still has none of them
     const band = page(en, T.chips[0][1]).h;
-    expect(band).not.toMatch(/data-ls-c|ls-nav|ls-bands|ls-cta|ls-faq8/);
-    expect(band).toContain('<nav class="ls-chips"');
+    expect(band).not.toContain("data-ls-c"); expect(band).toContain("data-ls-b");
+    const region = page(en, "/homes/spain/andalusia").h;
+    expect(region).not.toMatch(/data-ls-c|data-ls-b|ls-nav|ls-bands|ls-cta|ls-faq8/);
     expect(words8("de")).toBeNull();
     const de = PACKS.de;
     if (de) { const d = composeAll(plan, rows, de); const t = d.texts.get("/homes/spain"); if (t) expect(renderBody(t, de, { css: "", colors: d.W.colors, updated: d.W.ctx.updated })).not.toMatch(/data-ls-c|ls-nav/); }
@@ -83,6 +85,8 @@ describe("round 8: country pages", () => {
     for (const c of [".ls-pill", ".ls-btn", ".ls-facts2"]) expect(listingCss(), c).toContain(c);
     const o = { css: "A", css8: "B{}", colors: {}, updated: "2026-11-30" };
     expect(renderBody(T, en, o)).toContain("<style>AB{}</style>");
-    expect(renderBody(page(en, T.chips[0][1]).T, en, o)).toContain("<style>A</style>");
+    expect(renderBody(page(en, "/homes/spain/andalusia").T, en, o)).toContain("<style>A</style>");
+    // round 9: a budget page carries the country sheet and its own
+    expect(renderBody(page(en, T.chips[0][1]).T, en, { ...o, css9: "C{}" })).toContain("<style>AB{}C{}</style>");
   });
 });
