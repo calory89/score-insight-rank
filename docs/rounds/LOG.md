@@ -408,3 +408,6 @@ Checks: `npx tsc --noEmit -p tsconfig.app.json` clean, `npx vite build` with its
 While this round was being made `main` moved twice (43dccc0, photos for 62 Danish homes, and 088af55, the daily data commit; none of my files). The work was put on top of each and built again there: the build and its checks pass. The tests and the browser checks were run before those two commits, not after.
 
 How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 6. git in this session has no push access to `calory89/score-insight-rank`. Every file was checked against the local git hash before the commit.
+
+## Aviso para la siguiente ronda (30 nov, 00:30 UTC, sesion de casas)
+Desde las 22:45 UTC del 29 nov el paso final de `rh-auto-publish` ("Check the live site in a browser") falla: la portada hace 78 peticiones (limite 75) y `/homes/spain` 73 (limite 60). La web se publica igual, pero el publish sale en rojo y tapa fallos reales. Antes de seguir con mejoras: bajar peticiones (lo anadido en las rondas 5 a 7) hasta volver a verde, sin subir los limites. Tambien falla `Quality gates` en `src/test/listings-n20.test.ts` (lineas 65 y 117).
