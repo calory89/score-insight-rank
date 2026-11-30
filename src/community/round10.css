@@ -1,0 +1,151 @@
+/* Round 10 (30-nov-2026): the map. Pins, groups, the card, the list of homes on screen, the filter chips.
+   Loaded with the map chunk only. Colours come from ds.css where a token exists.
+   No "has" selectors on the markers: with hundreds of pins on the page every class change would be checked against all of them. */
+.r10-solo { display: contents; }
+.r10-split { position: relative; margin-top: 10px; isolation: isolate; } /* the sheet never climbs over the tab bar or the header */
+.r10-split > .hm { margin-top: 0; }
+.r10-split.is-full-in { isolation: auto; } /* full screen: the map goes over the header and the tab bar again */
+
+/* ---- tools over the map: an icon each; on a phone only the first keeps its words, so the four fit ---- */
+.hm-tools.r10-tools button { display: inline-flex; align-items: center; gap: 6px; }
+.hm-tools.r10-tools button svg { flex: 0 0 auto; }
+@media (max-width: 700px) {
+  .hm-tools.r10-tools { gap: 8px; overflow: visible; }
+  .hm-tools.r10-tools button { min-height: 40px; }
+  .hm-tools.r10-tools button:not(:first-child) { width: 40px; padding: 0; justify-content: center; }
+  .hm-tools.r10-tools button:not(:first-child) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+.hm-tools.r10-tools button[aria-pressed="true"]:not(:first-child) { background: #111214; color: #fff; border-color: #111214; }
+.r10-msg { position: absolute; z-index: 720; left: 50%; top: 62px; transform: translateX(-50%); max-width: calc(100% - 24px); background: rgba(17,18,20,.9); color: #fff; padding: 8px 14px; border-radius: 12px; font: 600 13px/1.35 Inter, system-ui, sans-serif; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+
+/* ---- pins ---- */
+.hm-pin, .hm-cl { transition: transform .14s ease, box-shadow .14s ease, opacity .14s ease; }
+.hm-pin.is-top { box-shadow: 0 0 0 2.5px #F2B705, 0 2px 8px rgba(0,0,0,.35); }
+.hm-pin.is-seen { opacity: .78; }
+.hm-pin.is-seen::before { content: "\2713"; margin-right: 3px; font-weight: 800; }
+.hm-pin.is-open { background: #111214 !important; color: #fff !important; opacity: 1; transform: translate(-50%, -100%) scale(1.16); box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+.hm-pin.is-open::after { border-top-color: #111214 !important; }
+.hm-pin.is-hot { opacity: 1; transform: translate(-50%, -100%) scale(1.18); outline: 3px solid #111214; outline-offset: 2px; }
+.hm-cl.is-hot { transform: translate(-50%, -50%) scale(1.12); outline: 3px solid #111214; outline-offset: 2px; }
+.hm-cl.is-open { outline: 3px solid #111214; outline-offset: 2px; }
+.leaflet-marker-icon.r10-up { z-index: 9000 !important; }
+/* groups: bigger with more homes; a square one opens a list (same spot), a round one zooms in */
+.hm-cl.is-m { min-width: 54px; height: 54px; }
+.hm-cl.is-m b { font-size: 16px; }
+.hm-cl.is-l { min-width: 66px; height: 66px; padding: 0 10px; }
+.hm-cl.is-l b { font-size: 19px; }
+.hm-cl.is-l small { font-size: 10.5px; }
+.hm-cl.is-list { border-radius: 14px; }
+@media (pointer: coarse) { .hm-pin { padding-top: 7px; padding-bottom: 7px; font-size: 12.5px; } }
+
+/* ---- the card of a home ---- */
+.hm-pop.r10-pop { gap: 2px; }
+.r10-pop .r10-pop-img { position: relative; display: block; aspect-ratio: 3 / 2; border-radius: 10px; overflow: hidden; background: linear-gradient(100deg, #E2E3E6 40%, #F0F1F3 50%, #E2E3E6 60%) 0 0 / 200% 100%; -webkit-line-clamp: unset; }
+.r10-pop .r10-pop-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; background: none; }
+.r10-score { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #2E9E5B; color: #fff; font: 800 14px/1 system-ui, -apple-system, sans-serif; font-style: normal; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.r10-score.is-top { background: #0F6B34; }
+.r10-score.is-good { background: #8A6100; }
+.r10-pop .r10-score, .r10-item-img .r10-score { position: absolute; right: 6px; bottom: 6px; }
+.r10-pop .r10-pop-img u { position: absolute; left: 6px; top: 6px; background: rgba(17,18,20,.78); color: #fff; font: 700 11px/1 Inter, system-ui, sans-serif; padding: 4px 7px; border-radius: 99px; text-decoration: none; }
+.r10-pop > b { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.r10-pop mark, .r10-item-text em { background: #E4F4E9; color: #0F6B34; font: 700 11px/1 Inter, system-ui, sans-serif; font-style: normal; padding: 4px 7px; border-radius: 99px; }
+.r10-pop .r10-pop-facts { color: #111214; font-weight: 600; font-size: 12.5px; }
+.hm-pop.r10-pop em { display: block; margin-top: 7px; background: #111214; color: #fff; text-align: center; padding: 10px 8px; border-radius: 10px; font-size: 13.5px; }
+.hm-pop.r10-pop:hover em { background: #D4420C; }
+.hm .leaflet-popup.hm-popup a.leaflet-popup-close-button { top: 6px; right: 6px; width: 32px; height: 32px; line-height: 30px; font-size: 22px; background: #fff; color: #111214; border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,.25); z-index: 2; }
+.hm-li i { display: block; font: 600 11.5px/1.3 Inter, system-ui, sans-serif; font-style: normal; color: #111214; }
+.r10-li-more { margin: 8px 0 0 !important; font-weight: 600 !important; font-size: 12px !important; color: #4b4f57 !important; }
+
+/* ---- legend, loading, nothing found ---- */
+.hm-legend em { display: block; font: 700 10px/1 Inter, system-ui, sans-serif; font-style: normal; color: #3A3F47; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .4px; }
+.r10-key { display: flex; align-items: center; gap: 5px; margin-top: 5px; font: 600 10px/1 Inter, system-ui, sans-serif; color: #3A3F47; }
+.r10-key u { width: 16px; height: 10px; border-radius: 99px; background: #7CC47A; box-shadow: 0 0 0 2px #F2B705; text-decoration: none; }
+.r10-split .hm:not(.is-full) .hm-legend { bottom: 34px; }
+/* small maps inside other pages keep the short legend they had (the hint sits under it) */
+.hm.is-embedded:not(.is-full) .hm-legend em, .hm.is-embedded:not(.is-full) .r10-key { display: none; }
+.hm-loading { background: linear-gradient(100deg, #DFE0E2 40%, #EBECEE 50%, #DFE0E2 60%) 0 0 / 200% 100%; animation: r10-shine 1.4s linear infinite; }
+@keyframes r10-shine { to { background-position: -200% 0; } }
+.r10-empty { position: absolute; z-index: 710; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(320px, calc(100% - 32px)); display: grid; justify-items: center; gap: 6px; text-align: center; background: #fff; color: #111214; padding: 20px 18px; border-radius: 18px; box-shadow: 0 12px 34px rgba(0,0,0,.25); font: 500 14px/1.4 Inter, system-ui, sans-serif; }
+.r10-empty strong { font-size: 16px; }
+.r10-empty span { color: #4b4f57; }
+.r10-empty button { margin-top: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #111214; color: #fff; font: 700 14px Inter, system-ui, sans-serif; cursor: pointer; }
+
+/* ---- above the map: filters that are on, the count, the regions ---- */
+.r10-skip { position: absolute; left: -9999px; }
+.r10-skip:focus { position: static; display: inline-block; margin: 0 0 8px; padding: 10px 14px; border-radius: 10px; background: #111214; color: #fff; font-weight: 700; }
+.r10-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
+.r10-chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px 0 12px; border-radius: 999px; border: 1px solid var(--c-ink, #111214); background: var(--c-ink, #111214); color: var(--c-bg, #fff); font: 600 13px Inter, system-ui, sans-serif; cursor: pointer; }
+.r10-chips button svg { opacity: .8; }
+.r10-chips button.r10-chips-clear { background: none; color: inherit; border-color: transparent; text-decoration: underline; padding: 0 8px; }
+@media (pointer: coarse) { .r10-chips button { min-height: 40px; } }
+.hunt-mapcount strong { color: var(--c-ink, #111214); font-weight: 700; }
+@media (max-width: 700px) {
+  .hm-regions .hm-reg-med { display: none; }
+  .hm-regions { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 20px; }
+}
+
+/* ---- the list of the homes on screen ---- */
+.r10-list { background: var(--c-surface, #fff); color: var(--c-ink, #111214); }
+.r10-grip { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 0; }
+.r10-grip strong { flex: 1; min-width: 0; font: 700 15px/1.25 Inter, system-ui, sans-serif; }
+.r10-grip-cta { display: inline-flex; align-items: center; gap: 4px; font: 700 13px Inter, system-ui, sans-serif; color: var(--c-accent, #D4420C); white-space: nowrap; }
+.r10-grip-cta svg { transition: transform .2s ease; }
+.r10-list.is-open .r10-grip-cta svg { transform: rotate(180deg); }
+.r10-sort { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--c-fill, #F1F2F4); }
+.r10-sort button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: inherit; font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer; }
+.r10-sort button[aria-pressed="true"] { background: var(--c-surface, #fff); box-shadow: 0 1px 4px rgba(0,0,0,.16); }
+.r10-item { display: block; }
+.r10-item-main { display: grid; grid-template-columns: 96px minmax(0, 1fr) 40px; gap: 10px; align-items: center; width: 100%; padding: 8px; border: 0; border-radius: 14px; background: none; color: inherit !important; font: inherit; text-align: left; text-decoration: none !important; cursor: pointer; }
+.r10-item-main:hover, .r10-item-main:focus-visible { background: var(--c-fill, #F1F2F4); }
+.r10-item-main:focus-visible, .r10-grip:focus-visible, .r10-sort button:focus-visible, .r10-chips button:focus-visible, .r10-empty button:focus-visible { outline: 3px solid var(--c-focus, #D4420C); outline-offset: 2px; }
+.r10-item-img { position: relative; display: block; width: 96px; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #E2E3E6; }
+.r10-item-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.r10-item-img .r10-score { width: 28px; height: 28px; font-size: 12px; right: 4px; bottom: 4px; }
+.r10-item-text { display: grid; gap: 1px; min-width: 0; }
+.r10-item-text b { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font: 800 16px/1.2 Inter, system-ui, sans-serif; }
+.r10-item-text > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; line-height: 1.3; }
+.r10-item-text small { font-size: 12px; color: var(--c-ink-3, #62666E); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r10-item-text small.r10-item-facts { color: inherit; font-weight: 600; white-space: normal; }
+.r10-item-open { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--c-line-2, #D5D7DB); color: inherit !important; }
+.r10-item-main:hover .r10-item-open { background: #111214; color: #fff !important; border-color: #111214; }
+.r10-none, .r10-more { margin: 0; padding: 14px 12px; font: 500 13px/1.4 Inter, system-ui, sans-serif; color: var(--c-ink-3, #62666E); }
+
+@media (min-width: 901px) {
+  .r10-split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; }
+  /* the map and the list end above the bottom of a laptop screen, so the zoom buttons, the scale and the price key are in sight without scrolling */
+  .hunt-mappage .r10-split .hm.hm-page:not(.is-full) { height: max(440px, calc(100dvh - 366px)); }
+  .r10-list { display: flex; flex-direction: column; height: max(440px, calc(100dvh - 366px)); border: 1px solid var(--c-line, #E2E3E6); border-radius: 18px; overflow: hidden; }
+  .r10-list-head { display: grid; gap: 10px; padding: 14px 14px 10px; border-bottom: 1px solid var(--c-line, #E2E3E6); }
+  .r10-grip { pointer-events: none; }
+  .r10-grip i, .r10-grip-cta { display: none; }
+  .r10-list-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 6px; scrollbar-width: thin; }
+  .r10-list-body:focus-visible { outline: 3px solid var(--c-focus, #D4420C); outline-offset: -3px; }
+}
+@media (max-width: 900px) {
+  /* a sheet over the bottom of the map: one line until it is asked for, then a row of cards to swipe */
+  .r10-list { position: absolute; z-index: 800; left: 8px; right: 8px; bottom: 8px; border-radius: 16px; box-shadow: 0 8px 28px rgba(0,0,0,.28); }
+  .r10-list-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 0 12px; }
+  .r10-grip { min-height: 50px; flex: 1 1 100%; cursor: pointer; position: relative; padding-top: 8px; }
+  .r10-grip i { position: absolute; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 99px; background: var(--c-line-2, #C9CCD1); }
+  .r10-sort, .r10-list-body { display: none; }
+  .r10-list.is-open .r10-sort { display: inline-flex; margin-bottom: 8px; }
+  .r10-list.is-open .r10-list-body { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 12px 12px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .r10-list.is-open .r10-list-body::-webkit-scrollbar { display: none; }
+  .r10-item { flex: 0 0 min(310px, 86%); scroll-snap-align: start; border: 1px solid var(--c-line, #E2E3E6); border-radius: 14px; padding-right: 6px; }
+  .r10-item-main { grid-template-columns: 84px minmax(0, 1fr) 40px; }
+  .r10-item-img { width: 84px; }
+  .r10-none, .r10-more { flex: 0 0 min(260px, 80%); align-self: center; }
+  .r10-split .hm:not(.is-full) .leaflet-bottom { bottom: 60px; }
+  .r10-split .hm:not(.is-full) .hm-legend { bottom: 68px; }
+  .r10-split .hm.r10-card-open .hm-legend { display: none; } /* a card is open: the legend steps aside so the pin under it stays in sight */
+  .r10-split .hm .leaflet-control-scale { display: none; }
+  /* the whole map, its buttons and the sheet stay above the tab bar without scrolling the page */
+  .hunt-mappage .r10-split .hm.hm-page { height: max(340px, calc(100dvh - 345px - env(safe-area-inset-bottom))); }
+}
+.hunt.is-dark .r10-list, .hunt.is-dark .r10-item { border-color: #33363A; }
+.hunt.is-dark .r10-list { background: #1A1B1E; color: #ECEDEE; }
+.hunt.is-dark .r10-sort { background: #26282C; }
+.hunt.is-dark .r10-sort button[aria-pressed="true"] { background: #3A3D42; }
+.hunt.is-dark .r10-item-main:hover, .hunt.is-dark .r10-item-main:focus-visible { background: #26282C; }
+.hunt.is-dark .r10-chips button:not(.r10-chips-clear) { background: #ECEDEE; color: #111214; border-color: #ECEDEE; }
+@media (prefers-reduced-motion: reduce) { .hm-pin, .hm-cl, .r10-grip-cta svg { transition: none; } .hm-loading { animation: none; } }

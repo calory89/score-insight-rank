@@ -584,5 +584,62 @@ Not checked: the live weight and requests (they need the publish), a real phone,
 How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 9. git in this session has no push access to `calory89/score-insight-rank` (the session's git proxy answers that the repository is not in its authorized set).
 
 ## Round 10 - 2026-11-30 04:13 UTC
-status: started
-note: taken over from the session above (claimed 02:41 UTC, stopped 04:05 UTC, see its notes). This section is the live claim of round 10: count the 75 minutes from 04:13 UTC. Theme: map.
+status: done
+commit: the commit that carries this text ("RealHunt round 10: the map"); its hash is in the line added under this section by the next commit.
+theme: map (markers, clusters, card preview, filters on the map, mobile sheet)
+note: taken over from the session above (claimed 02:41 UTC, stopped 04:05 UTC). Its unpublished patch (project document `claude/realhunt-ronda-10-mapa-parche-no-publicado-30nov.md`) was used as a reference, not applied. The freeze was found and fixed first, and every step was timed.
+
+The freeze, found. `draw()` in `src/community/homesmap.tsx` gave a pin to every home in the world at every zoom (about 900 markers at street level, about 700 groups at zoom 12) and then merged the labels that overlap with a loop that measured both labels again for every pair and started the whole scan again after each merge: one pass is about 400,000 pairs, and every merge added a pass. That is the 10 seconds. The bigger group boxes of the patch only added merges; the `:has()` selectors were not the cause.
+Measured here before any change (local build of b269e5f, headless Chromium, laptop width, `/map`; the time until the page answers again after the press): a press on a pin 7 to 8 seconds, each press of + at street level 9 to 10 seconds, a press of - the same. The session before measured 82 ms for the pin on this same code: its timer read the gap before the page had come back, as it warned. The numbers of this session are the time the browser took to answer the next call.
+
+1. Zooming in to street level no longer freezes the page. Only the homes on screen or within one screen of it get a pin, a move that leaves that area draws the pins of the new place, and the merge measures a label once and compares only the group that grew (`src/community/mapLogic.ts`, `mergeBoxes`). After, same test: the longest gap of the page is 60 to 130 ms on `/map` and `/es/map` at 1366 and 390 px, and 290 ms at most in Spain zoomed from the whole country to street level and back (44 pins on screen).
+2. A press on a pin asks for far fewer map tiles. Leaflet asked for the tiles of every zoom level of the flight and threw most away: 239 asked, 199 thrown away in the test before. Now the tiles are asked for where the flight ends (`updateWhenZooming: false`): 40 to 52 asked and 20 to 34 thrown away at 1366 px, 17 and 2 on a phone.
+3. Groups come in three sizes: under 10 homes, 10 to 99, 100 or more. Three homes and 500 homes no longer look the same.
+4. A group of homes on the same spot is a rounded square and its tooltip says "Press for the list"; a round group zooms in and says so.
+5. A pin of a home the visitor already opened carries a tick and is a little lighter (the same record the cards use for "Seen").
+6. A pin of a home with score 90 or more has a gold ring, and the key under the price colours says so.
+7. The pin of the open card turns black, grows and comes to the front.
+8. The card keeps the place of its photo while it loads (3:2 box), so it no longer grows after it opens, and shows the score on the photo.
+9. The card says the facts of the listing: bedrooms, square metres, price per square metre (only what the listing states).
+10. The card marks "Seen" on a home already opened and "Price dropped" on a home whose price went down. The second was not seen in a browser: no home on screen had a drop.
+11. The card's "Open this home" is a full-width dark button and its close button is 32 px with a white disc.
+12. The list of a same-spot group says "2 homes, cheapest first", gives the facts of each home, and "and N more here: zoom in" over 12 homes (the last line was not seen: no spot has more than 4 homes today).
+13. Tooltips of pins and groups are in the language of the page and say the score and the facts ("112.500 € · nota 93 · 4 dormitorios · 418 m² · 269 €/m² · Freineda, Guarda · ya la has visto"). Before: "N homes", in English on both sites.
+14. The four buttons over the map have an icon each. On a phone three of them are a 40 px icon (their name stays for screen readers), so the four fit without the sideways scroll they had.
+15. Satellite view is remembered on the map page (checked with a reload).
+16. A scale in km at the bottom left of the map (laptop).
+17. The price key has its title ("Price" / "Precio"); on a phone it steps aside while a card is open.
+18. "Near me" says what it is doing ("Finding where you are"), marks the place with a blue dot ("The blue dot is you") and says so when the browser gives no position. Before it did nothing visible when it failed.
+19. Laptop: a list of the homes that are on screen beside the map, 30 at most, with photo, score, price, facts, title and place. A row opens the home. Photos load when the row is in sight.
+20. Phone: the same list as a sheet over the bottom of the map: one line ("885 of 998 homes in this view", "See list"), which opens into cards to swipe.
+21. The list sorts by best score or by lowest price.
+22. The pin (or the group that holds it) of the row under the mouse or the keyboard focus stands out on the map.
+23. The count above the map follows the map: "869 of 998 homes in this view" / "1 de 998 casas en esta zona". Before it said "998 homes" in English on both sites.
+24. Every filter that is on shows as a chip above the map with a cross to take it off, and "Clear all" with two or more. On a phone the filters are folded, so before there was no sign of them.
+25. The filters are written to the address (country, type, price, size, search): a link to "Spain under €100,000 on the map" can be shared and the back button keeps them (checked: open a home from the list, back, same filters).
+26. No home matches: a box in the middle of the map says so, with a "Clear the filters" button. Before: an empty map.
+27. The Spanish map page has its title, "Mapa de las mejores casas · RealHunt".
+28. A "Skip the map: go to the list of homes" link, first thing for the keyboard.
+29. The first view fits the middle 96% of the homes of Europe, so a few homes on far islands no longer push it out to sea.
+30. Laptop: the map and the list end above the bottom of the screen (1366 x 900: the map ends at 883 px), so the zoom buttons, the scale and the price key are in sight without scrolling. Before, the bottom of the map was below the screen.
+31. Phone: the map, its buttons and the sheet fit above the tab bar without scrolling the page.
+32. Spanish: a pin label is measured as it is shown ("140.000 €", not "€140k"), so prices overlap less on `/es/map`.
+33. Phone: the row of regions fades at its right edge (there is more to swipe) and drops the median to fit.
+34. Full screen still covers the header and the tab bar with the new layout (checked at both widths, Escape closes it).
+
+Counted as real and seen in a browser: 32 (all but the two parts marked "not seen" in 10 and 12, which are in the code and in no screenshot). Written but not counted: a moving shine on the "Loading map" layer (it shows for too short a time to be seen in a test).
+
+Files: `src/community/homesmap.tsx`, `src/community/map.tsx`, `src/community/mapLogic.ts` (new), `src/community/round10.tsx` (new), `src/community/round10.css` (new), `src/test/round10-map.test.ts` (new, 21 tests: the facts line, sizes, the first view, the merge on 900 pins in under half a second, and the wiring).
+
+Measured, local build: speed budget of the map page 6.5+23.3+442.1 KB (route JS 437.7 KB before, limit 467). The home, deal, country and band pages 388.9 KB of route JS (388.1 before): `map.tsx` is in the main app and now carries the chips and the number format. Blocking CSS 23.3 KB, the same: the new styles travel with the map chunk (`homesmap-*.css`, 3.2 KB gzip). First visit of `/map`, the site's own browser check against the local build: 1,368 KB and 54 requests (limits 1,600 and 70). No limit was changed.
+The home page is still over its live limit and this round did not touch it: 2,239 KB here against 2,000, the same figure as the session above, for the same reason (new homes whose 480 px copies are made in the publish job). The last `rh-auto-publish` run (6192553, 04:06 UTC) is red only in "Check the live site in a browser"; the run was opened and its other steps are green. Whether the live home page came back under 2,000 KB after that publish was not checked here.
+
+Checked by script in a real browser at 390 and 1366 px, English and Spanish, on the final build: the map, a pin pressed (the card with score and facts), the list and its sort, the chips (`/map?country=Spain&price=100000`: 77 homes, take Spain off: 555), the empty state (`?q=zzzzqqq`), full screen, satellite after a reload, "Near me" with and without permission, a same-spot group (Ruffec, 2 homes), seen pins, the small map of a home page (no list, the short key it had), and that `/`, `/es/`, `/homes/spain`, `/homes/spain/under-100000` and `/tools` still load. No sideways scroll, no console errors.
+Not checked: a real phone (a 390 px window with touch), Safari, a screen reader, dark mode (the list and the chips have dark rules, the card and the pins keep their colours), the map above the feed when a country is picked (it uses the same component without the list), the live site (it needs the publish).
+
+Seen and left: on a phone the sheet covers the bottom 60 px of the map, and a group that sits there has to be dragged up. The cookie notice covers the bottom of the list on a first visit. Inside the folded filters the price that is on shows as a tall pill ("up to €100,000 ×" on three lines, laptop): it is in `Filters` of `extras.tsx`, not touched. In Spanish the first card of the phone sheet cuts the title after two short lines. The map in full screen on a phone opens on the whole world. The Spanish home page still downloads about 600 KB more JSON than the English one (from the section above).
+
+Checks: `npx tsc --noEmit -p tsconfig.app.json` clean; `npx vite build` with its tech checks and file budget passing (6,261 files). `npx vitest run` on the final tree: 841 pass, 10 fail, the same 10 tests in the same 6 files of data and languages as in round 9 (`home-kind`, `lang-nl-pl`, `lang-pages`, `listings-families`, `listings-n20`, `listings-t2`); none is touched by this round. The 21 new tests pass. `Quality gates` stays red for those.
+A note for the next rounds: `npx vite` (the dev server) does not open the app ("Cannot access 'lazy' before initialization" in `src/community/v4.tsx`), so every look at the page needs a build. The bundle is ready about 25 seconds into `npx vite build` (the line "built in"); the 6,000 prerendered pages come after. To time a freeze, measure how long the browser takes to answer the next call after the press, not a gap read at once.
+`main` did not move while this round was made, apart from the line that claimed it.
+How this was pushed: through the GitHub connector (Composio), fast-forward only. git in this session has no push access to `calory89/score-insight-rank`. Every file was checked against the local git hash before the commit.
