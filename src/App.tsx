@@ -108,9 +108,18 @@ const PageTracker = ({ children }: { children: React.ReactNode }) => { usePageTr
 
 // Pages whose prerendered HTML is a real first paint (marked data-rh-keep, e.g. /weather) stay on screen
 // while their code loads, instead of being swapped for a blank box and then the page (a visible flash).
-const bootStatic = (() => { try { const r = document.getElementById("root"); return r && r.querySelector("[data-rh-keep]") ? { path: location.pathname, html: r.innerHTML } : null; } catch { return null; } })();
+const bootStatic = (() => { try { const r = document.getElementById("root"); return r && r.querySelector("[data-rh-keep]") ? { path: location.pathname, html: r.innerHTML, root: r, nodes: Array.from(r.childNodes) } : null; } catch { return null; } })();
+// Round 8 (30-nov-2026): while the code loads, the fallback holds the very nodes of the first paint, not a copy of
+// their HTML. A copy made the browser ask again for every photo already on screen (the request count of the live
+// check went over its limit). If the nodes are in use somewhere else by then, the copy is still the answer.
+const BootKeep = () => {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [reuse] = useState(() => !!bootStatic && bootStatic.nodes.every((n) => !n.isConnected || n.parentNode === bootStatic.root));
+  React.useLayoutEffect(() => { const d = ref.current; if (d && reuse && bootStatic) { d.textContent = ""; bootStatic.nodes.forEach((n) => d.appendChild(n)); } }, [reuse]);
+  return reuse ? <div ref={ref} /> : <div dangerouslySetInnerHTML={{ __html: bootStatic ? bootStatic.html : "" }} />;
+};
 const SuspenseFallback = () => bootStatic && location.pathname === bootStatic.path
-  ? <div dangerouslySetInnerHTML={{ __html: bootStatic.html }} />
+  ? <BootKeep />
   : <div className="min-h-[60vh] bg-paper" aria-busy="true" />;
 
 // Power-user extras load only once the browser is idle, never before the page you came for.

@@ -7,6 +7,7 @@ import { type Facet, type Home, eurCap, bySea } from "./facets";
 import { regionName, NEIGHBOURS } from "./places";
 import { type Facts, type Ref, ref } from "./facts";
 import type { Pack, Named } from "./pack";
+import { words8, isCountryPage, head8, kpi8, bands8, moreHomes8, regions8, costs8, faq8, more8, foot8, boldLabel } from "./round08";
 
 export const SITE = "https://realhunt.co";
 export const CARDS = 30;   // homes shown as cards (best score first)
@@ -349,7 +350,7 @@ const rich = (s: string, href: (p: string) => string) => esc(s).replace(LINK, (_
  * (src/community/listingRoute.tsx); until then the English page stays hidden instead of flashing. */
 export const WAIT = `<script>try{if(document.documentElement.getAttribute("data-lang")==="es"&&!/^\\/es(\\/|$)/.test(location.pathname))document.currentScript.parentNode.setAttribute("data-ls-wait","")}catch(e){}</script>`;
 
-export type RenderOpts = { css: string; colors?: Record<string, string>; updated: string; href?: (p: string) => string; lang?: string };
+export type RenderOpts = { css: string; /** round 8: added after `css` on the page of a whole country only */ css8?: string; colors?: Record<string, string>; updated: string; href?: (p: string) => string; lang?: string };
 
 export function renderBody(T: Text, P: Pack, o: RenderOpts): string {
   const href = (p: string) => esc((o.href || ((x: string) => x))(p));
@@ -363,6 +364,8 @@ export function renderBody(T: Text, P: Pack, o: RenderOpts): string {
   const daysOn = (h: Home) => { const d = ref(h).day; const n = d ? Math.floor((Date.parse(o.updated) - Date.parse(d)) / 86400000) : NaN; return Number.isFinite(n) && n >= 0 ? P.card.days(n) : ""; };
   const meta = (h: Home) => [h.sqm > 0 ? `${h.sqm} m²` : "", ref(h).beds > 0 ? P.card.beds(ref(h).beds) : "", h.sqm > 0 ? P.perSqm(Math.round(h.price_eur / h.sqm)) : "", daysOn(h)].filter(Boolean).join(" · ");
   const W = P.t2; const t2 = W ? T.t2 : null;
+  // round 8: the page of a whole country, in the languages that have the words for it (seo/listings/round08.ts)
+  const c8 = t2 && isCountryPage(T) ? words8(P.lang) : null;
   // idea 70: the monthly community fee as the listing states it, or that it does not (homes in a shared building)
   const fee = (h: Home) => (!W ? "" : Number(h.hoa_monthly) > 0 ? W.fee(P.ccy(Number(h.hoa_monthly), String(h.hoa_currency || "EUR").toUpperCase())) : h.hoa_unknown === true ? W.feeUnknown : "");
   const card = (h: Home, i: number, badge = "", eager = false) => {
@@ -392,40 +395,40 @@ export function renderBody(T: Text, P: Pack, o: RenderOpts): string {
     + `<p class="ls-note">${esc(P.noteSource)}: ${n.sources.map(([name, u]) => `<a href="${esc(u)}" rel="noopener nofollow">${esc(name)}</a>`).join(", ")}. ${esc(P.noteAsOf(n.asOf))}</p></section>`).join("");
   // The breadcrumb is the first thing in <main>: the site-wide pass (seo/polish.ts) puts its own breadcrumb there and
   // only takes this one out when it finds it first. With the styles in front, every listing page showed two.
-  return `<main class="rh-static" data-rh-keep data-rh-static data-ls${o.lang ? ` lang="${o.lang}"` : ""}>`
+  return `<main class="rh-static" data-rh-keep data-rh-static data-ls${c8 ? " data-ls-c" : ""}${o.lang ? ` lang="${o.lang}"` : ""}>`
     + `<nav class="ls-crumbs" aria-label="Breadcrumb">${T.crumbs.map(([n, p], i) => (i === T.crumbs.length - 1 ? `<span>${esc(n)}</span>` : `<a href="${href(p)}">${esc(n)}</a>`)).join(" › ")}</nav>`
-    + `<style>${o.css}</style>${WAIT}`
-    + `<h1>${esc(T.h1)}</h1><p class="ls-upd">${esc(T.updated)}${t2 ? ` <a class="ls-skip" href="#homes">${esc(W!.skip)}</a>` : ""}</p>`
+    + `<style>${o.css}${c8 && o.css8 ? o.css8 : ""}</style>${WAIT}`
+    + `<h1>${esc(T.h1)}</h1><p class="ls-upd">${esc(T.updated)}${t2 ? ` <a class="ls-skip" href="#homes">${esc(W!.skip)}</a>` : ""}</p>` + (c8 ? head8(T, P, c8) : "")
     // ideas 51 and 58: on a phone the first photo is in the first screen: three picks before any paragraph
     + (t2 && t2.top.length ? `<section class="ls-top" aria-labelledby="ls-top-h"><h2 id="ls-top-h" class="ls-vh">${esc(W!.topTitle)}</h2><ol class="ls-grid ls-top3">${t2.top.map(([l, h], i) => card(h, i, l, true)).join("")}</ol></section>` : "")
     + `<p class="ls-lede">${T.lede.map(R).join(" ")}</p>`
     + (T.first ? `<aside class="ls-first"><b>${esc(P.firstTitle)}</b><p>${esc(T.first)}</p><p class="ls-links"><a href="${href("/can-i-buy")}">${esc(P.cLinks.nat)}</a> · <a href="#costs">${esc(T.costsTitle)}</a></p></aside>` : "")
     + (T.how ? `<p class="ls-how">${R(T.how)}</p>` : "")
-    + `<dl class="ls-kpi">${T.kpi.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`
-    + (T.chips.length > 1 ? `<nav class="ls-chips" aria-label="${esc(P.more.budget)}">${T.chips.map((c) => a(c, c[1] === T.path, "ls-chip")).join("")}</nav>` : "")
+    + (c8 ? kpi8(T, P, o.href || ((x: string) => x)) : `<dl class="ls-kpi">${T.kpi.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`)
+    + (T.chips.length > 1 && c8 ? bands8(T, P, c8, o.href || ((x: string) => x)) : T.chips.length > 1 ? `<nav class="ls-chips" aria-label="${esc(P.more.budget)}">${T.chips.map((c) => a(c, c[1] === T.path, "ls-chip")).join("")}</nav>` : "")
     + `<h2 id="homes">${esc(T.gridTitle)}</h2>`
-    + (t2 ? `<p class="ls-order">${t2.order ? R(t2.order) : ""}${t2.sea ? ` <button type="button" class="ls-seabtn" aria-pressed="false" data-on="${esc(W!.seaAll)}" data-off="${esc(W!.seaOnly(t2.sea.n))}" onclick="${esc(SEA_JS)}">${esc(W!.seaOnly(t2.sea.n))}</button>${t2.sea.page ? ` <a href="${href(t2.sea.page)}">${esc(W!.seaPage)}</a>` : ""}` : ""} <a href="${href(t2.map)}">${esc(W!.map)}</a></p>` : "")
-    + `<ol class="ls-grid">${T.cards.map((h, i) => card(h, i)).join("")}</ol>` + (T.gridMore ? `<p class="ls-note">${esc(T.gridMore)}</p>` : "")
+    + (t2 ? `<p class="ls-order">${t2.order ? `<span>${R(t2.order)}</span>` : ""}${t2.sea ? ` <button type="button" class="ls-seabtn" aria-pressed="false" data-on="${esc(W!.seaAll)}" data-off="${esc(W!.seaOnly(t2.sea.n))}" onclick="${esc(SEA_JS)}">${esc(W!.seaOnly(t2.sea.n))}</button>${t2.sea.page ? ` <a class="ls-pill" href="${href(t2.sea.page)}">${esc(W!.seaPage)}</a>` : ""}` : ""} <a class="ls-pill ls-pill-map" href="${href(t2.map)}">${esc(W!.map)}</a></p>` : "")
+    + `<ol class="ls-grid${c8 ? " ls-rank" : ""}">${T.cards.map((h, i) => card(h, i)).join("")}</ol>` + (c8 ? moreHomes8(T, c8) : "") + (T.gridMore ? `<p class="ls-note">${esc(T.gridMore)}</p>` : "")
     + (t2?.pager ? pagerHtml(W!, 1, t2.pager.of, t2.pager.base, href) : "")
     + `<h2 id="compare">${esc(T.tableTitle)}</h2>`
     + (t2 ? `<p class="ls-note">${t2.ppsqmRef ? `${esc(t2.ppsqmRef)} ` : ""}<button type="button" class="ls-csv" data-file="${esc(t2.csvName)}" onclick="${esc(CSV_JS)}">${esc(W!.csv)}</button></p>` : "")
     + `<div class="ls-tw" tabindex="0" role="region" aria-label="${esc(T.tableTitle)}"><table><thead><tr><th scope="col">${esc(th.home)}</th><th scope="col" class="ls-c-place">${esc(th.place)}</th><th scope="col" class="ls-n">${esc(th.price)}</th><th scope="col" class="ls-n">${esc(th.size)}</th><th scope="col" class="ls-n ls-c-pp">${esc(th.ppsqm)}</th><th scope="col" class="ls-n ls-c-beds">${esc(th.beds)}</th><th scope="col" class="ls-n">${esc(th.score)}</th><th scope="col" class="ls-n ls-c-added">${esc(th.added)}</th></tr></thead><tbody>${T.rows.map(row).join("")}</tbody></table></div>`
-    + (T.facts.length ? `<h2 id="facts">${esc(T.factsTitle)}</h2><ul class="ls-facts">${T.facts.map((x) => `<li>${R(x)}</li>`).join("")}</ul>` : "")
+    + (T.facts.length ? `<h2 id="facts">${esc(T.factsTitle)}</h2><ul class="ls-facts ls-facts2">${T.facts.map((x) => `<li>${boldLabel(R(x))}</li>`).join("")}</ul>` : "")
     + (t2?.money ? `<h2 id="money">${esc(W!.moneyTitle)}</h2><p>${R(t2.money)}</p>` : "")
     + (t2 && t2.towns.length ? `<h2 id="towns">${esc(t2.townsTitle)}</h2><div class="ls-tw"><table class="ls-ct"><thead><tr><th scope="col">${esc(W!.town)}</th><th scope="col" class="ls-n">${esc(P.kpi.homes)}</th><th scope="col" class="ls-n">${esc(P.kpi.median)}</th></tr></thead><tbody>`
       + t2.towns.map(([n, p, k, m]) => `<tr><th scope="row">${p ? `<a href="${href(p)}">${esc(n)}</a>` : esc(n)}</th><td class="ls-n">${k}</td><td class="ls-n">${esc(m)}</td></tr>`).join("") + `</tbody></table></div>` : "")
-    + (T.regionTable.length ? `<h2 id="regions">${esc(T.regionsTitle)}</h2><div class="ls-tw"><table class="ls-ct"><thead><tr><th scope="col">${esc(P.n20.region)}</th><th scope="col" class="ls-n">${esc(P.kpi.homes)}</th><th scope="col" class="ls-n">${esc(P.kpi.median)}</th></tr></thead><tbody>`
+    + (T.regionTable.length && c8 ? regions8(T, P, c8, o.href || ((x: string) => x)) : T.regionTable.length ? `<h2 id="regions">${esc(T.regionsTitle)}</h2><div class="ls-tw"><table class="ls-ct"><thead><tr><th scope="col">${esc(P.n20.region)}</th><th scope="col" class="ls-n">${esc(P.kpi.homes)}</th><th scope="col" class="ls-n">${esc(P.kpi.median)}</th></tr></thead><tbody>`
       + T.regionTable.map(([n, p, k, m]) => `<tr><th scope="row">${p ? `<a href="${href(p)}">${esc(n)}</a>` : esc(n)}</th><td class="ls-n">${k}</td><td class="ls-n">${esc(m)}</td></tr>`).join("") + `</tbody></table></div>` : "")
-    + (T.costsTitle ? `<h2 id="costs">${esc(T.costsTitle)}</h2>` + T.costs.map((x) => `<p>${R(x)}</p>`).join("")
+    + (T.costsTitle ? `<h2 id="costs">${esc(T.costsTitle)}</h2>` + (c8 ? costs8(T, P) : "") + T.costs.map((x) => `<p>${R(x)}</p>`).join("")
       + (T.costTable.length ? `<div class="ls-tw"><table class="ls-ct"><thead><tr><th scope="col">${esc(P.costTh.country)}</th><th scope="col" class="ls-n">${esc(P.costTh.homes)}</th><th scope="col" class="ls-n">${esc(P.costTh.from)}</th><th scope="col" class="ls-n">${esc(P.costTh.costs)}</th></tr></thead><tbody>${T.costTable.map((c) => `<tr><th scope="row">${c.path ? `<a href="${href(c.path)}">${esc(P.country(c.name))}</a>` : esc(P.country(c.name))}</th><td class="ls-n">${c.n}</td><td class="ls-n">${esc(P.money(c.min))}</td><td class="ls-n">${esc(c.pct.replace(/-/g, "–"))}%</td></tr>`).join("")}</tbody></table></div>` : "")
       + (T.costLinks.length ? `<p class="ls-links">${T.costLinks.map((l) => a(l)).join(" · ")}</p>` : "") + (T.costNote ? `<p class="ls-note">${esc(T.costNote)}</p>` : "") : "")
     + notes
     + (T.watch.length ? `<h2 id="watch">${esc(P.watchTitle)}</h2><ul class="ls-facts ls-watch">${T.watch.map((x) => `<li>${R(x)}</li>`).join("")}</ul>` : "")
-    + (T.faq.length ? `<h2 id="faq">${esc(P.faqTitle)}</h2><div class="ls-faq">${T.faq.map(([q, x]) => `<h3>${esc(q)}</h3><p>${esc(plain(x))}</p>`).join("")}</div>` : "")
+    + (T.faq.length ? `<h2 id="faq">${esc(P.faqTitle)}</h2>${c8 ? faq8(T.faq, plain) : `<div class="ls-faq">${T.faq.map(([q, x]) => `<h3>${esc(q)}</h3><p>${esc(plain(x))}</p>`).join("")}</div>`}` : "")
     + (t2 && t2.near.length ? `<h2 id="near">${esc(W!.nearTitle)}</h2><div class="ls-more"><p>${t2.near.map((x) => a(x, false, "ls-chip")).join(" ")}</p></div>` : "")
-    + (T.more.length ? `<h2 id="more">${esc(T.moreTitle)}</h2><div class="ls-more">${T.more.map(([l, links]) => `<p><b>${esc(l)}</b> ${links.map((x) => a(x, false, "ls-chip")).join(" ")}</p>`).join("")}</div>` : "")
+    + (T.more.length ? `<h2 id="more">${esc(T.moreTitle)}</h2>${c8 ? more8(T, c8, (x) => a(x, false, "ls-chip")) : `<div class="ls-more">${T.more.map(([l, links]) => `<p><b>${esc(l)}</b> ${links.map((x) => a(x, false, "ls-chip")).join(" ")}</p>`).join("")}</div>`}` : "")
     + (t2 ? `<p class="ls-foot ls-chosen">${esc(W!.howChosen)} <a href="${href("/how-we-check-homes")}">${esc(W!.howChosenLink)}</a> ${esc(t2.checked)}${t2.removed ? ` ${esc(t2.removed)} <a href="${href("/research/removed-homes")}">${esc(W!.removedLink)}</a>` : ""}</p>` : "")
-    + `<p class="ls-foot">${T.foot.map(esc).join(" ")}</p><p class="ls-links">${T.footLinks.map((l) => a(l)).join(" · ")}</p></main>`;
+    + `<p class="ls-foot">${T.foot.map(esc).join(" ")}</p>${c8 && T.footLinks.length > 2 ? foot8(T, P, o.href || ((x: string) => x)) : `<p class="ls-links">${T.footLinks.map((l) => a(l)).join(" · ")}</p>`}</main>`;
 }
 
 // Two small handlers written into the page, so they work on the first paint and inside the app (which shows this

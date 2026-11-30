@@ -11,7 +11,7 @@
 //
 // An address that is no longer a page (a search that fell under its minimum of homes) answers with a small file that
 // names where it moved; an address with no file at all falls back to `fallback` (the older app page).
-import { type ReactNode, Suspense, lazy, useEffect, useRef, useState } from "react";
+import { type ReactNode, Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ES_BOOT, stripEs, withEs } from "@/lib/esPath";
 import { isEs } from "@/lib/lang";
@@ -26,7 +26,9 @@ const first = (() => {
   try {
     const el = document.querySelector(SEL);
     // data-ls-wait: this is the English page and the visitor reads Spanish; it is replaced, never shown
-    return el && !el.hasAttribute("data-ls-wait") ? { path: stripEs(location.pathname), html: el.outerHTML, spanish: ES_BOOT } : null;
+    // round 8 (30-nov-2026): `el` is kept too. The page used to be written a second time from its HTML, and the
+    // browser asked for every photo of the first screen again (7 photos, 2 or 3 requests each on /homes/spain)
+    return el && !el.hasAttribute("data-ls-wait") ? { path: stripEs(location.pathname), html: el.outerHTML, spanish: ES_BOOT, el } : null;
   } catch { return null; }
 })();
 
@@ -70,13 +72,16 @@ export function ListingRoute({ fallback }: { fallback: ReactNode }) {
     return () => { live = false; };
   }, [pathname]);
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  // the node the visitor is already looking at goes into the app as it is: same photos, nothing asked for twice
+  const adopt = !!boot && page !== "none" && !!page && page.path === pathname;
+  useLayoutEffect(() => { const h = host.current; if (adopt && h && boot && boot.el.parentNode !== h) { h.textContent = ""; h.appendChild(boot.el); } }, [adopt, pathname]);
   if (page === "none") return <>{fallback}</>;
   if (!page || page.path !== pathname) return <div className="hunt-wrap hunt-page"><div className="hunt-skeleton-list" /></div>;
   // Links inside the page move inside the app. Spanish pages link to /es/...; the router adds or drops that prefix itself.
-  return <><div ref={host} className="hunt-wrap hunt-page rh-staticwrap" translate={page.spanish ? "no" : undefined} onClick={(e) => {
+  return <><div key={adopt ? "boot" : page.path} ref={host} className="hunt-wrap hunt-page rh-staticwrap" translate={page.spanish ? "no" : undefined} onClick={(e) => {
     const a = (e.target as HTMLElement).closest("a"); const href = a?.getAttribute("href") || "";
     if (a && href.startsWith("/") && !a.target && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); navigate(stripEs(href)); }
-  }} dangerouslySetInnerHTML={{ __html: page.html }} />
+  }} {...(adopt ? {} : { dangerouslySetInnerHTML: { __html: page.html } })} />
     <Suspense fallback={null}><ListingTools key={page.path} host={host} path={pathname} spanish={page.spanish} /></Suspense></>;
 }
 

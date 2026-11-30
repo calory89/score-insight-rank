@@ -29,6 +29,9 @@ const read = (f: string, d: any = {}) => { const p = path.resolve(process.cwd(),
 const minify = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/\s*([{}:;,>])\s*/g, "$1").replace(/;}/g, "}").trim();
 let cssCache = "";
 export const listingCss = () => (cssCache ||= minify(fs.readFileSync(path.resolve(process.cwd(), "seo/listings/listing.css"), "utf8")));
+/** Round 8: the styles of the page of a whole country; only those pages carry them (seo/listings/round08.css). */
+let css8Cache = "";
+export const countryCss = () => (css8Cache ||= minify(fs.readFileSync(path.resolve(process.cwd(), "seo/listings/round08.css"), "utf8")));
 
 /** The plan for this build: pages, redirects and the lookups the rest of the prerender needs to link only to pages
  * that exist. */
@@ -103,7 +106,7 @@ export function listingPages(plan: ListingPlan, rows: Home[], page: PageFn, lang
     const T = texts.get(f.path); if (!T) continue;
     const url = SITE + f.path;
     const pager = T.t2?.pager;
-    page(url, T.title, T.desc, T.image, renderBody(T, P, { css, colors: W.colors, updated: W.ctx.updated }), renderLd(T, P, (p) => SITE + p),
+    page(url, T.title, T.desc, T.image, renderBody(T, P, { css, css8: countryCss(), colors: W.colors, updated: W.ctx.updated }), renderLd(T, P, (p) => SITE + p),
       { noindex: !!f.thin, lastmod: T.lastmod, group: "places", images: T.cards.slice(0, 5).map(abs).filter(Boolean), ...(pager ? { head: `<link rel="next" href="${esc(SITE + pager.base)}/page/2" />` } : {}) });
     n++;
     // idea 66: the numbered pages of a big country, so every home of it has a link from a list

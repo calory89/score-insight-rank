@@ -413,4 +413,68 @@ How this was pushed: through the GitHub connector (Composio), fast-forward only,
 Desde las 22:45 UTC del 29 nov el paso final de `rh-auto-publish` ("Check the live site in a browser") falla: la portada hace 78 peticiones (limite 75) y `/homes/spain` 73 (limite 60). La web se publica igual, pero el publish sale en rojo y tapa fallos reales. Antes de seguir con mejoras: bajar peticiones (lo anadido en las rondas 5 a 7) hasta volver a verde, sin subir los limites. Tambien falla `Quality gates` en `src/test/listings-n20.test.ts` (lineas 65 y 117).
 
 ## Round 8 - 2026-11-30 00:40 UTC
-status: started
+status: done
+theme: country pages (`/homes/<country>`): intro, numbers, best homes, links to price bands
+commit: the commit that carries this section ("RealHunt round 8: country pages")
+improvements: 28, and number 1 answers the notice above about requests. Number 25 is small; drop it and it is 27.
+
+The audit: screenshots of `/homes/spain`, `/es/homes/spain` and `/homes/denmark` at 390 and 1366 px, and a count of what the browser asks for on the live page. What was weak: the page of Spain was 27,992 px high on a phone, thirty homes in one column before any number about regions or costs; the only way down was one link, "Jump to the homes"; nine grey tiles of the same weight, the last one ("Data of 30 Nov 2026") alone on its row, and on a laptop the eighth ("Can buy freely") ran out of its box; the price bands were five plain chips; the sentence about the order was broken in three pieces around its link ("see / the table below / : tap a heading"); 31 regions in one long table; the questions all open; the lists of other searches 14 and 24 chips long; the page ended in a line of five links. And the live page asked for every photo of the first screen three and four times.
+
+New files: `seo/listings/round08.ts` (the blocks), `seo/listings/round08.css` (their styles, carried only by country pages), `src/test/round08.test.ts`. Changes in `seo/listings/page.ts` (the hooks), `seo/listings/build.ts` (the sheet), `seo/listings/listing.css` (pills, buttons and three small rules for every listing page), `src/App.tsx` and `src/community/listingRoute.tsx` (number 1). The blocks are in English and Spanish; the pages in German, French, Dutch, Polish and Russian keep the page they had, plus numbers 16, 17, 20, 21 and 25.
+
+Requests (the notice of 00:30 UTC):
+1. The app no longer writes the page a second and a third time. While its code loaded it put a copy of the first paint in place of the first paint, and then the listing page wrote its HTML once more; each time the browser asked again for the photos already on screen. Now both keep the very nodes the visitor is looking at. Counted on the live site before the change, phone, `/homes/spain`: 67 requests, 17 of them repeats of 7 photos. Counted on the local build, same script: 51 before, 42 after on a phone; 78 before, 60 after on a laptop; `/es/homes/spain` on a laptop 133 before, 86 after; the home page on a laptop 88 before, 68 after. No photo is asked for twice on a laptop; on a phone one still is (the 480 and the 800 px copy of the first card). No limit was changed. Whether the live check is green again can only be seen after this is published.
+
+Under the title:
+2. One line with the three numbers that matter: "170 homes, from €39,000, median €125,000" ("170 viviendas, desde 39.000 €, mediana 125.000 €").
+3. A row of links to the sections of the page: By budget, Homes, In numbers, Regions, Buying costs, Questions, More searches. It replaces the lone "Jump to the homes".
+4. The row stays at the top of the screen while you scroll, and slides sideways on a phone.
+5. The link of the section you are reading is dark; on a phone the row moves to keep it in view.
+6. A jump lands with the heading clear of the row, not under it.
+7. The three picks have their heading on screen ("Three picks from this list"); it was there only for screen readers.
+
+The numbers:
+8. Laptops: four tiles per row. The eighth tile, "Can buy freely", ran out of its box.
+9. Phones: the tiles are one row that slides, instead of five rows of two.
+10. "From €39,000" opens the cheapest home.
+11. "Homes" and "Top score" go to the list, "Median price" to the regions, "Buying costs" and "Foreign buyers" to the costs. The tiles that lead somewhere have a border and an arrow; the two that do not stay grey.
+12. "Foreign buyers" carries a green dot when everybody can buy and an amber one when there are limits.
+13. The date of the data is a line under the tiles with a link to "How we check homes", not a tile alone on its row.
+
+Price bands:
+14. A block with its own heading, "By budget", and a card per band, two per row on a phone.
+15. Each card says how many homes the band holds and which share of the list that is ("77 homes · 45% of the list"), with a bar of that width. The numbers are the page's own.
+
+The best homes:
+16. The sentence about the order reads in one piece. Every listing page, every language.
+17. "All homes by the sea" and "See these homes on the map" are pills, the map one with a pin. Every listing page that has them.
+18. Each photo carries its place in the ranking, 1 to 30.
+19. Phones: the first ten homes and a button, "Show 20 more homes". The other twenty are in the page all along and their photos load when asked for. `/homes/spain` goes from 27,992 to 18,647 px.
+
+In numbers, regions, costs:
+20. Each fact starts with its label in bold ("Size:", "Bedrooms:", "Where:"). Every listing page.
+21. Laptops: the facts in two columns instead of one narrow one. Every listing page.
+22. Regions: a bar behind the number of homes of each region.
+23. Regions: the first twelve rows and "Show all 31 regions" (it closes again). Tables up to 15 rows stay whole.
+24. On top of the costs, two tiles: what they add to the price and whether a foreigner can buy.
+25. Warnings ("What to watch out for") have an amber edge. Every listing page.
+
+Questions, more searches, the end:
+26. The questions open and close; the first one starts open. Each keeps its H3 and its answer in the page.
+27. A group of other searches with more than 13 links shows ten and "Show all 24".
+28. The page ends with three buttons: "Email me new homes in Spain" in orange, "Filter and sort these homes" and the map, full width on a phone. They were three of five links in a line.
+
+Measured, local build: HTML of `/homes/spain` 24.6 KB before, 27.3 KB after (limit 30); a price band page 15.1 to 15.4 KB; route JS 387.5 to 387.7 KB (limit 467); blocking CSS 23.3 KB, same. A first build with all the styles in the shared sheet added 11.5 MB to the pages of the other five languages; the styles of the country blocks were moved to a sheet that only country pages carry.
+
+Checked by script in a real browser at 390 and 1366 px on `/homes/spain`, `/es/homes/spain`, `/homes/denmark`, `/homes/italy`, `/es/homes/portugal` and `/homes/spain/under-100000`: the page in the app is the same node as the first paint; ten homes and then thirty after the button on a phone, thirty on a laptop; regions 12, 31, 12; a folded group 10 and then 14 links; one question open of five; the row at the top of the screen and its link lit; no sideways scroll; no console errors. Inside the app: from Italy to Spain by a link, back, and into a price band: one page each time, with its blocks, and the band page without them.
+
+Not checked: dark mode (the blocks use the tokens of ds.css; the rank number and the orange button have fixed colours); a real phone (a 390 px window with touch); a screen reader; Safari. The live request count, which needs the publish. A page that the app fetches (you arrive from another page) does not light the link of the section: the small script only runs on a first visit; the links work.
+
+Seen and left: the cookie notice covers the tiles on a first visit on a laptop. The band cards wrap "Under €100,000" on two lines at 390 px. The page under the homes is still long on a phone (about 14,000 px of facts, costs, notes and links). The country pages in the other five languages do not have these blocks. Those are for a later round.
+
+Checks: `npx tsc --noEmit -p tsconfig.app.json` clean; `npx vite build` with its tech checks and file budget passing (6,220 files). The build needs `NODE_OPTIONS=--max-old-space-size=6000` in this session: it ran out of memory with the default.
+`npx vitest run`: 800 pass, 10 fail, the same 10 tests in the same 6 files as before this round (compared name by name with a run made before any change). Eleven new tests pass.
+`rh-auto-publish`: the run of round 7 (a532180) was still going when this round started; the run of round 6 was red only in the browser check, which number 1 is about. `Quality gates` (`src/test/listings-n20.test.ts`, lines 65 and 117) is still red: those two tests are about the data and were not touched.
+`main` did not move while this round was made, apart from the line that claimed it.
+
+How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 7. git in this session has no push access to `calory89/score-insight-rank`. Every file was checked against the local git hash before the commit.
