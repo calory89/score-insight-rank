@@ -11,6 +11,7 @@ import { SaveHeart, prefetchDetail, preloadImages } from "./v4";
 import { useCommunity } from "./ctx";
 import { GroupBadge } from "./n10/inline";
 import { thumb, onThumbError, cardSrcSet, CARD_SIZES } from "@/lib/thumbs";
+import { useNear, BLANK } from "./nearimg";
 import { CardCheck } from "./check";
 import { CompareToggle } from "./compareTools";
 import { Sparkles, MapPin, Camera, Play } from "lucide-react";
@@ -97,11 +98,13 @@ export function HomeCard({ deal, pos, href: ext, origPrice, rent, dist, noRank }
   // 21-nov-2026 (list2 63): the home's record and first photo are fetched when a finger or the mouse rests on the card
   const warm = ext ? undefined : () => { prefetchDetail(deal.slug, call); preloadImages((deal.image_urls || []).slice(0, 1)); };
   const gone = isGone(deal);
+  // round 10: from the seventh card on, the photo waits until the card is near the screen (see nearimg.ts)
+  const [imgRef, near] = useNear<HTMLImageElement>(pos <= 6);
   return (
     <div className={"hx-wrap" + (gone ? " is-gone" : "")} onMouseEnter={() => { warm?.(); startPeek(); }} onMouseLeave={stopPeek} onTouchStart={warm} onFocus={warm}>
       <Tag {...linkProps} className={"hx-card" + (pos <= 3 && !noRank ? " is-podium is-p" + pos : "") + (wasSeen ? " is-seen" : "")} aria-label={label + (video ? (es ? ", el anuncio tiene vídeo" : ", the listing has a video") : "")} onClick={() => { if (!ext) markSeen(deal.slug); }}>
         <span className="hx-img">
-          {img ? <img src={thumb(img)} srcSet={cardSrcSet(img)} sizes={cardSrcSet(img) ? CARD_SIZES : undefined} alt={`${title}, ${where(deal)}`} width={480} height={360} loading={pos <= 3 ? "eager" : "lazy"} fetchPriority={pos === 1 ? "high" : "auto"} decoding="async" onError={(e) => onThumbError(e.currentTarget, img)} /> : null}
+          {img ? <img ref={imgRef} src={near ? thumb(img) : BLANK} srcSet={near ? cardSrcSet(img) : undefined} sizes={near && cardSrcSet(img) ? CARD_SIZES : undefined} alt={`${title}, ${where(deal)}`} width={480} height={360} loading={pos <= 3 ? "eager" : "lazy"} fetchPriority={pos === 1 ? "high" : "auto"} decoding="async" onError={(e) => { if (near) onThumbError(e.currentTarget, img); }} /> : null}
           {peek && photos[peekN] ? <img className="hx-img2" src={thumb(photos[peekN])} alt="" width={480} height={360} loading="lazy" decoding="async" onLoad={(e) => e.currentTarget.classList.add("is-in")} onError={(e) => onThumbError(e.currentTarget, photos[peekN])} /> : null}
           {peek && peekMax >= 3 ? <span className="r6-dots" aria-hidden="true">{Array.from({ length: peekMax }, (_, n) => <i key={n} className={n === peekN ? "is-on" : ""} />)}</span> : null}
           <span className="hx-tl">

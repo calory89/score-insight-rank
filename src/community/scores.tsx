@@ -26,7 +26,7 @@ export function useScore(deal: { id?: string; nota?: number; dims?: any; amen?: 
 
 export { DIMS, AMEN } from "./dims";
 import { DIMS, AMEN } from "./dims";
-import { ThumbImg } from "./thumbimg";
+import { ThumbImg, NearThumb } from "./thumbimg";
 import { scoreLabel } from "@/lib/a11y";
 const tone = (v: number) => (v >= 80 ? "is-great" : v >= 60 ? "is-good" : v >= 40 ? "is-ok" : "is-low");
 const gtone = (n: number) => (n >= 90 ? "is-top" : n >= 80 ? "is-great" : "is-good");
@@ -96,7 +96,7 @@ export function BestPerCountry({ onCountry }: { onCountry?: (c: string) => void 
       <div className="rh-best-row">
         {rows.map((r) => (
           <a key={r.id} href={`/deal/${encodeURIComponent(r.slug)}?tab=all`} className="rh-best-card">
-            <span className="rh-best-img">{r.image_urls?.[0] && <ThumbImg src={r.image_urls[0]} alt={r.title || ""} loading="lazy" />}<span className={"hv-score " + gtone(r.nota)}>{r.nota}</span></span>
+            <span className="rh-best-img">{r.image_urls?.[0] && <NearThumb src={r.image_urls[0]} alt={r.title || ""} now={false} width={undefined} height={undefined} />}<span className={"hv-score " + gtone(r.nota)}>{r.nota}</span></span>
             <b>{r.country}</b><small>{`${eur(r.price_eur)} · ${r.location_name || ""}`}</small>
           </a>
         ))}

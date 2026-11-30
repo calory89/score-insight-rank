@@ -7,6 +7,7 @@ import { isEs } from "@/lib/lang";
 import { thumb, onThumbError } from "@/lib/thumbs";
 import { money } from "./api";
 import { realVideo, hasTour, tourSeconds, tourRow } from "./tour";
+import { NearThumb } from "./thumbimg";
 
 const loadPlayer = () => import("./round06player");
 const Player = lazy(() => loadPlayer().then((m) => ({ default: m.TourPlayer })));
@@ -85,7 +86,7 @@ export function TourRow({ rows }: { rows: any[] }) {
             <button key={d.id || d.slug} type="button" className="r6-tile" onPointerEnter={() => { void loadPlayer(); }}
               onClick={(e) => { last.current = e.currentTarget; setOpen(n); note("tour_open", v ? "home_video" : "home_photos"); }}
               aria-label={v ? (es ? `Ver el vídeo: ${name}` : `Play the video: ${name}`) : (es ? `Ver el tour de fotos, ${secs} segundos: ${name}` : `Play the photo tour, ${secs} seconds: ${name}`)}>
-              {img ? <img src={thumb(img)} alt="" width={240} height={320} loading="lazy" decoding="async" onError={(e) => onThumbError(e.currentTarget, img)} /> : null}
+              {img ? <NearThumb src={img} now={n < 3} /> : null}
               <span className="r6-tile-top">
                 <span className={"r6-tile-kind" + (v ? " is-video" : "")} translate="no">{v ? (es ? "Vídeo" : "Video") : `${secs} s`}</span>
               </span>
