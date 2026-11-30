@@ -3,7 +3,9 @@
 // gets lifestyle chips and saved searches with "N new since last visit". Logic lives in smartsearch.ts.
 import { useEffect, useId, useMemo, useRef, useState, type RefObject } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Bell, BookmarkPlus, BookmarkCheck, Check, Globe, Link2, MapPin, Search, X, Sparkles } from "lucide-react";
+import { Bell, BookmarkPlus, BookmarkCheck, Check, Globe, History, Link2, MapPin, Search, X, Sparkles } from "lucide-react";
+import { isEs } from "@/lib/lang";
+import { recentSearches, pushRecent, dropRecent } from "./round07";
 import { liveHref } from "./livecta";
 import { feed, feedAll, type Row } from "./extras";
 import { VIBES } from "./v6";
@@ -43,6 +45,14 @@ const readUnderstood = (): { ids: string[]; ignored: string[] } => { try { retur
 const writeUnderstood = (v: { ids: string[]; ignored: string[] }) => { try { sessionStorage.setItem(UNDERSTOOD_KEY, JSON.stringify(v)); } catch { /* private mode */ } };
 
 const EXAMPLES = ["3 bed near the sea under €200k", "Italy with a garden under €100k", "cabin in Sweden", "2 bed apartment in Spain", "lake"];
+// Round 7: on /es the examples are Spanish sentences the parser understands (checked one by one)
+const EXAMPLES_ES = ["3 habitaciones cerca del mar hasta 200k", "Italia con jardín hasta 100k", "2 habitaciones en España", "casa con piscina en Portugal", "lago"];
+// Round 7: the typed text in bold inside a suggestion, so it is clear why it is offered
+function Mark({ text, q }: { text: string; q: string }) {
+  const i = q ? norm(text).indexOf(norm(q)) : -1;
+  if (i < 0 || norm(text).length !== text.length) return <>{text}</>;
+  return <>{text.slice(0, i)}<mark className="r7-mark">{text.slice(i, i + q.length)}</mark>{text.slice(i + q.length)}</>;
+}
 
 type Opt =
   | { kind: "parsed"; id: string; chips: Chip[] }
@@ -60,6 +70,7 @@ export function FindSearch({ value, inputRef }: { value: string; inputRef?: RefO
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [understood, setUnderstood] = useState(readUnderstood);
+  const [recent, setRecent] = useState<string[]>(recentSearches);
   const uid = useId().replace(/:/g, "");
   const listId = "rh-find-list-" + uid;
   const blurT = useRef<ReturnType<typeof setTimeout>>();
@@ -111,6 +122,7 @@ export function FindSearch({ value, inputRef }: { value: string; inputRef?: RefO
   const submit = (raw: string) => {
     const s = raw.trim();
     setOpen(false); setActive(-1);
+    if (s) setRecent(pushRecent(s)); // Round 7: the last five searches are offered when the box is empty
     if (s.split(/\s+/).length >= 3) {
       import("./livelogic").then((m) => { if (m.wantsLive(s)) navigate(liveHref(s)); else submitFeed(s); }, () => submitFeed(s));
       return;
@@ -181,7 +193,7 @@ export function FindSearch({ value, inputRef }: { value: string; inputRef?: RefO
         <input ref={inputRef} type="search" value={text} role="combobox" aria-expanded={showList} aria-controls={listId} aria-autocomplete="list"
           aria-activedescendant={showList && active >= 0 && opts[active] ? `${listId}-${active}` : undefined}
           onFocus={() => { clearTimeout(blurT.current); setOpen(true); }} onBlur={() => { blurT.current = setTimeout(() => setOpen(false), 160); }}
-          onKeyDown={onKey} onChange={(e) => { setText(e.target.value); setOpen(true); }}
+          onClick={() => setOpen(true)} onKeyDown={onKey} onChange={(e) => { setText(e.target.value); setOpen(true); }}
           placeholder={t("Try: 2 bed by the sea under €150k")} aria-label={t("Search homes")} aria-keyshortcuts="/" enterKeyHint="search" autoComplete="off" spellCheck={false} />
         {text && <button type="button" aria-label={t("Clear search")} onClick={() => { setText(""); inputRef?.current?.focus(); }}><X size={16} /></button>}
         {!text && <kbd className="rf-kbd" aria-hidden="true">/</kbd>}
@@ -189,8 +201,19 @@ export function FindSearch({ value, inputRef }: { value: string; inputRef?: RefO
       </form>
       {showList && (q.length < 2 ? (
         <div className="hv-sugg rf-sugg" id={listId} onMouseDown={(e) => e.preventDefault()}>
-          <small>{t("Type a place or a whole sentence")}</small>
-          <div className="hv-sugg-pills">{EXAMPLES.map((s) => <button type="button" key={s} onClick={() => { setText(s); submit(s); }}>{s}</button>)}</div>
+          {recent.length > 0 && (<>
+            <small>{isEs() ? "Tus últimas búsquedas" : "Your recent searches"}</small>
+            <ul className="r7-recent">
+              {recent.map((s) => (
+                <li key={s}>
+                  <button type="button" className="r7-recent-go" onClick={() => { setText(s); submit(s); }}><History size={15} aria-hidden="true" /><span>{s}</span></button>
+                  <button type="button" className="r7-recent-x" aria-label={`${isEs() ? "Olvidar" : "Forget"}: ${s}`} onClick={() => setRecent(dropRecent(s))}><X size={15} aria-hidden="true" /></button>
+                </li>
+              ))}
+            </ul>
+          </>)}
+          <small>{recent.length > 0 ? (isEs() ? "O prueba con" : "Or try") : t("Type a place or a whole sentence")}</small>
+          <div className="hv-sugg-pills">{(isEs() ? EXAMPLES_ES : EXAMPLES).map((s) => <button type="button" key={s} onClick={() => { setText(s); submit(s); }}>{s}</button>)}</div>
         </div>
       ) : (
         <ul className="hv-sugg rf-sugg" id={listId} role="listbox" aria-label={t("Suggestions")} onMouseDown={(e) => e.preventDefault()}>
@@ -205,10 +228,10 @@ export function FindSearch({ value, inputRef }: { value: string; inputRef?: RefO
                 <span className="rf-opt-main"><strong>{t("Search the web live for:")} {q}</strong><small>{t("Estate agents and portals, only homes scoring 80+")}</small></span>
               </>) : o.kind === "place" ? (<>
                 <span className="rf-opt-icon" aria-hidden="true"><MapPin size={16} /></span>
-                <span className="rf-opt-main"><strong>{placeLabel(o.place)}</strong><small>{o.place.n} {o.place.n === 1 ? t("home") : t("homes")}{o.place.score >= 4 ? ` · ${t("did you mean this?")}` : ""}</small></span>
+                <span className="rf-opt-main"><strong><Mark text={placeLabel(o.place)} q={frag} /></strong><small>{o.place.n} {o.place.n === 1 ? t("home") : t("homes")}{o.place.score >= 4 ? ` · ${t("did you mean this?")}` : ""}</small></span>
               </>) : (<>
                 <span className="rf-opt-icon is-img" aria-hidden="true">{o.row.image_urls?.[0] ? <img src={o.row.image_urls[0]} alt="" /> : <MapPin size={16} />}</span>
-                <span className="rf-opt-main"><strong>{o.row.title}</strong><small>{money(o.row.price_eur)} · {o.row.location_name}</small></span>
+                <span className="rf-opt-main"><strong><Mark text={String(o.row.title || "")} q={q} /></strong><small>{money(o.row.price_eur)} · {o.row.location_name}</small></span>
               </>)}
             </li>
           ))}
@@ -271,6 +294,8 @@ export function FindBar() {
   // Opening a saved search (from here, a link or the saved page) resets its "new" count.
   useEffect(() => { if (isSaved) { const t0 = setTimeout(() => setSaved((l) => markOpened(l, qs)), 2500); return () => clearTimeout(t0); } }, [qs, isSaved]);
   const set = (next: URLSearchParams) => setParams(next);
+  const [justSaved, setJustSaved] = useState("");
+  useEffect(() => { if (justSaved && justSaved !== qs) setJustSaved(""); }, [qs]);
   const others = saved.filter((s) => s.qs !== qs);
   return (
     <div className="rf-bar">
@@ -278,6 +303,8 @@ export function FindBar() {
         {LIFESTYLES.map((l) => {
           const on = lifestyleOn(params, l);
           if (!on && lc[l.k] === 0) return null;
+          // Round 7: "Under €100k" is not offered when a lower top price is already set (it would raise it)
+          if (!on && l.param === "price" && Number(params.get("price")) > 0 && Number(params.get("price")) <= Number(l.value)) return null;
           return <button type="button" key={l.k} aria-pressed={on} className="rf-life-chip" onClick={() => set(toggleLifestyle(params, l))}>
             {on && <Check size={14} aria-hidden="true" />}<span>{t(l.label)}</span>{!on && lc[l.k] > 0 && <small>{lc[l.k]}</small>}
           </button>;
@@ -297,10 +324,13 @@ export function FindBar() {
         <div className="rf-saved-row">
           {isSaved
             ? <button type="button" className="rf-save is-on" aria-pressed="true" onClick={() => setSaved((l) => removeSaved(l, qs))}><BookmarkCheck size={16} aria-hidden="true" /><span>{t("Search saved")}</span></button>
-            : <button type="button" className="rf-save" aria-pressed="false" onClick={() => setSaved((l) => addSaved(l, qs, labelFor(params, data?.places || [])))}><BookmarkPlus size={16} aria-hidden="true" /><span>{t("Save this search")}</span></button>}
+            : <button type="button" className="rf-save" aria-pressed="false" onClick={() => { setSaved((l) => addSaved(l, qs, labelFor(params, data?.places || []))); setJustSaved(qs); }}><BookmarkPlus size={16} aria-hidden="true" /><span>{t("Save this search")}</span></button>}
           <Link className="rf-alert" to={alertsLink(params)}><Bell size={15} aria-hidden="true" /><span>{t("Email alerts")}</span></Link>
           <ShareSearch qs={qs} />
         </div>
+      )}
+      {qs && isSaved && justSaved === qs && (
+        <p className="r7-savednote" role="status"><Check size={15} aria-hidden="true" /><span>{isEs() ? "Guardada en este dispositivo. La próxima vez verás cuántas casas nuevas tiene." : "Saved on this device. Next time you will see how many homes are new."}</span> <Link to="/hunt/saved">{isEs() ? "Ver mis búsquedas" : "See my searches"}</Link></p>
       )}
     </div>
   );

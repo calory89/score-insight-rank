@@ -18,13 +18,13 @@ import {userRent} from "./buyer-state";
 // install button, language switch and the admin inbox.
 import { ReactNode, useEffect, useMemo, useRef, useState, type TouchEvent as RTouchEvent } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { ArrowUp, X, ChevronLeft, ChevronRight, MapPin, BadgeCheck, TrendingDown, Sparkles, Clock, Share2, Download, Mail, Check, Trophy, Users, Copy, Heart } from "lucide-react";
+import { SlidersHorizontal, ArrowUp, X, ChevronLeft, ChevronRight, MapPin, BadgeCheck, TrendingDown, Sparkles, Clock, Share2, Download, Mail, Check, Trophy, Users, Copy, Heart } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { COSTS, totalCost, bumpIx } from "@/lib/rh";
 import { categories, money, type Deal } from "./api";
 import { useCommunity } from "./ctx";
-import { isEs } from "@/lib/lang";
+import { isEs, esPlace } from "@/lib/lang";
 import { t, LANGS, getLang, setLang, type Lang } from "./i18n";
 import { Byline } from "./byline";
 
@@ -390,6 +390,18 @@ export function Filters({ countries, value: applied, onChange, expanded = false 
   const extra = [value.category, value.max_price, value.min_price, value.min_beds, value.price_drop, value.min_sqm, value.sort && value.sort !== "score" ? value.sort : "", value.costs, value.fresh, value.fee != null ? "fee" : "", value.sea, value.air, value.quiet, value.ptype].filter(Boolean).length;
   const [open, setOpen] = useState(() => expanded || extra > 0);
   const moreBtn = useRef<HTMLButtonElement>(null);
+  // Round 7 (29-nov-2026): in the phone sheet the 40-odd countries no longer push every other filter off screen
+  const [allCountries, setAllCountries] = useState(false);
+  const es7 = isEs();
+  const countryRow = useRef<HTMLDivElement>(null);
+  // ...and on laptops the country that is on is brought into view in its row (it could sit hidden to the right)
+  useEffect(() => {
+    if (expanded) return;
+    const row = countryRow.current; const el = row?.querySelector<HTMLElement>('button[aria-pressed="true"]');
+    if (!row || !el) return;
+    const left = el.offsetLeft - row.offsetLeft;
+    if (left < row.scrollLeft || left + el.offsetWidth > row.scrollLeft + row.clientWidth - 40) row.scrollLeft = Math.max(0, left - 60);
+  }, [value.country, expanded, list.length]);
   // 14-oct-2026 (Carlos): only show a quick filter when at least one home matches it, given the other filters.
   const [qc, setQc] = useState<Record<string, number> | null>(null);
   // 15-oct-2026 fix (Carlos: "clicking a filter shows nothing"): the counts now include the quick filters that are
@@ -413,10 +425,13 @@ export function Filters({ countries, value: applied, onChange, expanded = false 
       if (e.key !== "Escape" || expanded || !open || !(e.target as HTMLElement).closest?.(".hunt-filter-row")) return;
       e.preventDefault(); setOpen(false); requestAnimationFrame(() => moreBtn.current?.focus());
     }}>
-      <div className="hunt-chips" role="group" aria-label="Country">
+      {expanded && <h3 className="r7-fs-h">{es7 ? "País" : "Country"}</h3>}
+      <div className="hunt-chips r7-countries" ref={countryRow} role="group" aria-label={es7 ? "País" : "Country"}>
         <button aria-pressed={!value.country} onClick={() => setDraft({ ...value, country: "" })}>{t("All countries")}</button>
-        {list.map(([c, n]) => { const sel = (value.country || "").split(",").filter(Boolean); const on = sel.includes(c); return <button key={c} aria-pressed={on} onClick={() => setDraft({ ...value, country: (on ? sel.filter((x) => x !== c) : [...sel, c]).join(",") })}>{c === "Scandinavia" ? t("Scandinavia · region") : c} <small>{n}</small></button>; })}
+        {list.filter(([c], i) => !expanded || allCountries || i < 11 || (value.country || "").split(",").includes(c)).map(([c, n]) => { const sel = (value.country || "").split(",").filter(Boolean); const on = sel.includes(c); return <button key={c} aria-pressed={on} onClick={() => setDraft({ ...value, country: (on ? sel.filter((x) => x !== c) : [...sel, c]).join(",") })}>{c === "Scandinavia" ? t("Scandinavia · region") : es7 ? esPlace(c) : c} <small>{n}</small></button>; })}
+        {expanded && !allCountries && list.length > 12 && <button type="button" className="r7-allc" aria-expanded="false" onClick={() => setAllCountries(true)}>{es7 ? `Ver los ${list.length} países` : `Show all ${list.length} countries`}</button>}
       </div>
+      {expanded && <h3 className="r7-fs-h">{es7 ? "Precio y extras" : "Price and extras"}</h3>}
       {/* 30-oct-2026 (Carlos): price filter on the home, one tap. Ranges set min and max together; tap again to clear. */}
       <div className="hunt-chips rh-price" role="group" aria-label={t("Price")}>
         <span className="rh-price-label">{t("Price")}</span>
@@ -441,7 +456,8 @@ export function Filters({ countries, value: applied, onChange, expanded = false 
         })}
       </div>
       <div className="rh-active-filters">{([ ["category",applied.category], ["min_price",applied.min_price&&!priceChipOn?`${t("from")} ${money(applied.min_price)}`:null], ["max_price",applied.max_price&&!priceChipOn?`${t("up to")} ${money(applied.max_price)}`:null], ["min_beds",applied.min_beds?`${applied.min_beds}+ ${t("bedrooms")}`:null], ["min_sqm",applied.min_sqm?`${applied.min_sqm} m²+`:null], ["price_drop",applied.price_drop?t("Price dropped"):null] ] as const).filter(([,v])=>v).map(([k,v])=><button key={k} aria-label={`${t("Remove")} ${v}`} onClick={()=>onChange({...applied,[k]:null})}>{v} ×</button>)}</div>
-      <button ref={moreBtn} type="button" className="hunt-link hunt-filter-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>{open ? t("Hide filters") : t("More filters")}{extra > 0 ? ` (${extra})` : ""}</button>
+      <button ref={moreBtn} type="button" className={"hunt-link hunt-filter-toggle r7-more" + (extra > 0 ? " is-on" : "")} aria-expanded={open} onClick={() => setOpen((o) => !o)}><SlidersHorizontal size={15} aria-hidden="true" />{open ? t("Hide filters") : t("More filters")}{extra > 0 ? <b>{extra}</b> : null}</button>
+      {expanded && <h3 className="r7-fs-h">{es7 ? "Más detalle" : "More detail"}</h3>}
       {open && <div className="hunt-filter-row">
         <label><span>{t("Min price")}</span>
           <select value={value.min_price || ""} onChange={(e) => setDraft({ ...value, min_price: e.target.value ? Number(e.target.value) : null })}>
@@ -458,14 +474,14 @@ export function Filters({ countries, value: applied, onChange, expanded = false 
             <option value="">{t("Any")}</option>
             {[1, 2, 3, 4].map((b) => <option key={b} value={b}>{b}+</option>)}
           </select></label>
-        <label><span>{t("Any type")}</span>
+        <label><span>{es7 ? "Entorno" : "Setting"}</span>
           <select value={value.category || ""} onChange={(e) => setDraft({ ...value, category: e.target.value })}>
-            <option value="">{t("Any type")}</option>
-            {categories.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+            <option value="">{t("Any")}</option>
+            {categories.map(([k, l]) => <option key={k} value={k}>{t(l)}</option>)}
           </select></label>
         <label><span>{t("Min size")}</span>
           <select value={value.min_sqm || ""} onChange={(e) => setDraft({ ...value, min_sqm: e.target.value ? Number(e.target.value) : null })}>
-            <option value="">—</option>
+            <option value="">{t("Any")}</option>
             {[40, 60, 80, 100, 150].map((s) => <option key={s} value={s}>{s} m²+</option>)}
           </select></label>
         <label className="hunt-check"><input type="checkbox" checked={!!value.price_drop} onChange={(e) => setDraft({ ...value, price_drop: e.target.checked })} /> <span>{t("Price dropped")}</span></label>
@@ -491,11 +507,12 @@ export function Filters({ countries, value: applied, onChange, expanded = false 
           </select></label>
         {(value.quiet || !qc || (qc.quiet ?? 3) >= 3) && <label className="hunt-check"><input type="checkbox" checked={!!value.quiet} onChange={(e) => setDraft({ ...value, quiet: e.target.checked })} /> <span>{t("No motorway or railway nearby")}</span></label>}
         <p className="hunt-fine">{t("Distances are in a straight line. Homes where we do not know a value are left out by that filter.")}</p>
-        <label><span>{t("Sort")}</span>
+        {/* Round 7: on laptops the sort control sits next to the count; the sheet on phones keeps it here too */}
+        {expanded && <label><span>{t("Sort")}</span>
           <select value={value.sort || "score"} onChange={(e) => setDraft({ ...value, sort: e.target.value })}>
             <option value="score">{t("Best score")}</option><option value="new">{t("Newest")}</option>
             <option value="price_asc">{t("Cheapest")}</option><option value="ppsqm">{t("Lowest price per m²")}</option><option value="airport">{t("Nearest airport")}</option><option value="sqm">{t("Biggest")}</option><option value="drop">{t("Biggest price drop")}</option><option value="sea">{t("Closest to the sea")}</option>{DIMS.filter(([k]) => k !== "interest").map(([k, l]) => <option key={k} value={"dim:" + k}>{`${t("Best")}: ${t(l)}`}</option>)}
-          </select></label>
+          </select></label>}
       </div>}
     </div>
   );

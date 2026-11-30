@@ -342,5 +342,69 @@ Not done, for later rounds: no play button on the home page cards themselves for
 How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 5. git in this session has no push access to `calory89/score-insight-rank` (the proxy refuses it). Every file was checked against the local git hash before the commit.
 
 ## Round 7 - 2026-11-29 23:39 UTC
-status: started
+status: done
 theme: search and filters: speed, chips, sorting, saved searches, what happens with zero results
+commit: the commit that carries this section ("RealHunt round 7: search and filters")
+improvements: 31. Numbers 5 and 26 are small; drop them and it is 29.
+
+The audit: screenshots of the home page at 390 and 1366 px, plain, with a country, with a text search, with filters that match nothing, and the phone filter sheet, English and Spanish. What was weak: there was no way to sort on screen (the sort was the last field inside "More filters"); on a laptop only six kinds of filter had a chip to remove, and those chips sat on top of the country row and cut the chosen country in half; the count said "172 homes in Spain" with an English "in" on the Spanish site; with no results the page showed an empty map of Europe first, then a card about searching portals, then "Nothing here yet" with two generic suggestions; the phone sheet opened on ten rows of countries before any other filter; a new filter blanked the list to six grey boxes.
+
+New files: `src/community/round07.tsx` (sort pill, chips, count sentence, recent searches, the zero-results panel), `round07.css`, `src/test/round07.test.ts`. Changes in `Community.tsx` (results bar, stale list, zero results, map), `extras.tsx` (Filters) and `findui.tsx` (search box, saved searches).
+
+Sorting and the results bar:
+1. A sort pill next to the count, on phones and laptops: "Sort: Best score" ("Ordenar: Mejor nota"). On a phone it opens the phone's own wheel. Before, sorting was the last field inside "More filters".
+2. The plain home page (no filter) has the pill too, on the line that says "Ranked by score, best first".
+3. When a sort other than the score is on, the pill turns dark and the count says it: "79 homes in Spain · cheapest first".
+4. The sort list is in two groups: the eight everyday ones, then "Best in one thing" (price, space, weather...). Spanish names written by hand.
+5. The count is a sentence in both languages: "1 home", "15 casas en Italia", "7 homes in Spain, Italy and Greece". Before, the country part was always English.
+6. "Clear filters" is a pill with a cross and the number: "Clear 3 filters" ("Quitar los 3 filtros").
+7. Laptops: every filter that is on is a chip under the count, one click to remove. Before, only six kinds had one; country, the quick filters, fee, sea, airport and home type had none.
+8. "Clear all 3" next to the chips removes the filters and keeps the sort.
+9. Fixed: the old chips sat on top of the country row and cut the chosen country ("Denmark") in half.
+10. "Show on map" is a real button with a pin; on phones the sort and the map button are 44 px high and their row slides instead of wrapping.
+
+Filters:
+11. Laptops: the country row fades out at the right edge instead of cutting a chip in half.
+12. Laptops: the chosen country is brought into view in its row (it could be hidden to the right).
+13. "More filters" is a button with an icon and an orange count of the extra filters that are on (it was a text link with "(2)").
+14. The field that was labelled "ANY TYPE" is "Setting" ("Entorno") and its options are translated; "Min size" offered a dash and now says "Any".
+15. Laptops: the sort field is gone from the "More filters" panel, since it is next to the count now (the phone sheet keeps it).
+16. Phone sheet: the eleven countries with most homes (plus any that is chosen) and "Show all 47 countries". Before, 47 chips and ten rows came before the price.
+17. Phone sheet: three headings (Country, Price and extras, More detail).
+18. Phones: the chips next to "Filters" fade at the right edge, so it is clear that the row slides.
+19. "Under €100k" is not offered as a chip when a lower top price is already set (tapping it raised the price).
+
+Speed:
+20. While a new filter or sort loads, the homes of the last list stay on screen, dimmed, instead of six grey boxes. The list no longer blinks.
+
+No results:
+21. A panel says which single filter is in the way, with real counts from the same feed: "Without up to €30,000: 14 homes". One tap drops that filter. Up to five options, the one that brings most homes first; a filter that brings none is not offered.
+22. Under it, the three best-scored homes of the first option, with photo, price, place and score: "The closest we have".
+23. The empty map is not shown when there are no homes, and neither is its button. The explanation is the first thing on screen.
+24. It works for a text search too ("Without “zzzxqy”: 917 homes"), and the older grey box that said the same is hidden when the panel is there.
+25. The panel ends with "Start again with every home", "Email me when one appears" (with the country and top price filled in) and "Post a home you found"; full-width buttons on phones. All of it in Spanish.
+26. "Show more homes · 120 left" says "quedan 120" in Spanish.
+
+The search box:
+27. With the box empty it offers your last five searches (kept on the device), each with a cross to forget it.
+28. On the Spanish site the example searches are Spanish sentences ("3 habitaciones cerca del mar hasta 200k"). Each of the five was run through the parser first.
+29. In the suggestions, the letters you typed are in orange inside the place or the home's title.
+30. Tapping the box again after a search opens the suggestions again (it stayed closed until you typed).
+
+Saved searches:
+31. "Save this search" answers: "Saved on this device. Next time you will see how many homes are new." with a link to your searches. Before, only the button's label changed.
+
+Measured, local build: route JS 384.6 KB before, 387.5 KB after (limit 467); blocking CSS 23.3 KB, same; HTML of the home page 9.8 KB, same.
+
+Checked by script in a real browser at 1366 and 390 px: choosing "Cheapest" puts `order=price_asc` in the address and the first prices are 39,000, 55,000, 59,000, 59,900; removing a chip goes from 79 to 172 homes; Denmark + up to 30,000 + 4 bedrooms shows one option (14 homes), no map, and the tap gives 14 homes; "Italia con jardín hasta 100k" on /es/ gives "15 casas en Italia" and then shows up under recent searches; saving shows the note. No console errors in those flows or on /, /homes/spain, /map and /tools; no sideways scroll at either width.
+
+Not checked: dark mode (everything uses the tokens of ds.css, I did not look at it); a real phone (a 390 px window with touch); a screen reader. The dimmed list (20) was written and read but is too quick to see with the local in-browser feed, so I did not watch it happen.
+
+Seen and left: on a phone the sort pill adds about 50 px above the first photo on the plain home page. On the Spanish site one chip under the search box still says "under 100.000 €". The map above the results ignores bedrooms and most filters (Spain with 3+ bedrooms: 79 homes in the list, 172 on the map). With filters on, a laptop opens the whole "More filters" panel by itself and pushes the homes down. Those are for a later round.
+
+Checks: `npx tsc --noEmit -p tsconfig.app.json` clean, `npx vite build` with its tech checks and file budget passing (6,220 files).
+`npx vitest run`: 789 pass, 10 fail, in the same 6 files as rounds 1 to 6 (lang-pages, lang-nl-pl, listings-families, listings-n20, listings-t2, home-kind). Four new tests pass. A first run failed 4 more tests in community.test and buyer-upgrade.test: my code called `scrollTo` on the country row, which the test browser does not have. Fixed (it sets `scrollLeft` now) and they pass.
+`rh-auto-publish`: the run of round 6 (9b514b9) is red only in "Check the live site in a browser", the step ROADMAP leaves aside; every other step is green.
+While this round was being made `main` moved twice (43dccc0, photos for 62 Danish homes, and 088af55, the daily data commit; none of my files). The work was put on top of each and built again there: the build and its checks pass. The tests and the browser checks were run before those two commits, not after.
+
+How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 6. git in this session has no push access to `calory89/score-insight-rank`. Every file was checked against the local git hash before the commit.

@@ -1,0 +1,146 @@
+/* Round 7 (29-nov-2026): search and filters. The sort pill, the chips of every active filter, the results bar,
+   the zero-results panel, recent searches, the phone sheet. Tokens from ds.css; dark mode comes through them.
+   Loaded after round06.css. */
+
+/* ---------------------------------------------------------------- results bar */
+.hunt .rh-results-bar.r7-bar { align-items: center; gap: 10px 16px; margin: 10px 0 8px; }
+.hunt .r7-bar > p { flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 16px; }
+.hunt .r7-bar > p strong { font-size: 17px; letter-spacing: -.01em; }
+.hunt .r7-sorted { font-size: 14px; color: var(--c-ink-3); }
+.hunt .r7-sorted::before { content: "·"; margin-right: 10px; color: var(--c-line-2); }
+.hunt .r7-clear {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px 0 10px; border-radius: 999px;
+  border: 1px solid var(--c-accent-line); background: var(--c-accent-soft); color: var(--c-accent-ink);
+  font-size: 13.5px; font-weight: 650; text-decoration: none; white-space: nowrap; transition: border-color .15s ease;
+}
+.hunt .r7-clear:hover { border-color: var(--c-accent); }
+.hunt .r7-bar .rh-results-tools { gap: 6px 14px; }
+.hunt .r7-bar .rh-maptoggle { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--c-line-2); border-radius: 999px; background: var(--c-surface); color: var(--c-ink); }
+.hunt .r7-bar .rh-maptoggle:hover { border-color: var(--c-ink-3); text-decoration: none; }
+.hunt .r7-bar .rh-maptoggle[aria-expanded="true"] { background: var(--c-surface-3); }
+.hunt .r7-plainbar { display: flex; justify-content: flex-end; margin: 4px 0 -30px; position: relative; z-index: 1; pointer-events: none; }
+.hunt .r7-plainbar > * { pointer-events: auto; }
+
+/* the sort pill: a real select under a pill, so phones open their own wheel */
+.hunt .r7-sort {
+  position: relative; display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 6px; min-height: 40px; padding: 0 4px 0 12px; width: auto; flex: none;
+  border: 1px solid var(--c-line-2); border-radius: 999px; background: var(--c-surface); color: var(--c-ink);
+  font-size: 14px; font-weight: 600; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease;
+}
+.hunt .r7-sort:hover { border-color: var(--c-ink-3); }
+.hunt .r7-sort:focus-within { border-color: var(--c-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-focus) 22%, transparent); }
+.hunt .r7-sort.is-on { border-color: var(--c-ink); background: var(--c-ink); color: var(--c-bg); }
+.hunt .r7-sort-label { color: var(--c-ink-3); font-weight: 500; font-size: 14px; text-transform: none; letter-spacing: 0; margin: 0; }
+.hunt .r7-sort.is-on .r7-sort-label { color: inherit; opacity: .75; }
+.hunt .r7-sort select {
+  appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700;
+  padding: 0 26px 0 2px; min-height: 38px; height: 38px; width: auto !important; min-width: 0 !important; flex: none; max-width: 190px; margin: 0; box-shadow: none; border-radius: 999px; cursor: pointer; outline: none; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a8e96' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center;
+}
+.hunt .r7-sort select option, .hunt .r7-sort select optgroup { color: #111214; background: #fff; }
+
+/* every filter that is on, as a chip (laptops; phones have theirs next to the Filters button) */
+.hunt .r7-chips { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hunt .r7-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px 0 14px; border-radius: 999px;
+  border: 1px solid var(--c-line-2); background: var(--c-surface-2); color: var(--c-ink); font-size: 13.5px; font-weight: 600; cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.hunt .r7-chip svg { opacity: .55; }
+.hunt .r7-chip:hover { border-color: var(--c-accent); background: var(--c-accent-soft); color: var(--c-accent-ink); }
+.hunt .r7-chip:hover svg { opacity: 1; }
+.hunt .r7-clearall { border: 0; background: none; min-height: 36px; padding: 0 6px; color: var(--c-ink-3); font-size: 13.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.hunt .r7-clearall:hover { color: var(--c-ink); }
+.hunt :is(.r7-chip, .r7-clearall, .r7-clear, .r7-allc, .r7-ways button, .r7-near-card, .r7-recent button):focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+/* the old partial chip list of the sticky bar sat on top of the country row; the row above replaces it */
+.hunt .rh-sticky-filters .rh-active-filters { display: none; }
+@media (max-width: 759.98px) {
+  .hunt .r7-chips { display: none; }
+  .hunt .r7-bar > p { flex: 1 1 100%; font-size: 15px; }
+  .hunt .r7-bar .rh-results-tools { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px; padding-bottom: 2px; }
+  .hunt .r7-bar .rh-results-tools::-webkit-scrollbar { display: none; }
+  .hunt .r7-bar .rh-results-tools > * { flex: none; }
+  .hunt .r7-sort, .hunt .r7-bar .rh-maptoggle { min-height: 44px; }
+  .hunt .r7-sort select { min-height: 42px; max-width: 150px; }
+  .hunt .r7-clear { min-height: 40px; }
+  .hunt .r7-plainbar { margin: 2px 0 4px; justify-content: flex-start; }
+  /* the row of active chips next to "Filters" fades at the right edge: it scrolls */
+  .hunt .rh-mf-chips { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 22px; }
+}
+
+/* ---------------------------------------------------------------- sticky filters (laptops) */
+@media (min-width: 760px) {
+  /* the country row scrolls sideways: fade its right edge instead of cutting a chip in half */
+  .hunt .rh-sticky-filters .r7-countries { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); padding-right: 36px; scrollbar-width: none; }
+  .hunt .rh-sticky-filters .r7-countries::-webkit-scrollbar { display: none; }
+}
+.hunt .r7-more { align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--c-line-2); border-radius: 999px; background: var(--c-surface); color: var(--c-ink) !important; text-decoration: none !important; font-weight: 650; }
+.hunt .r7-more:hover { border-color: var(--c-ink-3); }
+.hunt .r7-more.is-on { border-color: var(--c-accent); color: var(--c-accent-ink) !important; }
+.hunt .r7-more b { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--c-accent); color: #fff; font-size: 12px; }
+
+/* the list stays while the next one loads */
+.hunt .hx-grid.r7-stale > * { opacity: .45; pointer-events: none; transition: opacity .12s ease; }
+
+/* ---------------------------------------------------------------- phone sheet */
+.hunt .r7-fs-h { flex: 0 0 100%; width: 100%; text-align: left; margin: 14px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--c-ink-3); }
+.hunt .r7-fs-h:first-child { margin-top: 2px; }
+.hunt .r7-allc { border: 1px dashed var(--c-line-2) !important; background: transparent !important; color: var(--c-accent-ink) !important; font-weight: 650; }
+
+/* ---------------------------------------------------------------- search box */
+.hunt .r7-mark { background: none; color: var(--c-accent-ink); font-weight: 800; }
+.hunt .r7-recent { list-style: none; margin: 2px 0 6px; padding: 0; }
+.hunt .r7-recent li { display: flex; align-items: center; gap: 2px; }
+.hunt .r7-recent-go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--c-ink); font-size: 14.5px; font-weight: 600; text-align: left; cursor: pointer; }
+.hunt .r7-recent-go span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hunt .r7-recent-go svg { flex: none; color: var(--c-ink-3); }
+.hunt .r7-recent-go:hover { background: var(--c-surface-2); }
+.hunt .r7-recent-x { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: var(--c-ink-3); cursor: pointer; }
+.hunt .r7-recent-x:hover { background: var(--c-surface-2); color: var(--c-ink); }
+.hunt .r7-savednote { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 4px; padding: 10px 14px; border-radius: 12px; background: var(--c-good-soft); color: var(--c-ink); font-size: 14px; }
+.hunt .r7-savednote svg { color: var(--c-good); flex: none; }
+.hunt .r7-savednote a { color: var(--c-accent-ink); font-weight: 650; }
+
+/* ---------------------------------------------------------------- zero results */
+.hunt .r7-none { margin: 14px 0 22px; padding: 22px; border: 1px solid var(--c-line); border-radius: 20px; background: var(--c-surface); box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 12px 32px -18px rgba(0, 0, 0, .18); }
+.hunt .r7-none-head { display: flex; gap: 14px; align-items: flex-start; }
+.hunt .r7-none-icon { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--c-accent-soft); color: var(--c-accent-ink); }
+.hunt .r7-none h2 { margin: 0 0 4px; font-size: 22px; line-height: 1.2; letter-spacing: -.02em; }
+.hunt .r7-none-head p { margin: 0; color: var(--c-ink-2); font-size: 15px; max-width: 60ch; }
+.hunt .r7-ways { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+.hunt .r7-ways button { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px 8px 10px; border: 1px solid var(--c-line-2); border-radius: 14px; background: var(--c-surface); color: var(--c-ink); font-size: 14.5px; text-align: left; cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .1s ease; }
+.hunt .r7-ways button:hover { border-color: var(--c-accent); background: var(--c-accent-soft); }
+.hunt .r7-ways button:active { transform: scale(.985); }
+.hunt .r7-way-x { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 999px; background: var(--c-surface-3); color: var(--c-ink-2); }
+.hunt .r7-way-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hunt .r7-way-n { flex: none; padding: 4px 10px; border-radius: 999px; background: var(--c-good-soft); color: var(--c-good); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.hunt .r7-near { margin-top: 20px; }
+.hunt .r7-near h3 { margin: 0 0 10px; font-size: 16px; }
+.hunt .r7-near h3 small { font-weight: 500; color: var(--c-ink-3); font-size: 13.5px; margin-left: 6px; }
+.hunt .r7-near-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.hunt .r7-near-card { position: relative; display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--c-line); background: var(--c-surface-2); color: var(--c-ink); text-decoration: none; transition: transform .16s ease, box-shadow .16s ease; }
+.hunt .r7-near-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -16px rgba(0, 0, 0, .35); }
+.hunt .r7-near-card img, .hunt .r7-near-ph { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--c-surface-3); }
+.hunt .r7-near-body { display: flex; flex-direction: column; gap: 1px; padding: 10px 12px 12px; }
+.hunt .r7-near-body b { font-size: 17px; letter-spacing: -.01em; }
+.hunt .r7-near-body small { color: var(--c-ink-3); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hunt .r7-near-score { position: absolute; top: 10px; right: 10px; min-width: 34px; height: 34px; display: grid; place-items: center; border-radius: 999px; background: #1E7A4C; color: #fff; font-style: normal; font-weight: 800; font-size: 14px; box-shadow: 0 0 0 2px #fff; }
+.hunt .r7-none-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--c-line); }
+.hunt .r7-none-actions .hunt-secondary { display: inline-flex; align-items: center; gap: 8px; }
+/* the older "no homes for …" box says the same thing twice when the panel above is there */
+.hunt .r7-none ~ .rk-near:not(:has(.fh-cta)) { display: none; }
+@media (max-width: 759.98px) {
+  .hunt .r7-none { padding: 16px; border-radius: 16px; margin: 8px 0 18px; }
+  .hunt .r7-none h2 { font-size: 19px; }
+  .hunt .r7-none-icon { width: 40px; height: 40px; border-radius: 12px; }
+  .hunt .r7-ways { grid-template-columns: 1fr; }
+  .hunt .r7-near-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 4px; }
+  .hunt .r7-near-row::-webkit-scrollbar { display: none; }
+  .hunt .r7-near-card { flex: 0 0 68%; scroll-snap-align: start; }
+  .hunt .r7-none-actions > :is(.hunt-primary, .hunt-secondary) { flex: 1 1 100%; justify-content: center; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hunt :is(.r7-near-card, .r7-ways button, .r7-chip, .r7-sort) { transition: none; }
+  .hunt .r7-near-card:hover { transform: none; }
+}

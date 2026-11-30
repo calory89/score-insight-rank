@@ -158,6 +158,8 @@ import { JumpNav } from "./round05";
 import "./round06.css"; // 29-nov-2026 round 6: videos (play pill, quick tours row; the player is loaded on tap)
 import { TourRow } from "./round06";
 import { realVideo } from "./tour";
+import "./round07.css"; // 29-nov-2026 round 7: search and filters (sort pill, chips, zero results)
+import { SortPill, ActiveChips, NoMatch, resultsLabel, sortSaid, filterCount } from "./round07";
 // Imported titles often repeat the price ("€35,000 · Your own home") right under the big price, or
 // say nothing at all ("Property - Japan"). Show something a person would actually write.
 function cleanTitle(d: Pick<Deal, "title" | "location_name" | "country" | "sqm">) {
@@ -751,13 +753,15 @@ function Home() {
   const [feedState, setFeed] = useState<any>(() => initial && Date.now()-initial.at<300000 ? { ...initial.feed, _key: cacheKey } : null);
   const feed = feedState && feedState._key === cacheKey ? feedState : null;
   const feedRef = useRef<any>(null); feedRef.current = feed;
+  // Round 7: while a new filter loads, the homes of the last list stay on screen (dimmed) instead of grey boxes
+  const staleRows = useRef<any[] | null>(null); if (feed?.rows?.length) staleRows.current = feed.rows;
   const freshPending = useRef(false);
   const [quick, setQuick] = useState<number | null>(null);
   const [podium, setPodium] = usePreference("rh.podium", false);
   // Map above the results: opens by itself when a country is picked; the button shows or hides it.
   const [mapMode, setMapMode] = useState<"auto" | "on" | "off">("auto");
   useEffect(() => { setMapMode("auto"); }, [country]);
-  const showMap = mapMode === "on" || (mapMode === "auto" && !!country);
+  const wantMap = mapMode === "on" || (mapMode === "auto" && !!country);
   const restored = useRef(false);
   const feedKey = useRef(cacheKey);
   useEffect(() => { if (!feed || restored.current) return; restored.current=true; const y=storage.get<number>(cacheKey+".scroll",0); requestAnimationFrame(()=>window.scrollTo(0,y)); }, [feed]);
@@ -877,6 +881,12 @@ function Home() {
     setParams(next);
   };
   const displayedRows = feed?.rows;
+  const stale = !feed && busy && !error ? staleRows.current : null;
+  // Round 7: an empty map says nothing; with no homes it stays closed and the explanation comes first
+  const showMap = wantMap && !(feed && feed.total === 0);
+  const fvalue: FeedParams = { scope, country, category, max_price: maxPrice, min_price: minPrice, min_beds: minBeds, price_drop: priceDrop, min_sqm: minSqm, sort, q, min_score: minScore, need, dim_min: dimMin, costs: costsF, fresh: freshF, ...extraF };
+  const nFilters = filterCount(fvalue) + (q ? 1 : 0) + vibeList.length;
+  const alertsTo = `/alerts?${new URLSearchParams({ ...(country && !country.includes(",") ? { country } : {}), ...(maxPrice ? { max: String(maxPrice) } : {}) }).toString()}`;
   const plain = !country && !category && !q && !vibeList.length;
   const vibe = params.get("vibe") || "";
   const showPodium = podium && !!feed && plain && !vibe && !maxPrice && !minSqm && sort === "score" && false;
@@ -915,12 +925,18 @@ function Home() {
       <FindBar />
       {plain && sort === "score" && returningSince() != null && <div className="n9-since-slot"><Suspense fallback={null}><SinceVisit /></Suspense></div>}
       {!plain && country && !country.includes(",") && !category && !q && !vibeList.length && sort === "score" && returningSince() != null && <div className="n9-since-slot"><Suspense fallback={null}><SinceVisit key={country} country={country} /></Suspense></div>}
-      {!plain || maxPrice || minPrice || minBeds || priceDrop || minSqm || minScore || need.length || costsF || freshF || extraOn || sort !== "score" || showMap ? (
-      <div className="rh-results-bar" ref={resultsRef}>
-        <p role="status" aria-live="polite"><strong>{busy && !feed ? t("Updating results…") : feed ? `${num(feed.total)} ${t("homes")}${country ? ` in ${country.split(",").join(", ")}` : ""}` : ""}</strong>
-          {(country || category || maxPrice || minPrice || minBeds || priceDrop || minSqm || costsF || freshF || extraOn || q || vibeList.length > 0 || sort !== "score") && <Link to="/" className="hunt-link rh-clear">{t("Clear filters")}</Link>}</p>
-        <div className="rh-results-tools"><button type="button" className="hunt-link rh-maptoggle" aria-expanded={showMap} onClick={() => setMapMode(showMap ? "off" : "on")}>{showMap ? t("Hide map") : t("Show on map")}</button><ScoreHelp/><span className="rh-motion"><MotionControl/></span></div>
-      </div>) : <div ref={resultsRef} />}
+      {!plain || maxPrice || minPrice || minBeds || priceDrop || minSqm || minScore || need.length || costsF || freshF || extraOn || sort !== "score" || wantMap ? (
+      <div className="rh-results-bar r7-bar" ref={resultsRef}>
+        <p role="status" aria-live="polite"><strong>{busy && !feed ? t("Updating results…") : feed ? resultsLabel(feed.total, country) : ""}</strong>
+          {feed && feed.total > 1 && sort !== "score" && <span className="r7-sorted">{sortSaid(sort)}</span>}
+          {nFilters > 0 && <Link to="/" className="r7-clear"><X size={14} aria-hidden="true" />{nFilters > 1 ? (isEs() ? `Quitar los ${nFilters} filtros` : `Clear ${nFilters} filters`) : (isEs() ? "Quitar el filtro" : "Clear filter")}</Link>}</p>
+        <div className="rh-results-tools">
+          <SortPill value={sort} onChange={(s) => setFilters({ ...fvalue, sort: s })} />
+          {!(feed && feed.total === 0) && <button type="button" className="hunt-link rh-maptoggle" aria-expanded={showMap} onClick={() => setMapMode(showMap ? "off" : "on")}><MapPin size={15} aria-hidden="true" />{showMap ? t("Hide map") : t("Show on map")}</button>}
+          <ScoreHelp/><span className="rh-motion"><MotionControl/></span></div>
+        <ActiveChips value={fvalue} onChange={setFilters} />
+      </div>) : (
+      <div className="r7-plainbar" ref={resultsRef}><SortPill value={sort} onChange={(s) => setFilters({ ...fvalue, sort: s })} /></div>)}
       {showMap && (
         <Suspense fallback={<div className="hm is-embedded hm-feed"><div className="hm-map" /></div>}>
           <HomesMap params={{ scope, country, category, max_price: maxPrice, min_sqm: minSqm, q: searchQuery(q), terms } as any} embedded className="hm-feed" />
@@ -930,9 +946,9 @@ function Home() {
       {plain && sort === "score" && !maxPrice && !minPrice && !minBeds && !priceDrop && !minSqm && !minScore && !need.length && !costsF && !freshF && !extraOn && !showMap && (
         <p className="r1-rankline"><span className="r1-rank-dot" aria-hidden="true" /><strong>{isEs() ? "Ordenadas por nota, la mejor primero" : "Ranked by score, best first"}</strong><span className="r1-rank-key r1-rank-pos"><i aria-hidden="true">#1</i> {isEs() ? "puesto en el ranking" : "place in the ranking"}</span><Link className="r1-rank-key r1-rank-link" to="/method"><i className="is-score" aria-hidden="true">98</i> {isEs() ? "nota sobre 100" : "score out of 100"}</Link></p>
       )}
-      <div className="hx-grid" aria-busy={!feed && busy}>
+      <div className={"hx-grid" + (stale ? " r7-stale" : "")} aria-busy={!feed && busy}>
         {!feed && busy
-          ? [0, 1, 2, 3, 4, 5].map((n) => <HomeCardSkeleton key={n} />)
+          ? (stale ? stale.slice(0, 6).map((d: any, i: number) => <HomeCard key={d.id} deal={d} pos={i + 1} />) : [0, 1, 2, 3, 4, 5].map((n) => <HomeCardSkeleton key={n} />))
           : displayedRows?.map((d: any, index: number) => (
             <Fragment key={d.id}>
               <HomeCard deal={d} pos={index + 1} />
@@ -950,17 +966,19 @@ function Home() {
           ))}
         {feed && busy && feed.rows.length > 0 && feed.rows.length < feed.total && [0, 1, 2].map((n) => <HomeCardSkeleton key={"more" + n} />)}
       </div>
+      {feed?.rows.length === 0 && !error && (q || nFilters > 0) && (
+        <NoMatch value={fvalue} q={q} terms={terms} searchQ={searchQuery(q)} onChange={setFilters} onClearQ={() => search("")} alertsTo={alertsTo} />
+      )}
       {feed && !busy && !error && feed.total < 6 && <LiveSearchCard q={liveQueryFromParams(params)} />}
       <div ref={sentinel} aria-hidden="true" />
       {showTop && <button className="rh-to-top" aria-label="Back to the top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}><ArrowUp size={18} /></button>}
       {feed?.rows.length === 0 && !error && q && <NearestHomes q={q} />}
-      {feed?.rows.length === 0 && !error && !q && (
-        <EmptyState title={q ? `No homes for “${q}” yet` : "Nothing here yet"}
-          text={q ? "Try a country, a town or a simple word like sea, lake or cabin." : "No homes match these filters. Clear them, or post a home you found."}
-          action={<div className="hunt-row"><Link to="/" className="hunt-primary">See all homes</Link><Link to={`/alerts?${new URLSearchParams({ ...(country && !country.includes(",") ? { country } : {}), ...(maxPrice ? { max: String(maxPrice) } : {}) }).toString()}`} className="hunt-secondary">{t("Email me when one appears")}</Link><Link to="/submit" className="hunt-link">{t("Post a home")}</Link><EmptyAlternatives params={{scope,country,category,max_price:maxPrice,min_sqm:minSqm,sort,q}}/></div>} />
+      {feed?.rows.length === 0 && !error && !q && nFilters === 0 && (
+        <EmptyState title="Nothing here yet" text="No homes match these filters. Clear them, or post a home you found."
+          action={<div className="hunt-row"><Link to="/" className="hunt-primary">See all homes</Link><Link to="/submit" className="hunt-link">{t("Post a home")}</Link></div>} />
       )}
       {feed && feed.rows.length < feed.total && !busy && (
-        <button className="hunt-more" onClick={() => load(true)}>{t("Show more homes")} <small>{`${num(feed.total - feed.rows.length)} left`}</small></button>
+        <button className="hunt-more" onClick={() => load(true)}>{t("Show more homes")} <small>{isEs() ? `quedan ${num(feed.total - feed.rows.length)}` : `${num(feed.total - feed.rows.length)} left`}</small></button>
       )}
       {plain && !q && <HomeFaq />}
       <section className="hunt-join hv-join">
