@@ -582,3 +582,7 @@ Checks on the tree of this commit (a370a19 plus the six files): `npx tsc --noEmi
 Not checked: the live weight and requests (they need the publish), a real phone, Safari (its lazy loading distance is different; the hold-back does not depend on it), dark mode, a screen reader. Step 4 of the ROADMAP (the last `rh-auto-publish` run) was taken from the notice of round 9 above, the run itself was not opened.
 `main` moved once while this was made (a370a19, daily data: `public/og`, `public/data`, one file in `src/data`, one in `seo/listings`; none of the files of this commit). The files were put on top of it, built and checked again.
 How this was pushed: through the GitHub connector (Composio), fast-forward only, as in rounds 1 to 9. git in this session has no push access to `calory89/score-insight-rank` (the session's git proxy answers that the repository is not in its authorized set).
+
+## Round 10 - 2026-11-30 04:13 UTC
+status: started
+note: taken over from the session above (claimed 02:41 UTC, stopped 04:05 UTC, see its notes). This section is the live claim of round 10: count the 75 minutes from 04:13 UTC. Theme: map.
