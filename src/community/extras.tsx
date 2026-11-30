@@ -618,6 +618,7 @@ export function ExploreLinks() {
       <Link to="/leaderboard"><Trophy size={15} /> {t("Hunters")}</Link>
       <Link to="/guide/italy">{t("Guides")}</Link>
       <Link to="/help-buying">{t("Help buying")}</Link>
+      <a href="/rentals">{t("Rentals")}</a>
       <Link to="/alerts"><Mail size={15} /> {t("Alerts")}</Link>
     </nav>
   );
