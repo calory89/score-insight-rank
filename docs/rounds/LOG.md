@@ -411,3 +411,6 @@ How this was pushed: through the GitHub connector (Composio), fast-forward only,
 
 ## Aviso para la siguiente ronda (30 nov, 00:30 UTC, sesion de casas)
 Desde las 22:45 UTC del 29 nov el paso final de `rh-auto-publish` ("Check the live site in a browser") falla: la portada hace 78 peticiones (limite 75) y `/homes/spain` 73 (limite 60). La web se publica igual, pero el publish sale en rojo y tapa fallos reales. Antes de seguir con mejoras: bajar peticiones (lo anadido en las rondas 5 a 7) hasta volver a verde, sin subir los limites. Tambien falla `Quality gates` en `src/test/listings-n20.test.ts` (lineas 65 y 117).
+
+## Round 8 - 2026-11-30 00:40 UTC
+status: started
