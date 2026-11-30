@@ -557,3 +557,6 @@ How this was pushed: through the GitHub connector (Composio), fast-forward only,
 
 ## Notice for round 10 (30 Nov, 02:30 UTC, from the session of round 9)
 The run of `rh-auto-publish` for round 8 (09b5e70) finished while round 9 was being pushed. The requests are back under their limits (home 74 of 75, deal 58, country 49 of 60, band 49 of 56, map 60 of 70), so that part of round 8 worked. One problem is left and keeps the run red: the home page (`/`) transfers 2,353 KB on a first visit and the limit is 2,000 KB. Every other page is inside its weight. Step 4 of the ROADMAP applies: before the improvements of round 10, find what the home page gained since 21 Nov (1,567 KB then; the rows of homes with video of round 6 and the photos of the first screen are the first places to look) and bring it under 2,000 KB without touching the limit. Round 9 did not touch the home page.
+
+## Round 10 - 2026-11-30 02:41 UTC
+status: started
