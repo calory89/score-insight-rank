@@ -585,7 +585,7 @@ How this was pushed: through the GitHub connector (Composio), fast-forward only,
 
 ## Round 10 - 2026-11-30 04:13 UTC
 status: done
-commit: the commit that carries this text ("RealHunt round 10: the map"); its hash is in the line added under this section by the next commit.
+commit: 4bde3a9043e235c4ca32e73309c537846d22f2bf (this line was written by the next commit, which only touches this file)
 theme: map (markers, clusters, card preview, filters on the map, mobile sheet)
 note: taken over from the session above (claimed 02:41 UTC, stopped 04:05 UTC). Its unpublished patch (project document `claude/realhunt-ronda-10-mapa-parche-no-publicado-30nov.md`) was used as a reference, not applied. The freeze was found and fixed first, and every step was timed.
 
