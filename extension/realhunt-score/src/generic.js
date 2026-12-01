@@ -200,11 +200,31 @@
     [/^(terrace|balcony|hasTerrace|hasBalcony|terraza|balcon|altan|terrazzo)$/i, "terrace"], [/^(pool|swimmingPool|hasPool|hasSwimmingPool|piscina)$/i, "pool"], [/^(garden|hasGarden|jardin|have)$/i, "garden"],
     [/^(airConditioning|hasAirConditioning|aireAcondicionado|ac)$/i, "air conditioning"], [/^(furnished|isFurnished|amueblado|moebleret|möbliert)$/i, "furnished"], [/^(petsAllowed|pets|mascotas|husdyr)$/i, "pets allowed"],
     [/^(storage|storageRoom|trastero|kaelder)$/i, "storage room"], [/^(newConstruction|isNewConstruction|newBuild|isNewBuild|obraNueva|nybyg)$/i, "new build"]];
+  // v0.18: many portals list facts as { label: "Bagni", value: "2" } / { name: "Baujahr", value: 1998 }: read the label as the key
+  const LAB = [
+    ["baths", /^(baths?|bathrooms?|bagni|bagno|ba[nñ]os?|badev[aæ]relser|badezimmer|salles? de bain|salle d'eau|banheiros?|casas de banho|badkamers?|toilets?)$/i],
+    ["rooms", /^(bedrooms?|beds|camere( da letto)?|locali|dormitorios|habitaciones|v[aæ]relser|zimmer|schlafzimmer|chambres|pi[eè]ces|quartos|slaapkamers|kamers|rum|soverom)$/i],
+    ["year", /(year built|built in|anno di costruzione|a[nñ]o de construcci[oó]n|bygge[aå]r|baujahr|ann[eé]e de construction|ano de constru[cç][aã]o|bouwjaar)/i],
+    ["energy", /(energy (class|rating|label|certificate)|classe energetica|clase energ[eé]tica|certificado energ[eé]tico|energim[aæ]rke|energieklasse|energieausweis|classe [eé]nergie|^dpe$|^epc)/i],
+    ["floor", /^(floor|piano|planta|etage|[eé]tage|sal|andar|verdieping|stockwerk)$/i],
+    ["fees", /(spese condominiali|spese condominio|service charge|^hoa|community fees|gastos de comunidad|ejerudgift|f[aæ]llesudgift|hausgeld|charges de copropri[eé]t[eé]|condom[ií]nio|servicekosten)/i],
+    ["cond", /^(condition|stato|estado|zustand|[eé]tat|staat|conserva[cç][aã]o)$/i],
+  ];
   const hv = (v) => (v && typeof v === "object" && !Array.isArray(v) ? (v.value ?? v.amount ?? v.days ?? v.count ?? v.text ?? v.label ?? v.name ?? null) : v);
   RHS.harvest = (o, maxN = 600) => {
     const r = {}; const flags = new Set(); const q = [[o, 0]]; let n = 0;
     while (q.length && n++ < maxN) { const [x, d] = q.shift(); if (!x || typeof x !== "object") continue;
       if (Array.isArray(x)) { if (d < 3) for (const y of x.slice(0, 12)) if (y && typeof y === "object") q.push([y, d + 1]); continue; }
+      { const lb = [x.label, x.name, x.title, x.displayName, x.key].find((z) => typeof z === "string" && z.length < 60);
+        const lv = [x.value, x.displayValue, x.formattedValue, x.text, x.description].find((z) => z != null && typeof z !== "object");
+        if (lb && lv != null) for (const [kk, re] of LAB) if (re.test(lb.trim()) && r[kk] == null) {
+          const num = RHS.amount ? RHS.amount(String(lv)) : parseFloat(lv);
+          if (kk === "energy") { const m = String(lv).trim().match(/^([A-G])(\+{0,3}|\d{4})?\b/i); if (m) r.energy = m[1].toUpperCase(); }
+          else if (kk === "cond") r.cond = String(lv).slice(0, 60);
+          else if (kk === "year" ? num >= 1700 && num <= new Date().getFullYear() + 4 : kk === "floor" ? Number.isFinite(num) && num >= -2 && num < 90 : num > 0 && num < (kk === "fees" ? 1e6 : 40)) r[kk] = kk === "floor" && /^(t|pt|bajo|ground|rdc|piano terra|stuen|eg)/i.test(String(lv).trim()) ? 0 : num;
+          else if (kk === "floor" && /^(t|pt|bajo|ground|rdc|piano terra|stuen|eg)\b/i.test(String(lv).trim())) r.floor = 0;
+          break;
+        } }
       for (const k in x) { const v0 = x[k];
         if (HK.photos.test(k) && Array.isArray(v0)) { if (!r.photos || v0.length > r.photos) r.photos = v0.length; continue; }
         if (/^(numImages|photoCount|imageCount|numberOfImages|numPhotos|picturesCount|nbPhotos|totalPhotos|imagesCount)$/i.test(k) && typeof v0 === "number" && v0 > 0 && v0 < 400) { if (!r.photos || v0 > r.photos) r.photos = v0; continue; }
