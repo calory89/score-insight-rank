@@ -574,7 +574,7 @@
 
   function blocksHtml(me) {
     const { f, r, ins } = me; const cc = f.country || RHS.siteCountry(location.hostname) || RHS.ccFromCur(f.currency) || "";
-    const bench = me.ctx.bench; const hist = ins && ins.history;
+    const bench = me.ctx.bench; const hist = ins && ins.history && ins.history.length > 1 ? ins.history : f.hist && f.hist.length > 1 ? f.hist : ins && ins.history;
     // v0.14: with a market reference the fair value is the market price of a home this size there, minus the work it needs
     const mk = r.mref && f.sqm ? r.mref : null; const mkFair = mk ? Math.round(mk.ppsqm * f.sqm - (r.renoCost || 0)) : null;
     const offer = RHS.offer(f, mk ? null : bench, hist, mkFair || me.ctx.fair);
@@ -606,13 +606,14 @@
         ${f.sqm ? `<p class="mut">${esc(M(f.price / f.sqm, f.currency))}/m² ${esc(T("per_month"))}${cityI && cityI.rent_median ? " · " + esc(T("city_rent_median", [M(cityI.rent_median, f.currency), cityI.name])) : ""}</p>` : ""}
         ${buy ? `<p>${esc(T("rent_vs_buy", [M(RHS.nice(buy), f.currency), String(Math.round(buy / yr))]))}</p><p class="mut">${esc(T("rent_vs_buy_note", [String(Math.round((yr / buy) * 1000) / 10)]))}</p>` : ""}`, { icon: "🔑", badge: T("estimate"), lock }));
     } else {
-      const mo = RHS.monthly(f.price, cc, c);
+      const mo = RHS.monthly(f.price, cc, { ...c, hoa: f.hoa, taxRate: f.taxRate });
       // the real rent level of the city when we know it, else the country's typical yield
       const realRent = cityI && cityI.rent_median && f.sqm ? cityI.rent_median * f.sqm : null;
       const realY = realRent ? Math.round((realRent * 12 / f.price) * 1000) / 10 : null;
       const re = realY && realY > 1 && realY < 15 && !c.yield ? { month: RHS.nice(realRent), yield: realY, real: true } : RHS.rent(f.price, cc, c.yield);
       if (mo) out.push(blk("cost", T("b_cost"), `<div class="two"><div><small>${esc(T("cost_month"))}</small><b>${esc(M(mo.pay, f.currency))}</b></div><div><small>${esc(T("cost_cash"))}</small><b>${esc(M(mo.cash, f.currency))}</b></div></div>
       <div class="calc"><label>${esc(T("cost_down"))} <input type="number" min="0" max="100" step="5" data-c="down" value="${mo.down}">%</label><label>${esc(T("cost_rate"))} <input type="number" min="0" max="20" step="0.1" data-c="rate" value="${mo.rate}">%</label><label>${esc(T("cost_years"))} <input type="number" min="5" max="40" step="1" data-c="years" value="${mo.years}"></label></div>
+      ${mo.total ? `<p>${esc(T("cost_total", [M(mo.total, f.currency), M(mo.hoa, f.currency), M(mo.tax, f.currency)]))}</p>` : ""}
       <p class="mut">${esc(T("cost_note", [String(mo.costsPct)]))}</p>
       ${re ? `<p>${esc(T("rent_line", [M(re.month, f.currency), String(re.yield)]))}${mo.pay ? ` ${esc(T(re.month >= mo.pay ? "rent_covers" : "rent_short"))}` : ""}</p>${re.real ? `<p class="mut">${esc(T("rent_real", [cityI.name]))}</p>` : ""}` : ""}`, { icon: "🏦", badge: T("estimate"), lock }));
     }
@@ -623,6 +624,8 @@
       if (hist && hist.length > 1) hb.push(`<ul class="hist">${hist.slice(-5).map((h, i, a) => `<li><span>${esc(new Date(h.t).toLocaleDateString(RHS.lang, { day: "numeric", month: "short" }))}</span><b>${esc(M(h.price, f.currency))}</b>${i && h.price < a[i - 1].price ? ` <em class="pos">▼ ${Math.round((1 - h.price / a[i - 1].price) * 100)}%</em>` : i && h.price > a[i - 1].price ? ` <em class="neg">▲</em>` : ""}</li>`).join("")}</ul>`);
       else hb.push(`<p class="mut">${esc(T(hist && hist.length === 1 ? "hist_one" : "hist_none"))}</p>`);
       if (f.days != null) hb.push(`<p>${esc(T("days_listed", [String(f.days)]))}</p>`);
+      if (f.cuts) hb.push(`<p>${esc(T("hist_cuts", [String(f.cuts), String(f.cutPct || 0)]))}</p>`);
+      if (f.relisted) hb.push(`<p class="neg">${esc(T("hist_relisted"))}</p>`);
     }
     out.push(blk("hist", T("b_hist"), hb.join(""), { icon: "📈", lock }));
     // 5. same home elsewhere

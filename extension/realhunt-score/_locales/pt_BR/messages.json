@@ -1130,5 +1130,33 @@
   },
   "cmd_toggle": {
     "message": "Mostrar ou ocultar o cartão do RealHunt"
+  },
+  "cost_total": {
+    "message": "Custo real por mês: $P1$ (crédito + $P2$ de condomínio + $P3$ de IMI)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "hist_cuts": {
+    "message": "O preço baixou $P1$ vezes, $P2$% no total desde que foi publicado",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "hist_relisted": {
+    "message": "Retirado e publicado de novo este ano: há margem para negociar"
   }
 }

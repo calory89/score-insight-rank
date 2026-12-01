@@ -124,6 +124,29 @@
     return (clean.length >= 6 ? clean : t).slice(0, 120);
   };
 
+  // v0.17: what a price history says: how many cuts, how much in total since it was listed, relisted or not
+  RHS.histFacts = (list) => {
+    const H = (list || []).filter((h) => h && h.price > 0 && h.t > 0).sort((a, b) => a.t - b.t);
+    if (!H.length) return {};
+    let start = 0; H.forEach((h, i) => { if (/listed|relisted|listing/i.test(h.event) && !/removed/i.test(h.event)) start = i; });
+    const cur = H.slice(start); let cuts = 0; for (let i = 1; i < cur.length; i++) if (cur[i].price < cur[i - 1].price * 0.995) cuts++;
+    const yr = Date.now() - 365 * 864e5;
+    const relisted = H.some((h, i) => i > 0 && h.t > yr && /relisted|listed for (sale|rent)/i.test(h.event) && H.slice(0, i).some((x) => /removed|expired|withdrawn/i.test(x.event)));
+    const first = cur[0].price, last = cur[cur.length - 1].price;
+    const o = { hist: cur.map((h) => ({ t: h.t, price: h.price })) };
+    if (cuts) { o.cuts = cuts; o.cutPct = Math.round((1 - last / first) * 100); }
+    if (relisted) o.relisted = true;
+    o.listedDays = Math.round((Date.now() - cur[0].t) / 864e5);
+    return o;
+  };
+  // v0.17: recently SOLD homes next to this one (what people paid, not what sellers ask): price per m², size-adjusted
+  RHS.soldRef = (f) => {
+    const C = (f.soldComps || []).filter((c) => c.sqm > 15 && c.price > 0 && (!f.sqm || Math.abs(Math.log(c.sqm / f.sqm)) < 0.7));
+    if (C.length < 3 || !(f.sqm > 0)) return null;
+    const v = C.map((c) => Math.log(c.price / c.sqm) + 0.25 * Math.log(c.sqm / f.sqm)).sort((a, b) => a - b);
+    return { fair: Math.exp(v[v.length >> 1]) * f.sqm, n: C.length };
+  };
+
   // ---------------------------------------------------------------- 2. fair price from the homes around it
   // log(price) = a + b·log(m²) + c·beds + d·baths + e·log(lot) + f·age + type + exact area   (ridge regression, 2 passes, outliers out)
   function solve(A, b) { // Gaussian elimination with partial pivoting
@@ -150,7 +173,7 @@
     const mb = mean("rooms", (x) => x), mba = mean("baths", (x) => x), ml = mean("lot", Math.log), my = mean("year", (x) => x);
     const types = TYPES.filter((t) => D.filter((f) => f.ptype === t).length >= 3);
     const lc = {}; for (const f of D) if (f.loc) lc[f.loc] = (lc[f.loc] || 0) + 1;
-    const locs = Object.keys(lc).filter((k) => lc[k] >= 4).sort((a, b) => lc[b] - lc[a]).slice(0, 30);
+    const locs = Object.keys(lc).filter((k) => lc[k] >= 3).sort((a, b) => lc[b] - lc[a]).slice(0, 80); // v0.17: every zone with 3+ homes
     const x = (f) => {
       const v = [1];
       if (useSqm) v.push(Math.log(f.sqm));
@@ -205,7 +228,9 @@
     // asking price vs the outside estimate, typical for this search (asking prices usually sit a little above it)
     const zr = R.filter((f) => f._zest > 0).map((f) => Math.log(f.price / f._zest)).sort((a, b) => a - b);
     const zBias = zr.length >= 15 ? zr[zr.length >> 1] : null;
-    const { K, KM, LAMBDA } = RHS._knn || { K: 8, KM: 4, LAMBDA: 1.5 };
+    // v0.17: tuned on 578 homes sold in Chicago (Nov 2026, 5-fold back-test, extension/tools/backtest.js): closer neighbours,
+    // less shrinkage, and a range (UM 1.6) that really holds the sold price 8 times out of 10 (it held it 6.5 times before)
+    const { K, KM, LAMBDA, UM } = RHS._knn || { K: 8, KM: 0.75, LAMBDA: 0.5, UM: 1.6 };
     const predict = (f) => {
       const b = base(f); if (!b) return null;
       let adj = 0, nb = 0, wsum = 0;
@@ -217,12 +242,16 @@
         adj = wsum ? se / (wsum + LAMBDA) : 0; // few or far neighbours: the correction shrinks toward zero
       }
       let fair = b.fair * Math.exp(adj);
+      // v0.17: what similar homes next door actually SOLD for, when the portal shows it (weight 30 %)
+      const sr = RHS.soldRef(f); let sold = null;
+      if (sr) { sold = sr.fair; fair = Math.exp(0.7 * Math.log(fair) + 0.3 * Math.log(sold)); }
       let zest = null;
       if (f._zest > 0 && zBias != null) { zest = f._zest * Math.exp(zBias); fair = Math.exp(0.5 * Math.log(fair) + 0.5 * Math.log(zest)); }
       // how far off this fair price can be (log scale): the model's own spread, smaller with close neighbours and a second opinion
       const sd = (b.M && b.M.sd) || all.sd; let u = Math.max(0.08, Math.min(0.45, sd * 1.15));
-      if (nb >= 6) u *= 0.88; if (zest) u *= 0.72; if (f.deep) u *= 0.95;
-      return { fair, pct: Math.round((f.price / fair - 1) * 100), local: b.local || nb >= 6, nb, zest, adj, u };
+      if (nb >= 6) u *= 0.88; if (zest) u *= 0.72; if (sold) u *= 0.9; if (f.deep) u *= 0.95;
+      u = Math.min(0.6, u * (UM || 1));
+      return { fair, pct: Math.round((f.price / fair - 1) * 100), local: b.local || nb >= 6, nb, zest, sold, adj, u };
     };
     const n = all.n;
     return { predict, n, r2: all.r2, sd: all.sd, unit: all.unit, M: all, segs: Object.keys(segs) };
@@ -239,7 +268,7 @@
     for (const k of ["baths", "year", "lot", "hoa", "days", "drop"]) { if (d[k] != null && d[k] !== "") f[k] = d[k]; else if (f[k] == null && fx[k] != null) f[k] = fx[k]; }
     if (!f.sqm && d.sqm) f.sqm = d.sqm; if (!f.rooms && d.rooms) f.rooms = d.rooms;
     if (d.lat != null && f.lat == null) { f.lat = d.lat; f.lng = d.lng; }
-    for (const k of ["photos", "extra", "tenure", "_zest", "rentEst", "taxRate", "lastSold"]) if (d[k] != null) f[k] = d[k];
+    for (const k of ["photos", "extra", "tenure", "_zest", "rentEst", "taxRate", "lastSold", "hist", "cuts", "cutPct", "relisted", "listedDays", "soldComps", "floorplan"]) if (d[k] != null) f[k] = d[k];
     if (d.sub && d.sub.length) f.sub = [...new Set([...(f.sub || []), ...d.sub])];
     if (d.ptype) { const p = /^(mobile|land|flat|town|multi|house|room)$/.test(d.ptype) ? d.ptype : (RHS.facts(d.ptype).ptype || null); if (p && (p === "mobile" || p === "land" || !f.ptype)) f.ptype = p; }
     // the portal's own status wins over words in the text ("sold as-is" is not sold)

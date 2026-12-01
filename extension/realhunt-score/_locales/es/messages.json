@@ -1522,5 +1522,33 @@
   },
   "cmd_toggle": {
     "message": "Mostrar u ocultar la tarjeta de RealHunt"
+  },
+  "cost_total": {
+    "message": "Coste real al mes: $P1$ (hipoteca + $P2$ de comunidad + $P3$ de IBI)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "hist_cuts": {
+    "message": "Ha bajado el precio $P1$ veces, un $P2$% en total desde que se publicó",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "hist_relisted": {
+    "message": "La quitaron y la volvieron a publicar este año: hay margen para negociar"
   }
 }

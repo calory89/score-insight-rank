@@ -1130,5 +1130,33 @@
   },
   "cmd_toggle": {
     "message": "RealHunt-Karte ein- oder ausblenden"
+  },
+  "cost_total": {
+    "message": "Echte Kosten pro Monat: $P1$ (Kredit + $P2$ Hausgeld + $P3$ Grundsteuer)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "hist_cuts": {
+    "message": "Preis $P1$-mal gesenkt, insgesamt $P2$% seit der Veröffentlichung",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "hist_relisted": {
+    "message": "Vom Markt genommen und dieses Jahr neu inseriert: Verhandlungsspielraum"
   }
 }

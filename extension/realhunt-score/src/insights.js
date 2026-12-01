@@ -29,14 +29,17 @@
   RHS.offer = (f, bench, hist, fairAbs) => {
     if (!f.price) return null;
     const fair = fairAbs || (bench && f.sqm ? bench * f.sqm : null);
+    if (!(hist && hist.length > 1) && f.hist && f.hist.length > 1) hist = f.hist;
     const drops = (hist || []).length > 1 && hist[hist.length - 1].price < hist[0].price;
-    const stale = (f.days || 0) > 90 || drops;
+    const stale = (f.days || 0) > 90 || drops || f.relisted || (f.cuts || 0) >= 2;
     let open, max;
     if (fair) {
       if (f.price > fair) { open = Math.min(f.price * 0.95, fair * 0.98); max = Math.min(f.price, fair * 1.03); }
       else { open = f.price * 0.95; max = f.price; }
     } else { open = f.price * 0.94; max = f.price * 0.98; }
     if (stale) open *= 0.98;
+    if ((f.cuts || 0) >= 2 || f.relisted) open *= 0.98; // a seller who already cut twice, or relisted, usually takes less
+    const sr = RHS.soldRef ? RHS.soldRef(f) : null; if (sr && f.deal !== "rent") max = Math.min(max, Math.max(sr.fair * 1.03, open)); // never above what similar homes sold for, +3 %
     open = Math.min(open, max);
     return { fair: fair ? nice(fair) : null, diff: fair ? Math.round(f.price - fair) : null, open: nice(open), max: nice(max), stale, hasFair: !!fair };
   };
@@ -49,7 +52,9 @@
     const loan = price * (1 - down / 100), r = rate / 100 / 12, n = years * 12;
     const pay = r ? (loan * r) / (1 - Math.pow(1 + r, -n)) : loan / n;
     const costs = price * d.costs / 100;
-    return { pay: Math.round(pay), cash: Math.round(price * down / 100 + costs), costs: Math.round(costs), loan: Math.round(loan), down, rate, years, costsPct: d.costs, known: d.known };
+    // v0.17: what it really costs a month: loan + community/HOA + property tax (when the listing gives them)
+    const hoa = o.hoa > 0 ? o.hoa : 0, tax = o.taxRate > 0 ? (price * o.taxRate) / 100 / 12 : 0;
+    return { total: hoa || tax ? Math.round(pay + hoa + tax) : null, hoa: Math.round(hoa), tax: Math.round(tax), pay: Math.round(pay), cash: Math.round(price * down / 100 + costs), costs: Math.round(costs), loan: Math.round(loan), down, rate, years, costsPct: d.costs, known: d.known };
   };
 
   // if you rent it out: typical gross yield for the country (an estimate the user can change)

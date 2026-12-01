@@ -1522,5 +1522,33 @@
   },
   "cmd_toggle": {
     "message": "Show or hide the RealHunt card"
+  },
+  "cost_total": {
+    "message": "Real cost a month: $P1$ (loan + $P2$ community/HOA + $P3$ property tax)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "hist_cuts": {
+    "message": "Price cut $P1$ times, $P2$% in total since it was listed",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "hist_relisted": {
+    "message": "Taken off the market and listed again this year: room to negotiate"
   }
 }

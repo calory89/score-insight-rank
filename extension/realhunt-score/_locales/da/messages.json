@@ -1130,5 +1130,33 @@
   },
   "cmd_toggle": {
     "message": "Vis eller skjul RealHunt-kortet"
+  },
+  "cost_total": {
+    "message": "Reel pris om måneden: $P1$ (lån + $P2$ fællesudgifter + $P3$ ejendomsskat)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "hist_cuts": {
+    "message": "Prisen er sat ned $P1$ gange, $P2$% i alt siden den kom til salg",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "hist_relisted": {
+    "message": "Taget af markedet og sat til salg igen i år: plads til forhandling"
   }
 }

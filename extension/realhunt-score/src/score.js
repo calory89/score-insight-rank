@@ -218,6 +218,8 @@
     ["Basement or below street level", "Sótano o por debajo de la calle", "Kælder eller under gadeniveau", "Souterrain oder unter Straßenniveau", "Seminterrato o sotto il livello stradale", "Cave ou abaixo do nível da rua"],
     ["Interior home (no street-facing windows)", "Vivienda interior (sin ventanas a la calle)", "Indvendig bolig (ingen vinduer mod gaden)", "Innenliegende Wohnung (keine Fenster zur Straße)", "Casa interna (senza finestre su strada)", "Casa interior (sem janelas para a rua)"],
     [/No lift, floor (\d+)/g, "Sin ascensor, planta $1", "Ingen elevator, $1. sal", "Kein Aufzug, $1. Stock", "Senza ascensore, piano $1", "Sem elevador, $1.º andar"],
+    ["Taken off the market and relisted", "La quitaron del mercado y la volvieron a publicar", "Taget af markedet og sat til salg igen", "Vom Markt genommen und neu inseriert", "Ritirato e ripubblicato", "Retirado e publicado de novo"],
+    ["floor plan", "plano", "plantegning", "Grundriss", "planimetria", "planta"],
     ["No lift", "Sin ascensor", "Ingen elevator", "Kein Aufzug", "Senza ascensore", "Sem elevador"],
     ["Temporary contract or sublet", "Contrato temporal o subarriendo", "Tidsbegrænset kontrakt eller fremleje", "Befristeter Vertrag oder Untermiete", "Contratto transitorio o subaffitto", "Contrato temporário ou subarrendamento"],
     ["Agency or move-in fees on top", "Honorarios de agencia o de entrada aparte", "Gebyrer til mægler eller indflytning oveni", "Makler- oder Einzugsgebühren extra", "Provvigioni o spese d'ingresso a parte", "Comissões de agência ou entrada à parte"],
@@ -321,7 +323,7 @@
     } else if (!ppsqm && !ctx.fair) { why1 = "No size published, so price per m² can't be checked."; }
     let eff = pct;
     // comparables from a model that misses some homes by ±20% can't tell -40% from -20%: shrink big gaps by its error
-    if (pct != null && !mr && ctx.fair) { const u = ctx.u || 0.2, s2 = 0.12 * 0.12; eff = pct * Math.min(1, (s2 / (s2 + u * u)) * 1.9); }
+    if (pct != null && !mr && ctx.fair) { const u = (ctx.u || 0.32) / 1.6, s2 = 0.12 * 0.12; /* v0.17: u is now the calibrated 80 % range; the score keeps its old weighting */ eff = pct * Math.min(1, (s2 / (s2 + u * u)) * 1.9); }
     if (pct != null && !mr && !ctx.fair) eff = pct * conf;
     if (pct != null && mr) eff = pct * conf;
     // -30% → about 52/55, -15% → 45, at market → 27.5, +15% → 10, +30% → 3
@@ -373,6 +375,7 @@
     // v0.16: checks from the numbers themselves
     if (f.sqm > 0 && f.rooms >= 2 && f.sqm / f.rooms < 9 && f.ptype !== "room") flags.push({ k: "size_check", pts: 3, label: `Size looks wrong: ${Math.round(f.sqm)} m² for ${f.rooms} bedrooms`, word: "" });
     { const wf = flags.find((x) => x.k === "walkup"); const fl = RHS.floorOf ? RHS.floorOf(text) : null; if (wf && fl >= 3) { wf.pts = 5; wf.label = `No lift, floor ${fl}`; } if (wf && fl != null && fl <= 1) flags.splice(flags.indexOf(wf), 1); }
+    if (f.relisted) flags.push({ k: "relisted", pts: 2, label: "Taken off the market and relisted", word: "" });
     if (f.leaseYears && f.leaseYears < 85 && f.deal !== "rent") flags.push({ k: "shortlease", pts: f.leaseYears < 70 ? 12 : 7, label: `Lease has only ${f.leaseYears} years left`, word: "" });
     { const drop = f.deal === "rent" ? ["rented", "investors", "bare", "auction"] : ["agentfee", "guarantor", "temporary"]; for (let i = flags.length - 1; i >= 0; i--) if (drop.includes(flags[i].k)) flags.splice(i, 1); }
     if (f.status === "short") flags.push({ k: "short", pts: 20, label: "Holiday let (priced per night), not a home to rent", word: "" });
@@ -420,7 +423,9 @@
     if (f.rooms && f.baths) { if (f.baths >= f.rooms) p2 += 0.5; hb.push(`${f.baths} bathrooms`); }
     if (f.lot && f.sqm && f.lot > f.sqm * 3) { p2 += 1; hb.push(`${Math.round(f.lot).toLocaleString("en-GB")} m² plot`); }
     if (f.deal === "rent" && f.extraMo > 0 && f.price > 0) { hb.push(`+${RHS.money(f.extraMo, f.currency)}/month in extras (${Math.round((f.price + f.extraMo)).toLocaleString("en-GB")} in total)`); if (f.extraMo / f.price > 0.2) p2 -= 1; }
-    if (f.drop > 0 && f.price > 0 && f.deal !== "rent") { const dp = Math.round((f.drop / (f.price + f.drop)) * 100); if (dp >= 3) hb.push(`Price cut ${dp}% already`); }
+    if (f.cutPct >= 3) hb.push(`Price cut ${f.cutPct}% already`);
+    else if (f.drop > 0 && f.price > 0 && f.deal !== "rent") { const dp = Math.round((f.drop / (f.price + f.drop)) * 100); if (dp >= 3) hb.push(`Price cut ${dp}% already`); }
+    if (f.floorplan || /(floor ?plans?|planos? de (la )?(vivienda|planta)|plantegning|grundriss|planimetria)/i.test(text)) { p2 += 0.5; hb.push("floor plan"); }
     p2 = Math.max(0, Math.min(20, p2));
     parts.push({ k: "quality", label: "The home and the listing", pts: p2, max: 20,
       why: `${ai && ai.summary ? "Description read by AI: " + ai.summary + " " : ""}${plus.length ? "Has " + plus.map((x) => x.label).join(", ") + ". " : ""}${hb.length ? hb.join(", ") + ". " : ""}${ph || "No"} photos, ${dl > 0 ? dl + " characters of description" : "no description"}${miss.length ? `. Missing: ${miss.join(", ")}.` : ". Key facts are all there."}` });

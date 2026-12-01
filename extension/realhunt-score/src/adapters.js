@@ -89,10 +89,22 @@
         lat: p.latitude, lng: p.longitude, title: p.streetAddress ? [p.streetAddress, p.city, p.state + " " + (p.zipcode || "")].join(", ") : document.title, photos: Math.max(p.photoCount || 0, (p.photos || []).length, (p.originalPhotos || []).length, (p.responsivePhotos || []).length), days: p.daysOnZillow != null && p.daysOnZillow >= 0 ? p.daysOnZillow : null,
         year: p.yearBuilt || rf.yearBuilt || null, hoa, lot, _zest: rent ? p.rentZestimate || null : p.zestimate || null, rentEst: !rent ? p.rentZestimate || null : null, taxRate: p.propertyTaxRate || null, sub,
         lastSold: p.lastSoldPrice ? { price: p.lastSoldPrice, date: p.dateSoldString || null } : null,
+        // v0.17: the listing's own price history (cuts, relists) and the recently sold homes Zillow shows next to it
+        ...RHS.histFacts((p.priceHistory || []).map((h) => ({ t: h.time || Date.parse(h.date), price: h.price, event: h.event || "" }))),
+        soldComps: zillow.soldComps(p),
         drop: p.priceChange && p.priceChange < 0 ? Math.abs(p.priceChange) : null,
         extra: { year: !!(p.yearBuilt || rf.yearBuilt), fees: hoa != null, energy: false, floor: true, orientation: false } };
     },
     detailFrom(doc) { const f = zillow.fromProperty(zillow.property(doc)); return f; },
+    soldComps(p) {
+      const out = [];
+      for (const k of ["comps", "nearbyHomes", "homeRecommendations"]) for (const h of (Array.isArray(p[k]) ? p[k] : [])) {
+        const x = h && (h.property || h); if (!x) continue;
+        if (!/SOLD/i.test(x.homeStatus || "") || !(x.price > 0) || !(x.livingArea > 0)) continue;
+        out.push({ price: x.price, sqm: Math.round(x.livingArea * 0.09290304), rooms: x.bedrooms || null, ptype: (x.homeType || "").toLowerCase(), lat: x.latitude, lng: x.longitude });
+      }
+      return out.length ? out : null;
+    },
     detail() {
       const f0 = zillow.fromProperty(zillow.property(document));
       if (f0) return f0;
