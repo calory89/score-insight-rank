@@ -145,8 +145,8 @@
   }
 
   // embedded app state (__NEXT_DATA__, __NUXT__, __INITIAL_STATE__, apollo…): look for the object that is clearly "the listing"
-  const PRICE_K = /^(price|prices?|listPrice|askingPrice|salePrice|priceValue|priceAmount|purchasePrice|amount|pris|kontantpris|preis|kaufpreis|prix|prezzo|preco|preço|precio|cena|ar|fiyat)$/i;
-  const AREA_K = /^(livingArea|living_area|floorArea|area|size|surface|surfaceArea|sqm|squareMeters|m2|boligareal|livingSpace|wohnflaeche|wohnfläche|superficie|metratura|plotArea|usableArea|floorSize|areaM2)$/i;
+  const PRICE_K = /^(price|prices?|listPrice|askingPrice|salePrice|priceValue|priceAmount|purchasePrice|amount|pris|kontantpris|preis|kaufpreis|prix|prezzo|preco|preço|precio|cena|ar|fiyat|priceCash|cashPrice|currentPrice|listingPrice|rentPrice|monthlyRent|rent|rentAmount|leje|husleje|maanedligLeje|miete|kaltmiete|warmmiete|prezzoAffitto|loyer|unformattedPrice)$/i;
+  const AREA_K = /^(livingArea|living_area|floorArea|area|size|surface|surfaceArea|sqm|squareMeters|m2|boligareal|livingSpace|wohnflaeche|wohnfläche|superficie|metratura|plotArea|usableArea|floorSize|areaM2|housingArea|residentialArea|netArea|interiorArea|superficieConstruida|superficieUtil|surfaceHabitable|woonoppervlakte|boarea)$/i;
   const LAT_K = /^(lat|latitude)$/i, LNG_K = /^(lng|lon|long|longitude)$/i;
   function scanState(root, maxNodes = 40000) {
     const best = { score: 0 }; let n = 0;
@@ -163,6 +163,8 @@
       }
       // v0.14: the size often sits one level down ({ price, features: { surface } }): look into direct children too
       if (price && !area) for (const k in o) { const c = o[k]; if (!c || typeof c !== "object" || Array.isArray(c)) continue; for (const k2 in c) { if (AREA_K.test(k2) || /^(surface|surfaceTotal|constructedArea|builtArea)$/i.test(k2)) { const a = RHS.amount(typeof c[k2] === "object" && c[k2] ? c[k2].value : c[k2]); if (a && a >= 12 && a < 100000) { area = a; break; } } } if (area) break; }
+      // v0.18: the map point one level down ({ coordinates: { lat, lon } })
+      if (price && lat == null) for (const k in o) { const c = o[k]; if (!c || typeof c !== "object" || Array.isArray(c)) continue; let la = null, lo = null; for (const k2 in c) { if (LAT_K.test(k2) && typeof c[k2] === "number") la = c[k2]; else if (LNG_K.test(k2) && typeof c[k2] === "number") lo = c[k2]; } if (la && lo) { lat = la; lng = lo; break; } }
       // homes inside a list are usually "similar homes", not the one on the page
       let extra = 0; for (const k in o) if (HK.baths.test(k) || HK.rooms.test(k) || HK.desc.test(k)) { extra = 0.5; break; }
       const sc = (price ? 2 : 0) + (area ? 1 : 0) + (lat != null ? 1 : 0) + (price ? extra : 0) - (inList ? 0.5 : 0);
@@ -179,7 +181,7 @@
     baths: /^(bathrooms|baths|numberOfBathrooms(Total)?|bathroomCount|bathroomsTotal(Integer)?|fullBathrooms|banos|baños|bagni|badevaerelser|badeværelser|nbBathrooms|bathroomNumber)$/i,
     rooms: /^(bedrooms|beds|numberOfBedrooms|bedroomCount|numberOfRooms|rooms|roomCount|værelser|vaerelser|zimmer|habitaciones|dormitorios|locali|pieces|pièces|nbRooms|nbBedrooms|roomsNumber)$/i,
     year: /^(yearBuilt|constructionYear|buildYear|builtYear|year_built|yearOfConstruction|anoConstruccion|añoConstruccion|byggeaar|byggeår|baujahr|annoCostruzione|bouwjaar)$/i,
-    desc: /^(description|descriptionText|remarks|publicRemarks|longDescription|propertyDescription|beskrivelse|descripcion|descrizione|beschreibung|caseDescription|text|body|summary)$/i,
+    desc: /^(description|descriptionText|descriptionBody|remarks|publicRemarks|longDescription|propertyDescription|beskrivelse|descripcion|descrizione|beschreibung|caseDescription|text|body|summary)$/i,
     photos: /^(images|photos|pictures|media|gallery|imageSources|photoUrls|multimedia|photoList|imageList|originalPhotos|responsivePhotos)$/i,
     energy: /^(energyLabel|energyClass|energyRating|energyEfficiencyRating|epcRating|energyCertificate|energimaerke|energimærke|certificadoEnergetico|classeEnergetica|energieklasse)$/i,
     floor: /^(floor|floorNumber|floorLevel|etage|planta|piano|sal|storey)$/i,
@@ -483,6 +485,25 @@
       const fewOnPage = cards.length < 3;
       for (const d of dc) { const c = byUrl.get(key(d.url)); if (c) { c.f.price = d.f.price || c.f.price; c.f.sqm = d.f.sqm || c.f.sqm; c.f.rooms = d.f.rooms || c.f.rooms; for (const k of ["baths", "year", "days", "energy", "zip", "photos"]) if (d.f[k] != null && c.f[k] == null) c.f[k] = d.f[k]; if (d.lat != null) { c.lat = d.lat; c.lng = d.lng; } } else if (dc.length >= 3 && fewOnPage) { byUrl.set(key(d.url), d); cards.push(d); } }
     }
+    // v0.18: cards drawn by the page whose data object has no link (boligsiden, many app-router sites): match them to the
+    // page data by price and size, and take bathrooms, year, days listed, energy label and the map point from there
+    try {
+      const need = cards.filter((c) => c.f.baths == null && c.f.year == null);
+      if (need.length >= 3) {
+        const pool = []; let n = 0;
+        const walk = (o, d) => { if (!o || typeof o !== "object" || d > 14 || ++n > 200000) return; if (Array.isArray(o)) { for (const x of o) walk(x, d + 1); return; }
+          let p = null, a = null; for (const k in o) { const v = o[k]; if (p == null && PRICE_K.test(k) && typeof v !== "object") p = RHS.amount(v); else if (a == null && AREA_K.test(k) && typeof v !== "object") a = RHS.amount(v); }
+          if (p && a) pool.push({ p, a, o }); for (const k in o) if (o[k] && typeof o[k] === "object") walk(o[k], d + 1); };
+        for (const st of RHS.appState(doc)) walk(st, 0);
+        if (pool.length >= 3) for (const c of need) {
+          const m = pool.filter((x) => x.p === c.f.price && (!c.f.sqm || Math.abs(x.a - c.f.sqm) <= 2));
+          if (!m.length || new Set(m.map((x) => x.o.caseID || x.o.id || x.o.slug || JSON.stringify(x.o).length)).size > 1) continue;
+          const h = RHS.harvest(m[0].o, 150);
+          for (const k of ["baths", "year", "days", "energy", "zip", "photos"]) if (h[k] != null && c.f[k] == null) c.f[k] = h[k];
+          if (c.lat == null) { const g = m[0].o.coordinates || m[0].o.location || m[0].o.geo || m[0].o; const la = g && (g.lat ?? g.latitude), lo = g && (g.lon ?? g.lng ?? g.longitude); if (typeof la === "number" && typeof lo === "number" && la && lo) { c.lat = la; c.lng = lo; } }
+        }
+      }
+    } catch { /* odd data */ }
     // area for cards: the most common place word is unknown generically; use the search location from the URL/title
     return cards;
   };
