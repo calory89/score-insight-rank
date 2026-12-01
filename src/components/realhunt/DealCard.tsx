@@ -26,6 +26,7 @@ const DealCard = ({ deal }: { deal: Deal }) => {
           src={deal.image}
           alt={`${deal.title} · ${deal.city}, ${deal.country}`}
           loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           className="w-full h-[200px] object-cover"
         />

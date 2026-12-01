@@ -17,3 +17,14 @@ html.rh-lite .hunt :where(article, li, a, img, figure, .hx-card, .hunt-card, .ls
 html.rh-lite .rh-sk, html.rh-lite .hx-skel .hx-img, html.rh-lite .hx-skel .hx-text i, html.rh-lite .lv-skel span, html.rh-lite .lv-skel i, html.rh-lite .hunt-skeleton-list { animation: none !important; }
 html.rh-lite .hunt .hv-tabbar, html.rh-lite .hunt .hv-detailbar, html.rh-lite .rh-sticky-filters { background-color: #fff; }
 html.rh-lite .hunt.is-dark .hv-tabbar, html.rh-lite .hunt.is-dark .hv-detailbar, html.rh-lite .hunt.is-dark .rh-sticky-filters { background-color: #0C0D0E; }
+
+/* 3. Bottom bars on phones (1-dic-2026, speed block 1). The bar with the price and "See the advert" on a home page
+      and the tab bar were positioned only by community.css, which arrives with the page's lazy chunk. Until then the
+      bar sat at the top of the page and then jumped to the bottom: a layout shift of 0.128 on every home page on a
+      slow phone (Google counts 0.1 as "needs improvement"). Where the bars sit now comes with the main stylesheet;
+      their looks still come from community.css. */
+.hv-detailbar, .hv-tabbar { display: none; }
+@media (max-width: 700px) {
+  .hv-detailbar { display: flex; align-items: center; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; }
+  .hv-tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; }
+}

@@ -166,7 +166,7 @@ export function TopListPage() {
         <ol className="tp-list">{list.map((x) => (
           <li key={x.slug} className="tp-row">
             <div className="tp-rank"><b>#{x.rank}</b><Move rank={x.rank} base={x.base_rank} /></div>
-            <Link to={`/top/${dest}/${x.slug}`} className="tp-thumb"><img src={x.image} alt={x.name} loading={x.rank <= 6 ? "eager" : "lazy"} /></Link>
+            <Link to={`/top/${dest}/${x.slug}`} className="tp-thumb"><img src={x.image} alt={x.name} loading={x.rank <= 3 ? "eager" : "lazy"} decoding="async" /></Link>
             <Link to={`/top/${dest}/${x.slug}`} className="tp-main">
               <strong>{x.name}{x.verified && <BadgeCheck size={16} className="tp-ver" aria-label="Verified developer" />}{x.review_count > 0 && <span className="tp-chip-rev" title={`${x.review_count} buyer reviews`}>★ {Number(x.review_avg).toFixed(1)} ({x.review_count})</span>}{x.visited && <span className="tp-chip-visit" title="The RealHunt team visited this project"><Camera size={12} /> Visited</span>}</strong>
               <span className="tp-sub"><MapPin size={12} /> {x.locality} · {x.developer}</span>
@@ -233,7 +233,7 @@ export function TopProjectPage() {
     <div className="hunt-wrap hunt-page tp tp-detail">
       <Link to={`/top/${dest}`} className="hunt-link"><ChevronLeft size={15} /> {`${D.name} ${TL(dest)}`}</Link>
       <div className="tp-gallery">
-        {imgs.slice(0, 5).map((s, i) => <button key={s} className={i === 0 ? "is-hero" : ""} onClick={() => setLb(i)} aria-label={`Open photo ${i + 1}`}><img src={s} alt={`${p.name}, photo ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} /></button>)}
+        {imgs.slice(0, 5).map((s, i) => <button key={s} className={i === 0 ? "is-hero" : ""} onClick={() => setLb(i)} aria-label={`Open photo ${i + 1}`}><img src={s} alt={`${p.name}, photo ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} decoding="async" /></button>)}
         {imgs.length > 5 && <span className="tp-more">+{imgs.length - 5}</span>}
       </div>
       {lb !== null && <Lightbox images={imgs} start={lb} title={p.name} onClose={() => setLb(null)} />}
@@ -324,7 +324,7 @@ export function TopProjectPage() {
       </div>
       {(p.near || []).length > 0 && (<>
         <h2>Next to it in the ranking</h2>
-        <div className="tp-near">{p.near.map((n: any) => <Link key={n.slug} to={`/top/${dest}/${n.slug}`}><img src={n.image} alt={n.name} loading="lazy" /><b>#{n.rank} {n.name}{n.verified && <BadgeCheck size={13} className="tp-ver" />}</b><small>{n.locality} · from {eur(n.price_eur)}</small></Link>)}</div>
+        <div className="tp-near">{p.near.map((n: any) => <Link key={n.slug} to={`/top/${dest}/${n.slug}`}><img src={n.image} alt={n.name} loading="lazy" decoding="async" /><b>#{n.rank} {n.name}{n.verified && <BadgeCheck size={13} className="tp-ver" />}</b><small>{n.locality} · from {eur(n.price_eur)}</small></Link>)}</div>
       </>)}
       <p className="hunt-fine tp-source">Details and photos: public listing{srcHost ? <> on <a href={src} target="_blank" rel="noopener nofollow">{srcHost}</a></> : null}, {D.date}. Photos belong to the developer. Prices and availability change; confirm them with the developer. RealHunt is not the seller.</p>
       <ReviewAndReport p={p} dest={dest} />
@@ -500,9 +500,13 @@ export function TopIndexPage() {
       <span className="hunt-eyebrow"><Trophy size={14} /> {t("RealHunt rankings")}</span>
       <h1>{t("Top 100 new builds, by destination")}</h1>
       <p>{t("In each destination we checked every new-build project for sale and kept up to 100 of the best. Each one gets 10 scores from 0 to 100, and buyers' votes, saves and questions move it up. Nobody can pay to be listed or to rank higher.")} <Link className="hunt-link" to="/top/how-we-rank">{t("How we rank")}</Link></p>
-      <div className="tp-index">{TOP_ORDER.map((k) => (
+      <div className="tp-index">{TOP_ORDER.map((k, i) => (
         <Link key={k} to={`/top/${k}`} className="tp-index-card">
-          <img src={`/top/${k}/og.jpg`} alt={`${TL(k)} new builds in ${TOP_DESTS[k].name}`} loading="lazy" />
+          {/* 1-dic-2026 speed: a 640 px WebP copy (~40 KB) instead of the 1200 px share image (~150 KB); the first card is
+              the biggest thing on a phone's first screen, so it loads at once and first. A missing copy falls back to og.jpg. */}
+          <img src={`/top/${k}/card.webp`} alt={`${TL(k)} new builds in ${TOP_DESTS[k].name}`} width={640} height={336}
+            loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} decoding="async"
+            onError={(e) => { const im = e.currentTarget; if (!im.dataset.fb) { im.dataset.fb = "1"; im.src = `/top/${k}/og.jpg`; } }} />
           <div><strong>{TOP_DESTS[k].name}, {TOP_DESTS[k].country}</strong><small>{`Best ${TOP_DESTS[k].n || 100} of ${TOP_DESTS[k].checked} projects`}</small>
             <ol>{(tops[k] || []).map((x) => <li key={x.slug}>#{x.rank} {x.name} <em>from {eur(x.price_eur)}</em></li>)}</ol></div>
         </Link>

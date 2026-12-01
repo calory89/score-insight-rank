@@ -1,4 +1,7 @@
+/* 1-dic-2026 speed: on a flat's page the small map sits below the photos, so it is built (and its ~15 map tiles
+   downloaded) only when the visitor scrolls near it. The big map at the top of a city page is built at once. */
 (function(){var el=document.getElementById('map');if(!el||!window.L)return;var one=window.ONE;
+function go(){
 var m=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(m);
 ST.forEach(function(s){L.marker([s.la,s.ln],{icon:L.divIcon({html:'<div class="st">M</div>',iconSize:[20,20],iconAnchor:[10,10]}),keyboard:false,zIndexOffset:-100}).addTo(m).bindTooltip(s.n+' (metro)')});
 var b=[];PINS.forEach(function(p){b.push([p.la,p.ln]);var mk=L.marker([p.la,p.ln],{icon:L.divIcon({html:'<span class="pin'+(p.x?'':' ap')+'" data-s="'+p.s+'">'+p.r+'</span>',iconSize:[0,0]}),title:p.t+' '+p.r}).addTo(m);
@@ -7,4 +10,6 @@ mk.on('popupopen',function(){var c=document.getElementById('c-'+p.s);document.qu
 if(one&&!ST.length){m.setView([PINS[0].la,PINS[0].ln],15)}else if(one){var p=PINS[0];var near=ST.slice().sort(function(a,c){return Math.hypot(a.la-p.la,(a.ln-p.ln)*.56)-Math.hypot(c.la-p.la,(c.ln-p.ln)*.56)})[0];m.fitBounds([[p.la,p.ln],[near.la,near.ln]],{padding:[50,50],maxZoom:16})}else m.fitBounds(b,{padding:[40,40],maxZoom:15});
 m.on('click',function(){m.scrollWheelZoom.enable()});
 if(!one)document.querySelectorAll('.card[id^="c-"]').forEach(function(c){var s=c.id.slice(2);c.addEventListener('mouseenter',function(){var e=el.querySelector('.pin[data-s="'+s+'"]');if(e)e.classList.add('hi')});c.addEventListener('mouseleave',function(){var e=el.querySelector('.pin[data-s="'+s+'"]');if(e)e.classList.remove('hi')})});
+}
+if(el.classList.contains('small')&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();go()}},{rootMargin:'400px 0px'});io.observe(el)}else go();
 })();
