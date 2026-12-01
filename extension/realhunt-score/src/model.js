@@ -59,7 +59,8 @@
     if (m) { o.zip = m[3]; o.city = m[1].trim(); o.region = m[2]; }
     else {
       m = t.match(/\b([A-Z]{1,2}\d[A-Z\d]?)\s+\d[A-Z]{2}\b/); if (m) o.zip = m[1];
-      else { m = t.match(/\b(\d{4,5})\s+([A-ZÆØÅÄÖÜÉ][A-Za-zÆØÅæøåÄÖÜäöüßéèêáíóúñç' -]{2,28})/); if (m) { o.zip = m[1]; o.city = m[2].trim().split(/\s{2,}| - |,/)[0]; } }
+      else { m = t.match(/\b(\d{4,5})\s+(?![NSEW]\.?\s)([A-ZÆØÅÄÖÜÉ][A-Za-zÆØÅæøåÄÖÜäöüßéèêáíóúñç' -]{2,28})/); // v0.18: "1508 N Sedgwick St" is a street number, not a postcode
+        if (m && !/\b(st|ave|avenue|street|rd|road|blvd|dr|drive|ln|lane|way|ct|court|pl|place|ter|pkwy|hwy|vej|gade|calle|via|rue|straße|strasse|weg)\b/i.test(m[2])) { o.zip = m[1]; o.city = m[2].trim().split(/\s{2,}| - |,/)[0]; } }
     }
     return o;
   };
