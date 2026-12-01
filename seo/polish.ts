@@ -403,6 +403,13 @@ export function polish(root: string, opts: PolishOpts = {}): Audit {
         const fix: any = { ...o };
         if (pg.lang === "es" && !fix.inLanguage) fix.inLanguage = "es";
         if (typeof fix.mainEntityOfPage === "string" && toPath(fix.mainEntityOfPage) !== pg.path) fix.mainEntityOfPage = abs(pg.path);
+        // 1-dic-2026 (SEO block 3): fill what the page itself already says, instead of only noting it (52 pages had a gap).
+        // Headline: the page's h1 (or its title without the brand); image: its share picture; author: RealHunt, which
+        // writes every article; date: the date it was last modified when that is the only one given. Nothing is invented.
+        if (!fix.headline) { const hl = (pg.h1[0] || stripBrand(pg.title)).slice(0, 110); if (hl) { fix.headline = hl; note("Article: headline added from the page"); } }
+        if (!fix.image) { const og = /<meta property="og:image" content="([^"]+)"/.exec(pg.html)?.[1]; if (og) { fix.image = og; note("Article: image added from the share card"); } }
+        if (!fix.author?.name) { fix.author = { "@type": "Organization", name: "RealHunt", url: SITE + "/" }; note("Article: author added (RealHunt)"); }
+        if (!fix.datePublished && fix.dateModified) { fix.datePublished = fix.dateModified; note("Article: datePublished taken from dateModified"); }
         if (!fix.author?.name || !fix.datePublished || !fix.headline || !fix.image) note("Article: author, date, headline or image missing");
         if (String(fix.headline || "").length > 110) note("Article: headline over 110 characters");
         return fix;

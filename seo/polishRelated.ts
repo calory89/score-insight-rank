@@ -29,7 +29,7 @@ export const STR = {
     guide: "How to buy, step by step", costs: "Costs and taxes", calc: "Buying-cost calculator", cheapIn: "Cheap houses in", compare: "Compare countries",
     similar: "Similar homes", homesNow: "Homes for sale now in", countries: "Homes by country", otherCountries: "Other countries", sameSearch: "The same search in other countries", moreResearch: "More research",
     moreSources: "Other portals", otherDest: "Other destinations", newBuilds: "New builds", explore: "RealHunt", more: "More",
-    siteMap: "Site map", smDesc: "Every page on RealHunt in one place: countries, regions, price lists, guides, cost pages, comparisons, research and homes.",
+    siteMap: "Site map", smTitle: "Site map: every page by topic and country", smDesc: "Every page on RealHunt in one place: countries, regions, price lists, guides, cost pages, comparisons, research and homes.",
     smAll: (name: string, n: number) => `${name}: all ${n} pages`, smGroupTitle: (name: string) => `${name}: site map`,
     smGroupDesc: (name: string, n: number) => `The ${n} pages of RealHunt under "${name}", by country where that helps. Part of the site map, rebuilt every time the site is updated.`,
     smIntro: (n: number) => `${n} pages.`, other: "General",
@@ -42,7 +42,7 @@ export const STR = {
     guide: "Cómo comprar, paso a paso", costs: "Gastos e impuestos", calc: "Calculadora de gastos de compra", cheapIn: "Casas baratas en", compare: "Comparar países",
     similar: "Casas parecidas", homesNow: "Casas en venta ahora en", countries: "Casas por país", otherCountries: "Otros países", sameSearch: "La misma búsqueda en otros países", moreResearch: "Más artículos",
     moreSources: "Otros portales", otherDest: "Otros destinos", newBuilds: "Obra nueva", explore: "RealHunt", more: "Más",
-    siteMap: "Mapa del sitio", smDesc: "Todas las páginas de RealHunt en un solo lugar: países, regiones, listas por precio, guías, gastos, comparaciones, artículos y casas.",
+    siteMap: "Mapa del sitio", smTitle: "Mapa del sitio: todas las páginas por tema y país", smDesc: "Todas las páginas de RealHunt en un solo lugar: países, regiones, listas por precio, guías, gastos, comparaciones, artículos y casas.",
     smAll: (name: string, n: number) => `${name}: las ${n} páginas`, smGroupTitle: (name: string) => `${name}: mapa del sitio`,
     smGroupDesc: (name: string, n: number) => `Las ${n} páginas de RealHunt de «${name}», por país cuando ayuda. Forma parte del mapa del sitio y se rehace cada vez que se actualiza la web.`,
     smIntro: (n: number) => `${n} páginas.`, other: "General",
@@ -257,7 +257,7 @@ export function sitemapPages(c: RelCtx): SitemapPage[] {
       .filter((cc) => !GROUPS.some((g) => g.key === cc)).sort((a, b) => c.nameOf(a, lang).localeCompare(c.nameOf(b, lang), lang));
     const ofCc = new Map(ccs.map((cc) => [cc, all.filter((pg) => pg.cc === cc)]));
     out.push({
-      path: `${pre}/sitemap`, lang, title: `${s.siteMap} · RealHunt`, desc: s.smDesc, label: s.siteMap,
+      path: `${pre}/sitemap`, lang, title: `${s.smTitle} · RealHunt`, desc: s.smDesc, label: s.siteMap,
       body: `<main ${attrs}><h1>${esc(s.siteMap)}</h1><p>${esc(s.smDesc)}</p>`
         + groups.map((g) => g.key === "main"
           ? `<h2>${esc(name(g))}</h2><ul>${sorted(by.get(g.key)!).map(li).join("")}</ul>`

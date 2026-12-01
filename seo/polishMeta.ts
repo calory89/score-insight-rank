@@ -27,6 +27,11 @@ const TITLE_RULES: Record<Lang, [RegExp, string[]][]> = {
     [/^Best places to live with good weather all year, and good homes there$/, ["Best places to live with good weather all year, with homes"]],
     [/^RealHunt Score: see the real score of any home · Free Chrome extension$/, ["RealHunt Score: free Chrome extension that scores any home"]],
     [/^Top 100 new builds by destination: (.+)$/, ["Top 100 new builds in $1"]],
+    // 1-dic-2026 (SEO block 3): the templates and headlines that were still over 60 characters
+    [/^Castles, mills, churches and other unusual buildings in (.+)$/, ["Castles, mills and other unusual buildings in $1"]],
+    [/^Apartments with a terrace or balcony in (.+)$/, ["Flats with a terrace or balcony in $1", "Apartments with a terrace in $1"]],
+    [/^(.+) scored side by side$/, ["$1 scored"]],
+    [/^(.+) in good neighbourhoods$/, ["$1"]],
   ],
   es: [
     [/^Calculadora de gastos de compra para (.+): impuestos y tasas además del precio$/, ["Gastos de compra en $1: calculadora de impuestos y tasas", "Gastos de compra en $1: calculadora"]],
@@ -39,6 +44,11 @@ const TITLE_RULES: Record<Lang, [RegExp, string[]][]> = {
     [/^Lo que cuesta de verdad comprar una casa barata en el extranjero$/, ["Lo que cuesta de verdad comprar una casa en el extranjero"]],
     [/^De dónde vienen las casas de RealHunt: (\d+) portales inmobiliarios$/, ["De dónde vienen las casas de RealHunt: $1 portales"]],
     [/^Cómo funciona la nota de RealHunt: 11 subnotas, de 70 a 98$/, ["Cómo funciona la nota de RealHunt: 11 subnotas, de 70 a 98"]],
+    // 1-dic-2026 (bloque SEO 3): plantillas y titulares que seguían pasando de 60 caracteres
+    [/^Castillos, molinos, iglesias y otros edificios singulares en (.+)$/, ["Castillos, molinos y otros edificios singulares en $1"]],
+    [/^(.+) puntuadas lado a lado$/, ["$1 puntuadas"]],
+    [/^(.+) en buenos barrios$/, ["$1"]],
+    [/^Cómo detectar una estafa inmobiliaria al comprar una casa en el extranjero$/, ["Cómo detectar una estafa al comprar casa en el extranjero"]],
   ],
 };
 
@@ -106,6 +116,8 @@ const SQUEEZE: Record<Lang, [RegExp, string | ((m: string, w: string) => string)
     // last, the long country names in their usual short form
     [/ in the United States\b/, " in the US"],
     [/ in the United Kingdom\b/, " in the UK"],
+    // 1-dic-2026: a region page names its country in brackets; when the title is too long, the brackets go first
+    [/^(Homes in .+?) \([^)]+\)( under )/, "$1$2"],
   ],
   es: [
     [/ en venta(?= en | por |$| \()/, ""],
@@ -116,6 +128,12 @@ const SQUEEZE: Record<Lang, [RegExp, string | ((m: string, w: string) => string)
     [/ de (\d+) o más dormitorios/, " de $1+ dormitorios"],
     [/ (en|frente a) Estados Unidos\b/, " $1 EE. UU."],
     [/\bRepública Dominicana\b/, "Rep. Dominicana"],
+    // 1-dic-2026: "listas para entrar a vivir" dice lo mismo en menos letras como "listas para vivir"
+    [/ (?:listas )?para entrar a vivir\b/, " listas para vivir"],
+    // la condición ya está en la descripción y en la página; el título se queda con la pregunta
+    [/\? Con condiciones$/, "?"],
+    // una página de región lleva el país entre paréntesis; si el título no cabe, el paréntesis es lo primero que sale
+    [/^(Casas en .+?) \([^)]+\)( por menos de )/, "$1$2"],
   ],
 };
 
