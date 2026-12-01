@@ -48,10 +48,20 @@
     { k: "investors", pts: 6, re: /(ideal inversores|solo inversores|investors? only|cash (buyers )?only|ideale per investitori|rentabilidad garantizada)/i, label: "Pitched at investors / cash only" },
     { k: "rented", pts: 6, re: /\b(alquilad[oa] con|con inquilino|actualmente alquilad|tenanted|sold with tenant|affittato|arrendad[oa])\b/i, label: "Sold with a tenant" },
     { k: "rustic", pts: 5, re: /\b(r[uú]stic[oa] no|suelo r[uú]stico|non urbanizable|agricultural land only)\b/i, label: "Rural land status" },
+    // v0.16 fine print: what agents bury in the description
+    { k: "structural", pts: 8, re: /\b(foundation (issues?|problems?|repairs?)|structural (issues?|damage|problems?)|aluminosis|termites?|black mou?ld|asbestos|amianto|humedades?|grietas estructurales|skimmel|sætningsskader|schimmel|muffa|infiltrazioni)\b/i, label: "Structural, damp or hazard issue mentioned" },
+    { k: "unpermitted", pts: 8, re: /\b(unpermitted|not permitted|without permits?|illegal (unit|conversion|addition)|sin licencia|ampliaci[oó]n sin legalizar|ulovlig(t)? (indrettet|byggeri)|nicht genehmigt|non condonat)/i, label: "Work done without permits" },
+    { k: "staged", pts: 4, re: /(virtually staged|virtual staging|digitally (staged|enhanced)|artist'?s? (impression|rendering)|renders? (shown|only|for illustration)|for illustration (purposes )?only|im[aá]gen(es)? (virtual|ilustrativa|generada|recreada)s?|recreaci[oó]n virtual|infograf[ií]as?|ai[- ]generated|computer[- ]generated|\bcgi\b|visualiseringer|visualisierung|immagini? (indicative|renderizzat))/i, label: "Photos may be renders or virtually staged" },
+    { k: "basement", pts: 4, re: /\b(basement (apartment|unit|flat|suite)|garden[- ]level (unit|apartment)|lower[- ]level unit|semi[- ]?s[oó]tano|s[oó]tano habitable|souterrain|kælderlejlighed|kælderbolig|seminterrato|cave am[eé]nag[eé]e)\b/i, label: "Basement or below street level" },
+    { k: "interior", pts: 4, re: /\b(piso interior|vivienda interior|apartamento interior|no windows|windowless|sin ventanas|senza finestre)\b/i, label: "Interior home (no street-facing windows)" },
+    { k: "walkup", pts: 2, re: /\b(walk-?up|no (?:elevator|lift)|sin ascensor|uden elevator|ingen elevator|kein aufzug|ohne aufzug|senza ascensore|sem elevador)\b/i, label: "No lift" },
+    { k: "temporary", pts: 4, re: /(alquiler de temporada|contrato de temporada|temporary (rental|lease)|sublet|sublease|subarriendo|fremleje|tidsbegrænset|zwischenmiete|befristet|affitto transitorio|max(imum)? (stay|lease) (of )?\d+ months?)/i, label: "Temporary contract or sublet" },
+    { k: "agentfee", pts: 3, re: /(broker'?s? fee|agent'?s? fee|agency fee|finder'?s? fee|application fee|move-?in fee|honorarios de (la )?agencia|gastos de agencia|mæglergebyr|oprettelsesgebyr|maklerprovision|provvigione agenzia)/i, label: "Agency or move-in fees on top" },
+    { k: "guarantor", pts: 2, re: /(aval bancario|seguro de impago|guarantor (required|needed)|garant(e|ía) (requerid|necesari)|b[uü]rgschaft erforderlich|fideiussione)/i, label: "Guarantor or bank guarantee required" },
     { k: "vague", pts: 4, re: /(incre[ií]ble oportunidad|no te lo pierdas|must see|won'?t last|chollo|bargain of the year|opportunit[aà] unica)/i, label: "Hype wording, few facts" },
   ];
   const INFO = [
-    { k: "floor", re: /(planta|floor|piano|andar|etage|sal)\s*\d|bajo|ground floor|piano terra|r[eé]s[- ]do[- ]ch[aã]o/i, label: "floor" },
+    { k: "floor", re: /(planta|floor|piano|andar|etage|sal)\s*\d|\b\d{1,2}(st|nd|rd|th)\s*(floor|fl\b)|\b\d{1,2}\.\s*(sal|etage|og|stock)\b|stuen|bajo|ground floor|piano terra|r[eé]s[- ]do[- ]ch[aã]o/i, label: "floor" },
     { k: "energy", re: /(certificado energ|energy (rating|certificate|performance)|epc|classe energetica|certificado energético|energim[aæ]rk|clase energ)/i, label: "energy rating" },
     { k: "orientation", re: /(orientaci[oó]n|south[- ]facing|north[- ]facing|esposizione|orienta[cç][aã]o|exterior|interior)/i, label: "orientation" },
     { k: "fees", re: /(comunidad|community fees|service charge|hoa|spese condominiali|condom[ií]nio|ground rent|ejerudgift|f[aæ]llesudgift)/i, label: "community fees" },
@@ -200,6 +210,25 @@
     ["Holiday let (priced per night), not a home to rent", "Alquiler vacacional (por noche), no es vivienda para alquilar", "Ferieudlejning (pr. nat), ikke en lejebolig", "Ferienwohnung (pro Nacht), keine Mietwohnung", "Affitto turistico (a notte), non una casa in affitto", "Alojamento de férias (por noite), não é casa para arrendar"],
     ["enough bedrooms", "dormitorios suficientes", "nok værelser", "genug Zimmer", "camere sufficienti", "quartos suficientes"], [/learned from (\d+) homes you liked/g, "aprendido de $1 casas que te gustaron", "lært af $1 boliger du kunne lide", "gelernt aus $1 Objekten, die dir gefielen", "imparato da $1 case che ti piacciono", "aprendido de $1 casas de que gostaste"],
   );
+  TR.unshift(
+    [/\+(.+?)\/month in extras \(([\d,.]+) in total\)/g, "+$1/mes en gastos aparte ($2 en total)", "+$1/md. i ekstra udgifter ($2 i alt)", "+$1/Monat Nebenkosten ($2 gesamt)", "+$1/mese di spese extra ($2 in totale)", "+$1/mês em extras ($2 no total)"],
+    ["Structural, damp or hazard issue mentioned", "Menciona problemas estructurales, humedades o materiales peligrosos", "Nævner konstruktionsfejl, fugt eller farlige materialer", "Erwähnt Bauschäden, Feuchtigkeit oder Schadstoffe", "Cita problemi strutturali, umidità o materiali pericolosi", "Menciona problemas estruturais, humidade ou materiais perigosos"],
+    ["Work done without permits", "Obras sin licencia", "Byggeri uden tilladelse", "Umbauten ohne Genehmigung", "Lavori senza permessi", "Obras sem licença"],
+    ["Photos may be renders or virtually staged", "Las fotos pueden ser renders o estar retocadas", "Billederne kan være visualiseringer", "Fotos können Visualisierungen sein", "Le foto possono essere render", "As fotos podem ser renders"],
+    ["Basement or below street level", "Sótano o por debajo de la calle", "Kælder eller under gadeniveau", "Souterrain oder unter Straßenniveau", "Seminterrato o sotto il livello stradale", "Cave ou abaixo do nível da rua"],
+    ["Interior home (no street-facing windows)", "Vivienda interior (sin ventanas a la calle)", "Indvendig bolig (ingen vinduer mod gaden)", "Innenliegende Wohnung (keine Fenster zur Straße)", "Casa interna (senza finestre su strada)", "Casa interior (sem janelas para a rua)"],
+    [/No lift, floor (\d+)/g, "Sin ascensor, planta $1", "Ingen elevator, $1. sal", "Kein Aufzug, $1. Stock", "Senza ascensore, piano $1", "Sem elevador, $1.º andar"],
+    ["No lift", "Sin ascensor", "Ingen elevator", "Kein Aufzug", "Senza ascensore", "Sem elevador"],
+    ["Temporary contract or sublet", "Contrato temporal o subarriendo", "Tidsbegrænset kontrakt eller fremleje", "Befristeter Vertrag oder Untermiete", "Contratto transitorio o subaffitto", "Contrato temporário ou subarrendamento"],
+    ["Agency or move-in fees on top", "Honorarios de agencia o de entrada aparte", "Gebyrer til mægler eller indflytning oveni", "Makler- oder Einzugsgebühren extra", "Provvigioni o spese d'ingresso a parte", "Comissões de agência ou entrada à parte"],
+    ["Guarantor or bank guarantee required", "Piden aval bancario o garante", "Kræver kautionist eller bankgaranti", "Bürgschaft oder Bankgarantie verlangt", "Richiesta fideiussione o garante", "Exigem fiador ou garantia bancária"],
+    [/Size looks wrong: (\d+) m² for (\d+) bedrooms/g, "El tamaño no cuadra: $1 m² para $2 dormitorios", "Størrelsen ser forkert ud: $1 m² til $2 værelser", "Größe wirkt falsch: $1 m² für $2 Zimmer", "La superficie non torna: $1 m² per $2 camere", "O tamanho não bate: $1 m² para $2 quartos"],
+    [/Lease has only (\d+) years left/g, "Al arrendamiento le quedan solo $1 años", "Lejekontrakten har kun $1 år tilbage", "Erbpacht nur noch $1 Jahre", "Restano solo $1 anni di locazione", "Restam apenas $1 anos de arrendamento"],
+    [/Price cut (\d+)% already/g, "Ya ha bajado un $1%", "Prisen er allerede sat $1% ned", "Schon um $1% gesenkt", "Già ribassato del $1%", "Já baixou $1%"],
+    ["washing machine", "lavadora", "vaskemaskine", "Waschmaschine", "lavatrice", "máquina de lavar"], ["dishwasher", "lavavajillas", "opvaskemaskine", "Geschirrspüler", "lavastoviglie", "máquina de lavar loiça"],
+    ["doorman or concierge", "portero o conserje", "vicevært eller concierge", "Portier oder Concierge", "portiere", "porteiro"], ["gym", "gimnasio", "fitnessrum", "Fitnessraum", "palestra", "ginásio"],
+    ["solar panels or heat pump", "placas solares o aerotermia", "solceller eller varmepumpe", "Solaranlage oder Wärmepumpe", "pannelli solari o pompa di calore", "painéis solares ou bomba de calor"],
+  );
   RHS.tr = (s) => { const c = COL[RHS.lang]; if (!c || !s) return s; let o = String(s); for (const row of TR) { const a = row[0], b = row[c]; o = typeof a === "string" ? o.split(a).join(b) : o.replace(a, b); } return o; };
 
   // Things buyers pay more for. Shown as highlights; they add to listing quality and to the one-line verdict.
@@ -216,9 +245,23 @@
     { k: "furnished", re: /(amueblad[oa]|furnished|möbliert|meublée?|arredat[oa]|mobilad[oa]|møbleret|gemeubileerd|möblerad|berperabot)/i, label: "furnished" },
     { k: "bills", re: /(bills included|gastos incluidos|suministros incluidos|inkl\.? nebenkosten|charges comprises|spese incluse|despesas inclu[ií]das|forbrug inkluderet|inclusief g\/w\/l)/i, label: "bills included" },
     { k: "pets", re: /(pets? (allowed|ok|welcome)|admite mascotas|mascotas permitidas|haustiere erlaubt|animaux acceptés|animali ammessi|aceita animais|husdyr tilladt|huisdieren toegestaan)/i, label: "pets allowed" },
+    // v0.16
+    { k: "laundry", re: /(washer\/dryer in[- ]unit|in[- ]unit (laundry|washer)|w\/d in unit|lavadora|vaskemaskine|waschmaschine|lavatrice|m[aá]quina de lavar)/i, label: "washing machine" },
+    { k: "dishwasher", re: /(dishwasher|lavavajillas|opvaskemaskine|geschirrsp[uü]ler|lavastoviglie|m[aá]quina de lavar loi[cç]a)/i, label: "dishwasher" },
+    { k: "doorman", re: /(doorman|concierge|portero|conserje|portiere|portaria|vicev[aæ]rt)/i, label: "doorman or concierge" },
+    { k: "gym", re: /(fitness (center|centre|room)|\bgym\b|gimnasio|fitnessrum|palestra|gin[aá]sio)/i, label: "gym" },
+    { k: "green", re: /(solar panels?|placas solares|paneles solares|solceller|solaranlage|pannelli solari|heat pump|bomba de calor|varmepumpe|w[aä]rmepumpe|aerotermia|energy class a|clase energ[eé]tica a\b|energim[aæ]rke a)/i, label: "solar panels or heat pump" },
     { k: "storage", re: /(trastero|storage room|cantina|arrecadação|loft storage)/i, label: "storage room" },
   ];
-  RHS.plusFrom = (text) => { const t = String(text || ""); return PLUS.filter((x) => x.re.test(t)).map((x) => ({ k: x.k, label: x.label })); };
+  // v0.16: the floor a flat is on ("3rd floor", "planta 4", "4. sal", "4. OG", "piano 3"); 0 = ground
+  RHS.floorOf = (text) => {
+    const t = String(text || "");
+    if (/\b(ground floor|planta baja|bajo\b|stuen|erdgeschoss|piano terra|r[eé]s[- ]do[- ]ch[aã]o)/i.test(t)) return 0;
+    const m = t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*(?:floor|fl\b)/i) || t.match(/\b(?:planta|piso|floor|piano|andar|etage)\s*(\d{1,2})\b/i) || t.match(/\b(\d{1,2})\.\s*(?:sal|etage|og|stock)\b/i) || t.match(/\b(\d{1,2})[ºª°]\s*(?:planta|piso|andar)?/i);
+    const v = m ? +m[1] : null; return v != null && v < 60 ? v : null;
+  };
+  const NOLIFT = /\b(walk-?up|no (elevator|lift)|sin ascensor|uden elevator|ingen elevator|kein aufzug|ohne aufzug|senza ascensore|sem elevador)\b/i;
+  RHS.plusFrom = (text) => { const t = String(text || ""); return PLUS.filter((x) => x.re.test(t) && !(x.k === "lift" && NOLIFT.test(t))).map((x) => ({ k: x.k, label: x.label })); };
 
   // Location: counts of places within a short walk (from OpenStreetMap), see background.js.
   // loc = { transit, shop, school, health, park, beach } (counts within 800 m; beach within 2 km) | null (no coordinates) | undefined (still loading)
@@ -327,6 +370,11 @@
     if (f.ptype === "mobile" && !flags.some((x) => x.k === "mobile")) flags.push({ k: "mobile", pts: 12, label: "Mobile or manufactured home", word: "" });
     if (f.ptype === "land" && !flags.some((x) => x.k === "landonly")) flags.push({ k: "landonly", pts: 12, label: "Land or a plot, not a home", word: "" });
     if (f.deal === "rent" && f.depositMonths >= 3) flags.push({ k: "deposit", pts: Math.min(8, f.depositMonths), label: `Deposit of ${f.depositMonths} months`, word: "" });
+    // v0.16: checks from the numbers themselves
+    if (f.sqm > 0 && f.rooms >= 2 && f.sqm / f.rooms < 9 && f.ptype !== "room") flags.push({ k: "size_check", pts: 3, label: `Size looks wrong: ${Math.round(f.sqm)} m² for ${f.rooms} bedrooms`, word: "" });
+    { const wf = flags.find((x) => x.k === "walkup"); const fl = RHS.floorOf ? RHS.floorOf(text) : null; if (wf && fl >= 3) { wf.pts = 5; wf.label = `No lift, floor ${fl}`; } if (wf && fl != null && fl <= 1) flags.splice(flags.indexOf(wf), 1); }
+    if (f.leaseYears && f.leaseYears < 85 && f.deal !== "rent") flags.push({ k: "shortlease", pts: f.leaseYears < 70 ? 12 : 7, label: `Lease has only ${f.leaseYears} years left`, word: "" });
+    { const drop = f.deal === "rent" ? ["rented", "investors", "bare", "auction"] : ["agentfee", "guarantor", "temporary"]; for (let i = flags.length - 1; i >= 0; i--) if (drop.includes(flags[i].k)) flags.splice(i, 1); }
     if (f.status === "short") flags.push({ k: "short", pts: 20, label: "Holiday let (priced per night), not a home to rent", word: "" });
     if (f.status === "off") flags.push({ k: "off", pts: 20, label: "No longer for sale (pending, under offer or sold)", word: "" });
     const ai = ctx.ai || null;
@@ -371,6 +419,8 @@
     if (f.sqm && f.rooms) { const per = f.sqm / f.rooms; if (per < 14) p2 -= 2; else if (per >= 40) p2 += 1.5; else if (per >= 30) p2 += 1; }
     if (f.rooms && f.baths) { if (f.baths >= f.rooms) p2 += 0.5; hb.push(`${f.baths} bathrooms`); }
     if (f.lot && f.sqm && f.lot > f.sqm * 3) { p2 += 1; hb.push(`${Math.round(f.lot).toLocaleString("en-GB")} m² plot`); }
+    if (f.deal === "rent" && f.extraMo > 0 && f.price > 0) { hb.push(`+${RHS.money(f.extraMo, f.currency)}/month in extras (${Math.round((f.price + f.extraMo)).toLocaleString("en-GB")} in total)`); if (f.extraMo / f.price > 0.2) p2 -= 1; }
+    if (f.drop > 0 && f.price > 0 && f.deal !== "rent") { const dp = Math.round((f.drop / (f.price + f.drop)) * 100); if (dp >= 3) hb.push(`Price cut ${dp}% already`); }
     p2 = Math.max(0, Math.min(20, p2));
     parts.push({ k: "quality", label: "The home and the listing", pts: p2, max: 20,
       why: `${ai && ai.summary ? "Description read by AI: " + ai.summary + " " : ""}${plus.length ? "Has " + plus.map((x) => x.label).join(", ") + ". " : ""}${hb.length ? hb.join(", ") + ". " : ""}${ph || "No"} photos, ${dl > 0 ? dl + " characters of description" : "no description"}${miss.length ? `. Missing: ${miss.join(", ")}.` : ". Key facts are all there."}` });
