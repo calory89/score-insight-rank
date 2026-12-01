@@ -1,10 +1,10 @@
 (function(){var el=document.getElementById('map');if(!el||!window.L)return;var one=window.ONE;
 var m=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(m);
 ST.forEach(function(s){L.marker([s.la,s.ln],{icon:L.divIcon({html:'<div class="st">M</div>',iconSize:[20,20],iconAnchor:[10,10]}),keyboard:false,zIndexOffset:-100}).addTo(m).bindTooltip(s.n+' (metro)')});
-var b=[];PINS.forEach(function(p){b.push([p.la,p.ln]);var mk=L.marker([p.la,p.ln],{icon:L.divIcon({html:'<span class="pin'+(p.x?'':' ap')+'" data-s="'+p.s+'">'+p.r+'</span>',iconSize:[0,0]}),title:p.t+' '+p.r+' kr.'}).addTo(m);
-if(!one){mk.bindPopup('<div class="pop">'+(p.i?'<img src="'+p.i+'" alt="" loading="lazy">':'')+'<b>'+p.r+' '+KR+'</b><br>'+p.t+' · '+p.q+' m²<br>M '+p.m+' · '+p.d+' m<br><a href="'+P+'/rentals/copenhagen/'+p.s+'">'+SEE+' →</a></div>');
+var b=[];PINS.forEach(function(p){b.push([p.la,p.ln]);var mk=L.marker([p.la,p.ln],{icon:L.divIcon({html:'<span class="pin'+(p.x?'':' ap')+'" data-s="'+p.s+'">'+p.r+'</span>',iconSize:[0,0]}),title:p.t+' '+p.r}).addTo(m);
+if(!one){mk.bindPopup('<div class="pop">'+(p.i?'<img src="'+p.i+'" alt="" loading="lazy">':'')+'<b>'+p.r+' '+KR+'</b><br>'+p.t+' · '+p.q+' '+(p.u||'m²')+'<br>'+(p.l||('M '+p.m+' · '+p.d+' m'))+'<br><a href="'+P+'/rentals/'+(window.CITY||'copenhagen')+'/'+p.s+'">'+SEE+' →</a></div>');
 mk.on('popupopen',function(){var c=document.getElementById('c-'+p.s);document.querySelectorAll('.card.hi').forEach(function(x){x.classList.remove('hi')});if(c)c.classList.add('hi')})}});
-if(one){var p=PINS[0];var near=ST.slice().sort(function(a,c){return Math.hypot(a.la-p.la,(a.ln-p.ln)*.56)-Math.hypot(c.la-p.la,(c.ln-p.ln)*.56)})[0];m.fitBounds([[p.la,p.ln],[near.la,near.ln]],{padding:[50,50],maxZoom:16})}else m.fitBounds(b,{padding:[40,40],maxZoom:15});
+if(one&&!ST.length){m.setView([PINS[0].la,PINS[0].ln],15)}else if(one){var p=PINS[0];var near=ST.slice().sort(function(a,c){return Math.hypot(a.la-p.la,(a.ln-p.ln)*.56)-Math.hypot(c.la-p.la,(c.ln-p.ln)*.56)})[0];m.fitBounds([[p.la,p.ln],[near.la,near.ln]],{padding:[50,50],maxZoom:16})}else m.fitBounds(b,{padding:[40,40],maxZoom:15});
 m.on('click',function(){m.scrollWheelZoom.enable()});
 if(!one)document.querySelectorAll('.card[id^="c-"]').forEach(function(c){var s=c.id.slice(2);c.addEventListener('mouseenter',function(){var e=el.querySelector('.pin[data-s="'+s+'"]');if(e)e.classList.add('hi')});c.addEventListener('mouseleave',function(){var e=el.querySelector('.pin[data-s="'+s+'"]');if(e)e.classList.remove('hi')})});
 })();
