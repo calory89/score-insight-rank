@@ -54,7 +54,7 @@ FLOOD_MAPS = {
     "Norway": ("NVE flood zone maps", "https://temakart.nve.no/tema/flomsoner"),
     "Poland": ("ISOK Hydroportal", "https://wody.isok.gov.pl/imap_kzgw/"),
     "Greece": ("Floods Directive maps, Ministry of Environment", "https://floods.ypeka.gr/"),
-    "Cyprus": ("Water Development Department, flood risk maps", "https://www.moa.gov.cy/moa/wdd/"),
+    "Cyprus": ("Water Development Department, flood risk maps", "https://www.moa.gov.cy/moa/wdd/wdd.nsf/index_en/index_en"),
     "Bulgaria": ("Flood hazard maps, Ministry of Environment and Water", "https://moew.government.bg/en/the-moew-published-for-public-consultation-the-maps-of-areas-under-flood-threat-and-hazard"),
     "Switzerland": ("map.geo.admin.ch, natural hazards (BAFU)", "https://map.geo.admin.ch/?topic=bafu"),
     "United Kingdom": ("GOV.UK long term flood risk", "https://check-long-term-flood-risk.service.gov.uk/"),

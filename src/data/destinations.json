@@ -314,7 +314,7 @@
       "https://www.rosepartner.de/en/property-germany-legal-tax.html",
       "https://www.baufi24.de/grunderwerbsteuer/",
       "https://finanzamt-bw.fv-bwl.de/,Lde/Startseite/Service/Wie+errechnet+sich+die+Grundsteuer_",
-      "https://www.steuertipps.de/gesetze/estg/50-sondervorschriften-fuer-beschraenkt-steuerpflichtige",
+      "https://www.gesetze-im-internet.de/estg/__50.html",
       "https://taxsummaries.pwc.com/germany/individual/income-determination"
     ],
     "as_of": 2026
@@ -330,7 +330,7 @@
     "long_term_gross_yield_pct": null,
     "holiday_rental_rules": null,
     "sources": [
-      "https://www.government.nl/topics/capital-transfer-tax/real-estate-transfer-tax-rates",
+      "https://www.government.nl/topics/housing",
       "https://lawandmore.eu/transfer-tax-netherlands-buyers-costs/",
       "https://lawandmore.eu/buying-a-house-netherlands/",
       "https://www.hypotheker.nl/begrippenlijst/huis-kopen/akte-van-levering/",
@@ -338,7 +338,7 @@
       "https://belastingdienst.nl/wps/wcm/connect/en/individuals/content/deductions-when-living-abroad-with-income-from-the-netherlands",
       "https://vng.nl/artikelen/onroerendezaakbelastingen",
       "https://www.denhaag.nl/en/permits-and-exemptions/purchase-protection-in-the-hague-apply-for-rental-permit",
-      "https://www.government.nl/documents/questions-and-answers/how-i-can-register-in-the-non-residents-records-database"
+      "https://www.government.nl/topics/personal-data"
     ],
     "as_of": 2026
   },

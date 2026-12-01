@@ -2,6 +2,7 @@ import { track } from "@/lib/rh";
 import { Component, type ReactNode } from "react";
 import { AlertTriangle, RefreshCw, Home, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { isChunkError, reloadForNewBuild } from "@/lib/chunkReload";
 
 interface Props {
   children: ReactNode;
@@ -12,6 +13,7 @@ interface State {
   hasError: boolean;
   error?: Error;
   errorCount: number;
+  reloading?: boolean;
 }
 
 class ErrorBoundary extends Component<Props, State> {
@@ -21,10 +23,13 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   static getDerivedStateFromError(error: Error): Partial<State> {
-    return { hasError: true, error };
+    return { hasError: true, error, reloading: isChunkError(error) };
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+    // A file of the previous build is gone (new publish): reload quietly instead of showing the error screen.
+    if (isChunkError(error) && reloadForNewBuild()) return;
+    if (this.state.reloading) this.setState({ reloading: false });
     console.error("ErrorBoundary caught:", error, errorInfo);
     track("client_error", { meta: { source: "react_boundary" } });
   }
@@ -39,6 +44,7 @@ class ErrorBoundary extends Component<Props, State> {
 
   render() {
     if (this.state.hasError) {
+      if (this.state.reloading) return null; // the page is reloading with the new build
       if (this.props.fallback) return this.props.fallback;
 
       return (
@@ -68,7 +74,7 @@ class ErrorBoundary extends Component<Props, State> {
               <Button variant="outline" onClick={() => window.history.back()} className="w-full gap-2 text-sm">
                 <ArrowLeft className="h-4 w-4" /> Go Back
               </Button>
-              <Button variant="ghost" onClick={() => window.location.href = "/"} className="w-full gap-2 text-sm text-muted-foreground">
+              <Button variant="ghost" onClick={() => window.location.href = /^\/es(\/|$)/.test(window.location.pathname) ? "/es" : "/"} className="w-full gap-2 text-sm text-muted-foreground">
                 <Home className="h-4 w-4" /> Homepage
               </Button>
             </div>

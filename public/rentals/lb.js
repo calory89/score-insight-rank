@@ -1,5 +1,13 @@
 (function(){var g=document.getElementById('gal');if(!g)return;var a=[].slice.call(g.querySelectorAll('a.g'));if(!a.length)return;
-[].forEach.call(g.querySelectorAll('img'),function(im){im.addEventListener('error',function(){var p=im.parentNode;p.classList.add('bad')})});
+/* 1-dic-2026 errors: a photo the portal refuses to show is hidden (it used to stay as a broken image), the next photo
+   takes its place in the grid, and it is left out of the full-screen viewer. If no photo loads, a line sends the
+   visitor to the photos on the real advert. */
+var es=document.documentElement.lang==='es';
+function bad(im){var p=im.parentNode;if(p.classList.contains('bad'))return;var shown=!p.classList.contains('hid');p.classList.add('bad','hid');var k=a.indexOf(p);if(k>-1)a.splice(k,1);
+if(shown){var nx=g.querySelector('a.g.hid:not(.bad)');if(nx){nx.classList.remove('hid');return}}
+if(!g.querySelector('a.g:not(.hid)')&&!document.getElementById('nophoto')){var cta=document.querySelector('a.cta');var n=document.createElement('p');n.id='nophoto';n.className='note';n.textContent=es?'El portal no deja ver sus fotos fuera de su web. Las tienes en el anuncio real':'The portal does not let its photos show outside its own site. You can see them on the real advert';
+if(cta){var l=document.createElement('a');l.href=cta.href;l.target='_blank';l.rel='noopener nofollow';l.textContent=es?': ver fotos':': see the photos';n.appendChild(l)}else n.textContent+='.';g.parentNode.insertBefore(n,g.nextSibling);g.style.display='none';var al=document.getElementById('allph');if(al)al.parentNode.style.display='none'}}
+[].forEach.call(g.querySelectorAll('img'),function(im){if(im.complete&&im.naturalWidth===0&&im.getAttribute('src'))bad(im);else im.addEventListener('error',function(){bad(im)})});
 var o,im,ct,i=0;
 function mk(){o=document.createElement('div');o.className='lb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
 o.innerHTML='<button class="lbx" aria-label="Close">×</button><button class="lbp" aria-label="Previous">‹</button><img alt=""><button class="lbn" aria-label="Next">›</button><div class="lbc"></div>';

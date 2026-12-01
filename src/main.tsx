@@ -5,6 +5,11 @@ import "./index.css";
 import "./lib/perf.css";
 import { initLang, startLang } from "./lib/lang";
 import { installEsUrls, dropStaleAlternates } from "./lib/esPath";
+import { isChunkError, reloadForNewBuild } from "./lib/chunkReload";
+
+// 1-dic-2026: a file of the previous build is gone after a publish -> one quiet reload (src/lib/chunkReload.ts).
+window.addEventListener("vite:preloadError", (e) => { if (reloadForNewBuild()) e.preventDefault(); });
+window.addEventListener("unhandledrejection", (e) => { if (isChunkError(e.reason)) reloadForNewBuild(); });
 
 dropStaleAlternates(); // the app shell served for a path with no file of its own carries the front page's hreflang
 installEsUrls(); // Spanish URLs (/es/...): links, history and canonical keep the prefix

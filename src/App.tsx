@@ -192,6 +192,8 @@ const AppRoutes = () => (
       <Route path="/auth/reset-password" element={<ResetPassword />} />
       <Route path="/app" element={<Dashboard />} />
       <Route path="/app/brand" element={<Brand />} />
+      {/* 1-dic-2026: "Score it" links and the /score form pointed here, but the page no longer exists (Not found). The RealHunt Score extension scores any listing. */}
+      <Route path="/app/analyze" element={<Navigate to="/extension" replace />} />
       <Route path="/s/:slug" element={<ShortLinkRedirect />} />
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/analysis/loading" element={<Analysis />} />

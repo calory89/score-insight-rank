@@ -1,6 +1,7 @@
 import OriginalListingLink from "@/components/realhunt/OriginalListingLink";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import { flagOf, formatEUR } from "@/data/deals";
 import type { Deal } from "@/data/deals";
 
@@ -12,8 +13,12 @@ const Stat = ({ label, value }: { label: string; value: string }) => (
 );
 
 const DealCard = ({ deal }: { deal: Deal }) => {
-  const analyzeHref = `/app/analyze?u=${encodeURIComponent(deal.url)}`;
+  // 1-dic-2026: some portals now block their photos on other sites; a card without its real photo is taken out
+  // ("si hay dudas, fuera") instead of showing a broken image. /deals is drawn by React, so onError is always attached.
+  const [gone, setGone] = useState(false);
+  const analyzeHref = "/extension"; // 1-dic-2026: /app/analyze was a dead page; the extension scores any listing
 
+  if (gone) return null;
   return (
     <article className="rh-card flex flex-col h-full !p-0 overflow-hidden">
       <OriginalListingLink
@@ -23,6 +28,7 @@ const DealCard = ({ deal }: { deal: Deal }) => {
         className="block bg-[#ECEDEE]"
       >
         <img
+          onError={() => setGone(true)}
           src={deal.image}
           alt={`${deal.title} · ${deal.city}, ${deal.country}`}
           loading="lazy"

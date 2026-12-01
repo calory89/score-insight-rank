@@ -184,7 +184,7 @@ export const DEALS: Deal[] = [
     source: "Hepsiemlak", verifiedOn: "2026-08-18",
     angle: "341 EUR/sqm for a furnished flat with lift, 32 m from a bus stop and walking distance to the metro line. Mersin is the cheapest big coastal city in Turkey, about a third of Alanya pricing.",
     risk: "31-year-old building in a first-degree seismic zone with no stated retrofit, and lira depreciation can erase nominal gains.",
-    tags: ["Coastal", "Sub-25k"], published: true,
+    tags: ["Coastal", "Sub-25k"], published: false /* 1-dic-2026: hepsiemlak blocks its photo on other sites (403), so the card showed a broken image */,
   },
   {
     id: "th-phuket-centrio",
