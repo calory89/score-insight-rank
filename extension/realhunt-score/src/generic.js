@@ -145,31 +145,35 @@
   }
 
   // embedded app state (__NEXT_DATA__, __NUXT__, __INITIAL_STATE__, apollo…): look for the object that is clearly "the listing"
-  const PRICE_K = /^(price|prices?|listPrice|askingPrice|salePrice|priceValue|priceAmount|purchasePrice|amount|pris|kontantpris|preis|kaufpreis|prix|prezzo|preco|preço|precio|cena|ar|fiyat|priceCash|cashPrice|currentPrice|listingPrice|rentPrice|monthlyRent|rent|rentAmount|leje|husleje|maanedligLeje|miete|kaltmiete|warmmiete|prezzoAffitto|loyer|unformattedPrice)$/i;
-  const AREA_K = /^(livingArea|living_area|floorArea|area|size|surface|surfaceArea|sqm|squareMeters|m2|boligareal|livingSpace|wohnflaeche|wohnfläche|superficie|metratura|plotArea|usableArea|floorSize|areaM2|housingArea|residentialArea|netArea|interiorArea|superficieConstruida|superficieUtil|surfaceHabitable|woonoppervlakte|boarea)$/i;
+  // v0.18: keys are compared without "_" or "-" (monthly_rent = monthlyRent, size_m2 = sizeM2, energy-rating = energyRating)
+  const nk = (k) => (k.indexOf("_") < 0 && k.indexOf("-") < 0 ? k : k.replace(/[_-]/g, ""));
+  RHS.nk = nk;
+  const RENT_K = /^(rentPrice|monthlyRent|rent|rentAmount|leje|husleje|maanedligLeje|miete|kaltmiete|warmmiete|prezzoAffitto|loyer|monthlyPrice|pricePerMonth)$/i;
+  const PRICE_K = /^(price|prices?|listPrice|askingPrice|salePrice|priceValue|priceAmount|purchasePrice|amount|pris|kontantpris|preis|kaufpreis|prix|prezzo|preco|preço|precio|cena|ar|fiyat|priceCash|cashPrice|currentPrice|listingPrice|rentPrice|monthlyRent|rent|rentAmount|leje|husleje|maanedligLeje|miete|kaltmiete|warmmiete|prezzoAffitto|loyer|unformattedPrice|monthlyPrice|pricePerMonth)$/i;
+  const AREA_K = /^(livingArea|living_area|floorArea|area|size|surface|surfaceArea|sqm|squareMeters|m2|boligareal|livingSpace|wohnflaeche|wohnfläche|superficie|metratura|plotArea|usableArea|floorSize|areaM2|housingArea|residentialArea|netArea|interiorArea|superficieConstruida|superficieUtil|surfaceHabitable|woonoppervlakte|boarea|sizem2|sizeM2|sizeSqm|livingAreaM2|areaSqm)$/i;
   const LAT_K = /^(lat|latitude)$/i, LNG_K = /^(lng|lon|long|longitude)$/i;
   function scanState(root, maxNodes = 40000) {
     const best = { score: 0 }; let n = 0;
     const visit = (o, depth, inList) => {
       if (!o || typeof o !== "object" || depth > 18 || ++n > maxNodes) return;
       if (Array.isArray(o)) { for (const x of o) visit(x, depth + 1, true); return; }
-      let price = null, area = null, lat = null, lng = null, ft = false;
+      let price = null, area = null, lat = null, lng = null, ft = false, rentK = false;
       for (const k in o) { if (/unit/i.test(k) && typeof o[k] === "string" && /feet|sq\.?\s*ft|sqft|^ftk$|^ft2?$/i.test(o[k])) ft = true; }
       for (const k in o) {
         const v = o[k];
-        if (PRICE_K.test(k)) { const p = typeof v === "object" && v ? (v.amount ?? v.value ?? v.price ?? v.primaryPrice) : v; const a = RHS.amount(p); if (a && a > 500) price = a; }
-        else if (AREA_K.test(k)) { const a = typeof v === "object" && v ? RHS.amount(v.value ?? v.amount ?? v.size) : RHS.amount(v); if (a && a >= 12 && a < 100000) area = a; }
-        else if (LAT_K.test(k) && typeof v === "number") lat = v; else if (LNG_K.test(k) && typeof v === "number") lng = v;
+        if (PRICE_K.test(nk(k))) { const p = typeof v === "object" && v ? (v.amount ?? v.value ?? v.price ?? v.primaryPrice) : v; const a = RHS.amount(p); if (a && a > 500 && (price == null || RENT_K.test(nk(k)))) { price = a; rentK = RENT_K.test(nk(k)); } }
+        else if (AREA_K.test(nk(k))) { const a = typeof v === "object" && v ? RHS.amount(v.value ?? v.amount ?? v.size) : RHS.amount(v); if (a && a >= 12 && a < 100000) area = a; }
+        else if (LAT_K.test(nk(k)) && typeof v === "number") lat = v; else if (LNG_K.test(nk(k)) && typeof v === "number") lng = v;
       }
       // v0.14: the size often sits one level down ({ price, features: { surface } }): look into direct children too
-      if (price && !area) for (const k in o) { const c = o[k]; if (!c || typeof c !== "object" || Array.isArray(c)) continue; for (const k2 in c) { if (AREA_K.test(k2) || /^(surface|surfaceTotal|constructedArea|builtArea)$/i.test(k2)) { const a = RHS.amount(typeof c[k2] === "object" && c[k2] ? c[k2].value : c[k2]); if (a && a >= 12 && a < 100000) { area = a; break; } } } if (area) break; }
+      if (price && !area) for (const k in o) { const c = o[k]; if (!c || typeof c !== "object" || Array.isArray(c)) continue; for (const k2 in c) { if (AREA_K.test(nk(k2)) || /^(surface|surfaceTotal|constructedArea|builtArea)$/i.test(k2)) { const a = RHS.amount(typeof c[k2] === "object" && c[k2] ? c[k2].value : c[k2]); if (a && a >= 12 && a < 100000) { area = a; break; } } } if (area) break; }
       // v0.18: the map point one level down ({ coordinates: { lat, lon } })
       if (price && lat == null) { const qq = []; for (const k in o) if (o[k] && typeof o[k] === "object" && !Array.isArray(o[k])) qq.push([o[k], 1]);
-        while (qq.length && lat == null) { const [c, dd] = qq.shift(); let la = null, lo = null; for (const k2 in c) { const v2 = c[k2]; if (LAT_K.test(k2) && typeof v2 === "number") la = v2; else if (LNG_K.test(k2) && typeof v2 === "number") lo = v2; else if (dd < 2 && v2 && typeof v2 === "object" && !Array.isArray(v2)) qq.push([v2, dd + 1]); } if (la && lo) { lat = la; lng = lo; } } }
+        while (qq.length && lat == null) { const [c, dd] = qq.shift(); let la = null, lo = null; for (const k2 in c) { const v2 = c[k2]; if (LAT_K.test(nk(k2)) && typeof v2 === "number") la = v2; else if (LNG_K.test(nk(k2)) && typeof v2 === "number") lo = v2; else if (dd < 2 && v2 && typeof v2 === "object" && !Array.isArray(v2)) qq.push([v2, dd + 1]); } if (la && lo) { lat = la; lng = lo; } } }
       // homes inside a list are usually "similar homes", not the one on the page
-      let extra = 0; for (const k in o) if (HK.baths.test(k) || HK.rooms.test(k) || HK.desc.test(k)) { extra = 0.5; break; }
+      let extra = 0; for (const k in o) if (HK.baths.test(nk(k)) || HK.rooms.test(nk(k)) || HK.desc.test(nk(k))) { extra = 0.5; break; }
       const sc = (price ? 2 : 0) + (area ? 1 : 0) + (lat != null ? 1 : 0) + (price ? extra : 0) - (inList ? 0.5 : 0);
-      if (sc > best.score) Object.assign(best, { score: sc, o, price, area, lat, lng, ft });
+      if (sc > best.score) Object.assign(best, { score: sc, o, price, area, lat, lng, ft, rent: rentK });
       for (const k in o) if (o[k] && typeof o[k] === "object") visit(o[k], depth + 1, inList || Array.isArray(o[k]));
     };
     visit(root, 0, false);
@@ -226,29 +230,29 @@
           break;
         } }
       for (const k in x) { const v0 = x[k];
-        if (HK.photos.test(k) && Array.isArray(v0)) { if (!r.photos || v0.length > r.photos) r.photos = v0.length; continue; }
+        if (HK.photos.test(nk(k)) && Array.isArray(v0)) { if (!r.photos || v0.length > r.photos) r.photos = v0.length; continue; }
         if (/^(numImages|photoCount|imageCount|numberOfImages|numPhotos|picturesCount|nbPhotos|totalPhotos|imagesCount)$/i.test(k) && typeof v0 === "number" && v0 > 0 && v0 < 400) { if (!r.photos || v0 > r.photos) r.photos = v0; continue; }
-        if (HK.desc.test(k) && typeof v0 === "string" && v0.length > 120 && !/^https?:/.test(v0)) { if (!r.desc || v0.length > r.desc.length) r.desc = v0.replace(/<[^>]+>/g, " ").slice(0, 8000); continue; }
+        if (HK.desc.test(nk(k)) && typeof v0 === "string" && v0.length > 120 && !/^https?:/.test(v0)) { if (!r.desc || v0.length > r.desc.length) r.desc = v0.replace(/<[^>]+>/g, " ").slice(0, 8000); continue; }
         for (const [re, w] of FLAG_K) if (re.test(k) && (v0 === true || (typeof v0 === "number" && v0 > 0) || (typeof v0 === "string" && /^(true|yes|si|sí|ja|1)$/i.test(v0)))) flags.add(w);
         const v = hv(v0);
         if (v != null && typeof v !== "object") {
           const num = typeof v === "number" ? v : RHS.amount ? RHS.amount(v) : parseFloat(v);
-          if (r.baths == null && HK.baths.test(k) && num > 0 && num < 20) r.baths = num;
-          else if (r.rooms == null && HK.rooms.test(k) && num > 0 && num < 40) r.rooms = num;
-          else if (r.year == null && HK.year.test(k) && num >= 1700 && num <= new Date().getFullYear() + 4) r.year = num;
-          else if (r.energy == null && HK.energy.test(k) && typeof v === "string" && /^[a-g](\+{0,3}|[0-9]{4})?$/i.test(v.trim())) r.energy = v.trim().toUpperCase();
-          else if (r.floor == null && HK.floor.test(k) && Number.isFinite(num) && num >= -2 && num < 90) r.floor = num;
-          else if (r.fees == null && HK.fees.test(k) && num > 0 && num < 1e6) r.fees = num;
-          else if (r.days == null && HK.days.test(k) && num >= 0 && num < 5000) r.days = num;
-          else if (r.lot == null && HK.lot.test(k) && num > 20 && num < 1e8) r.lot = num;
-          else if (r.ptype == null && HK.ptype.test(k) && typeof v === "string" && v.length < 60) r.ptype = v;
-          else if (r.zip == null && HK.zip.test(k) && /^[A-Z0-9 -]{3,10}$/i.test(String(v))) r.zip = String(v);
-          else if (r.deposit == null && HK.deposit.test(k) && num > 0) r.deposit = num;
-          else if (r.avail == null && HK.avail.test(k) && typeof v === "string" && v.length < 40) r.avail = v;
-          else if (r.cond == null && HK.cond.test(k) && typeof v === "string" && v.length < 60) r.cond = v;
-          else if (r.status == null && HK.status.test(k) && typeof v === "string" && v.length < 40) r.status = v;
+          if (r.baths == null && HK.baths.test(nk(k)) && num > 0 && num < 20) r.baths = num;
+          else if (r.rooms == null && HK.rooms.test(nk(k)) && num > 0 && num < 40) r.rooms = num;
+          else if (r.year == null && HK.year.test(nk(k)) && num >= 1700 && num <= new Date().getFullYear() + 4) r.year = num;
+          else if (r.energy == null && HK.energy.test(nk(k)) && typeof v === "string" && /^[a-g](\+{0,3}|[0-9]{4})?$/i.test(v.trim())) r.energy = v.trim().toUpperCase().replace(/\d{4}$/, "");
+          else if (r.floor == null && HK.floor.test(nk(k)) && Number.isFinite(num) && num >= -2 && num < 90) r.floor = num;
+          else if (r.fees == null && HK.fees.test(nk(k)) && num > 0 && num < 1e6) r.fees = num;
+          else if (r.days == null && HK.days.test(nk(k)) && num >= 0 && num < 5000) r.days = num;
+          else if (r.lot == null && HK.lot.test(nk(k)) && num > 20 && num < 1e8) r.lot = num;
+          else if (r.ptype == null && HK.ptype.test(nk(k)) && typeof v === "string" && v.length < 60) r.ptype = v;
+          else if (r.zip == null && HK.zip.test(nk(k)) && /^[A-Z0-9 -]{3,10}$/i.test(String(v))) r.zip = String(v);
+          else if (r.deposit == null && HK.deposit.test(nk(k)) && num > 0) r.deposit = num;
+          else if (r.avail == null && HK.avail.test(nk(k)) && typeof v === "string" && v.length < 40) r.avail = v;
+          else if (r.cond == null && HK.cond.test(nk(k)) && typeof v === "string" && v.length < 60) r.cond = v;
+          else if (r.status == null && HK.status.test(nk(k)) && typeof v === "string" && v.length < 40) r.status = v;
         }
-        if (v0 && typeof v0 === "object" && d < 3 && !HK.photos.test(k)) q.push([v0, d + 1]);
+        if (v0 && typeof v0 === "object" && d < 3 && !HK.photos.test(nk(k))) q.push([v0, d + 1]);
       } }
     if (flags.size) r.flags = [...flags];
     return r;
@@ -271,7 +275,7 @@
     if (h.cond) words.push("condition: " + h.cond);
     if (h.avail) words.push("available from " + h.avail);
     if (h.flags) words.push(...h.flags);
-    if (words.length) f.desc = String(f.desc || "") + " · " + words.join(" · ");
+    if (words.length) f._hw = words; // added to the description once it is final
     f.extra = Object.assign({}, f.extra || {}, h.year ? { year: true } : {}, h.energy ? { energy: true } : {}, h.floor != null ? { floor: true } : {}, h.fees ? { fees: true } : {});
     return f;
   };
@@ -357,7 +361,8 @@
       const ftPage = (() => { const t = ((doc.body && doc.body.textContent) || "").slice(0, 60000); return /\b(sq\.?\s?ft|sqft|square feet)\b/i.test(t) && !/m²|\bsqm\b|\bm2\b/i.test(t); })();
       _ftP = ftPage;
       for (const st of RHS.appState(doc)) { const b = scanState(st); if (b && (!_best || b.score > _best.score)) _best = b; if (b && b.score >= 4) break; }
-      if (_best) { const b = _best; f.price = f.price || b.price; f.sqm = f.sqm || (b.area ? Math.round(b.ft || ftPage ? b.area * 0.09290304 : b.area) : null); if (f.lat == null && b.lat != null) { f.lat = b.lat; f.lng = b.lng; } }
+      if (_best) { const b = _best; f.price = f.price || b.price; f.sqm = f.sqm || (b.area ? Math.round(b.ft || ftPage ? b.area * 0.09290304 : b.area) : null); if (f.lat == null && b.lat != null) { f.lat = b.lat; f.lng = b.lng; } if (b.rent) f.deal = "rent";
+        try { RHS.applyHarvest(f, RHS.harvest(b.o), b.ft || ftPage); } catch { /* odd data */ } }
     }
     const ogP = meta(doc, "product:price:amount", "og:price:amount", "price"); if (!f.price && ogP) f.price = RHS.amount(ogP);
     if (!f.currency) f.currency = meta(doc, "product:price:currency", "og:price:currency", "priceCurrency");
@@ -377,6 +382,7 @@
     f.title = title; f.desc = (f.desc && f.desc.length > 120 && !COOKIE.test(f.desc) ? f.desc : "") || RHS.bestDesc(doc) || mdesc || body.slice(0, 3000);
     // v0.14: the spec lines of the page ("Setting: Close To Sea", "Condition: Restoration Required", "Views: Sea") count too
     { const specs = RHS.specText(doc); if (specs && !f.desc.includes(specs.slice(0, 60))) f.desc += " · " + specs; }
+    if (f._hw) { f.desc += " · " + f._hw.join(" · "); delete f._hw; }
     if (f.rooms == null) f.rooms = RHS.rooms(f.desc.slice(0, 3000));
     if (f.baths == null) f.baths = RHS.baths(allT + " " + mdesc + " " + f.desc.slice(0, 3000));
     if (!f.photos) f.photos = Math.max($$("[class*=gallery i] img, [class*=slider i] img, [class*=carousel i] img", doc).length, 0) || null;
@@ -394,7 +400,6 @@
       if (R.desc) { const v = pick(R.desc); if (v) f.desc = v; }
       if (R.currency) f.currency = R.currency;
     }
-    if (_best && _best.o) { try { RHS.applyHarvest(f, RHS.harvest(_best.o), _best.ft || _ftP); } catch { /* odd data */ } }
     // v0.18: the long text the page streams separately (Next.js App Router) is usually the full description
     { const tx = RHS.appState(doc).filter((x) => x && x.__rscText).map((x) => x.__rscText).sort((a, b) => b.length - a.length)[0];
       if (tx && tx.length > 300 && (!f.desc || tx.length > f.desc.length * 1.3)) f.desc = tx.replace(/<[^>]+>/g, " ").slice(0, 8000) + (f.desc && f.desc.includes(" · ") ? " · " + f.desc.split(" · ").slice(1).join(" · ") : ""); }
@@ -419,14 +424,14 @@
         if (Array.isArray(x)) { if (d < 4) for (const y of x.length <= 40 ? x : x.slice(0, 1)) if (y && typeof y === "object") q.push([y, d + 1]); continue; }
         const kv = typeof x.key === "string" && x.value != null && typeof x.value !== "object" ? { [x.key]: x.value } : null;
         for (const k in (kv || x)) { const v = (kv || x)[k];
-          if (r.url == null && URL_K.test(k) && v && typeof v === "object" && !Array.isArray(v)) { const sv = Object.values(v).find((z) => typeof z === "string" && /^(https?:|\/)/.test(z)); if (sv) { r.url = sv; continue; } }
-          if (v && typeof v === "object" && !Array.isArray(v) && (PRICE_K.test(k) || AREA_K.test(k))) { const inner = v.amount ?? v.value ?? v.price ?? v.size ?? v.formattedValue ?? v.raw; if (inner != null) { if (PRICE_K.test(k) && r.price == null) r.price = inner; if (AREA_K.test(k) && r.area == null) r.area = inner; } }
+          if (r.url == null && URL_K.test(nk(k)) && v && typeof v === "object" && !Array.isArray(v)) { const sv = Object.values(v).find((z) => typeof z === "string" && /^(https?:|\/)/.test(z)); if (sv) { r.url = sv; continue; } }
+          if (v && typeof v === "object" && !Array.isArray(v) && (PRICE_K.test(nk(k)) || AREA_K.test(nk(k)))) { const inner = v.amount ?? v.value ?? v.price ?? v.size ?? v.formattedValue ?? v.raw; if (inner != null) { if (PRICE_K.test(nk(k)) && r.price == null) r.price = inner; if (AREA_K.test(nk(k)) && r.area == null) r.area = inner; } }
           if (v == null || typeof v === "object") { if (v && d < 4) q.push([v, d + 1]); continue; }
-          if (r.url == null && URL_K.test(k) && typeof v === "string" && /^(https?:|\/)/.test(v) && v.length > 5) r.url = v;
-          else if (r.price == null && PRICE_K.test(k)) r.price = v;
-          else if (r.area == null && AREA_K.test(k)) r.area = v;
-          else if (r.lat == null && LAT_K.test(k) && typeof v === "number") r.lat = v;
-          else if (r.lng == null && LNG_K.test(k) && typeof v === "number") r.lng = v;
+          if (r.url == null && URL_K.test(nk(k)) && typeof v === "string" && /^(https?:|\/)/.test(v) && v.length > 5) r.url = v;
+          else if (r.price == null && PRICE_K.test(nk(k))) r.price = v;
+          else if (r.area == null && AREA_K.test(nk(k))) r.area = v;
+          else if (r.lat == null && LAT_K.test(nk(k)) && typeof v === "number") r.lat = v;
+          else if (r.lng == null && LNG_K.test(nk(k)) && typeof v === "number") r.lng = v;
           else if (r.rooms == null && /^(rooms|numberOfRooms|bedrooms|numberOfBedrooms|beds|roomCount|rooms?Number|værelser|zimmer|vani|locali|pieces|pièces|habitaciones|dormitorios)$/i.test(k)) r.rooms = v;
           else if (r.cur == null && /^(currency|priceCurrency|currencyCode)$/i.test(k) && typeof v === "string") r.cur = v;
           else if (r.title == null && /^(name|title|headline)$/i.test(k) && typeof v === "string") r.title = v;
@@ -529,7 +534,7 @@
       if (need.length >= 3) {
         const pool = []; let n = 0;
         const walk = (o, d) => { if (!o || typeof o !== "object" || d > 14 || ++n > 200000) return; if (Array.isArray(o)) { for (const x of o) walk(x, d + 1); return; }
-          let p = null, a = null; for (const k in o) { const v = o[k]; if (p == null && PRICE_K.test(k) && typeof v !== "object") p = RHS.amount(v); else if (a == null && AREA_K.test(k) && typeof v !== "object") a = RHS.amount(v); }
+          let p = null, a = null; for (const k in o) { const v = o[k]; if (p == null && PRICE_K.test(nk(k)) && typeof v !== "object") p = RHS.amount(v); else if (a == null && AREA_K.test(nk(k)) && typeof v !== "object") a = RHS.amount(v); }
           if (p && a) pool.push({ p, a, o }); for (const k in o) if (o[k] && typeof o[k] === "object") walk(o[k], d + 1); };
         for (const st of RHS.appState(doc)) walk(st, 0);
         if (pool.length >= 3) for (const c of need) {
@@ -594,7 +599,7 @@
   //   2. the title / h1 / URL talk about a home for sale or rent AND the page itself gives a home price AND m² or rooms; or
   //   3. it is a list with at least 4 cards that each have a price AND m² or rooms, and the heading talks about homes.
   // Articles, blogs and big non-property sites never count.
-  const STRONG = /\b(for sale|for rent|to rent|to let|real estate|realty|property for|properties for|villa|apartment|condo|townhouse|penthouse|bungalow|cottage|chalet|duplex|studio flat|flat for|house for|homes? for sale|en venta|se vende|se alquila|en alquiler|piso|pisos|ático|atico|adosado|vivienda|viviendas|inmueble|inmobiliaria|à vendre|a vendre|à louer|appartement|maison|immobilier|zu verkaufen|zu vermieten|wohnung|einfamilienhaus|immobilie|immobilien|in vendita|in affitto|vendesi|affittasi|appartamento|immobile|immobiliare|bilocale|trilocale|villetta|rustico|à venda|para alugar|moradia|imóvel|imovel|te koop|te huur|woning|til salg|til leje|lejlighed|rækkehus|parcelhus|fritidshus|ejerlejlighed|villa|till salu|bostadsrätt|lägenhet|til leie|dijual|disewakan|rumah|properti|tanah dijual)\b/i;
+  const STRONG = /\b(for sale|for rent|to rent|to let|real estate|realty|property for|properties for|villa|apartment|condo|townhouse|penthouse|bungalow|cottage|chalet|duplex|studio flat|flat for|house for|homes? for sale|en venta|se vende|se alquila|en alquiler|piso|pisos|ático|atico|adosado|vivienda|viviendas|inmueble|inmobiliaria|à vendre|a vendre|à louer|appartement|maison|immobilier|zu verkaufen|zu vermieten|wohnung|einfamilienhaus|immobilie|immobilien|in vendita|in affitto|vendesi|affittasi|appartamento|immobile|immobiliare|bilocale|trilocale|villetta|rustico|à venda|para alugar|moradia|imóvel|imovel|te koop|te huur|woning|til salg|til leje|lejlighed|lejebolig|lejeboliger|lejligheder|boliger til salg|andelsbolig|hyresrätt|leilighet|bolig til leie|mietwohnung|mietwohnungen|eigentumswohnung|alquiler de pisos|homes for rent|houses for sale|condos for sale|apartments for rent|rentals in|rækkehus|parcelhus|fritidshus|ejerlejlighed|villa|till salu|bostadsrätt|lägenhet|til leie|dijual|disewakan|rumah|properti|tanah dijual)\b/i;
   const PRICE_RE = /(?:€|£|\$|USD|EUR|GBP|IDR|AUD|THB|AED|CHF|Rp\.?|kr\.?|DKK|SEK|NOK)\s?(\d[\d.,' ]{3,})|(\d[\d.,' ]{3,})\s?(?:€|EUR|USD|IDR|kr\.?|DKK|SEK|NOK|CHF|£)/g;
   RHS.looksLikeProperty = (doc = document, url = location.href) => {
     let u; try { u = new URL(url); } catch { return false; }
