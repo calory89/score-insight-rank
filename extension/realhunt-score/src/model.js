@@ -37,6 +37,9 @@
     if (m && /lease/i.test(t)) { const v = +m[1]; if (v > 0 && v < 1000) o.leaseYears = v; }
     m = t.match(/(?:aconto|a conto|forbrug|varme)\D{0,25}([\d.,]{3,7})\s*(?:kr|dkk)/i) || t.match(/(?:utilities|gastos|suministros|nebenkosten|charges)\D{0,12}([\d.,]{2,6})\s*(?:€|eur|\$|usd|£)?\s*(?:\/\s*(?:mo|month|mes|monat|mois)|per month|al mes|mensuales)/i);
     if (m) { const v = N(m[1]); if (v > 0 && v < 20000) o.extraMo = v; }
+    // v0.18: the energy label written in the text (EPC: B, energimærke C, clase energética E...)
+    m = t.match(/\b(?:epc(?:\s*rating)?|energy\s*(?:rating|class|label|efficiency rating)|energim(?:æ|ae)rke|clase energ[eé]tica|calificaci[oó]n energ[eé]tica|classe energetica|certificado energ[eé]tico|energieklasse|classe [eé]nerg[eé]tique|dpe)\s*[:\-]?\s*([A-Ga-g])/i);
+    if (m) { const nx = t.charAt(m.index + m[0].length); if (!/[a-zà-ÿ]/.test(nx)) o.energy = m[1].toUpperCase(); } // "EPC: BTenure" is B; "energy: good" is not a label
     // v0.18: UK service charge and ground rent are yearly: count them as a monthly cost of owning
     { const sc = t.match(/service charge\s*(?:of|:)?\s*£\s?([\d,]+(?:\.\d+)?)(\s*(?:pcm|per month|a month|\/\s?month))?/i), gr = t.match(/ground rent\s*(?:of|:)?\s*£\s?([\d,]+(?:\.\d+)?)/i);
       let yr = 0; if (sc) { const v = N(sc[1]); if (v > 0 && v < 100000) yr += sc[2] ? v * 12 : v; } if (gr) { const v = N(gr[1]); if (v > 0 && v < 20000) yr += v; }

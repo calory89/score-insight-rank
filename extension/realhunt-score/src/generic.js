@@ -164,7 +164,8 @@
       // v0.14: the size often sits one level down ({ price, features: { surface } }): look into direct children too
       if (price && !area) for (const k in o) { const c = o[k]; if (!c || typeof c !== "object" || Array.isArray(c)) continue; for (const k2 in c) { if (AREA_K.test(k2) || /^(surface|surfaceTotal|constructedArea|builtArea)$/i.test(k2)) { const a = RHS.amount(typeof c[k2] === "object" && c[k2] ? c[k2].value : c[k2]); if (a && a >= 12 && a < 100000) { area = a; break; } } } if (area) break; }
       // v0.18: the map point one level down ({ coordinates: { lat, lon } })
-      if (price && lat == null) for (const k in o) { const c = o[k]; if (!c || typeof c !== "object" || Array.isArray(c)) continue; let la = null, lo = null; for (const k2 in c) { if (LAT_K.test(k2) && typeof c[k2] === "number") la = c[k2]; else if (LNG_K.test(k2) && typeof c[k2] === "number") lo = c[k2]; } if (la && lo) { lat = la; lng = lo; break; } }
+      if (price && lat == null) { const qq = []; for (const k in o) if (o[k] && typeof o[k] === "object" && !Array.isArray(o[k])) qq.push([o[k], 1]);
+        while (qq.length && lat == null) { const [c, dd] = qq.shift(); let la = null, lo = null; for (const k2 in c) { const v2 = c[k2]; if (LAT_K.test(k2) && typeof v2 === "number") la = v2; else if (LNG_K.test(k2) && typeof v2 === "number") lo = v2; else if (dd < 2 && v2 && typeof v2 === "object" && !Array.isArray(v2)) qq.push([v2, dd + 1]); } if (la && lo) { lat = la; lng = lo; } } }
       // homes inside a list are usually "similar homes", not the one on the page
       let extra = 0; for (const k in o) if (HK.baths.test(k) || HK.rooms.test(k) || HK.desc.test(k)) { extra = 0.5; break; }
       const sc = (price ? 2 : 0) + (area ? 1 : 0) + (lat != null ? 1 : 0) + (price ? extra : 0) - (inList ? 0.5 : 0);
@@ -178,8 +179,8 @@
   // full description, lift/parking/terrace flags, status). Portals put all of it in their page data; before, we only took
   // price, size and the map point from there.
   const HK = {
-    baths: /^(bathrooms|baths|numberOfBathrooms(Total)?|bathroomCount|bathroomsTotal(Integer)?|fullBathrooms|banos|baños|bagni|badevaerelser|badeværelser|nbBathrooms|bathroomNumber)$/i,
-    rooms: /^(bedrooms|beds|numberOfBedrooms|bedroomCount|numberOfRooms|rooms|roomCount|værelser|vaerelser|zimmer|habitaciones|dormitorios|locali|pieces|pièces|nbRooms|nbBedrooms|roomsNumber)$/i,
+    baths: /^(numBaths|numBathrooms|bathrooms|baths|numberOfBathrooms(Total)?|bathroomCount|bathroomsTotal(Integer)?|fullBathrooms|banos|baños|bagni|badevaerelser|badeværelser|nbBathrooms|bathroomNumber)$/i,
+    rooms: /^(numBeds|numBedrooms|bedrooms|beds|numberOfBedrooms|bedroomCount|numberOfRooms|rooms|roomCount|værelser|vaerelser|zimmer|habitaciones|dormitorios|locali|pieces|pièces|nbRooms|nbBedrooms|roomsNumber)$/i,
     year: /^(yearBuilt|constructionYear|buildYear|builtYear|year_built|yearOfConstruction|anoConstruccion|añoConstruccion|byggeaar|byggeår|baujahr|annoCostruzione|bouwjaar)$/i,
     desc: /^(description|descriptionText|descriptionBody|remarks|publicRemarks|longDescription|propertyDescription|beskrivelse|descripcion|descrizione|beschreibung|caseDescription|text|body|summary)$/i,
     photos: /^(images|photos|pictures|media|gallery|imageSources|photoUrls|multimedia|photoList|imageList|originalPhotos|responsivePhotos)$/i,
@@ -206,6 +207,7 @@
       if (Array.isArray(x)) { if (d < 3) for (const y of x.slice(0, 12)) if (y && typeof y === "object") q.push([y, d + 1]); continue; }
       for (const k in x) { const v0 = x[k];
         if (HK.photos.test(k) && Array.isArray(v0)) { if (!r.photos || v0.length > r.photos) r.photos = v0.length; continue; }
+        if (/^(numImages|photoCount|imageCount|numberOfImages|numPhotos|picturesCount|nbPhotos|totalPhotos|imagesCount)$/i.test(k) && typeof v0 === "number" && v0 > 0 && v0 < 400) { if (!r.photos || v0 > r.photos) r.photos = v0; continue; }
         if (HK.desc.test(k) && typeof v0 === "string" && v0.length > 120 && !/^https?:/.test(v0)) { if (!r.desc || v0.length > r.desc.length) r.desc = v0.replace(/<[^>]+>/g, " ").slice(0, 8000); continue; }
         for (const [re, w] of FLAG_K) if (re.test(k) && (v0 === true || (typeof v0 === "number" && v0 > 0) || (typeof v0 === "string" && /^(true|yes|si|sí|ja|1)$/i.test(v0)))) flags.add(w);
         const v = hv(v0);
