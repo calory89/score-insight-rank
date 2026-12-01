@@ -33,10 +33,14 @@
     m = t.match(/(\d)\s*(?:months?'?\s*(?:deposit|security)|meses de fianza|mois de caution|monatsmieten kaution|mesi di deposito|måneders depositum)/i) || t.match(/(?:deposit|fianza|caution|kaution|depositum|deposito)\D{0,12}(\d)\s*(?:months?|meses|mois|monat|mesi|måneder)/i);
     if (m) o.depositMonths = +m[1];
     // v0.16: years left on a leasehold (UK), and monthly extras on top of a rent (utilities, aconto, gastos)
-    m = t.match(/(\d{2,3})\s*years?\s*(?:remaining|left|unexpired)(?:\s*on\s*(?:the\s*)?lease)?/i) || t.match(/lease(?:hold)?\s*(?:of|:|-)?\s*(\d{2,3})\s*years/i);
+    m = t.match(/(\d{2,3})\s*years?\s*(?:remaining|left|unexpired)(?:\s*on\s*(?:the\s*)?lease)?/i) || t.match(/lease(?:hold)?\s*(?:term|length|remaining)?\s*(?:of|:|-)?\s*(\d{2,3})\s*years/i);
     if (m && /lease/i.test(t)) { const v = +m[1]; if (v > 0 && v < 1000) o.leaseYears = v; }
     m = t.match(/(?:aconto|a conto|forbrug|varme)\D{0,25}([\d.,]{3,7})\s*(?:kr|dkk)/i) || t.match(/(?:utilities|gastos|suministros|nebenkosten|charges)\D{0,12}([\d.,]{2,6})\s*(?:€|eur|\$|usd|£)?\s*(?:\/\s*(?:mo|month|mes|monat|mois)|per month|al mes|mensuales)/i);
     if (m) { const v = N(m[1]); if (v > 0 && v < 20000) o.extraMo = v; }
+    // v0.18: UK service charge and ground rent are yearly: count them as a monthly cost of owning
+    { const sc = t.match(/service charge\s*(?:of|:)?\s*£\s?([\d,]+(?:\.\d+)?)(\s*(?:pcm|per month|a month|\/\s?month))?/i), gr = t.match(/ground rent\s*(?:of|:)?\s*£\s?([\d,]+(?:\.\d+)?)/i);
+      let yr = 0; if (sc) { const v = N(sc[1]); if (v > 0 && v < 100000) yr += sc[2] ? v * 12 : v; } if (gr) { const v = N(gr[1]); if (v > 0 && v < 20000) yr += v; }
+      if (yr > 0 && o.hoa == null) o.hoa = Math.round(yr / 12); }
     // status: homes that are no longer for sale never rank
     if (/\b(pending|contingent|under contract|under offer|sale agreed|sold stc|sold(?![\s-]+(?:as|furnished|turn-?key|fully|with|separately|together|in|out|by|for|before|quickly|fast))|vendid[oa]|reservad[oa]|solgt|verkauft|venduto|vendu|verkocht|såld)\b/i.test(t) && !/\b(sold separately|recently sold homes|sold before)\b/i.test(t)) o.status = "off";
     // type of home

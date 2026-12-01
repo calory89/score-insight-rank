@@ -266,9 +266,21 @@
     for (const s of $$("script:not([src])", doc)) { const t = s.textContent; if (t.length < 30 || t.indexOf("__next_f") < 0) continue;
       const re = /self\.__next_f\.push\(\[\s*1\s*,\s*"((?:[^"\\]|\\.)*)"\s*\]\)/g; let m; while ((m = re.exec(t))) buf += jsUnquote(m[1]); }
     if (buf.length < 200) return [];
-    const out = []; let n = 0;
-    for (const line of buf.split(/\n(?=[0-9a-f]{1,6}:)/)) { const i = line.indexOf(":"); if (i < 1 || i > 7) continue; const body = line.slice(i + 1);
-      if (body[0] !== "{" && body[0] !== "[") continue; if (body.length < 120) continue; try { out.push(JSON.parse(body)); if (++n > 200) break; } catch { /* a React tree line, not data */ } }
+    // rows are "id:json\n" or "id:T<hex byte length>,<text>" (long texts such as the description, which may hold newlines)
+    const out = []; let n = 0, i = 0;
+    while (i < buf.length && n < 300) {
+      const c = buf.indexOf(":", i); if (c < 0) break;
+      const id = buf.slice(i, c);
+      if (!/^[0-9a-f]{1,8}$/.test(id)) { const nl = buf.indexOf("\n", i); if (nl < 0) break; i = nl + 1; continue; }
+      if (buf[c + 1] === "T") {
+        const comma = buf.indexOf(",", c); const len = parseInt(buf.slice(c + 2, comma), 16); let j = comma + 1, bytes = 0;
+        while (j < buf.length && bytes < len) { const cp = buf.codePointAt(j); bytes += cp < 0x80 ? 1 : cp < 0x800 ? 2 : cp < 0x10000 ? 3 : 4; j += cp > 0xffff ? 2 : 1; }
+        const text = buf.slice(comma + 1, j); if (text.length > 200 && !/^[\s{[<]/.test(text) && !/function\s*\(|=>\s*\{/.test(text.slice(0, 300))) out.push({ __rscText: text });
+        i = j; continue;
+      }
+      const nl = buf.indexOf("\n", c); const body = buf.slice(c + 1, nl < 0 ? buf.length : nl); i = nl < 0 ? buf.length : nl + 1;
+      if ((body[0] === "{" || body[0] === "[") && body.length >= 120) { try { out.push(JSON.parse(body)); n++; } catch { /* not data */ } }
+    }
     return out;
   };
   RHS.appState = (doc = document) => memo(doc, "state", () => appState0(doc));
@@ -361,6 +373,9 @@
       if (R.currency) f.currency = R.currency;
     }
     if (_best && _best.o) { try { RHS.applyHarvest(f, RHS.harvest(_best.o), _best.ft || _ftP); } catch { /* odd data */ } }
+    // v0.18: the long text the page streams separately (Next.js App Router) is usually the full description
+    { const tx = RHS.appState(doc).filter((x) => x && x.__rscText).map((x) => x.__rscText).sort((a, b) => b.length - a.length)[0];
+      if (tx && tx.length > 300 && (!f.desc || tx.length > f.desc.length * 1.3)) f.desc = tx.replace(/<[^>]+>/g, " ").slice(0, 8000) + (f.desc && f.desc.includes(" · ") ? " · " + f.desc.split(" · ").slice(1).join(" · ") : ""); }
     if (f.rooms != null && !(f.rooms > 0 && f.rooms < 40)) f.rooms = null;
     f.portal = host.replace(/^www\./, "");
     // v0.10: a rent of €980/month is a real home too
