@@ -1366,10 +1366,12 @@
   }
   // The extension loads on every site but only wakes up on pages about homes (any agency or portal, any country).
   const known = ["idealista", "zillow", "rightmove"].includes(A.id);
+  // v0.18: the big portals of every country wake up faster (checked right away and more often while their app builds the page)
+  const PORTAL = /(^|\.)(redfin|realtor|homes|trulia|apartments|zumper|hotpads|rent|zoopla|onthemarket|primelocation|fotocasa|habitaclia|pisos|yaencontre|milanuncios|kyero|thinkspain|immobiliare|casa|idealista|imovirtual|supercasa|boligsiden|boligportal|bolighub|home|edc|nybolig|danbolig|estate|boliga|lejebolig|hemnet|booli|blocket|finn|funda|pararius|jaap|immowelt|immobilienscout24|immonet|kleinanzeigen|seloger|leboncoin|bienici|logic-immo|pap|domain|realestate|rumah123|lamudi|propertyguru|ddproperty|rumah|99|propertyfinder|bayut|dubizzle|daft|myhome|otodom|olx|sreality|ingatlan|imot|spitogatos|xe|aplaceinthesun|properstar|green-acres|point2homes|remax|century21|engelvoelkers|sothebysrealty|christiesrealestate|realtor|centris|kijiji|trademe|property24|privateproperty)\.[a-z.]{2,7}$/i.test(location.hostname);
   const check = () => { try { return known || RHS.looksLikeProperty(document, location.href); } catch { return false; } };
   // v0.11: start only after the site has finished loading and its own scripts have settled (React/Next "hydration"),
   // so we never touch a page while its framework is still building it
-  const settled = (fn) => { const go = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2500 }) : fn()), 1200); if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true }); };
+  const settled = (fn) => { const go = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: known || PORTAL ? 900 : 2500 }) : fn()), known || PORTAL ? 450 : 1200); if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true }); };
   if (window.top !== window) { /* never inside frames */ }
   else if (check()) settled(start);
   else {
@@ -1377,8 +1379,10 @@
     const iv = every(() => {
       if (started) return clearInterval(iv);
       if (location.href !== href) { href = location.href; tries = 0; } // single-page sites: check again after navigation
-      if (++tries > 3 && location.href === href) { if (tries > 40) clearInterval(iv); return; } // nothing to do on this page: stay asleep
+      if (++tries > (PORTAL ? 8 : 3) && location.href === href) { if (tries > 40) clearInterval(iv); return; } // nothing to do on this page: stay asleep
       if (check()) { clearInterval(iv); settled(start); }
-    }, 2500);
+    }, PORTAL ? 1200 : 2500);
+    // v0.18: single-page portals: check the moment the URL changes (Navigation API), not up to 2.5 s later
+    try { if (window.navigation) navigation.addEventListener("navigatesuccess", () => { if (started) return; setTimeout(() => { if (!started && check()) { clearInterval(iv); settled(start); } }, 600); }); } catch { /* old Chrome */ }
   }
 })();

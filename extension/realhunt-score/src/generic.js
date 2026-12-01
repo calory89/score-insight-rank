@@ -106,7 +106,8 @@
   };
 
   // ---------------------------------------------------------------- structured data
-  RHS.ld = (doc = document) => {
+  RHS.ld = (doc = document) => memo(doc, "ld", () => ld0(doc));
+  const ld0 = (doc) => {
     const out = [];
     for (const s of $$('script[type="application/ld+json"]', doc)) {
       let j; try { j = JSON.parse(s.textContent.trim().replace(/^﻿/, "")); } catch { continue; }
@@ -163,17 +164,118 @@
       // v0.14: the size often sits one level down ({ price, features: { surface } }): look into direct children too
       if (price && !area) for (const k in o) { const c = o[k]; if (!c || typeof c !== "object" || Array.isArray(c)) continue; for (const k2 in c) { if (AREA_K.test(k2) || /^(surface|surfaceTotal|constructedArea|builtArea)$/i.test(k2)) { const a = RHS.amount(typeof c[k2] === "object" && c[k2] ? c[k2].value : c[k2]); if (a && a >= 12 && a < 100000) { area = a; break; } } } if (area) break; }
       // homes inside a list are usually "similar homes", not the one on the page
-      const sc = (price ? 2 : 0) + (area ? 1 : 0) + (lat != null ? 1 : 0) - (inList ? 0.5 : 0);
+      let extra = 0; for (const k in o) if (HK.baths.test(k) || HK.rooms.test(k) || HK.desc.test(k)) { extra = 0.5; break; }
+      const sc = (price ? 2 : 0) + (area ? 1 : 0) + (lat != null ? 1 : 0) + (price ? extra : 0) - (inList ? 0.5 : 0);
       if (sc > best.score) Object.assign(best, { score: sc, o, price, area, lat, lng, ft });
       for (const k in o) if (o[k] && typeof o[k] === "object") visit(o[k], depth + 1, inList || Array.isArray(o[k]));
     };
     visit(root, 0, false);
     return best.score >= 1.5 ? best : null;
   }
+  // v0.18: everything else the listing object knows (bathrooms, year, energy label, floor, fees, days listed, photos, the
+  // full description, lift/parking/terrace flags, status). Portals put all of it in their page data; before, we only took
+  // price, size and the map point from there.
+  const HK = {
+    baths: /^(bathrooms|baths|numberOfBathrooms(Total)?|bathroomCount|bathroomsTotal(Integer)?|fullBathrooms|banos|baños|bagni|badevaerelser|badeværelser|nbBathrooms|bathroomNumber)$/i,
+    rooms: /^(bedrooms|beds|numberOfBedrooms|bedroomCount|numberOfRooms|rooms|roomCount|værelser|vaerelser|zimmer|habitaciones|dormitorios|locali|pieces|pièces|nbRooms|nbBedrooms|roomsNumber)$/i,
+    year: /^(yearBuilt|constructionYear|buildYear|builtYear|year_built|yearOfConstruction|anoConstruccion|añoConstruccion|byggeaar|byggeår|baujahr|annoCostruzione|bouwjaar)$/i,
+    desc: /^(description|descriptionText|remarks|publicRemarks|longDescription|propertyDescription|beskrivelse|descripcion|descrizione|beschreibung|caseDescription|text|body|summary)$/i,
+    photos: /^(images|photos|pictures|media|gallery|imageSources|photoUrls|multimedia|photoList|imageList|originalPhotos|responsivePhotos)$/i,
+    energy: /^(energyLabel|energyClass|energyRating|energyEfficiencyRating|epcRating|energyCertificate|energimaerke|energimærke|certificadoEnergetico|classeEnergetica|energieklasse)$/i,
+    floor: /^(floor|floorNumber|floorLevel|etage|planta|piano|sal|storey)$/i,
+    fees: /^(monthlyExpense|monthlyHoaFee|hoaFee|communityFees|communityCosts|serviceCharge|gastosComunidad|ejerudgift|faellesudgift|fællesudgift|hausgeld|condoFee|speseCondominiali|ownerExpense)$/i,
+    days: /^(daysOnMarket|daysListed|daysOnZillow|timeOnMarket|daysOnSite|liggetid|dom)$/i,
+    lot: /^(lotArea|lotSize|plotArea|plotSize|grundareal|landArea|parcela|superficieParcela|grundstuecksflaeche)$/i,
+    ptype: /^(propertyType|homeType|addressType|typology|tipologia|propertyTypeName|boligtype|objektart|typeOfProperty|buildingType)$/i,
+    zip: /^(zip|zipCode|postalCode|postcode|postnummer|plz|cap)$/i,
+    deposit: /^(deposit|depositum|fianza|kaution|securityDeposit|cauzione)$/i,
+    avail: /^(availableFrom|availableDate|moveInDate|ledigFra|disponibleDesde|bezugsfrei|availability)$/i,
+    cond: /^(condition|propertyCondition|estado|stato|conservation|zustand)$/i,
+    status: /^(status|listingStatus|homeStatus|saleStatus|state)$/i,
+  };
+  const FLAG_K = [[/^(hasLift|lift|elevator|hasElevator|ascensor|elevador|ascensore|aufzug|elevatorAvailable)$/i, "lift"], [/^(parking|garage|hasParking|hasGarage|parkingSpace|garaje|carport)$/i, "parking"],
+    [/^(terrace|balcony|hasTerrace|hasBalcony|terraza|balcon|altan|terrazzo)$/i, "terrace"], [/^(pool|swimmingPool|hasPool|hasSwimmingPool|piscina)$/i, "pool"], [/^(garden|hasGarden|jardin|have)$/i, "garden"],
+    [/^(airConditioning|hasAirConditioning|aireAcondicionado|ac)$/i, "air conditioning"], [/^(furnished|isFurnished|amueblado|moebleret|möbliert)$/i, "furnished"], [/^(petsAllowed|pets|mascotas|husdyr)$/i, "pets allowed"],
+    [/^(storage|storageRoom|trastero|kaelder)$/i, "storage room"], [/^(newConstruction|isNewConstruction|newBuild|isNewBuild|obraNueva|nybyg)$/i, "new build"]];
+  const hv = (v) => (v && typeof v === "object" && !Array.isArray(v) ? (v.value ?? v.amount ?? v.days ?? v.count ?? v.text ?? v.label ?? v.name ?? null) : v);
+  RHS.harvest = (o, maxN = 600) => {
+    const r = {}; const flags = new Set(); const q = [[o, 0]]; let n = 0;
+    while (q.length && n++ < maxN) { const [x, d] = q.shift(); if (!x || typeof x !== "object") continue;
+      if (Array.isArray(x)) { if (d < 3) for (const y of x.slice(0, 12)) if (y && typeof y === "object") q.push([y, d + 1]); continue; }
+      for (const k in x) { const v0 = x[k];
+        if (HK.photos.test(k) && Array.isArray(v0)) { if (!r.photos || v0.length > r.photos) r.photos = v0.length; continue; }
+        if (HK.desc.test(k) && typeof v0 === "string" && v0.length > 120 && !/^https?:/.test(v0)) { if (!r.desc || v0.length > r.desc.length) r.desc = v0.replace(/<[^>]+>/g, " ").slice(0, 8000); continue; }
+        for (const [re, w] of FLAG_K) if (re.test(k) && (v0 === true || (typeof v0 === "number" && v0 > 0) || (typeof v0 === "string" && /^(true|yes|si|sí|ja|1)$/i.test(v0)))) flags.add(w);
+        const v = hv(v0);
+        if (v != null && typeof v !== "object") {
+          const num = typeof v === "number" ? v : RHS.amount ? RHS.amount(v) : parseFloat(v);
+          if (r.baths == null && HK.baths.test(k) && num > 0 && num < 20) r.baths = num;
+          else if (r.rooms == null && HK.rooms.test(k) && num > 0 && num < 40) r.rooms = num;
+          else if (r.year == null && HK.year.test(k) && num >= 1700 && num <= new Date().getFullYear() + 4) r.year = num;
+          else if (r.energy == null && HK.energy.test(k) && typeof v === "string" && /^[a-g](\+{0,3}|[0-9]{4})?$/i.test(v.trim())) r.energy = v.trim().toUpperCase();
+          else if (r.floor == null && HK.floor.test(k) && Number.isFinite(num) && num >= -2 && num < 90) r.floor = num;
+          else if (r.fees == null && HK.fees.test(k) && num > 0 && num < 1e6) r.fees = num;
+          else if (r.days == null && HK.days.test(k) && num >= 0 && num < 5000) r.days = num;
+          else if (r.lot == null && HK.lot.test(k) && num > 20 && num < 1e8) r.lot = num;
+          else if (r.ptype == null && HK.ptype.test(k) && typeof v === "string" && v.length < 60) r.ptype = v;
+          else if (r.zip == null && HK.zip.test(k) && /^[A-Z0-9 -]{3,10}$/i.test(String(v))) r.zip = String(v);
+          else if (r.deposit == null && HK.deposit.test(k) && num > 0) r.deposit = num;
+          else if (r.avail == null && HK.avail.test(k) && typeof v === "string" && v.length < 40) r.avail = v;
+          else if (r.cond == null && HK.cond.test(k) && typeof v === "string" && v.length < 60) r.cond = v;
+          else if (r.status == null && HK.status.test(k) && typeof v === "string" && v.length < 40) r.status = v;
+        }
+        if (v0 && typeof v0 === "object" && d < 3 && !HK.photos.test(k)) q.push([v0, d + 1]);
+      } }
+    if (flags.size) r.flags = [...flags];
+    return r;
+  };
+  // the harvested facts, written the way the rest of the extension reads them (fields + words in the description)
+  RHS.applyHarvest = (f, h, ft) => {
+    if (!h) return f;
+    if (f.baths == null && h.baths) f.baths = h.baths; if (f.rooms == null && h.rooms) f.rooms = h.rooms; if (!f.year && h.year) f.year = h.year;
+    if (h.photos && (!f.photos || h.photos > f.photos)) f.photos = h.photos;
+    if (h.desc && (!f.desc || h.desc.length > f.desc.length * 1.3)) f.desc = h.desc;
+    if (f.days == null && h.days != null) f.days = h.days; if (!f.zip && h.zip) f.zip = h.zip;
+    if (!f.lot && h.lot) f.lot = Math.round(ft ? h.lot * 0.09290304 : h.lot);
+    if (!f.ptype && h.ptype) f.ptype = String(h.ptype).toLowerCase();
+    if (h.fees) { if (f.deal === "rent" || (RHS.isRentText && RHS.isRentText(String(f.desc || "").slice(0, 400)))) f.extraMo = f.extraMo || h.fees; else f.hoa = f.hoa || h.fees; }
+    if (h.deposit && f.price && h.deposit > f.price * 0.5 && h.deposit < f.price * 13) f.depositMonths = f.depositMonths || Math.round(h.deposit / f.price);
+    if (h.status && /^(sold|rented|leased|pending|contingent|under[_ ]?offer|reserved|reservad|solgt|udlejet|verkauft|vermietet|venduto|vendid|off_market|inactive)/i.test(h.status)) f.status = "off";
+    const words = [];
+    if (h.energy) { words.push("energy rating " + h.energy); f.energy = h.energy; }
+    if (h.floor != null) words.push(h.floor === 0 ? "ground floor" : "floor " + h.floor);
+    if (h.cond) words.push("condition: " + h.cond);
+    if (h.avail) words.push("available from " + h.avail);
+    if (h.flags) words.push(...h.flags);
+    if (words.length) f.desc = String(f.desc || "") + " · " + words.join(" · ");
+    f.extra = Object.assign({}, f.extra || {}, h.year ? { year: true } : {}, h.energy ? { energy: true } : {}, h.floor != null ? { floor: true } : {}, h.fees ? { fees: true } : {});
+    return f;
+  };
   const jsUnquote = (s) => { let o = ""; for (let i = 0; i < s.length; i++) { const ch = s[i]; if (ch !== "\\") { o += ch; continue; } const n = s[++i];
     if (n === "n") o += "\n"; else if (n === "t") o += "\t"; else if (n === "r") o += "\r"; else if (n === "u") { o += String.fromCharCode(parseInt(s.substr(i + 1, 4), 16)); i += 4; } else if (n === "x") { o += String.fromCharCode(parseInt(s.substr(i + 1, 2), 16)); i += 2; } else o += n; } return o; };
-  RHS.appState = (doc = document) => {
-    const out = [];
+  // v0.18: one parse per page state (the same page used to be parsed 4-6 times: detection, detail, cards, ranking)
+  const _memo = new WeakMap();
+  const memo = (doc, k, fn) => { const sig = (doc.scripts ? doc.scripts.length : 0) + "|" + ((doc.location && doc.location.href) || "") + "|" + ((doc.body && doc.body.childElementCount) || 0);
+    let m = _memo.get(doc); if (!m || m.sig !== sig) { m = { sig }; _memo.set(doc, m); } if (!(k in m)) m[k] = fn(); return m[k]; };
+  RHS._memo = memo;
+  // v0.18: Next.js App Router pages (boligsiden, zoopla, many new portals) stream their data as self.__next_f.push([1,"..."])
+  const nextFlight = (doc) => {
+    let buf = "";
+    for (const s of $$("script:not([src])", doc)) { const t = s.textContent; if (t.length < 30 || t.indexOf("__next_f") < 0) continue;
+      const re = /self\.__next_f\.push\(\[\s*1\s*,\s*"((?:[^"\\]|\\.)*)"\s*\]\)/g; let m; while ((m = re.exec(t))) buf += jsUnquote(m[1]); }
+    if (buf.length < 200) return [];
+    const out = []; let n = 0;
+    for (const line of buf.split(/\n(?=[0-9a-f]{1,6}:)/)) { const i = line.indexOf(":"); if (i < 1 || i > 7) continue; const body = line.slice(i + 1);
+      if (body[0] !== "{" && body[0] !== "[") continue; if (body.length < 120) continue; try { out.push(JSON.parse(body)); if (++n > 200) break; } catch { /* a React tree line, not data */ } }
+    return out;
+  };
+  RHS.appState = (doc = document) => memo(doc, "state", () => appState0(doc));
+  const appState0 = (doc) => {
+    const out = nextFlight(doc);
+    // Rails / Inertia / Astro: data in element attributes
+    for (const el of $$("[data-props],[data-react-props],[data-page],[data-state],astro-island[props]", doc).slice(0, 40)) {
+      const v = el.getAttribute("data-props") || el.getAttribute("data-react-props") || el.getAttribute("data-page") || el.getAttribute("data-state") || el.getAttribute("props") || "";
+      if (v.length > 200 && /^[[{]/.test(v.trim())) { try { out.push(JSON.parse(v)); } catch { /* not json */ } } }
     for (const s of $$("script:not([src])", doc)) {
       const ty = (s.getAttribute("type") || "").toLowerCase(); if (ty === "application/ld+json") continue;
       const t = s.textContent; if (t.length < 200 || t.length > 6e6) continue;
@@ -181,7 +283,7 @@
       if ((tt[0] === "{" || tt[0] === "[") && (ty.includes("json") || s.id || tt.length > 2000)) { try { out.push(JSON.parse(tt)); continue; } catch { /* not plain json */ } }
       const q = t.match(/=\s*JSON\.parse\(\s*(['"])([\s\S]*?)\1\s*\)\s*;?\s*(?:$|window\.|var |let |const |<\/script>)/);
       if (q && q[2].length > 200) { try { out.push(JSON.parse(jsUnquote(q[2]))); continue; } catch { /* not json */ } }
-      const m = t.match(/(?:__INITIAL_STATE__|__PRELOADED_STATE__|__APOLLO_STATE__|__NUXT__|window\.__data|__STATE__|__INITIAL_DATA__|__INITIAL_PROPS__)\s*=\s*(\{[\s\S]*\})\s*;?\s*(?:<\/script>|$|window\.)/);
+      const m = t.match(/(?:__INITIAL_STATE__|__PRELOADED_STATE__|__APOLLO_STATE__|__NUXT__|window\.__data|__STATE__|__INITIAL_DATA__|__INITIAL_PROPS__|__remixContext|__APP_DATA__|__SERVER_DATA__|__REDUX_STATE__|__REACT_QUERY_STATE__|__staticRouterHydrationData|dataLayerProperty|__PAGE_DATA__)\s*=\s*(\{[\s\S]*\})\s*;?\s*(?:<\/script>|$|window\.)/);
       if (m) { try { out.push(JSON.parse(m[1])); } catch { /* js object, not json */ } }
     }
     return out;
@@ -214,9 +316,12 @@
   RHS.genericDetail = (doc = document, url = location.href, recipe = null) => {
     const host = new URL(url).hostname;
     const f = fromLd(RHS.ld(doc));
-    if (!f.price || !f.sqm || f.lat == null) {
+    let _best = null, _ftP = false;
+    {
       const ftPage = (() => { const t = ((doc.body && doc.body.textContent) || "").slice(0, 60000); return /\b(sq\.?\s?ft|sqft|square feet)\b/i.test(t) && !/m²|\bsqm\b|\bm2\b/i.test(t); })();
-      for (const st of RHS.appState(doc)) { const b = scanState(st); if (b) { f.price = f.price || b.price; f.sqm = f.sqm || (b.area ? Math.round(b.ft || ftPage ? b.area * 0.09290304 : b.area) : null); if (f.lat == null && b.lat != null) { f.lat = b.lat; f.lng = b.lng; } break; } }
+      _ftP = ftPage;
+      for (const st of RHS.appState(doc)) { const b = scanState(st); if (b && (!_best || b.score > _best.score)) _best = b; if (b && b.score >= 4) break; }
+      if (_best) { const b = _best; f.price = f.price || b.price; f.sqm = f.sqm || (b.area ? Math.round(b.ft || ftPage ? b.area * 0.09290304 : b.area) : null); if (f.lat == null && b.lat != null) { f.lat = b.lat; f.lng = b.lng; } }
     }
     const ogP = meta(doc, "product:price:amount", "og:price:amount", "price"); if (!f.price && ogP) f.price = RHS.amount(ogP);
     if (!f.currency) f.currency = meta(doc, "product:price:currency", "og:price:currency", "priceCurrency");
@@ -253,6 +358,7 @@
       if (R.desc) { const v = pick(R.desc); if (v) f.desc = v; }
       if (R.currency) f.currency = R.currency;
     }
+    if (_best && _best.o) { try { RHS.applyHarvest(f, RHS.harvest(_best.o), _best.ft || _ftP); } catch { /* odd data */ } }
     if (f.rooms != null && !(f.rooms > 0 && f.rooms < 40)) f.rooms = null;
     f.portal = host.replace(/^www\./, "");
     // v0.10: a rent of €980/month is a real home too
@@ -295,7 +401,8 @@
       if (!u || !price || price < 30) return;
       let href; try { href = new URL(u, base).href; } catch { return; }
       const geo = o.geo || {}; const lat = geo.latitude ?? fl.lat ?? null, lng = geo.longitude ?? fl.lng ?? null; const rooms = RHS.amount(o.numberOfRooms ?? o.numberOfBedrooms ?? fl.rooms);
-      out.push({ url: href, price, sqm: sqm && sqm >= 12 && sqm < 100000 ? Math.round(sqm) : null, rooms: rooms && rooms < 40 ? rooms : null, lat, lng, currency: offer.priceCurrency || fl.cur || null, title: String(o.name || fl.title || "").slice(0, 140) });
+      let hh = null; try { hh = RHS.harvest(o, 150); } catch { /* odd */ }
+      out.push({ url: href, price, sqm: sqm && sqm >= 12 && sqm < 100000 ? Math.round(sqm) : null, rooms: rooms && rooms < 40 ? rooms : (hh && hh.rooms) || null, lat, lng, currency: offer.priceCurrency || fl.cur || null, title: String(o.name || fl.title || "").slice(0, 140), hh });
     };
     for (const o of listingLd(doc)) push(o);
     const fromLdOut = out.splice(0);
@@ -321,7 +428,8 @@
     return out.filter((c, i, arr) => arr.findIndex((x) => x.url === c.url) === i).map((c) => {
       const a = byPath.get(new URL(c.url).pathname); let el = a || null;
       if (a) { el = a; for (let i = 0; i < 6 && el.parentElement; i++) { const p = el.parentElement; if ($$("a[href]", p).some((x) => { try { const q = new URL(x.getAttribute("href"), base).pathname; return q !== new URL(c.url).pathname && byPath.get(q) === x && DETAIL_PATH.test(q); } catch { return false; } })) break; el = p; } }
-      return { el, mount: el, url: c.url, lat: c.lat, lng: c.lng, f: { portal: host.replace(/^www\./, ""), price: c.price, currency: (c.currency || RHS.curFrom(el ? stxt(el) : "", host) || "EUR").toUpperCase(), sqm: c.sqm || (el ? RHS.area(stxt(el)) : null), rooms: c.rooms || (el ? RHS.rooms(stxt(el)) : null), title: c.title || (a ? txt(a).slice(0, 140) : ""), desc: el ? stxt(el).slice(0, 400) : "", area: "", country: RHS.siteCountry(host), photos: null } };
+      return { el, mount: el, url: c.url, lat: c.lat, lng: c.lng, f: { portal: host.replace(/^www\./, ""), price: c.price, currency: (c.currency || RHS.curFrom(el ? stxt(el) : "", host) || "EUR").toUpperCase(), sqm: c.sqm || (el ? RHS.area(stxt(el)) : null), rooms: c.rooms || (el ? RHS.rooms(stxt(el)) : null), title: c.title || (a ? txt(a).slice(0, 140) : ""), desc: el ? stxt(el).slice(0, 400) : "", area: "", country: RHS.siteCountry(host), photos: (c.hh && c.hh.photos) || null,
+        baths: (c.hh && c.hh.baths) || null, year: (c.hh && c.hh.year) || null, days: c.hh && c.hh.days != null ? c.hh.days : null, energy: (c.hh && c.hh.energy) || null, zip: (c.hh && c.hh.zip) || null } };
     });
   }
   RHS.dataCards = dataCards;
@@ -334,7 +442,9 @@
       let u; try { u = new URL(a.getAttribute("href"), base); } catch { continue; }
       if (!u.hostname.endsWith(h)) continue;
       let sc = u.pathname.length / 20 + u.pathname.split("/").length;
-      if (DETAIL_PATH.test(u.pathname)) sc += 5; if (NOT_LISTING.test(u.pathname + u.hash)) sc -= 20; if (/\d{5,}|[0-9a-f]{8}-[0-9a-f]{4}/i.test(u.pathname)) sc += 3;
+      if (DETAIL_PATH.test(u.pathname)) sc += 5; if (NOT_LISTING.test(u.pathname + u.hash)) sc -= 20;
+      if (/\/(viderestilling|redirect|redir|out|go|click|track|outbound|external|ad-click|weiterleitung|reindirizza)(\/|$|\?)/i.test(u.pathname)) sc -= 25; // v0.18: links that leave to the agent's site
+      if (/\/(adresse|address|homedetails|property|propiedad|inmueble|immobile|bolig|annonce|expose|detail)/i.test(u.pathname)) sc += 2; if (/\d{5,}|[0-9a-f]{8}-[0-9a-f]{4}/i.test(u.pathname)) sc += 3;
       if (sc > bs) { bs = sc; best = a; }
     }
     return best || $("a[href]", el);
@@ -371,7 +481,7 @@
       const key = (u) => { try { const x = new URL(u); return x.hostname + x.pathname.replace(/\/$/, ""); } catch { return u; } };
       const byUrl = new Map(cards.map((c) => [key(c.url), c]));
       const fewOnPage = cards.length < 3;
-      for (const d of dc) { const c = byUrl.get(key(d.url)); if (c) { c.f.price = d.f.price || c.f.price; c.f.sqm = d.f.sqm || c.f.sqm; c.f.rooms = d.f.rooms || c.f.rooms; if (d.lat != null) { c.lat = d.lat; c.lng = d.lng; } } else if (dc.length >= 3 && fewOnPage) { byUrl.set(key(d.url), d); cards.push(d); } }
+      for (const d of dc) { const c = byUrl.get(key(d.url)); if (c) { c.f.price = d.f.price || c.f.price; c.f.sqm = d.f.sqm || c.f.sqm; c.f.rooms = d.f.rooms || c.f.rooms; for (const k of ["baths", "year", "days", "energy", "zip", "photos"]) if (d.f[k] != null && c.f[k] == null) c.f[k] = d.f[k]; if (d.lat != null) { c.lat = d.lat; c.lng = d.lng; } } else if (dc.length >= 3 && fewOnPage) { byUrl.set(key(d.url), d); cards.push(d); } }
     }
     // area for cards: the most common place word is unknown generically; use the search location from the URL/title
     return cards;
@@ -443,6 +553,10 @@
     // 2 and 3 need homes in the heading or the URL
     const head = [doc.title, (doc.querySelector("h1") || {}).textContent || "", decodeURIComponent(u.pathname).replace(/[-_/]+/g, " ")].join(" ");
     if (!STRONG.test(head)) return false;
+    // v0.18: no price anywhere in the first 20k characters = not a listing page; skip the expensive reads
+    const _bt = RHS.bodyText(doc, 20000); PRICE_RE.lastIndex = 0;
+    if (!PRICE_RE.test(_bt) && !/\b\d[\d.,]{2,}\s*(?:kr|€|\$|£|dkk|eur|usd)/i.test(_bt)) return false;
+    PRICE_RE.lastIndex = 0;
     // 2. one home with a real price and size or rooms
     try {
       const f = RHS.genericDetail(doc, url);

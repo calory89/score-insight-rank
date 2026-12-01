@@ -219,6 +219,10 @@
     ["Interior home (no street-facing windows)", "Vivienda interior (sin ventanas a la calle)", "Indvendig bolig (ingen vinduer mod gaden)", "Innenliegende Wohnung (keine Fenster zur Straße)", "Casa interna (senza finestre su strada)", "Casa interior (sem janelas para a rua)"],
     [/No lift, floor (\d+)/g, "Sin ascensor, planta $1", "Ingen elevator, $1. sal", "Kein Aufzug, $1. Stock", "Senza ascensore, piano $1", "Sem elevador, $1.º andar"],
     ["Taken off the market and relisted", "La quitaron del mercado y la volvieron a publicar", "Taget af markedet og sat til salg igen", "Vom Markt genommen und neu inseriert", "Ritirato e ripubblicato", "Retirado e publicado de novo"],
+    [/Low energy rating \(([A-G+]+)\): higher bills and upgrade costs/g, "Certificado energético bajo ($1): facturas altas y obras de mejora", "Lavt energimærke ($1): høje regninger og krav om forbedring", "Schlechte Energieklasse ($1): hohe Kosten und Sanierungspflicht", "Classe energetica bassa ($1): bollette alte e lavori", "Certificado energético baixo ($1): contas altas e obras"],
+    [/Low energy rating \(([A-G+]+)\): higher heating bills/g, "Certificado energético bajo ($1): calefacción cara", "Lavt energimærke ($1): dyr varme", "Schlechte Energieklasse ($1): hohe Heizkosten", "Classe energetica bassa ($1): riscaldamento caro", "Certificado energético baixo ($1): aquecimento caro"],
+    [/Rental listed for (\d+) days/g, "Alquiler publicado hace $1 días", "Lejebolig annonceret i $1 dage", "Mietangebot seit $1 Tagen online", "Affitto pubblicato da $1 giorni", "Arrendamento publicado há $1 dias"],
+    ["top energy rating", "certificado energético alto", "højt energimærke", "beste Energieklasse", "classe energetica alta", "certificado energético alto"],
     ["floor plan", "plano", "plantegning", "Grundriss", "planimetria", "planta"],
     ["No lift", "Sin ascensor", "Ingen elevator", "Kein Aufzug", "Senza ascensore", "Sem elevador"],
     ["Temporary contract or sublet", "Contrato temporal o subarriendo", "Tidsbegrænset kontrakt eller fremleje", "Befristeter Vertrag oder Untermiete", "Contratto transitorio o subaffitto", "Contrato temporário ou subarrendamento"],
@@ -247,6 +251,8 @@
     { k: "furnished", re: /(amueblad[oa]|furnished|möbliert|meublée?|arredat[oa]|mobilad[oa]|møbleret|gemeubileerd|möblerad|berperabot)/i, label: "furnished" },
     { k: "bills", re: /(bills included|gastos incluidos|suministros incluidos|inkl\.? nebenkosten|charges comprises|spese incluse|despesas inclu[ií]das|forbrug inkluderet|inclusief g\/w\/l)/i, label: "bills included" },
     { k: "pets", re: /(pets? (allowed|ok|welcome)|admite mascotas|mascotas permitidas|haustiere erlaubt|animaux acceptés|animali ammessi|aceita animais|husdyr tilladt|huisdieren toegestaan)/i, label: "pets allowed" },
+    // v0.18
+    { k: "efficient", re: /energy rating (A|B)\b|energim[aæ]rke:? ?(A|B)\b|clase energ[eé]tica:? ?(A|B)\b|classe energetica:? ?(A|B)\b/, label: "top energy rating" },
     // v0.16
     { k: "laundry", re: /(washer\/dryer in[- ]unit|in[- ]unit (laundry|washer)|w\/d in unit|lavadora|vaskemaskine|waschmaschine|lavatrice|m[aá]quina de lavar)/i, label: "washing machine" },
     { k: "dishwasher", re: /(dishwasher|lavavajillas|opvaskemaskine|geschirrsp[uü]ler|lavastoviglie|m[aá]quina de lavar loi[cç]a)/i, label: "dishwasher" },
@@ -375,6 +381,11 @@
     // v0.16: checks from the numbers themselves
     if (f.sqm > 0 && f.rooms >= 2 && f.sqm / f.rooms < 9 && f.ptype !== "room") flags.push({ k: "size_check", pts: 3, label: `Size looks wrong: ${Math.round(f.sqm)} m² for ${f.rooms} bedrooms`, word: "" });
     { const wf = flags.find((x) => x.k === "walkup"); const fl = RHS.floorOf ? RHS.floorOf(text) : null; if (wf && fl >= 3) { wf.pts = 5; wf.label = `No lift, floor ${fl}`; } if (wf && fl != null && fl <= 1) flags.splice(flags.indexOf(wf), 1); }
+    // v0.18: the energy label the portal publishes (EU/UK/DK): F or G means high bills and, in many countries, forced upgrades
+    if (f.energy && /^[FG]/.test(f.energy) && f.deal !== "rent") flags.push({ k: "energy_low", pts: 3, label: `Low energy rating (${f.energy}): higher bills and upgrade costs`, word: "" });
+    if (f.energy && /^[FG]/.test(f.energy) && f.deal === "rent") flags.push({ k: "energy_low", pts: 2, label: `Low energy rating (${f.energy}): higher heating bills`, word: "" });
+    // v0.18: a rent listed for months is either overpriced or has a catch
+    if (f.deal === "rent" && f.days != null && f.days > 60) flags.push({ k: "stale_rent", pts: 2, label: `Rental listed for ${f.days} days`, word: "" });
     if (f.relisted) flags.push({ k: "relisted", pts: 2, label: "Taken off the market and relisted", word: "" });
     if (f.leaseYears && f.leaseYears < 85 && f.deal !== "rent") flags.push({ k: "shortlease", pts: f.leaseYears < 70 ? 12 : 7, label: `Lease has only ${f.leaseYears} years left`, word: "" });
     { const drop = f.deal === "rent" ? ["rented", "investors", "bare", "auction"] : ["agentfee", "guarantor", "temporary"]; for (let i = flags.length - 1; i >= 0; i--) if (drop.includes(flags[i].k)) flags.splice(i, 1); }
