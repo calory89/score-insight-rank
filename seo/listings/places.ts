@@ -4,7 +4,7 @@
 // Why regions need a name of their own: a home's place is free text ("Alicante (about 25 min from Elche)",
 // "Crete (Greece)", "Puglia" next to "Apulia"), and the region pages used to take the last part as it came. Five
 // homes of Alicante were five "regions" of one home each and never reached a page.
-import { regionOf, slugify } from "../../src/community/regions";
+import { regionOf, slugify, locationParts } from "../../src/community/regions";
 
 type Home = Record<string, any>;
 
@@ -14,6 +14,8 @@ const SAME: Record<string, Record<string, string>> = {
   spain: { seville: "Sevilla", denia: "Alicante", javea: "Alicante", "vejer-de-la-frontera": "Cádiz", "alhama-de-murcia": "Murcia" },
   portugal: { mogadouro: "Bragança" },
 };
+// Names above the region that some listings add after it, per country (slugs).
+const ABOVE: Record<string, Set<string>> = { spain: new Set(["andalusia", "andalucia", "valencian-community", "comunidad-valenciana", "catalonia", "galicia", "castile-and-leon", "castilla-y-leon", "castilla-la-mancha", "extremadura", "aragon", "murcia-region", "region-of-murcia"]) };
 // A note in brackets that is not a place: "(about 25 min from Elche)", "(near Portaria)", "(12 min to Billund)".
 const NOTE = /^\s*(about|around|near|approx|\d+\s*(min|km|h)\b)/i;
 
@@ -24,6 +26,9 @@ export function cleanRegion(row: Home): string {
   const cc = String(row.country || "").toLowerCase().trim().replace(/\s+/g, "-");
   let r = regionOf(row);
   if (!r || r === "undefined") return "";
+  // 2-dic-2026: "Tolox, Málaga, Andalusia" names the province before the community; the province is the region (the
+  // area pages group the provinces into their community), so a home does not become a region of its own.
+  if (ABOVE[cc]?.has(slugify(r))) { const p = locationParts(row.location_name).filter((x) => x.toLowerCase() !== String(row.country || "").toLowerCase()); if (p.length >= 3) r = p[p.length - 2]; }
   const m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(r);
   if (m && m[1] && (NOTE.test(m[2]) || slugify(m[2]) === slugify(String(row.country || "")))) r = m[1].trim();
   return SAME[cc]?.[slugify(r)] || r;

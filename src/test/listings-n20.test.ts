@@ -123,7 +123,7 @@ describe("country pages of today's snapshot", () => {
         if (f.key === "best-rated") expect(T.cards.length, f.path).toBeLessThanOrEqual(10);
       }
     }
-  });
+  }, 60000); // composes every listing page of the snapshot (1.366 homes since 2-dic-2026)
 });
 
 describe("no page mixes languages (idea 70)", () => {

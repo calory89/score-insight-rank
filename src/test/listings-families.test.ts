@@ -127,9 +127,9 @@ describe("which pages the new families get", () => {
     expect(withDrops(2).pages.some((p) => p.path === "/cheap-houses/price-drops-in-bulgaria")).toBe(false);
     expect(withDrops(3).pages.find((p) => p.path === "/cheap-houses/price-drops-in-bulgaria")?.homes.length).toBe(3);
     // a region the same way: no list of regions to keep by hand
-    const burgas = (n: number) => buildFacets([...rows, ...Array.from({ length: n }, (_, i) => home({ slug: `bg-${i}`, country: "Bulgaria", location_name: `Town ${i}, Vidin`, title: "Home", price_eur: [59000, 66500, 71000][i] }))]); // a region with no homes yet; prices among the existing ones, so no budget lists just these
-    expect(burgas(2).pages.some((p) => p.path === "/homes/bulgaria/vidin")).toBe(false);
-    expect(burgas(3).pages.find((p) => p.path === "/homes/bulgaria/vidin")?.kind).toBe("region");
+    const burgas = (n: number) => buildFacets([...rows, ...Array.from({ length: n }, (_, i) => home({ slug: `bg-${i}`, country: "Bulgaria", location_name: `Town ${i}, Smolyan`, title: "Home", price_eur: [59000, 66500, 71000][i] }))]); // a region with no homes yet; prices among the existing ones, so no budget lists just these
+    expect(burgas(2).pages.some((p) => p.path === "/homes/bulgaria/smolyan")).toBe(false); // Smolyan: no home there yet (Vidin got real ones on 1-dic-2026)
+    expect(burgas(3).pages.find((p) => p.path === "/homes/bulgaria/smolyan")?.kind).toBe("region");
     // a budget under €10,000 (the studios of the Bulgarian coast) is a page the day three homes cost that little
     const dearer = [0, 1].map((i) => home({ slug: `st2-${i}`, country: "Bulgaria", location_name: `Sunny Beach, Burgas`, title: "Studio", price_eur: 24000 + i * 900 })); // so "under 30,000" is not the same list
     const studios = (n: number) => buildFacets([...rows, ...dearer, ...Array.from({ length: n }, (_, i) => home({ slug: `st-${i}`, country: "Bulgaria", location_name: `Sunny Beach ${i}, Burgas`, title: "Studio", price_eur: 7000 + i * 900 }))]);
@@ -139,13 +139,13 @@ describe("which pages the new families get", () => {
     // text traits and areas the same way
     const trulli = buildFacets([...rows, ...[0, 1, 2].map((i) => home({ slug: `tr-${i}`, title: `Restored trullo with a garden ${i}`, location_name: `Lecce ${i}, Apulia, Italy`, price_eur: 60000 + i }))]);
     expect(byPath.has("/cheap-houses/trulli-in-italy")).toBe(false);
-    expect(trulli.pages.find((p) => p.path === "/cheap-houses/trulli-in-italy")?.homes.length).toBe(3);
+    expect(trulli.pages.find((p) => p.path === "/cheap-houses/trulli-in-italy")?.homes.length).toBe(3 + rows.filter((r) => r.country === "Italy" && /\btrull[io]\b/i.test(String(r.title))).length); // the real ones (Ostuni since 1-dic-2026) join them
     const garda = buildFacets([...rows, ...[0, 1, 2].map((i) => home({ slug: `g-${i}`, location_name: `Salò ${i}, Lake Garda, Italy`, price_eur: 90000 + i }))]);
     expect(garda.pages.some((p) => p.path === "/homes/italy/lake-garda")).toBe(true);
     // a new country with enough homes gets its pages without a line of code
     const croatia = buildFacets([...rows, ...Array.from({ length: 6 }, (_, i) => home({ slug: `hr-${i}`, country: "Croatia", location_name: `Village ${i}, Slavonia`, title: "Stone house, fully renovated", price_eur: 30000 + i * 5000, amen: i < 4 ? ["fireplace"] : [] }))]);
     for (const p of ["/homes/croatia", "/homes/croatia/under-50000", "/cheap-houses/with-fireplace-in-croatia"]) expect(croatia.pages.some((x) => x.path === p), p).toBe(true);
-  });
+  }, 60000); // composes every listing page of the snapshot (1.366 homes since 2-dic-2026)
   it("homes near a city: 5 homes within 100 km, measured from the coordinates", () => {
     const berlin = CITIES.find((c) => c[0] === "berlin")!;
     expect(byPath.has("/cheap-houses/near-berlin")).toBe(false);

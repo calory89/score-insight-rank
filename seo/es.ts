@@ -45,7 +45,7 @@ const EN_WORDS = new Set(("the and of for with from in on at by to is are was we
 // English names of countries and regions that Spanish writes differently: always English, wherever they appear.
 const EN_PLACES = new Set("spain italy france germany sweden denmark japan greece poland netherlands switzerland kingdom states cyprus norway finland ireland turkey hungary croatia romania belgium morocco brazil thailand philippines latvia lithuania slovakia slovenia czechia tuscany sicily sardinia lombardy piedmont brittany normandy andalusia catalonia scandinavia dominican republic".split(" "));
 // Foreign terms that Spanish texts keep as they are.
-const KEPT = /\b(tiny houses?|club ?house|town ?house|council tax|walk-in|chill-out|check-in|sq ft|off-grid|open house|bed and breakfast|new york|new jersey|new hampshire|new brunswick|new england)\b/gi;
+const KEPT = /\b(tiny houses?|club ?house|town ?house|council tax|walk-in|chill-out|check-in|sq ft|off-grid|open house|bed and breakfast|new york|new jersey|new hampshire|new brunswick|new england|the 606)\b/gi;
 const WORD = /[A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’][A-Za-z]+)?/g;
 /** Counts the words of a text and how many of them are still English. Names are left alone: a marker word next to
  * a capitalised name ("New York", "Lake Como", "Isle of Man", "Montecatini in Val di Cecina") does not count, and
@@ -54,7 +54,7 @@ export function englishLeft(text: string): Cover {
   let words = 0, english = 0; const hits: string[] = [];
   // sentence-like units, so a capital that only starts a sentence is not read as a name
   // a short aside in brackets is the original name of a tax or a place: "(closing costs)", "(Black Sea)"
-  const clean = String(text || "").replace(KEPT, " ").replace(/\(([^()\d]*)\)/g, (m, x: string) => (x.trim().split(/\s+/).length <= 4 ? " " : m));
+  const clean = String(text || "").replace(KEPT, " ").replace(/Île-de-France/g, " ") /* a French region name, kept in Spanish texts too */.replace(/\(([^()\d]*)\)/g, (m, x: string) => (x.trim().split(/\s+/).length <= 4 ? " " : m));
   for (const unit of clean.split(/(?<=[.!?:;·›|()])\s+|\s+[·›|]\s+|\n+/)) {
     const toks: string[] = [];
     for (const chunk of unit.split(/\s+/)) {
