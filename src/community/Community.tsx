@@ -832,7 +832,7 @@ function Home() {
   // once the new homes are in, correct for anything above the list that changed height while loading
   useEffect(() => { if (feed && pendingScroll.current) { pendingScroll.current = false; requestAnimationFrame(() => requestAnimationFrame(() => toResults("auto"))); } }, [feed]);
   const [showTop, setShowTop] = useState(false);
-  useEffect(() => { const on = () => setShowTop(window.scrollY > 1600); on(); window.addEventListener("scroll", on, { passive: true }); return () => window.removeEventListener("scroll", on); }, []);
+  useEffect(() => { const on = () => setShowTop(window.scrollY > 1600); const f = requestAnimationFrame(on); window.addEventListener("scroll", on, { passive: true }); return () => { cancelAnimationFrame(f); window.removeEventListener("scroll", on); }; }, []); // first look on the next frame: no forced layout during the commit (round 38)
   useEffect(() => {
     const cached=storage.get<any>(cacheKey,null);
     if(cached && Date.now()-cached.at<300000) {seq.current++; freshPending.current=false; feedKey.current=cacheKey;setFeed({ ...cached.feed, _key: cacheKey });setBusy(false);setError("");} else load();
