@@ -465,7 +465,7 @@ const IndexNew = () => {
                 A forensic analysis of an actual listing, rendered exactly as your clients will see it.
               </p>
               <div className="mt-7">
-                <Link to="/a/demo" className="rh-btn-primary">
+                <Link to="/extension" className="rh-btn-primary">
                   Open the demo report
                   <ArrowRight size={16} />
                 </Link>

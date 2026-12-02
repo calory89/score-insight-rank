@@ -300,6 +300,8 @@ async function load(file: string) {
   return (await r.json()) as Record<string, string>;
 }
 
+/** Version of public/i18n/es-extra.json: raise it together with the "__v" entry inside the file. */
+const ES_EXTRA_V = "25";
 /** Called once from main.tsx before React renders. Never blocks for long. */
 export async function initLang(): Promise<void> {
   try { const q = new URLSearchParams(location.search).get("lang"); if ((q === "es" || q === "en") && !isEsPath(location.pathname)) localStorage.setItem("rh_lang", q); } catch { /* ignore */ }
@@ -310,7 +312,10 @@ export async function initLang(): Promise<void> {
   try {
     const core = load("/i18n/es-core.json?v=3");
     const homes = load("/i18n/es-listings.json?v=3").catch(() => ({}));
-    const extra = load("/i18n/es-extra.json?v=24");
+    // 2-dic-2026 (fallos 2): twice Cloudflare kept the OLD es-extra.json under the new ?v= key (blocks 7 and 9), so new
+    // texts stayed in English for an hour. The file carries its own version ("__v"): when the copy that arrives is not
+    // that version, it is fetched once more with a one-off key, which never comes from the cache.
+    const extra = load(`/i18n/es-extra.json?v=${ES_EXTRA_V}`).then((d) => (d.__v === ES_EXTRA_V ? d : load(`/i18n/es-extra.json?v=${ES_EXTRA_V}&r=${Date.now()}`).catch(() => d)));
     const data = load("/i18n/es-data.json?v=1").catch(() => ({})); // buying rules, guides... (scripts/build-es-data.mjs)
     // 7-nov-2026 (Carlos: "que cargue todo mucho más rápido"): the page used to stay hidden until the core AND the
     // listings dictionaries (~250 KB compressed) had loaded. Now only the core one holds the first paint; home titles

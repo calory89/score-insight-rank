@@ -205,6 +205,12 @@ const AppRoutes = () => (
       <Route path="/app/brand" element={<Brand />} />
       {/* 1-dic-2026: "Score it" links and the /score form pointed here, but the page no longer exists (Not found). The RealHunt Score extension scores any listing. */}
       <Route path="/app/analyze" element={<Navigate to="/extension" replace />} />
+      {/* 2-dic-2026: /a/demo (the old "Open the demo report" button on /score), /hunt and /auth showed "Page not found". */}
+      <Route path="/a/demo" element={<Navigate to="/extension" replace />} />
+      <Route path="/hunt" element={<Navigate to="/hunt/saved" replace />} />
+      <Route path="/auth" element={<Navigate to="/auth/sign-in" replace />} />
+      {/* "Koh Samui" is the name on the page; its list lives at /top/samui. */}
+      <Route path="/top/koh-samui" element={<Navigate to="/top/samui" replace />} />
       <Route path="/s/:slug" element={<ShortLinkRedirect />} />
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/analysis/loading" element={<Analysis />} />

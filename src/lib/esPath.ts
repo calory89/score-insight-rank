@@ -16,12 +16,15 @@ export const stripEs = (p: string) => (isEsPath(p) ? p.slice(ES_BASE.length) || 
 
 // Files and service paths have no Spanish copy: /assets/x.js, /data/rh-static.json, /og-home.jpg, /feed.xml...
 const NOT_PAGE = /^\/(assets|data|i18n|cdn-cgi|__sb|__k|api)(\/|$)|\.[a-z0-9]{2,5}$/i;
+// 2-dic-2026: the German, French, Dutch, Polish and Russian pages live at /de, /fr, /nl, /pl, /ru. The "in other
+// languages" links of /es/cheap-houses were turned into /es/de, /es/fr... (Page not found).
+const OTHER_LANG = /^\/(de|fr|nl|pl|ru)(\/|$)/;
 /** Same-site app path -> its Spanish URL. Leaves alone what is already Spanish, files, and anything not a path. */
 export function withEs(href: string): string {
   if (!href || href[0] !== "/" || href[1] === "/") return href;
   const m = /^([^?#]*)([\s\S]*)$/.exec(href)!;
   const path = m[1];
-  if (isEsPath(path) || NOT_PAGE.test(path)) return href;
+  if (isEsPath(path) || NOT_PAGE.test(path) || OTHER_LANG.test(path)) return href;
   return ES_BASE + (path === "/" ? "" : path) + m[2] || ES_BASE;
 }
 /** Absolute URL of this site (https://realhunt.co/x) -> its Spanish URL; other URLs untouched. */
@@ -56,6 +59,8 @@ function fixLinks(root: ParentNode) {
 function fixLink(a: Element) {
   const h = a.getAttribute("href");
   if (!h) return;
+  const hl = a.getAttribute("hreflang"); // a link to another language version is left as written
+  if (hl && hl !== "es") return;
   const want = withEs(h);
   if (want !== h) a.setAttribute("href", want);
 }

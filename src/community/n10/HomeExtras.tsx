@@ -39,7 +39,7 @@ export function PriceHistory({ slug, price }: { slug: string; price?: number | n
         ))}
       </ol>
       {price != null && <p className="n10-fine">{L(`Asking price today: ${money(price)}. Changes come from the advert itself, read by our nightly check on two different days, or from a correction by a person.`, `Precio de hoy: ${money(price)}. Los cambios salen del propio anuncio, leído por nuestra revisión nocturna en dos días distintos, o de una corrección hecha por una persona.`)}{" "}
-        <Link className="hunt-link" to={es ? "/es/corrections" : "/corrections"}>{L("All changes", "Todos los cambios")}</Link></p>}
+        <Link className="hunt-link" to="/corrections">{L("All changes", "Todos los cambios")}</Link></p>}
     </section>
   );
 }

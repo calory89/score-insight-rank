@@ -8,8 +8,9 @@ import { COMPANY } from "@/lib/rh";
 
 const Contact = () => {
   useDocumentMeta({
-    title: "Contact · RealHunt",
-    description: "Talk to the RealHunt team. Sales, agency plans, partnerships, support.",
+    // 2-dic-2026: same title and description as the prerendered page (seo/prerender.ts); the tab used to change on load.
+    title: "Contact RealHunt: homes, listings, partners and press",
+    description: "Write to the RealHunt team about a home, a listing, a partnership or press.",
     canonicalUrl: "https://realhunt.co/contact",
   });
 

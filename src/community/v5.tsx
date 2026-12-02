@@ -411,6 +411,8 @@ function VotedGrid() {
 }
 export function ProfilePage() {
   const { user, session, requireUser } = useCommunity();
+  // 2-dic-2026: /me (Profile in the More menu) kept the home page's title in the tab.
+  useEffect(() => { document.title = "Your profile · RealHunt"; }, []);
   const s = stats();
   const votes = Object.values(session?.votes || {}).filter((v) => v === 1).length;
   const saved = session?.saved?.length || 0;

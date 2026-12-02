@@ -55,9 +55,10 @@ const Chip = ({
 
 const Deals = () => {
   useDocumentMeta({
-    title: "Deals: The best property listings on earth, scored",
+    // 2-dic-2026: same title and description as the prerendered page (seo/prerender.ts); the tab used to change on load.
+    title: "Deals: hand-checked property listings, scored · RealHunt",
     description:
-      "A hand-checked board of the best real estate deals worldwide: €12k Sicilian townhouses, Kyoto akiya, 18% yield Cleveland rentals. Every listing verified, every catch disclosed.",
+      "A hand-checked board of property deals around the world, each one scored, with the catch spelled out and a link to the original listing.",
     canonicalUrl: "https://realhunt.co/deals",
   });
 

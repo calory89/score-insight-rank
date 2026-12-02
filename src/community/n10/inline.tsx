@@ -23,7 +23,7 @@ export function SourceLine({ d, open }: { d: StatusRow & { source_url?: string |
   else if (dom) parts.push(L("not yet confirmed by our nightly check", "aún sin confirmar en nuestra revisión nocturna"));
   return (
     <div className="n10-src">
-      {parts.length > 0 && <p>{parts.join(" · ")}. <Link className="hunt-link" to={es ? "/es/how-we-check-homes" : "/how-we-check-homes"}>{L("How we check", "Cómo lo comprobamos")}</Link></p>}
+      {parts.length > 0 && <p>{parts.join(" · ")}. <Link className="hunt-link" to="/how-we-check-homes">{L("How we check", "Cómo lo comprobamos")}</Link></p>}
       {!open && <p className="n10-src-acct"><KeyRound size={14} aria-hidden="true" /> <span>{L(
         "The link to the original advert opens with a free RealHunt account: an email and a password, no payment and no card. After you sign in, you come straight back to this home.",
         "El enlace al anuncio original se abre con una cuenta gratuita de RealHunt: un correo y una contraseña, sin pagos ni tarjeta. Al entrar, vuelves directamente a esta casa.")}</span></p>}

@@ -232,7 +232,7 @@ function Shell({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Child pages set their own title in effects that run before this one, so they must be listed here or the
     // default title overwrites theirs (country pages, /method and /alerts showed the home title before 24-oct-2026).
-    if (/^\/(invite|submit|deal\/|find-my-home|extension|insider|blog|cheap-houses|new-builds|developers|inbox|compare|costs|research|agents|homes\/|homes$|method|alerts|can-i-buy|buying-costs|tools|about|top|guide|new|sitemap|what-100k-buys|price-drops|sources|swipe|map|leaderboard|winners|best|weather|saved|hunt\/|legal|hunter\/|b\/|live-search|press|embed|for-ai|editorial-policy|how-we-check-homes|what-we-reject|what-we-never-do|how-we-make-money|corrections)/.test(location.pathname)) return;
+    if (/^\/(invite|submit|deal\/|find-my-home|extension|insider|blog|cheap-houses|new-builds|developers|inbox|compare|costs|research|agents|homes\/|homes$|method|alerts|can-i-buy|buying-costs|tools|about|top|guide|new|sitemap|what-100k-buys|price-drops|sources|swipe|map|leaderboard|winners|best|weather|saved|hunt\/|legal|hunter\/|b\/|live-search|press|embed|for-ai|editorial-policy|how-we-check-homes|what-we-reject|what-we-never-do|how-we-make-money|corrections|regions|me$)/.test(location.pathname)) return;
     // 26-nov-2026 (514): the same words as the prerendered <title> (seo/prerender.ts), and the Spanish one on /es
     document.title = isEs() ? "RealHunt: las mejores casas de cada país, ordenadas por nota" : "RealHunt: the best homes in every country, ranked by score";
   }, [location.pathname]);
