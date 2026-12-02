@@ -893,7 +893,19 @@ function Home() {
     next.delete("search");
     setParams(next);
   };
-  const displayedRows = feed?.rows;
+  // 2-dic-2026 (round 36, speed): on a fresh load at the top of the page the first 8 cards are drawn in the first task
+  // and the other 16 when the browser is idle (at most 1.2 s later), so the first screen does not wait for cards below
+  // it. A visitor coming back (scrolled, or back/forward) gets them all at once, so the scroll position is kept.
+  const [allCards, setAllCards] = useState(() => {
+    try { return window.scrollY > 0 || (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type !== "navigate"; } catch { return true; }
+  });
+  useEffect(() => {
+    if (allCards || !feed) return;
+    const w = window as any;
+    if (typeof w.requestIdleCallback === "function") { const id = w.requestIdleCallback(() => setAllCards(true), { timeout: 1200 }); return () => w.cancelIdleCallback?.(id); }
+    const t = window.setTimeout(() => setAllCards(true), 300); return () => window.clearTimeout(t);
+  }, [allCards, feed]);
+  const displayedRows = allCards ? feed?.rows : feed?.rows?.slice(0, 8);
   const stale = !feed && busy && !error ? staleRows.current : null;
   // Round 7: an empty map says nothing; with no homes it stays closed and the explanation comes first
   const showMap = wantMap && !(feed && feed.total === 0);

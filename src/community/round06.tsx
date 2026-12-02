@@ -57,7 +57,7 @@ export function TourRow({ rows }: { rows: any[] }) {
   const last = useRef<HTMLElement | null>(null);
   const [edge, setEdge] = useState<[boolean, boolean]>([true, false]);
   const measure = () => { const el = track.current; if (!el) return; setEdge([el.scrollLeft < 8, el.scrollLeft + el.clientWidth > el.scrollWidth - 8]); };
-  useEffect(() => { measure(); }, [list.length]);
+  useEffect(() => { const f = requestAnimationFrame(measure); return () => cancelAnimationFrame(f); }, [list.length]); // next frame: no forced layout while React commits (round 36)
   if (list.length < 4) return null;
   const es = isEs();
   const videos = list.filter((d) => realVideo(d)).length;

@@ -318,8 +318,10 @@ export function MapFab({ search }: { search: string }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const on = () => setShow(window.scrollY > 1100);
-    on(); window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    // 2-dic-2026 (round 36, speed): the first look waits for the next frame; reading scrollY while React commits forced
+    // a layout of the whole home page (~130 ms on a slow phone).
+    const f = requestAnimationFrame(on); window.addEventListener("scroll", on, { passive: true });
+    return () => { cancelAnimationFrame(f); window.removeEventListener("scroll", on); };
   }, []);
   if (!show) return null;
   return <Link to={`/map${search}`} className="hv-mapfab"><MapIcon size={18} /> Map</Link>;

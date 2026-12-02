@@ -41,7 +41,10 @@ export function snapshot(): Promise<Snap> {
 }
 
 const now = () => Date.now();
-const pub = (r: Row) => Date.parse(r.publish_at || r.approved_at || 0) || 0;
+// 2-dic-2026 (round 36, speed): each home's publish time is parsed once, not in every comparison of a sort (the feed
+// sorts 1.366 homes; Date.parse inside the comparator was ~300 ms of a slow phone's first load).
+const pubMemo = new WeakMap<Row, number>();
+const pub = (r: Row) => { let v = pubMemo.get(r); if (v === undefined) { v = Date.parse(r.publish_at || r.approved_at || 0) || 0; pubMemo.set(r, v); } return v; };
 const visible = (r: Row) => !r.publish_at || pub(r) <= now();
 const num = (v: any, d = 0) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
 /** Same rule as isGone() in src/community/n9/status.ts: more "advert gone" reports than "still available" ones. */
@@ -112,7 +115,8 @@ function feed(snap: Snap, p: Row = {}) {
   // 15-nov-2026: homes whose original advert is gone (nightly check or visitor reports, src/community/n9/status.ts)
   // stay on the site but go after every home that can still be bought, in any order. Explicit lists (saved homes,
   // comparisons: `ids`) keep their own order.
-  const gone = (e: Row) => (ids ? 0 : advertGone(e) ? 2 : advertUnconfirmed(e) ? 1 : 0);
+  const goneMemo = new Map<Row, number>(); // worked out once per home, not in every comparison
+  const gone = (e: Row) => { if (ids) return 0; let v = goneMemo.get(e); if (v === undefined) { v = advertGone(e) ? 2 : advertUnconfirmed(e) ? 1 : 0; goneMemo.set(e, v); } return v; };
   const cmp = (a: Row, b: Row) => {
     let d = gone(a) - gone(b);
     if (d) return d;

@@ -41,3 +41,7 @@ html.rh-lite .hunt.is-dark .hv-tabbar, html.rh-lite .hunt.is-dark .hv-detailbar,
 @media (prefers-reduced-motion: no-preference) { .tp-wait dd { animation: rh-wait 1.4s ease-in-out infinite; } }
 @keyframes rh-wait { 50% { opacity: .55; } }
 html.rh-lite .tp-wait dd { animation: none; }
+
+/* 5. Home feed (2-dic-2026, round 36): cards and blocks from the 9th child of the grid on, all below the first screen
+      of a phone, are laid out and painted when the visitor scrolls near them; "auto" keeps their real height once seen. */
+.hx-grid > :nth-child(n+9) { content-visibility: auto; contain-intrinsic-size: auto 420px; }
