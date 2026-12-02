@@ -93,6 +93,12 @@ const Deals = () => {
   }, [all, country, band, type, sort]);
 
   const cheapest = useMemo(() => Math.min(...all.map((d) => d.price)), [all]);
+  // 2-dic-2026 (block 7): say when the board was last checked, from the cards' own dates.
+  const checkedOn = useMemo(() => {
+    const d = all.map((x) => x.verifiedOn).filter(Boolean).sort();
+    const f = (v: string) => new Date(v + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    return d.length ? (d[0] === d[d.length - 1] ? f(d[0]) : `${f(d[0])} to ${f(d[d.length - 1])}`) : "";
+  }, [all]);
   const countryCount = countries.length;
 
   return (
@@ -129,6 +135,7 @@ const Deals = () => {
             <div className="text-[12px] uppercase tracking-[0.08em] sm:tracking-[0.14em] text-ink-soft mt-2">Cheapest</div>
           </div>
         </div>
+        {checkedOn && <p className="mt-6 text-[13px] text-ink-soft max-w-[620px]">{`Listings checked on ${checkedOn}. Homes this cheap sell fast: open the original listing to see if it is still for sale.`}</p>}
       </section>
 
       {/* FILTERS */}
@@ -178,7 +185,7 @@ const Deals = () => {
             <p className="mt-3 text-ink-muted text-[15px]">
               Widen the filters, or paste a listing you found yourself and let RealHunt score it.
             </p>
-            <Link to="/" className="rh-btn-primary mt-6">
+            <Link to="/extension" className="rh-btn-primary mt-6">
               Score a listing
               <ArrowRight size={16} />
             </Link>
@@ -190,6 +197,23 @@ const Deals = () => {
             ))}
           </div>
         )}
+      </section>
+
+      {/* 2-dic-2026 (block 7): how to read the board, from what the cards already say */}
+      <section className="max-w-[1140px] mx-auto px-5 sm:px-6 pb-12">
+        <div className="max-w-[760px]">
+          <h2 className="font-display text-[24px] md:text-[28px] text-ink leading-tight">How to read a deal</h2>
+          {[
+            ["Why is it so cheap?", "Each card says why it is a deal in numbers, and under \"The catch\" what the listing does not tell you up front. Read both before you fall in love."],
+            ["Is it still for sale?", "Each card shows the day the listing was checked. Prices and availability change, so open the original listing before you do anything else."],
+            ["Does RealHunt earn anything if I buy?", "No. There are no affiliate links and no paid placements on this board, and RealHunt earns nothing if you buy."],
+          ].map(([q, a]) => (
+            <details key={q} className="border-t border-hairline last:border-b">
+              <summary className="cursor-pointer py-3 min-h-[44px] text-[15px] font-semibold text-ink">{q}</summary>
+              <p className="pb-4 text-[14px] text-ink-muted leading-relaxed">{a}</p>
+            </details>
+          ))}
+        </div>
       </section>
 
       {/* DISCLAIMER + CTA */}
@@ -204,8 +228,8 @@ const Deals = () => {
               showed on the date noted on each card, verify everything before you wire money, and assume
               renovation quotes are optimistic. RealHunt earns nothing if you buy.
             </p>
-            <Link to="/" className="rh-btn-primary mt-7">
-              Paste any listing
+            <Link to="/extension" className="rh-btn-primary mt-7">
+              Score any listing
               <ArrowRight size={16} />
             </Link>
           </div>

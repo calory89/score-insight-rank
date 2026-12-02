@@ -60,6 +60,49 @@ const AMEN_FILTER = ["pool", "gym", "spa", "cowork", "rooftop", "security", "kid
 export const tone = (v?: number | null) => (v == null ? "is-na" : v >= 80 ? "is-great" : v >= 60 ? "is-good" : v >= 40 ? "is-ok" : "is-low");
 export const seaText = (km?: number | null) => (km == null ? "" : km < 0.3 ? "On the beach" : km < 1 ? `${Math.round(km * 1000 / 50) * 50} m to the sea` : `${Number(km).toFixed(1)} km to the sea`);
 const yearOf = (c?: string | null) => (c?.startsWith("Ready") ? 0 : Number((c || "").match(/20(\d\d)/)?.[1] || 99) + 2000);
+// 2-dic-2026 (block 7): plain numbers for the hub pages, worked out only from the ranked projects themselves.
+const medianOf = (a: number[]) => { const v = a.filter((x) => x > 0).sort((x, y) => x - y); return v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : 0; };
+export function destStats(dest: string, rows: any[]) {
+  const prices = rows.map((x) => Number(x.price_eur)).filter((v) => v > 0);
+  const areas: Record<string, number> = {};
+  for (const x of rows) { const a = areaOf(dest, x.locality); if (a !== "Other") areas[a] = (areas[a] || 0) + 1; }
+  const own = (k: string) => rows.filter((x) => (x.ownership || "").toLowerCase() === k).length;
+  return {
+    n: rows.length, from: prices.length ? Math.min(...prices) : 0, median: medianOf(prices), ppsqm: medianOf(rows.map((x) => Number(x.ppsqm_eur) || 0)),
+    areas: Object.entries(areas).sort((a, b) => b[1] - a[1]).slice(0, 3), ready: rows.filter((x) => yearOf(x.completion) === 0).length,
+    under100: prices.filter((v) => v <= 100000).length, sea1: rows.filter((x) => x.sea_km != null && x.sea_km <= 1).length, freehold: own("freehold"), leasehold: own("leasehold"),
+  };
+}
+function DestNumbers({ dest, rows, onArea, onKind, onStage, onSea }: { dest: string; rows: any[]; onArea: (a: string) => void; onKind: (k: string) => void; onStage: (s: string) => void; onSea: (s: string) => void }) {
+  const D = TOP_DESTS[dest]; const s = destStats(dest, rows);
+  if (!s.n) return null;
+  const rest = s.n - s.freehold - s.leasehold;
+  return (
+    <section className="tp-guide" aria-labelledby="tp-guide-h">
+      <h2 id="tp-guide-h">{`${D.name} new builds in numbers`}</h2>
+      <dl>
+        <div><dt>Starting prices</dt><dd>{`From ${eur(s.from)}, median ${eur(s.median)}`}</dd></div>
+        {s.ppsqm > 0 && <div><dt>Median price per m²</dt><dd>{eur(s.ppsqm)}</dd></div>}
+        <div><dt>Ready to move in</dt><dd>{s.ready ? <button className="hunt-link" onClick={() => onStage("ready")}>{`${s.ready} of ${s.n} projects`}</button> : `None of the ${s.n}`}</dd></div>
+        <div><dt>Under €100k</dt><dd>{s.under100 ? <button className="hunt-link" onClick={() => onKind("Under €100k")}>{`${s.under100} of ${s.n} projects`}</button> : `None of the ${s.n}`}</dd></div>
+        {s.sea1 > 0 && <div><dt>Within 1 km of the sea</dt><dd><button className="hunt-link" onClick={() => onSea("1")}>{`${s.sea1} of ${s.n} projects`}</button></dd></div>}
+        {(s.freehold > 0 || s.leasehold > 0) && <div><dt>Ownership</dt><dd>{`${s.freehold} freehold, ${s.leasehold} leasehold, ${rest} not published`}</dd></div>}
+        {s.areas.length > 0 && <div><dt>Main areas</dt><dd>{s.areas.map(([a, c], i) => <span key={a}>{i ? ", " : ""}<button className="hunt-link" onClick={() => onArea(a)}>{`${a} (${c})`}</button></span>)}</dd></div>}
+      </dl>
+      <p className="hunt-fine">{`Worked out from the ${s.n} ranked projects and the starting prices their developers publish.`}</p>
+      <p className="hunt-fine">{`Before you pay a deposit, ask the developer for its ${D.reg} and for ${D.permit}.`}</p>
+    </section>
+  );
+}
+const TOP_FAQ: [string, string][] = [
+  ["Can a developer pay to be listed or to rank higher?", "No. Developers pay nothing to be listed, to verify or to rank, and nobody can pay to move up. Each person gets one vote and one save per project."],
+  ["How is the grade worked out?", "Every project gets 10 scores from 0 to 100: price, value per m², location, beach, facilities, delivery, developer, space, visitor interest and listing detail. The grade is the plain average of the 10, with no bonus and no hidden weights."],
+  ["How does RealHunt make money?", "Buyers pay nothing. RealHunt earns 5% from the developer only if a buyer it introduced buys."],
+  // Dates = TOP_DESTS[*].date; keep both in step when a destination is re-read.
+  ["How fresh are the prices?", "Prices, sizes and dates come from the public listings: Bali on 29 September 2026, Phuket, Tulum and Batumi on 30 September 2026 and Koh Samui on 6 October 2026. They are the developers' starting prices and they change, so check with the developer before you decide."],
+  ["Why does Koh Samui have fewer than 100?", "Only 17 of the 89 projects checked there pass our rules: a price, photos and a named developer with a website and phone. We do not fill the list with projects that fail them."],
+  ["What should I check before paying a deposit?", "The developer's track record, who holds the land title, the payment schedule and what happens if delivery is late, plus the local rules for foreign buyers. This is a ranking, not advice to buy."],
+];
 export function DimBars({ dims, keys, mini }: { dims: any; keys?: string[]; mini?: boolean }) {
   if (!dims) return null;
   const list = keys ? DIMS.filter(([k]) => keys.includes(k)).sort((a, b) => keys.indexOf(a[0]) - keys.indexOf(b[0])) : DIMS;
@@ -148,6 +191,7 @@ export function TopListPage() {
       <div className="tp-chips tp-dests">{TOP_ORDER.map((k) => <Link key={k} to={`/top/${k}`} aria-current={k === dest ? "page" : undefined} className={k === dest ? "is-on" : ""}>{TOP_DESTS[k].name}</Link>)}</div>
       <p>{`We picked the ${D.n || 100} best of ${D.checked} new-build projects in ${D.name}. Each one gets 10 scores from 0 to 100, and the grade is their average. Votes, saves and questions from buyers move projects up.`}</p>
       <HowItWorks dest={dest} />
+      {rows && rows.length > 0 && <DestNumbers dest={dest} rows={rows} onArea={(a) => { reset(); setArea(a); }} onKind={(k) => { reset(); setKind(k); }} onStage={(v) => { reset(); setStage(v); }} onSea={(v) => { reset(); setSea(v); }} />}
       <div className="tp-filters">
         <div className="tp-chips">{["All", ...areasFor(dest).map((a) => a[0]), "Other"].map((a) => <button key={a} aria-pressed={area === a} onClick={() => setArea(a)}>{a}</button>)}</div>
         <div className="tp-chips">{["All", "Under €100k", "Villas", "Apartments", "Townhouses"].map((a) => <button key={a} aria-pressed={kind === a} onClick={() => setKind(a)}>{a}</button>)}
@@ -492,7 +536,7 @@ export function TopIndexPage() {
   const [tops, setTops] = useState<Record<string, any[]>>({});
   useEffect(() => {
     setMeta("Top 100 new builds by destination: Bali, Phuket, Tulum, Batumi, Koh Samui · RealHunt", "The 100 best new-build projects in Bali, Phuket, Tulum, Batumi and Koh Samui, ranked on price, area and build stage, then by what buyers vote, save and ask about.", "https://realhunt.co/top", "https://realhunt.co/top/bali/og.jpg");
-    TOP_ORDER.forEach((k) => rpc("top_list", { p_dest: k }).then((r) => setTops((t) => ({ ...t, [k]: (r || []).slice(0, 3) }))).catch(() => {}));
+    TOP_ORDER.forEach((k) => rpc("top_list", { p_dest: k }).then((r) => setTops((t) => ({ ...t, [k]: r || [] }))).catch(() => {}));   // full list: the numbers below need it
   }, []);
   useEffect(() => { document.title = "Top 100 new builds by destination: Bali, Phuket, Tulum, Batumi, Koh Samui · RealHunt"; }, [tops]);
   return (
@@ -508,9 +552,28 @@ export function TopIndexPage() {
             loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} decoding="async"
             onError={(e) => { const im = e.currentTarget; if (!im.dataset.fb) { im.dataset.fb = "1"; im.src = `/top/${k}/og.jpg`; } }} />
           <div><strong>{TOP_DESTS[k].name}, {TOP_DESTS[k].country}</strong><small>{`Best ${TOP_DESTS[k].n || 100} of ${TOP_DESTS[k].checked} projects`}</small>
-            <ol>{(tops[k] || []).map((x) => <li key={x.slug}>#{x.rank} {x.name} <em>from {eur(x.price_eur)}</em></li>)}</ol></div>
+            {tops[k]?.length ? <small className="tp-index-num">{(() => { const st = destStats(k, tops[k]); return `From ${eur(st.from)}, median ${eur(st.median)}`; })()}</small> : null}
+            <ol>{(tops[k] || []).slice(0, 3).map((x) => <li key={x.slug}>#{x.rank} {x.name} <em>from {eur(x.price_eur)}</em></li>)}</ol></div>
         </Link>
       ))}</div>
+      {TOP_ORDER.every((k) => tops[k]?.length) && (() => {
+        const st = TOP_ORDER.map((k) => ({ k, ...destStats(k, tops[k]) }));
+        const low = st.slice().sort((a, b) => a.median - b.median)[0];
+        return (
+          <section className="tp-glance" aria-labelledby="tp-glance-h">
+            <h2 id="tp-glance-h">The rankings at a glance</h2>
+            <p>{`Of the five, ${TOP_DESTS[low.k].name} has the lowest median starting price today (${eur(low.median)}).`}</p>
+            <div className="tp-tw"><table><thead><tr><th>Destination</th><th>Projects checked</th><th>In the ranking</th><th>From</th><th>Median</th><th>Main areas</th></tr></thead>
+              <tbody>{st.map((r) => <tr key={r.k}><td><Link to={`/top/${r.k}`}>{TOP_DESTS[r.k].name}</Link></td><td>{TOP_DESTS[r.k].checked}</td><td>{r.n}</td><td>{eur(r.from)}</td><td>{eur(r.median)}</td><td>{r.areas.map((a) => a[0]).join(", ")}</td></tr>)}</tbody></table></div>
+            <p className="hunt-fine">Developers' starting prices, worked out from the ranked projects. They change: check with the developer.</p>
+          </section>
+        );
+      })()}
+      <section className="tp-faq" aria-labelledby="tp-faq-h">
+        <h2 id="tp-faq-h">Questions buyers ask</h2>
+        {TOP_FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+        <p className="hunt-fine"><Link className="hunt-link" to="/top/how-we-rank">The full formula, sources and how we make money</Link></p>
+      </section>
     </div>
   );
 }

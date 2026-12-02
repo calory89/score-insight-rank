@@ -35,3 +35,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}h1,h2,h3,.lead,.fx,.mt,
 .rel{margin-top:8px}.rel h2{margin-top:40px}.rel .more{margin:12px 0 0;font-size:14px}.rel .more a{font-weight:600;text-decoration:none}.rel .more a:hover{text-decoration:underline}
 .xsell{margin:32px 0 0;padding:14px 16px;border:1px solid #E2E3E6;border-radius:14px;background:#F7F7F8;font-size:15px;color:#313338}.xsell a{font-weight:600}
 .jump{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:4px 0 14px;font-size:14px}.jump b{color:#62666E;font-weight:600}.jump a{color:#111214;font-weight:600;text-decoration:none;border-bottom:1px solid #C9CBD0}.jump a:hover{border-color:#111214}h2[id]{scroll-margin-top:72px}
+/* rh-faq7 (block 7): numbers, neighbourhood tables and questions on the rental hubs */
+.hub{max-width:860px}.hub h3{font-size:17px;margin:22px 0 6px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nbt{width:100%;border-collapse:collapse;font-size:15px;min-width:460px}.nbt th{text-align:left;font-weight:600;color:#62666E;padding:8px 10px 8px 0;font-size:13px}
+.nbt td{padding:8px 10px 8px 0;border-top:1px solid #E2E3E6;font-variant-numeric:tabular-nums}.nbt td:first-child{font-weight:500}.nbt a{color:inherit}
+.faq details{border-top:1px solid #E2E3E6;padding:2px 0}.faq details:last-child{border-bottom:1px solid #E2E3E6}
+.faq summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;list-style-position:outside}
+.faq details p{margin:0 0 14px;color:#313338}
+.steps{padding-left:22px;color:#313338}.steps li{margin:6px 0}
+.nbt td+td{white-space:nowrap}
+@media(max-width:520px){.nbt{min-width:0;font-size:14px}.nbt th,.nbt td{padding-right:8px}.nbt th:last-child,.nbt td:last-child{display:none}}

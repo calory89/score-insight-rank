@@ -597,6 +597,15 @@ function build(root: string, es?: EsPass) {
     + `</channel></rss>\n`);
 
   // ---------- New builds: Top 100 by destination ----------
+  const TOP_FAQ: [string, string][] = [
+    ["Can a developer pay to be listed or to rank higher?", "No. Developers pay nothing to be listed, to verify or to rank, and nobody can pay to move up. Each person gets one vote and one save per project."],
+    ["How is the grade worked out?", "Every project gets 10 scores from 0 to 100: price, value per m², location, beach, facilities, delivery, developer, space, visitor interest and listing detail. The grade is the plain average of the 10, with no bonus and no hidden weights."],
+    ["How does RealHunt make money?", "Buyers pay nothing. RealHunt earns 5% from the developer only if a buyer it introduced buys."],
+    ["How fresh are the prices?", "Prices, sizes and dates come from the public listings: Bali on 29 September 2026, Phuket, Tulum and Batumi on 30 September 2026 and Koh Samui on 6 October 2026. They are the developers' starting prices and they change, so check with the developer before you decide."],
+    ["Why does Koh Samui have fewer than 100?", "Only 17 of the 89 projects checked there pass our rules: a price, photos and a named developer with a website and phone. We do not fill the list with projects that fail them."],
+    ["What should I check before paying a deposit?", "The developer's track record, who holds the land title, the payment schedule and what happens if delivery is late, plus the local rules for foreign buyers. This is a ranking, not advice to buy."],
+  ];
+  const faqLdTop = (qa: [string, string][]) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
   const TOPS: [string, string, number][] = [["bali", "Bali", 502], ["phuket", "Phuket", 468], ["tulum", "Tulum", 425], ["batumi", "Batumi", 563], ["samui", "Koh Samui", 89]];
   {
     const med = (a: number[]) => { const s = a.slice().sort((x, y) => x - y); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : 0; };
@@ -618,13 +627,25 @@ function build(root: string, es?: EsPass) {
       + rows.map((r) => `<tr><td><a href="/top/${r.k}">${esc(r.n)}</a></td><td>${r.checked}</td><td>${r.list.length}</td><td>${eur(r.from)}</td><td>${eur(r.median)}</td><td>${r.villas}</td><td>${esc(r.topAreas.join(", "))}</td></tr>`).join("")
       + `</tbody></table>`
       + rows.map((r) => `<h2>New developments in ${esc(r.n)}</h2><p>${r.list.length} ranked projects from ${eur(r.from)}, median start price ${eur(r.median)}, mostly in ${esc(r.topAreas.join(", "))}. The three highest ranked today:</p><ol>${r.list.slice(0, 3).map((t) => `<li><a href="/top/${r.k}/${esc(t.slug)}">${esc(t.name)}</a>, ${esc(t.locality)}, from ${eur(Number(t.price_eur))} (${esc(t.developer)})</li>`).join("")}</ol><p><a href="/top/${r.k}">See the full ${esc(r.n)} ranking</a></p>`).join("")
+      // 2-dic-2026 (block 7): the same questions the app shows under the cards (src/community/top.tsx TOP_FAQ); keep both in step.
+      + `<h2>Questions buyers ask</h2>` + TOP_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")
       + `<h2>Before you buy off-plan</h2><p>Prices are starting prices published by each developer and can change. Check the developer's track record, who holds the land title, the payment schedule and what happens if delivery is late, and read the local rules for foreign buyers. See <a href="/top/how-we-rank">how we rank</a> and our <a href="/guide">buying guides</a>.</p></main>`;
     page(`${SITE}/top`, "Top 100 new builds by destination: Bali, Phuket, Tulum, Batumi, Koh Samui · RealHunt", `New property developments ranked in ${rows.map((r) => r.n).join(", ")}: ${total.toLocaleString("en")} projects checked, starting prices, main areas and the best of each.`, `${SITE}/top/bali/og.jpg`,
-      body, [crumbs([["RealHunt", SITE + "/"], ["Top 100 rankings", SITE + "/top"]])], { group: "top" });
+      body, [crumbs([["RealHunt", SITE + "/"], ["Top 100 rankings", SITE + "/top"]]), faqLdTop(TOP_FAQ)], { group: "top" });
   }
   page(`${SITE}/top/how-we-rank`, "How we rank the Top 100 · RealHunt", "The exact formula behind the RealHunt Top 100 rankings, our sources and review dates, and how we make money. Nobody pays to be listed or to rank higher.", `${SITE}/top/bali/og.jpg`,
     `<main class="rh-static"><h1>How we rank</h1><p>Nobody pays to be listed or to rank higher.</p><p>Every project gets 10 scores from 0 to 100: price, value per m², location, beach, facilities, delivery, developer, space, visitor interest and listing detail. The grade is the plain average of the 10, and the ranking orders projects by it. Votes, saves and questions raise visitor interest. A verified developer gets 100 in listing detail.</p><p>Buyers pay nothing. Developers pay nothing to be listed, verify or rank. RealHunt earns 5% from the developer only if a buyer it introduced buys.</p><p>Resale homes use a different score: <a href="/method">how the home score works</a>.</p></main>`,
     [crumbs([["RealHunt", SITE + "/"], ["Top 100 rankings", SITE + "/top"], ["How we rank", SITE + "/top/how-we-rank"]])], { group: "top" });
+  // 2-dic-2026 (block 7): the destination in numbers, worked out from the ranked projects (same idea as DestNumbers in src/community/top.tsx).
+  const destNums = (n: string, list: any[]) => {
+    const pr = list.map((t) => Number(t.price_eur)).filter((v) => v > 0).sort((a, b) => a - b);
+    if (!pr.length) return "";
+    const md = pr.length % 2 ? pr[(pr.length - 1) / 2] : (pr[pr.length / 2 - 1] + pr[pr.length / 2]) / 2;
+    const ready = list.filter((t) => String(t.completion || "").startsWith("Ready")).length;
+    const u100 = pr.filter((v) => v <= 100000).length;
+    const e = (v: number) => "€" + Math.round(v).toLocaleString("en");
+    return `<h2>${esc(n)} new builds in numbers</h2><ul><li>Starting prices from ${e(pr[0])}, median ${e(md)}</li><li>Ready to move in: ${ready} of ${list.length}</li><li>Under €100,000: ${u100} of ${list.length}</li></ul><p>Worked out from the ${list.length} ranked projects and the starting prices their developers publish.</p>`;
+  };
   const KM: Record<string, [string, string]> = { bali: ["https://kolaboro.com/m/bali/", "Bali"], phuket: ["https://kolaboro.com/m/phuket/", "Phuket"], samui: ["https://kolaboro.com/m/koh-samui/", "Koh Samui"], tulum: ["https://kolaboro.com/m/riviera-maya/", "Riviera Maya (Tulum included)"], batumi: ["https://kolaboro.com/m/georgia/", "Georgia (Batumi included)"] };   // same map as KOLABORO_MARKET in src/community/top.tsx
   for (const [k, n, checked] of TOPS) {
     const list: any[] = readJson(`src/data/top-${k}.json`, []);
@@ -632,7 +653,7 @@ function build(root: string, es?: EsPass) {
     const tUrl = `${SITE}/top/${k}`;
     const TN = list.length < 100 ? `Top ${list.length}` : "Top 100";
     page(tUrl, `${TN} new property developments in ${n} · RealHunt`, `The ${list.length} best new villa and apartment developments in ${n}, from ${checked} projects checked. Ranked by price, area and build stage, then by what buyers vote, save and ask about.`, `${tUrl}/og.jpg`,
-      `<main class="rh-static"><h1>${TN} new property developments in ${esc(n)}</h1><p>Ranked by demand: base score from price, price per m², area and build stage, then buyer votes, saves and questions.</p><ol>${list.map((t) => `<li><a href="/top/${k}/${esc(t.slug)}">${esc(t.name)}</a>, ${esc(t.locality)}, from €${Number(t.price_eur).toLocaleString("en")} (${esc(t.developer)})</li>`).join("")}</ol>${KM[k] ? `<p>Before you pay a deposit, check what the developer publishes. Permits, handover dates and the sources behind them for off-plan projects in this area are in <a href="${KM[k][0]}">the ${esc(KM[k][1])} market file on Kolaboro</a>.</p>` : ""}</main>`,
+      `<main class="rh-static"><h1>${TN} new property developments in ${esc(n)}</h1><p>Ranked by demand: base score from price, price per m², area and build stage, then buyer votes, saves and questions.</p>${destNums(n, list)}<ol>${list.map((t) => `<li><a href="/top/${k}/${esc(t.slug)}">${esc(t.name)}</a>, ${esc(t.locality)}, from €${Number(t.price_eur).toLocaleString("en")} (${esc(t.developer)})</li>`).join("")}</ol>${KM[k] ? `<p>Before you pay a deposit, check what the developer publishes. Permits, handover dates and the sources behind them for off-plan projects in this area are in <a href="${KM[k][0]}">the ${esc(KM[k][1])} market file on Kolaboro</a>.</p>` : ""}</main>`,
       [crumbs([["RealHunt", SITE + "/"], ["Top 100 rankings", SITE + "/top"], [`${n} ${TN}`, tUrl]]),
        { "@context": "https://schema.org", "@type": "ItemList", name: `${TN} new builds in ${n}`, numberOfItems: list.length, itemListElement: list.map((t, i) => ({ "@type": "ListItem", position: i + 1, url: `${tUrl}/${t.slug}`, name: t.name })) }],
       { group: "top" });

@@ -3043,3 +3043,41 @@ html.rh-dark, html.rh-dark body { background: #0C0D0E; }
 @media (max-width: 520px) { .n9-since-slot { min-height: 112px; } }
 .hunt .hx-new.is-gone { background: #5B5F66; }
 .n9-toc-slot { min-height: 62px; }
+
+/* 2-dic-2026 (block 7): numbers and questions on the Top 100 hub pages */
+.tp-guide { background: #fff; border: 1px solid #E2E3E6; border-radius: 14px; padding: 14px 16px; margin: 0 0 18px; }
+.tp-guide h2, .tp-glance h2, .tp-faq h2 { font-size: 18px; font-weight: 700; margin: 0 0 10px; }
+.tp-guide dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 18px; margin: 0 0 8px; }
+.tp-guide dt { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #5E6269; font-weight: 600; }
+.tp-guide dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tp-guide dd .hunt-link { font: inherit; padding: 0; background: none; border: 0; cursor: pointer; text-align: left; }
+.tp-guide .hunt-fine { margin: 4px 0 0; }
+.tp-index-card small.tp-index-num { color: #313338; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tp-glance, .tp-faq { margin-top: 28px; max-width: 860px; }
+.tp-tw { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tp-glance table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+.tp-glance th { text-align: left; font-size: 12px; color: #5E6269; font-weight: 600; padding: 8px 10px 8px 0; }
+.tp-glance td { padding: 9px 10px 9px 0; border-top: 1px solid #E2E3E6; font-variant-numeric: tabular-nums; }
+.tp-glance td a { font-weight: 600; color: inherit; }
+.tp-faq details { border-top: 1px solid #E2E3E6; }
+.tp-faq details:last-of-type { border-bottom: 1px solid #E2E3E6; }
+.tp-faq summary { cursor: pointer; font-weight: 600; font-size: 15px; padding: 12px 0; min-height: 44px; }
+.tp-faq details p { margin: 0 0 14px; font-size: 14px; line-height: 1.55; color: #313338; }
+.hunt.is-dark .tp-guide { background: #1A1B1E; border-color: #2C2E33; }
+.hunt.is-dark .tp-guide dt, .hunt.is-dark .tp-glance th { color: #A9ADB4; }
+.hunt.is-dark .tp-index-card small.tp-index-num, .hunt.is-dark .tp-faq details p { color: #D4D6DA; }
+.hunt.is-dark .tp-glance td, .hunt.is-dark .tp-faq details { border-color: #2C2E33; }
+.tp .tp-guide h2, .tp .tp-glance h2, .tp .tp-faq h2 { margin-top: 0; line-height: 1.25; }
+.tp .tp-glance h2, .tp .tp-faq h2 { margin-top: 28px; }
+.tp-glance td + td { white-space: nowrap; }
+@media (max-width: 600px) {
+  .tp-guide { padding: 12px 14px; }
+  .tp-guide dl { grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+  .tp-guide dt { font-size: 11px; }
+  .tp-guide dd { font-size: 14px; }
+  .tp-guide dl > div:last-child { grid-column: 1 / -1; }
+  .tp-glance table { min-width: 0; font-size: 13px; }
+  .tp-glance th:nth-child(6), .tp-glance td:nth-child(6) { display: none; }
+}
+.hunt .hunt-page .tp-guide h2 { margin: 0 0 10px; font-size: 18px; }
+.hunt .hunt-page .tp-glance h2, .hunt .hunt-page .tp-faq h2 { margin: 28px 0 10px; }
