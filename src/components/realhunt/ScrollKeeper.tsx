@@ -19,6 +19,7 @@ export default function ScrollKeeper() {
   const nav = useNavigationType();
   const pos = useRef<Record<string, number>>(load());
   const cur = useRef(keyOf(loc));
+  const moved = useRef(false); // the visitor has gone to another page inside the app since the full load
 
   useEffect(() => {
     try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch {}
@@ -34,7 +35,10 @@ export default function ScrollKeeper() {
     const k = keyOf(loc);
     cur.current = k;
     if (loc.hash) return;
-    const fresh = loc.key === "default" && loadType() === "navigate";
+    // 2-dic-2026 (ronda 37): Back to the first page of the visit (key "default" again) after moving inside the app is a
+    // real Back: its scroll comes back. Only the first render of a page opened from a link starts at the top.
+    const fresh = loc.key === "default" && loadType() === "navigate" && !moved.current;
+    if (loc.key !== "default") moved.current = true;
     const target = nav === "POP" && !fresh ? pos.current[k] ?? 0 : 0;
     try { sessionStorage.setItem(KEY, JSON.stringify(pos.current)); } catch {}
     const go = () => { if (Math.abs(window.scrollY - target) > 2) window.scrollTo({ top: target, behavior: "instant" as ScrollBehavior }); };
