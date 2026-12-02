@@ -3,7 +3,8 @@
 // Order = a base score (price, price per m², area, build stage, how complete the listing is, developer track record)
 // plus buyer demand (votes, saves, questions, website clicks, views), so the list moves with what people choose.
 import { useEffect, useMemo, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { isEs } from "@/lib/lang";
 import { supabase } from "@/integrations/supabase/client";
 import { sid } from "@/lib/rh";
 import { useCommunity } from "./ctx";
@@ -245,6 +246,7 @@ export function TopListPage() {
           </li>
         ))}</ol>
       )}
+      <OtherTops dest={dest} />
       {KOLABORO_MARKET[dest] && <p className="hunt-fine">{"Before you pay a deposit, check what the developer publishes. Permits, handover dates and the sources behind them for off-plan projects in this area are in "}<a className="hunt-link" href={KOLABORO_MARKET[dest][0]}>{`the ${KOLABORO_MARKET[dest][1]} market file on Kolaboro`}</a>.</p>}
       <div className="tp-dev-cta">
         <Building2 size={20} />
@@ -253,6 +255,24 @@ export function TopListPage() {
       </div>
       <MoneyNote compact />
     </div>
+  );
+}
+
+// bloque 15 (navegación): al acabar una lista, los otros rankings (con la foto de su tarjeta, la misma del índice) y
+// la vuelta al índice. Si una foto no carga, se quita esa tarjeta.
+function OtherTops({ dest }: { dest: string }) {
+  const [dead, setDead] = useState<string[]>([]);
+  const es = isEs();
+  const keys = Object.keys(TOP_DESTS).filter((k) => k !== dest && !dead.includes(k));
+  if (!keys.length) return null;
+  return (
+    <section className="tp-others" aria-labelledby="tp-others-h">
+      <h2 id="tp-others-h">{es ? "Otros rankings de obra nueva" : "Other new-build rankings"}</h2>
+      <ul className="tp-others-row">{keys.map((k) => (
+        <li key={k}><Link to={`/top/${k}`}><img src={`/top/${k}/card.webp`} alt="" width={640} height={336} loading="lazy" decoding="async" onError={() => setDead((d) => [...d, k])} /><strong>{es ? `${TL(k)} ${TOP_DESTS[k].name}` : `${TOP_DESTS[k].name} ${TL(k)}`}</strong><small>{es ? `${TOP_DESTS[k].checked} proyectos revisados` : `${TOP_DESTS[k].checked} projects checked`}</small></Link></li>
+      ))}</ul>
+      <Link to="/top" className="hunt-link tp-others-all">{es ? "← Todos los rankings" : "← All the rankings"}</Link>
+    </section>
   );
 }
 
@@ -268,6 +288,22 @@ export function TopProjectPage() {
   const [busy, setBusy] = useState(false);
   const load = () => rpc("top_project", { p_slug: slug }).then(setP).catch(() => setP(null));
   useEffect(() => { window.scrollTo(0, 0); load(); rpc("top_track", { p_slug: slug, p_kind: "view", p_anon: sid() }).catch(() => {}); ev("top_project_view"); }, [slug, user?.id]);
+  // bloque 15: en el ordenador, ← → pasan al proyecto de antes / después en el ranking (no mientras escribes ni con fotos abiertas)
+  const go = useNavigate();
+  const prevP = p?.near?.find((n: any) => n.rank === p.rank - 1);
+  const nextP = p?.near?.find((n: any) => n.rank === p.rank + 1);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (lb !== null || ask || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable)) return;
+      if (document.querySelector("[role=dialog][aria-modal=true]")) return;
+      const n = e.key === "ArrowLeft" ? prevP : e.key === "ArrowRight" ? nextP : null;
+      if (n) { e.preventDefault(); go(`/top/${dest}/${n.slug}`); }
+    };
+    document.addEventListener("keydown", key);
+    return () => document.removeEventListener("keydown", key);
+  }, [prevP?.slug, nextP?.slug, lb, ask, dest]);
   useEffect(() => {
     if (!p) return;
     setMeta(`${p.name}, ${p.locality}: #${p.rank} of the ${D.name} ${TL(dest)} · RealHunt`, `${p.blurb} Ranked #${p.rank} of ${p.of} new builds in ${D.name} by RealHunt buyers.`, `https://realhunt.co/top/${dest}/${slug}`, `https://realhunt.co/top/${dest}/${slug}-og.jpg`);
@@ -391,8 +427,10 @@ export function TopProjectPage() {
       </div>
       {(p.near || []).length > 0 && (<>
         <h2>Next to it in the ranking</h2>
-        <div className="tp-near">{p.near.map((n: any) => <Link key={n.slug} to={`/top/${dest}/${n.slug}`}><img src={n.image} alt={n.name} loading="lazy" decoding="async" /><b>#{n.rank} {n.name}{n.verified && <BadgeCheck size={13} className="tp-ver" />}</b><small>{n.locality} · from {eur(n.price_eur)}</small></Link>)}</div>
+        {(prevP || nextP) && <p className="tp-keys">{isEs() ? "Usa las flechas ← → del teclado para pasar de proyecto." : "Use the ← → keys to move between projects."}</p>}
+        <div className="tp-near">{p.near.map((n: any) => <Link key={n.slug} to={`/top/${dest}/${n.slug}`} rel={n.rank === p.rank - 1 ? "prev" : n.rank === p.rank + 1 ? "next" : undefined}><img src={n.image} alt={n.name} loading="lazy" decoding="async" /><b>#{n.rank} {n.name}{n.verified && <BadgeCheck size={13} className="tp-ver" />}</b><small>{n.locality} · from {eur(n.price_eur)}</small></Link>)}</div>
       </>)}
+      <Link to={`/top/${dest}`} className="hunt-link tp-near-more">{isEs() ? `Ver el ${TL(dest)} ${D.name} completo →` : `See the whole ${D.name} ${TL(dest)} →`}</Link>
       <p className="hunt-fine tp-source">Details and photos: public listing{srcHost ? <> on <a href={src} target="_blank" rel="noopener nofollow">{srcHost}</a></> : null}, {D.date}. Photos belong to the developer. Prices and availability change; confirm them with the developer. RealHunt is not the seller.</p>
       <ReviewAndReport p={p} dest={dest} />
       <MoneyNote compact />

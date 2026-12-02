@@ -82,3 +82,5 @@ document.addEventListener('touchstart',function(ev){if(!el.contains(ev.target)&&
 var q=null;try{q=new URLSearchParams(location.search).get('nb')}catch(x){}if(q)syncMap(true);}
 if(window.__rhMap)ready(window.__rhMap);else window.__rhMapReady=ready;
 })();
+/* 2-dic-2026 bloque 15 (navegación): vistos hace poco, flechas ← → en la ficha y volver arriba viven en nav.js. */
+(function(){if(window.__rhnav15)return;var s=document.createElement('script');s.src='/rentals/nav.js?v=15';s.async=true;document.head.appendChild(s)})();

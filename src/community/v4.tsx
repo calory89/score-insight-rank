@@ -413,15 +413,17 @@ export function TabBar() {
   if (pathname.startsWith("/deal/")) return null; // the home page has its own action bar
   const is = (p: string) => (p === "/" ? pathname === "/" : pathname.startsWith(p));
   const es = isEs();
+  // bloque 15: tocar la pestaña en la que ya estás sube arriba (como ya hacía Explorar en la portada)
+  const toTop = (p: string) => () => { if (pathname === p) { let r = false; try { r = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { /* */ } window.scrollTo({ top: 0, behavior: r ? "auto" : "smooth" }); } };
   // 26-nov-2026 (batch 11: 506, 544): labels in Spanish on /es, and "More" (content sections, profile, language)
   // in place of "Profile", which now sits inside it
   return (
     <>
       <nav className="hv-tabbar" aria-label={es ? "Navegación" : "App navigation"}>
         <Link to="/" aria-current={is("/") ? "page" : undefined} onClick={() => { if (pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" }); }}><HomeIcon size={21} /><span>{es ? "Explorar" : "Explore"}</span></Link>
-        <Link to="/top" aria-current={is("/top") ? "page" : undefined}><Trophy size={21} /><span>{es ? "Las mejores" : "Top 100"}</span></Link>
-        <Link to="/map" aria-current={is("/map") ? "page" : undefined}><MapPin size={21} /><span>{es ? "Mapa" : "Map"}</span></Link>
-        <Link to="/hunt/saved" aria-current={is("/hunt/saved") ? "page" : undefined}><Bookmark size={21} /><span>{es ? "Guardadas" : "Saved"}</span></Link>
+        <Link to="/top" aria-current={is("/top") ? "page" : undefined} onClick={toTop("/top")}><Trophy size={21} /><span>{es ? "Las mejores" : "Top 100"}</span></Link>
+        <Link to="/map" aria-current={is("/map") ? "page" : undefined} onClick={toTop("/map")}><MapPin size={21} /><span>{es ? "Mapa" : "Map"}</span></Link>
+        <Link to="/hunt/saved" aria-current={is("/hunt/saved") ? "page" : undefined} onClick={toTop("/hunt/saved")}><Bookmark size={21} /><span>{es ? "Guardadas" : "Saved"}</span></Link>
         <button ref={moreBtn} type="button" className="hv-tab-more" aria-haspopup="dialog" aria-expanded={more} aria-current={is("/me") || is("/hunt/mine") ? "page" : undefined} onClick={() => setMore(true)}><MenuIcon size={21} /><span>{es ? "Más" : "More"}</span></button>
       </nav>
       {more && <Suspense fallback={null}><MoreSheet onClose={() => { setMore(false); requestAnimationFrame(() => moreBtn.current?.focus()); }} /></Suspense>}

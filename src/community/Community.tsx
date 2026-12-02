@@ -156,6 +156,7 @@ import "./round04.css"; // 29-nov-2026 round 4: top of a home page (gallery, pri
 import "./round05.css"; // 29-nov-2026 round 5: body of a home page (costs, taxes, area, your numbers, similar homes)
 import { JumpNav } from "./round05";
 import "./nav-b5.css"; // 2-dic-2026 bloque 5: home y navegación
+import { RecentAboveFooter, NavB15Mount, FooterTops, rememberHome } from "./nav-b15"; // bloque 15: navegación, 2ª ronda
 import "./ficha-b6.css"; // 2-dic-2026 bloque 6: fichas (galería, nota, parecidas, mapa)
 import "./conv-b9.css"; // 2-dic-2026 bloque 9: conversión (compartir, extensión, email)
 import "./round06.css"; // 29-nov-2026 round 6: videos (play pill, quick tours row; the player is loaded on tap)
@@ -318,9 +319,9 @@ function Shell({ children }: { children: ReactNode }) {
             })}
             {/* 2-dic-2026 (bloque 5, navegación): los alquileres son páginas estáticas (public/rentals), por eso <a> y no <Link> */}
             <a href={isEs() ? "/es/rentals" : "/rentals"} className="hunt-sec">{isEs() ? "Alquileres" : "Rentals"}</a>
-            <Link to="/?search=1" className="hunt-browse">
+            <Link to="/?search=1" className="hunt-browse" title={isEs() ? "Buscar (tecla /)" : "Search (press /)"}>
               <Search size={16} />
-              Search
+              {isEs() ? "Buscar" : "Search"}
             </Link>
             <Link to="/hunt/saved" className="hunt-savedlink" aria-label="Saved homes">
               <Bookmark size={19} />
@@ -351,10 +352,13 @@ function Shell({ children }: { children: ReactNode }) {
         )}
         <div className="hunt-main hv-page" key={location.pathname + langV}>{children}</div>
         <SaveNudgeMount signedIn={!!user} />
+        <RecentAboveFooter />
         <RelatedBlock />
         <nav className="rh-footer-countries" aria-label={isEs() ? "Casas por país" : "Homes by country"}>
           {[["spain","Spain"],["italy","Italy"],["denmark","Denmark"],["sweden","Sweden"],["france","France"],["poland","Poland"],["united-states","United States"],["japan","Japan"],["germany","Germany"],["netherlands","Netherlands"],["greece","Greece"],["switzerland","Switzerland"],["mexico","Mexico"],["canada","Canada"],["bulgaria","Bulgaria"]].map(([k, l]) => <Link key={k} to={`/homes/${k}`}>{isEs() ? `Casas en ${esPlace(l)}` : `Homes in ${l}`}</Link>)}
+          <Link to="/homes" className="rh-fc-all">{isEs() ? "Todos los países →" : "All countries →"}</Link>
         </nav>
+        <FooterTops />
         <footer className="hunt-footer">
           <Link to="/" className="hunt-footer-brand"><LogoMark size={26} />RealHunt</Link>
           <p>
@@ -376,6 +380,7 @@ function Shell({ children }: { children: ReactNode }) {
           </div>
         </footer>
         <TabBar />
+        <NavB15Mount />
         <CompareTray />
         <AuthModal
           key={authMode}
@@ -1068,6 +1073,8 @@ function Detail() {
   }, [slug, session?.token, user?.id]);
   const d: Deal = data?.deal || cached;
   useEffect(()=>{if(user && data?.deal?.slug)(supabase as any).rpc("rh_seen",{p_slug:data.deal.slug}).then(()=>{},()=>{});},[data?.deal?.slug,user?.id]);
+  // bloque 15: la casa entra en "Seguir viendo" (solo en este navegador)
+  useEffect(()=>{if(data?.deal?.slug)rememberHome(data.deal,cleanTitle(data.deal as any));},[data?.deal?.slug]);
   useEffect(() => { if (d?.image_urls) preloadImages(d.image_urls.slice(0, 8)); }, [d?.id]);
   useEffect(() => {
     if (!d) return;
@@ -1109,7 +1116,7 @@ function Detail() {
         <DetailGallery key={d.id} deal={d} />
         <section>
           <nav className="hunt-eyebrow rh-crumbs" aria-label="Breadcrumb">
-            <Link to={`/homes/${encodeURIComponent((d.country || "").toLowerCase().replace(/ /g, "-"))}`}>{d.country}</Link>{regionOf(d) && <> · <Link to={`/homes/${encodeURIComponent((d.country || "").toLowerCase().replace(/ /g, "-"))}/${slugify(regionOf(d))}`}>{regionOf(d)}</Link></>} · {categories.find((c) => c[0] === d.category)?.[1] || d.category}
+            <Link to={`/homes/${encodeURIComponent((d.country || "").toLowerCase().replace(/ /g, "-"))}`}>{d.country}</Link>{regionOf(d) && <> · <Link to={`/homes/${encodeURIComponent((d.country || "").toLowerCase().replace(/ /g, "-"))}/${slugify(regionOf(d))}`}>{regionOf(d)}</Link></>} · {d.category && d.country ? <Link className="rh-crumb-type" to={`/?country=${encodeURIComponent(d.country)}&type=${encodeURIComponent(d.category)}`}>{categories.find((c) => c[0] === d.category)?.[1] || d.category}</Link> : (categories.find((c) => c[0] === d.category)?.[1] || d.category)}
           </nav>
           <h1>{cleanTitle(d)}</h1>
           <GroupBadge d={d as any} />

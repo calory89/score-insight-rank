@@ -38,6 +38,11 @@ const RHFooter = () => (
         <Link to="/tools" className="hover:text-ink transition-colors">Calculators</Link>
         <Link to="/extension" className="hover:text-ink transition-colors">Score any home</Link>
       </div>
+      {/* bloque 15: los cinco Top 100 por destino también desde las páginas con el pie viejo (/deals, /pricing, /sell...) */}
+      <div className="max-w-[1140px] mx-auto px-6 pb-5 -mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] text-ink-soft [&>a]:py-1.5">
+        <span className="font-medium text-ink">Top 100 new builds:</span>
+        {[["bali", "Bali"], ["phuket", "Phuket"], ["tulum", "Tulum"], ["batumi", "Batumi"], ["samui", "Koh Samui"]].map(([k, n]) => <Link key={k} to={`/top/${k}`} className="hover:text-ink transition-colors">{n}</Link>)}
+      </div>
     </nav>
     <div className="border-t border-hairline">
       <div className="max-w-[1140px] mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[12px] text-ink-soft">

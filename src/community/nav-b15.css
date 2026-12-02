@@ -1,0 +1,63 @@
+/* 2-dic-2026 bloque 15 (home y navegación, segunda ronda) */
+
+/* "Seguir viendo": fila deslizable de casas vistas hace poco */
+.rh-recent-wrap { margin-top: 28px; }
+.rh-recent { margin: 0 0 8px; }
+.rh-recent-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.rh-recent h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; margin: 0; color: var(--c-ink, #111214); }
+.rh-recent-clear { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--c-line-2, #D3D5D9); background: transparent; color: var(--c-ink-3, #62666E); font-size: 13px; cursor: pointer; }
+.rh-recent-clear:hover { color: var(--c-ink, #111214); }
+.rh-recent-row { list-style: none; margin: 0; padding: 0 0 6px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.rh-recent-row > li { flex: 0 0 172px; scroll-snap-align: start; }
+.rh-recent-row a { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; border-radius: 12px; }
+.rh-recent-row img { width: 172px; height: 116px; object-fit: cover; border-radius: 12px; background: var(--c-surface-2, #F4F5F6); display: block; }
+.rh-recent-t { font-size: 14px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--c-ink, #111214); }
+.rh-recent-m { font-size: 13px; color: var(--c-ink-3, #62666E); }
+.rh-recent-row a:hover .rh-recent-t { text-decoration: underline; }
+.rh-recent-row a:focus-visible { outline: 2px solid #E8551F; outline-offset: 3px; }
+/* versión pequeña (menú "Más" del móvil y 404) */
+.rh-recent.is-small { margin: 4px 0 14px; }
+.rh-recent.is-small h2 { font-size: 15px; }
+.rh-recent.is-small .rh-recent-row > li { flex-basis: 132px; }
+.rh-recent.is-small .rh-recent-row img { width: 132px; height: 88px; }
+.rh-recent.is-small .rh-recent-t { font-size: 13px; }
+.is-dark .rh-recent h2, .is-dark .rh-recent-t, html.rh-dark .rh-recent h2, html.rh-dark .rh-recent-t { color: #ECEDEE; }
+
+/* Volver arriba: redondo, abajo a la derecha; en el móvil encima de la barra de pestañas */
+.rh-totop { position: fixed; right: 16px; bottom: 24px; z-index: 40; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--c-line-2, #D3D5D9); background: #fff; color: #111214; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(17,18,20,.14); cursor: pointer; }
+.rh-totop:hover { background: #F4F5F6; }
+.rh-totop:focus-visible { outline: 2px solid #E8551F; outline-offset: 2px; }
+.is-dark .rh-totop, html.rh-dark .rh-totop { background: #1B1D21; color: #ECEDEE; border-color: #33363C; }
+@media (max-width: 899.98px) { .rh-totop { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); right: 12px; } }
+@media print { .rh-totop, .rh-recent-wrap { display: none !important; } }
+
+/* Pie: los Top 100 por destino (también en el móvil, donde la fila de países no sale) */
+.hunt .rh-footer-tops { max-width: calc(var(--content, 1200px) + 2 * var(--gutter, 16px)); margin: 0 auto; padding: 10px var(--gutter, 16px) 0; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 14px; }
+.hunt .rh-footer-tops a { color: var(--c-ink-3, #62666E); min-height: 32px; display: inline-flex; align-items: center; text-decoration: none; }
+.hunt .rh-footer-tops a:hover { color: var(--c-ink, #111214); text-decoration: underline; }
+.hunt .rh-footer-tops a.is-all { font-weight: 700; color: var(--c-ink-2, #3D4047); }
+.hunt .rh-footer-countries a.rh-fc-all { font-weight: 700; }
+@media (max-width: 759.98px) { .hunt .rh-footer-tops a { min-height: 40px; } }
+
+/* Ficha: el tipo de casa de la miga de pan ahora es un enlace (mismo aspecto que los otros) */
+.hunt .rh-crumbs a.rh-crumb-type { color: inherit; }
+
+/* Top 100: otros rankings al final de cada lista */
+.tp-others { margin: 28px 0 8px; }
+.tp-others h2 { font-size: 20px; font-weight: 800; margin: 0 0 10px; }
+.tp-others-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.tp-others-row a { display: flex; flex-direction: column; gap: 6px; color: inherit; text-decoration: none; font-weight: 700; font-size: 15px; }
+.tp-others-row img { width: 100%; aspect-ratio: 640 / 336; height: auto; object-fit: cover; border-radius: 12px; background: #F4F5F6; display: block; }
+.tp-others-row small { font-weight: 400; color: var(--c-ink-3, #62666E); font-size: 13px; }
+.tp-others-row a:hover strong { text-decoration: underline; }
+.tp-others-all { display: inline-flex; align-items: center; min-height: 40px; margin-top: 6px; }
+.tp-near-more { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 0 8px; }
+.tp-keys { font-size: 13px; color: var(--c-ink-3, #62666E); margin: 2px 0 10px; }
+@media (hover: none) { .tp-keys { display: none; } }
+
+/* /deals: miga de pan visible en lugar de la etiqueta "Deals" */
+.rh-deals-crumb { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 13px; color: #62666E; }
+.rh-deals-crumb a { color: inherit; text-decoration: underline; text-underline-offset: 2px; min-height: 32px; display: inline-flex; align-items: center; }
+.rh-deals-crumb a:hover { color: #111214; }
+/* dentro del menú "Más": mismo margen que la lista de enlaces */
+.rh-more .rh-recent { padding: 0 16px; }

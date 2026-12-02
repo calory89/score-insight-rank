@@ -132,3 +132,14 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.015em}
 .chips li{font-size:14px;padding:7px 12px}
 }
 @media(max-width:760px){.jump a{min-height:40px;display:inline-flex;align-items:center;padding:0;border-bottom:0;text-decoration:underline;text-decoration-color:#C9CBD0;text-underline-offset:4px}.jump b{align-self:center}.jump{align-items:center;margin-bottom:8px}}
+/* 2-dic-2026 bloque 15 (navegación): vistos hace poco, pista de teclado y volver arriba (nav.js) */
+.rh-seen-clr{margin-top:8px;min-height:36px;padding:0 12px;border:1px solid #d6d3cc;border-radius:999px;background:#fff;color:#555;font-size:13px;cursor:pointer}
+.rh-seen-clr:hover{color:#111}
+.rh-seen-clr:focus-visible{outline:2px solid #c2410c;outline-offset:2px}
+.rh-keys{font-size:13px;color:#6b6b6b;margin:6px 0 0}
+@media (hover:none){.rh-keys{display:none}}
+.rh-totop{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:900;width:44px;height:44px;border-radius:50%;border:1px solid #d6d3cc;background:#fff;color:#111;font-size:20px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.14);cursor:pointer}
+.rh-totop[hidden]{display:none}
+.rh-totop:hover{background:#f4f2ee}
+.rh-totop:focus-visible{outline:2px solid #c2410c;outline-offset:2px}
+@media print{.rh-totop{display:none}}

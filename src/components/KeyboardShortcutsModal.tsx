@@ -10,6 +10,9 @@ interface Shortcut {
 const shortcuts: Shortcut[] = [
   { keys: ["⌘", "K"], description: "Open command palette" },
   { keys: ["?"], description: "Show keyboard shortcuts" },
+  // bloque 15 (navegación): los atajos que ya funcionan en la web pública
+  { keys: ["/"], description: "Search homes" },
+  { keys: ["←", "→"], description: "Previous / next home or Top 100 project" },
   { keys: ["G", "D"], description: "Go to Dashboard" },
   { keys: ["G", "H"], description: "Go to Home" },
   { keys: ["Esc"], description: "Close dialogs & modals" },

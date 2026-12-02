@@ -114,7 +114,12 @@ const Deals = () => {
       {/* HEADER */}
       <section className="max-w-[1140px] mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-8">
         <div className="max-w-[760px]">
-          <div className="text-[12px] uppercase tracking-[0.2em] text-ink-soft">Deals</div>
+          {/* bloque 15: miga de pan visible (antes solo la etiqueta "Deals"; el BreadcrumbList ya estaba en el HTML) */}
+          <nav aria-label="Breadcrumb" className="text-[13px] text-ink-soft flex items-center gap-1.5 flex-wrap">
+            <Link to="/" className="underline underline-offset-2 hover:text-ink min-h-8 inline-flex items-center">RealHunt</Link>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page" className="uppercase tracking-[0.2em] text-[12px]">Deals</span>
+          </nav>
           <h1 className="font-display text-[34px] sm:text-[38px] md:text-[58px] text-ink mt-3 leading-[1.05] tracking-[-0.03em] font-extrabold md:font-normal md:tracking-[-0.02em]">
             The best listings on earth, with the catch included.
           </h1>
