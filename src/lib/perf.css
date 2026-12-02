@@ -28,3 +28,16 @@ html.rh-lite .hunt.is-dark .hv-tabbar, html.rh-lite .hunt.is-dark .hv-detailbar,
   .hv-detailbar { display: flex; align-items: center; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; }
   .hv-tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; }
 }
+
+/* 4. Top 100 (2-dic-2026, speed block 11).
+      a) A list has up to 100 rows (~5,800 elements on a phone). Rows from the 7th on, all below the first screen, are
+         laid out and painted when the visitor scrolls near them; "auto" keeps their real height once seen.
+      b) While a list loads, its "in numbers" box is an empty box of the same shape (top.tsx, DestNumbersWait): grey
+         bars where the numbers will be. It is in this stylesheet so it has its shape before community.css arrives. */
+.tp-list > li:nth-child(n+7) { content-visibility: auto; contain-intrinsic-size: auto 132px; }
+.tp-loading { min-height: 100vh; }
+.tp-wait dd { background: #EEF0F2; border-radius: 6px; max-width: 180px; }
+.hunt.is-dark .tp-wait dd { background: #2C2E33; }
+@media (prefers-reduced-motion: no-preference) { .tp-wait dd { animation: rh-wait 1.4s ease-in-out infinite; } }
+@keyframes rh-wait { 50% { opacity: .55; } }
+html.rh-lite .tp-wait dd { animation: none; }

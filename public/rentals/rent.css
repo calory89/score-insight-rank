@@ -98,3 +98,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.leaflet-marker-icon:
 #map.rh-armed .rh-maphint{opacity:0}
 @media (max-width:640px){#map .leaflet-control-zoom a{width:40px;height:40px;line-height:40px;font-size:20px}#map .leaflet-control-attribution{font-size:10px;opacity:.85}}
 @media (prefers-reduced-motion:reduce){.rh-maphint{transition:none}}
+
+/* Speed block 11 (2-dic-2026). 1) Leaflet's own stylesheet loads without blocking the page, so for a moment the map
+   controls and price pins sat in the page flow and then jumped into the map (layout shift 0.039 on the city pages).
+   These few positioning rules from leaflet.css hold them in place from the first paint; leaflet.css still does the rest.
+   2) Popup photos keep their height while they load (the popup no longer grows under the finger). */
+.leaflet-container{overflow:hidden}
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-tile{visibility:hidden}.leaflet-tile-loaded{visibility:inherit}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}
+.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}
+.pop img{height:auto}
+/* 3) Flat pages, wide screens: the big first photo set the height of the whole photo grid from its own size, so the
+   grid came out ~830 px tall with gaps between the small photos, and it changed height while photos loaded (layout
+   shift up to 0.1). The big photo now fills the two rows of small photos instead (the mosaic as designed). */
+.gal a:first-child img{position:absolute;inset:0}

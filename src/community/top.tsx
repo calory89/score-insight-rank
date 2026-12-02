@@ -95,6 +95,20 @@ function DestNumbers({ dest, rows, onArea, onKind, onStage, onSea }: { dest: str
     </section>
   );
 }
+// 2-dic-2026 (speed block 11): the numbers box arrives with the list and pushed the filters and the list ~280 px down
+// (CLS 0.24 on a phone). While the list loads, an empty box of the same shape keeps its place (same heading, labels and notes).
+function DestNumbersWait({ dest }: { dest: string }) {
+  const D = TOP_DESTS[dest];
+  const L = ["Starting prices", "Median price per m²", "Ready to move in", "Under €100k", "Within 1 km of the sea", "Ownership", "Main areas"];
+  return (
+    <section className="tp-guide tp-wait" aria-hidden="true">
+      <h2>{`${D.name} new builds in numbers`}</h2>
+      <dl>{L.map((l) => <div key={l}><dt>{l}</dt><dd>{"\u00a0"}</dd></div>)}</dl>
+      <p className="hunt-fine">{`Worked out from the ${D.n || 100} ranked projects and the starting prices their developers publish.`}</p>
+      <p className="hunt-fine">{`Before you pay a deposit, ask the developer for its ${D.reg} and for ${D.permit}.`}</p>
+    </section>
+  );
+}
 const TOP_FAQ: [string, string][] = [
   ["Can a developer pay to be listed or to rank higher?", "No. Developers pay nothing to be listed, to verify or to rank, and nobody can pay to move up. Each person gets one vote and one save per project."],
   ["How is the grade worked out?", "Every project gets 10 scores from 0 to 100: price, value per m², location, beach, facilities, delivery, developer, space, visitor interest and listing detail. The grade is the plain average of the 10, with no bonus and no hidden weights."],
@@ -196,6 +210,7 @@ export function TopListPage() {
       <p>{`We picked the ${D.n || 100} best of ${D.checked} new-build projects in ${D.name}. Each one gets 10 scores from 0 to 100, and the grade is their average. Votes, saves and questions from buyers move projects up.`}</p>
       <ShareRow place="top_list" title={`${TL(dest)} new builds in ${D.name} · RealHunt`} text={`${TL(dest)} new builds in ${D.name}, scored and ranked:`} label={t("Share this ranking")} />
       <HowItWorks dest={dest} />
+      {rows === null && <DestNumbersWait dest={dest} />}
       {rows && rows.length > 0 && <DestNumbers dest={dest} rows={rows} onArea={(a) => { reset(); setArea(a); }} onKind={(k) => { reset(); setKind(k); }} onStage={(v) => { reset(); setStage(v); }} onSea={(v) => { reset(); setSea(v); }} />}
       <div className="tp-filters">
         <div className="tp-chips">{["All", ...areasFor(dest).map((a) => a[0]), "Other"].map((a) => <button key={a} aria-pressed={area === a} onClick={() => setArea(a)}>{a}</button>)}</div>
@@ -215,7 +230,7 @@ export function TopListPage() {
         <ol className="tp-list">{list.map((x) => (
           <li key={x.slug} className="tp-row">
             <div className="tp-rank"><b>#{x.rank}</b><Move rank={x.rank} base={x.base_rank} /></div>
-            <Link to={`/top/${dest}/${x.slug}`} className="tp-thumb"><img src={x.image} alt={x.name} loading={x.rank <= 3 ? "eager" : "lazy"} decoding="async" /></Link>
+            <Link to={`/top/${dest}/${x.slug}`} className="tp-thumb"><img src={x.image} alt={x.name} width={132} height={92} loading={x.rank <= 3 ? "eager" : "lazy"} decoding="async" /></Link>
             <Link to={`/top/${dest}/${x.slug}`} className="tp-main">
               <strong>{x.name}{x.verified && <BadgeCheck size={16} className="tp-ver" aria-label="Verified developer" />}{x.review_count > 0 && <span className="tp-chip-rev" title={`${x.review_count} buyer reviews`}>★ {Number(x.review_avg).toFixed(1)} ({x.review_count})</span>}{x.visited && <span className="tp-chip-visit" title="The RealHunt team visited this project"><Camera size={12} /> Visited</span>}</strong>
               <span className="tp-sub"><MapPin size={12} /> {x.locality} · {x.developer}</span>
@@ -273,7 +288,9 @@ export function TopProjectPage() {
     try { const r = await rpc("top_ask", { p_slug: slug, p_name: f.name, p_budget: f.budget ? Number(f.budget) : null, p_timeframe: f.timeframe, p_message: f.message, p_public: f.pub }); if (r?.error) setNotice(r.error); else { ev("top_ask"); setAsk(false); setNotice(p.verified ? "Sent to the developer. They answer you by email." : "Sent. RealHunt passes it to the developer and gets back to you by email."); load(); } }
     catch (err) { setNotice((err as Error).message); } finally { setBusy(false); }
   };
-  if (p === undefined) return <div className="hunt-wrap hunt-page"><Loader2 className="animate-spin" /></div>;
+  // speed block 11: while the project loads, the page keeps a full screen of height, so the footer and the related links
+  // under it do not show up at the top and then drop down when the project arrives (CLS 0.22 on a phone).
+  if (p === undefined) return <div className="hunt-wrap hunt-page tp-loading" aria-busy="true"><Loader2 className="animate-spin" /></div>;
   if (!p) return <div className="hunt-wrap hunt-page"><h1>Project not found</h1><Link to={`/top/${dest}`} className="hunt-link">Back to the {`${D.name} ${TL(dest)}`}</Link></div>;
   const imgs: string[] = p.images || [];
   const src = (p.sources || [])[0] || "";
@@ -430,7 +447,9 @@ export function TopClaimPage() {
       ev("top_claim_submit"); setDone(true);
     } catch (err) { setNotice((err as Error).message); } finally { setBusy(false); }
   };
-  if (p === undefined) return <div className="hunt-wrap hunt-page"><Loader2 className="animate-spin" /></div>;
+  // speed block 11: while the project loads, the page keeps a full screen of height, so the footer and the related links
+  // under it do not show up at the top and then drop down when the project arrives (CLS 0.22 on a phone).
+  if (p === undefined) return <div className="hunt-wrap hunt-page tp-loading" aria-busy="true"><Loader2 className="animate-spin" /></div>;
   if (!p) return <div className="hunt-wrap hunt-page"><h1>Project not found</h1><Link to="/top" className="hunt-link">All Top 100 rankings</Link></div>;
   const dest = p.dest || "bali"; const D = TOP_DESTS[dest] || TOP_DESTS.bali;
   return (
@@ -559,8 +578,9 @@ export function TopIndexPage() {
             loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} decoding="async"
             onError={(e) => { const im = e.currentTarget; if (!im.dataset.fb) { im.dataset.fb = "1"; im.src = `/top/${k}/og.jpg`; } }} />
           <div><strong>{TOP_DESTS[k].name}, {TOP_DESTS[k].country}</strong><small>{`Best ${TOP_DESTS[k].n || 100} of ${TOP_DESTS[k].checked} projects`}</small>
-            {tops[k]?.length ? <small className="tp-index-num">{(() => { const st = destStats(k, tops[k]); return `From ${eur(st.from)}, median ${eur(st.median)}`; })()}</small> : null}
-            <ol>{(tops[k] || []).slice(0, 3).map((x) => <li key={x.slug}>#{x.rank} {x.name} <em>from {eur(x.price_eur)}</em></li>)}</ol></div>
+            {/* speed block 11: the price line and the top 3 keep their place while the lists load (no jump when they arrive) */}
+            {tops[k]?.length ? <small className="tp-index-num">{(() => { const st = destStats(k, tops[k]); return `From ${eur(st.from)}, median ${eur(st.median)}`; })()}</small> : <small className="tp-index-num" aria-hidden="true">{"\u00a0"}</small>}
+            <ol>{tops[k] ? tops[k].slice(0, 3).map((x) => <li key={x.slug}>#{x.rank} {x.name} <em>from {eur(x.price_eur)}</em></li>) : [0, 1, 2].map((i) => <li key={i} aria-hidden="true">{"\u00a0"}</li>)}</ol></div>
         </Link>
       ))}</div>
       {TOP_ORDER.every((k) => tops[k]?.length) && (() => {
