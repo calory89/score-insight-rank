@@ -215,7 +215,7 @@ export function TopMethodPage() {
   useEffect(() => { window.scrollTo(0, 0); setDoc("How we rank the Top 100 · RealHunt", "The exact formula behind the RealHunt Top 100 rankings, our sources and review dates, and how we make money. Nobody pays to be listed or to rank higher.", "https://realhunt.co/top/how-we-rank"); }, []);
   return (
     <div className="hunt-wrap hunt-page tp tp-method">
-      <span className="hunt-eyebrow"><Trophy size={13} /> <Link to="/top">REALHUNT RANKINGS</Link></span>
+      <span className="hunt-eyebrow"><Trophy size={13} /> <Link to="/top">{t("RealHunt rankings")}</Link></span>
       <h1>How we rank</h1>
       <p className="tp-pledge">Nobody pays to be listed or to rank higher.</p>
       <p>Here is the whole formula, where the data comes from and when we last checked it, so you can judge the ranking yourself.</p>

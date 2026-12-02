@@ -112,10 +112,10 @@ const Deals = () => {
       {/* 2-dic-2026 bloque 8 (accesibilidad): un <main> propio, así la cabecera y el pie quedan fuera de él (landmarks) */}
       <main id="deals-main">
       {/* HEADER */}
-      <section className="max-w-[1140px] mx-auto px-5 sm:px-6 pt-10 sm:pt-16 pb-8">
+      <section className="max-w-[1140px] mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-8">
         <div className="max-w-[760px]">
           <div className="text-[12px] uppercase tracking-[0.2em] text-ink-soft">Deals</div>
-          <h1 className="font-display text-[34px] sm:text-[38px] md:text-[58px] text-ink mt-3 leading-[1.03] tracking-[-0.02em]">
+          <h1 className="font-display text-[34px] sm:text-[38px] md:text-[58px] text-ink mt-3 leading-[1.05] tracking-[-0.03em] font-extrabold md:font-normal md:tracking-[-0.02em]">
             The best listings on earth, with the catch included.
           </h1>
           <p className="mt-5 text-ink-muted text-[17px] leading-relaxed">
@@ -145,9 +145,9 @@ const Deals = () => {
       </section>
 
       {/* FILTERS */}
-      <div className="sticky top-16 z-30 bg-paper/90 backdrop-blur-md border-y border-hairline">
-        <div className="max-w-[1140px] mx-auto px-5 sm:px-6 py-3 sm:py-4 flex flex-col gap-2 sm:gap-3">
-          <div role="group" aria-label="Country" className="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto scrollbar-none -mx-5 px-5 sm:mx-0 sm:px-0">
+      <div className="sticky top-14 md:top-16 z-30 bg-paper/90 backdrop-blur-md border-y border-hairline">
+        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 py-3 sm:py-4 flex flex-col gap-2 sm:gap-3">
+          <div role="group" aria-label="Country" className="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
             <Chip active={country === "all"} onClick={() => setCountry("all")}>
               All countries
             </Chip>
@@ -157,7 +157,7 @@ const Deals = () => {
               </Chip>
             ))}
           </div>
-          <div role="group" aria-label="Price, type and order" className="flex flex-nowrap sm:flex-wrap gap-2 items-center overflow-x-auto scrollbar-none -mx-5 px-5 sm:mx-0 sm:px-0">
+          <div role="group" aria-label="Price, type and order" className="flex flex-nowrap sm:flex-wrap gap-2 items-center overflow-x-auto scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
             {PRICE_BANDS.map((b) => (
               <Chip key={b.key} active={band === b.key} onClick={() => setBand(b.key)}>
                 {b.label}
@@ -180,7 +180,7 @@ const Deals = () => {
       </div>
 
       {/* GRID */}
-      <section className="max-w-[1140px] mx-auto px-5 sm:px-6 py-12">
+      <section className="max-w-[1140px] mx-auto px-4 sm:px-6 py-12">
         <h2 className="sr-only">All deals</h2>
         <div className="text-[13px] text-ink-soft mb-6 tabular" role="status" aria-live="polite">
           {filtered.length} {filtered.length === 1 ? "deal" : "deals"}
@@ -207,7 +207,7 @@ const Deals = () => {
       </section>
 
       {/* 2-dic-2026 (block 7): how to read the board, from what the cards already say */}
-      <section className="max-w-[1140px] mx-auto px-5 sm:px-6 pb-12">
+      <section className="max-w-[1140px] mx-auto px-4 sm:px-6 pb-12">
         <div className="max-w-[760px]">
           <h2 className="font-display text-[24px] md:text-[28px] text-ink leading-tight">How to read a deal</h2>
           {[
@@ -225,7 +225,7 @@ const Deals = () => {
 
       {/* DISCLAIMER + CTA */}
       <div className="bg-surface-2 border-y border-hairline">
-        <section className="max-w-[1140px] mx-auto px-5 sm:px-6 py-16">
+        <section className="max-w-[1140px] mx-auto px-4 sm:px-6 py-16">
           <div className="max-w-[680px]">
             <h2 className="font-display text-[28px] md:text-[36px] text-ink leading-tight">
               Found something better? Score it in ten seconds.

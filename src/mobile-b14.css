@@ -1,0 +1,38 @@
+/* 2-dic-2026 bloque 14: diseño móvil, segunda ronda.
+   Coherencia entre páginas en el móvil (mismos 40 px en chips y botones, letra mínima de 12 px en etiquetas que se
+   leen, filas deslizables que avisan de que hay más con un difuminado en el borde derecho, como la fila de "vibes"
+   de la home). Todo bajo 768 px: el escritorio no cambia. */
+@media (max-width: 767px) {
+  /* filas que se deslizan con el dedo: el último chip se desvanece en el borde, así se ve que hay más */
+  .tp-chips, .r5-jump-row, ul.rh-rel-chips, nav.ls-nav, .rh-nc-row, .rh-best-row {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+            mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  /* Top 100 por destino: chips de zona, tipo y servicios de 36 a 40 px (como los de /deals y el feed) */
+  .tp-chips button { min-height: 40px; }
+  /* botones Votar / Guardar de cada proyecto de la lista: 40 px */
+  .tp-vote, .tp-save { min-height: 40px; }
+  /* pestañas de destino (Bali, Phuket...): aire bajo el título (antes pegadas al h1) */
+  .tp > h1 + .tp-chips.tp-dests { margin-top: 12px; }
+  /* tabla del índice /top: nombres de destino con zona de toque de 40 px sin mover la fila */
+  .tp-tw td a { display: inline-block; padding: 7px 0; margin: -7px 0; }
+  /* letra de 11 px que se lee (nota de cada parte, etiquetas de sube/baja y de reseñas) a 12 px */
+  .tp-dims.is-mini .tp-dim, .tp-dims.is-mini .tp-dim em, .tp-nota small, .tp-move,
+  .tp-chip-visit, .tp-chip-rev, .tp-rev-badge { font-size: 12px; }
+  /* home: etiqueta de tipo sobre las fotos de las filas (11,5 px) */
+  .hunt .r6-tile-kind { font-size: 12px; }
+  /* ficha: "/100" junto a la nota de las cifras clave */
+  .hunt .rh-kf .r4-of { font-size: 12px; }
+  /* ficha: contador de fotos "1 / 5" de 30 a 36 px de alto (el bloque 4 lo pedía y otra regla lo pisaba) */
+  .hunt .hv-gallery .hv-carousel-count.r4-count { min-height: 36px; display: inline-flex; align-items: center; }
+  /* ficha: botones de idioma de la descripción (Español, Deutsch, Français) a 40 px */
+  html body .hunt .hv-translate > button { min-height: 40px; }
+  /* /deals y páginas viejas: etiquetas en mayúsculas de 11 px (PRECIO, PAÍS, LIVE DEALS...) a 12 px */
+  .text-\[11px\].uppercase { font-size: 12px; }
+  /* /deals: la fila de chips deslizable también se desvanece en el borde */
+  [role="group"].overflow-x-auto { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+}
+/* en las filas deslizables, al llegar al final el último chip no queda pegado al borde difuminado */
+@media (max-width: 767px) {
+  .r5-jump-row::after, ul.rh-rel-chips::after { content: ""; flex: 0 0 12px; }
+}

@@ -43,7 +43,7 @@ const RHNav = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-paper/85 backdrop-blur-md border-b border-hairline">
-      <nav aria-label="Main" className="max-w-[1240px] mx-auto flex items-center justify-between px-4 md:px-6 h-16">
+      <nav aria-label="Main" className="max-w-[1240px] mx-auto flex items-center justify-between px-4 md:px-6 h-14 md:h-16">
         <Link to="/" className="inline-flex items-center gap-2.5 font-display text-[22px] tracking-tight text-ink leading-none"><LogoMark />RealHunt</Link>
 
         <div className="hidden md:flex items-center gap-5 lg:gap-6 text-[14px]">
@@ -72,7 +72,7 @@ const RHNav = () => {
 
         <div className="md:hidden flex items-center gap-1.5">
 
-          {user ? <Link to="/account/saved" aria-label="Account" className="p-1">{avatar ? <img src={avatar} alt="" className="h-8 w-8 rounded-full object-cover" referrerPolicy="no-referrer" /> : <span className="h-8 w-8 rounded-full bg-ink text-paper inline-flex items-center justify-center text-[13px]">{initial}</span>}</Link> : <button onClick={() => setAuth(true)} className="px-3 py-1.5 rounded-full border border-ink text-[13px] font-medium">Sign in</button>}
+          {user ? <Link to="/account/saved" aria-label="Account" className="p-1">{avatar ? <img src={avatar} alt="" className="h-8 w-8 rounded-full object-cover" referrerPolicy="no-referrer" /> : <span className="h-8 w-8 rounded-full bg-ink text-paper inline-flex items-center justify-center text-[13px]">{initial}</span>}</Link> : <button onClick={() => setAuth(true)} className="px-4 min-h-10 inline-flex items-center rounded-full border border-ink text-[14px] font-medium">Sign in</button>}
           <button type="button" className="p-2.5 -mr-2.5 text-ink" onClick={() => setOpen((v) => !v)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="rh-nav-mobile">{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </nav>

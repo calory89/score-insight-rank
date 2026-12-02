@@ -113,3 +113,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.leaflet-marker-icon:
    grid came out ~830 px tall with gaps between the small photos, and it changed height while photos loaded (layout
    shift up to 0.1). The big photo now fills the two rows of small photos instead (the mosaic as designed). */
 .gal a:first-child img{position:absolute;inset:0}
+/* bloque 14 (2-dic-2026): diseño móvil, segunda ronda. Las páginas de alquiler se alinean con el resto de la web
+   en el móvil: margen lateral de 16 px (antes 14), cabecera de 56 px, títulos con el mismo peso que la app, una sola
+   fila deslizable para "Ir a" y difuminado en el borde de las filas que se deslizan. */
+@media(max-width:760px){
+.top{padding:8px 16px;min-height:56px;box-sizing:border-box}
+main{padding:16px 16px 40px}
+.chips.nbs{margin-right:-16px;padding-right:16px}
+h1{font-weight:800;letter-spacing:-.03em;line-height:1.1}
+h2{font-size:21px;font-weight:800;letter-spacing:-.015em}
+.lead{font-size:16px;line-height:1.55}
+.top nav a{font-size:14px}
+.top nav,.chips.nbs,.rh-sortbar{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+.top nav::after,.rh-sortbar::after{content:"";flex:0 0 16px}
+.jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;margin-right:-16px;padding-right:28px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+.jump::-webkit-scrollbar{display:none}
+.jump a,.jump b{flex:none}
+.chips li{font-size:14px;padding:7px 12px}
+}
+@media(max-width:760px){.jump a{min-height:40px;display:inline-flex;align-items:center;padding:0;border-bottom:0;text-decoration:underline;text-decoration-color:#C9CBD0;text-underline-offset:4px}.jump b{align-self:center}.jump{align-items:center;margin-bottom:8px}}

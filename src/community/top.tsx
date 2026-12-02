@@ -204,7 +204,7 @@ export function TopListPage() {
   if (!D) return <TopIndexPage />;
   return (
     <div className="hunt-wrap hunt-page tp">
-      <span className="hunt-eyebrow"><Trophy size={13} /> <Link to="/top">REALHUNT RANKINGS</Link></span>
+      <span className="hunt-eyebrow"><Trophy size={13} /> <Link to="/top">{t("RealHunt rankings")}</Link></span>
       <h1>{`${TL(dest)} new builds in ${D.name}`}</h1>
       <div className="tp-chips tp-dests">{TOP_ORDER.map((k) => <Link key={k} to={`/top/${k}`} aria-current={k === dest ? "page" : undefined} className={k === dest ? "is-on" : ""}>{TOP_DESTS[k].name}</Link>)}</div>
       <p>{`We picked the ${D.n || 100} best of ${D.checked} new-build projects in ${D.name}. Each one gets 10 scores from 0 to 100, and the grade is their average. Votes, saves and questions from buyers move projects up.`}</p>
