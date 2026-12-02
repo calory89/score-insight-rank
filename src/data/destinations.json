@@ -640,5 +640,45 @@
       "https://www.gov.si/assets/vladne-sluzbe/UKOM/gov-si/kos/Zlozenka-o-obdavcitvi-nepremicnin.pdf"
     ],
     "as_of": 2026
+  },
+  "finland": {
+    "can_foreigners_buy": "Yes, but some buyers need a permit. EU and EEA citizens buy like Finns. Buyers from outside the EU and EEA usually need a permit from the Ministry of Defence to buy real estate (a house with its own land), and the ministry has refused some on security grounds; no permit is needed for a flat in a housing company (housing shares) or when buying together with a spouse from the EU or EEA.",
+    "purchase_costs_pct": "1.5-4",
+    "purchase_costs_breakdown": "Transfer tax (varainsiirtovero) paid by the buyer: 1.5% of the debt-free price for a flat in a housing company, or 3% for real estate (a house with its own land); a title registration fee for real estate; the Ministry of Defence permit fee for buyers who need one; legal help is optional, and the seller normally pays the agent.",
+    "annual_property_tax": "Real estate tax (kiinteistövero) set every year by the municipality: in 2026, 0.41% to 1.00% of the taxable value for buildings used as a permanent home, 0.93% to 2.00% for other residential buildings such as holiday homes, and 1.30% to 2.00% for the land.",
+    "rental_income_tax": "Rental income is taxed as capital income: 30% up to €30,000 a year and 34% above that, after the costs you can deduct.",
+    "holiday_rental_gross_yield_pct": null,
+    "holiday_rental_yield_note": null,
+    "long_term_gross_yield_pct": null,
+    "holiday_rental_rules": null,
+    "sources": [
+      "https://www.infofinland.fi/housing/buying-a-home",
+      "https://vero.fi/en/individuals/property/transfer-tax/buying_real_propert/",
+      "https://vero.fi/en/individuals/property/real-estate-tax/value-of-real-estate-and-real-estate-tax-rates/",
+      "https://www.globalpropertyguide.com/europe/finland/taxes-and-costs",
+      "https://www.globalpropertyguide.com/europe/finland/buying-guide",
+      "https://valtioneuvosto.fi/en/-/236553176/six-negative-decisions-on-real-estate-transactions-1"
+    ],
+    "as_of": 2026
+  },
+  "romania": {
+    "can_foreigners_buy": "Yes for flats and houses; land depends on nationality. EU and EEA citizens buy flats, houses and land like Romanians. Citizens of other countries can buy flats and houses but generally cannot own the land under a house, or farmland, in their own name unless a treaty allows it; the usual way round is a Romanian company.",
+    "purchase_costs_pct": "1-3",
+    "purchase_costs_breakdown": "Notary fees on a national scale of about 0.44% to 2.2% of the price (a notary is compulsory); land registry (Cartea Funciară) registration of about 0.15% for individuals; no transfer tax for the buyer (the seller pays tax on the sale); legal help of about 1% is optional, and the agent is usually paid by the seller.",
+    "annual_property_tax": "Building tax set by the local council at 0.08% to 0.2% of the taxable value for a home, plus a separate land tax; since 2026 the taxable value comes from a national grid (Law 239/2025), which gives most homes a higher taxable value than before.",
+    "rental_income_tax": null,
+    "holiday_rental_gross_yield_pct": null,
+    "holiday_rental_yield_note": null,
+    "long_term_gross_yield_pct": null,
+    "holiday_rental_rules": null,
+    "sources": [
+      "https://multilaw.com/Multilaw/Multilaw/RealEstate/Real_Estate_Guide_Romania.aspx",
+      "https://www.globalpropertyguide.com/europe/romania/taxes-and-costs",
+      "https://www.expatfocus.com/romania/guide/romania-buying-property",
+      "https://www.pwc.ro/en/publications/Brochure-RealEstate-2024.pdf",
+      "https://www.fiscalitatea.ro/pachetul-2-de-masuri-noul-regim-al-impozitelor-locale-din-2026-24573/",
+      "https://www.jarniascyril.com/?p=22124"
+    ],
+    "as_of": 2026
   }
 }
