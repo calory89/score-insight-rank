@@ -14,7 +14,7 @@ const RHFooter = () => (
           GDPR-friendly, we never sell your data
         </span>
       </div>
-      <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 md:justify-end text-[13px] text-ink-soft">
+      <nav className="flex flex-wrap items-center gap-x-6 gap-y-0 md:gap-y-2 md:justify-end text-[13px] text-ink-soft [&>a]:py-2.5 md:[&>a]:py-0">
         <Link to="/method" className="hover:text-ink transition-colors">Method</Link>
         <Link to="/pricing" className="hover:text-ink transition-colors">Pricing</Link>
         <Link to="/for-agents" className="hover:text-ink transition-colors">For Agents</Link>
@@ -24,7 +24,7 @@ const RHFooter = () => (
       </nav>
     </div>
     <div className="border-t border-hairline">
-      <div className="max-w-[1140px] mx-auto px-6 py-6 flex items-center justify-between text-[12px] text-ink-soft">
+      <div className="max-w-[1140px] mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[12px] text-ink-soft">
         <div className="flex items-center gap-3">
           <span className="font-display text-[16px] text-ink leading-none">RealHunt</span>
           <span>·</span>

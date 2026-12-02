@@ -37,6 +37,13 @@ html.rh-dark .rh-cookie-banner :is(.rh-cb-accept, .rh-cb-essential) { background
 }
 /* two words per button stack on narrow phones instead of squeezing the sentence */
 @media (max-width: 400px) { .rh-cookie-banner button { max-width: 86px; white-space: normal; } }
+/* block 4 (1-dic-2026): on 320-360 px phones the sentence may wrap anywhere, so the notice never pushes the page
+   sideways (it made /deals 341 px wide on a 320 px phone); the cookie link gets a taller touch area */
+@media (max-width: 400px) {
+  .rh-cookie-banner > div { max-width: calc(100vw - 16px) !important; }
+  .rh-cookie-banner p { min-width: 0; overflow-wrap: anywhere; }
+  .rh-cookie-banner p a { white-space: normal; display: inline-block; padding: 4px 0; }
+}
 /* tablets and small laptops: the home page keeps its action bar here too (src/community/rh2-design.css) */
 @media (min-width: 701px) and (max-width: 1099.98px) {
   html body:has(.hv-detailbar) .rh-cookie-banner { bottom: 0 !important; transform: translateY(-72px); }

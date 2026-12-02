@@ -21,3 +21,10 @@ main{max-width:1240px;margin:0 auto;padding:20px 20px 48px}.crumb{font-size:13px
 .chips.nbs li{background:none;padding:0}.nbf{font:600 13px system-ui;background:#ECEDEE;border:0;border-radius:999px;padding:7px 12px;cursor:pointer;color:#111214}.nbf i{font-style:normal;color:#62666E;font-weight:500;margin-left:2px}.nbf.on{background:#111214;color:#fff}.nbf.on i{color:#cfd1d6}
 /* 1-dic-2026 speed: a city page lists up to 80 flats; cards far below the screen are laid out and painted only when the visitor gets near them */
 .grid .card,#grid .card{content-visibility:auto;contain-intrinsic-size:auto 430px}
+/* block 4 (1-dic-2026): phones. One-row header, 40-48 px touch targets, nothing wider than the screen */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}h1,h2,h3,.lead,.fx,.mt,.facts td{overflow-wrap:break-word}.pop img{max-width:100%}
+@media(max-width:760px){.top{flex-wrap:nowrap;gap:8px}.top nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0;justify-content:flex-start}.top nav::-webkit-scrollbar{display:none}.top nav a{white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}.logo{flex-shrink:0}
+.crumb a{display:inline-block;padding:10px 0;margin:-10px 0}.pn{flex-direction:column;gap:0}.pn a{display:block;padding:12px 0}.pn a+a{border-top:1px solid #E2E3E6}
+.cta{display:flex;justify-content:center;width:100%;min-height:48px;align-items:center;text-align:center}.allph,.nbf{min-height:40px}.chips.nbs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px}.chips.nbs::-webkit-scrollbar{display:none}.chips.nbs li{flex-shrink:0}
+.facts th{width:46%;padding-right:10px}.lbc{bottom:calc(14px + env(safe-area-inset-bottom))}.lbx{top:calc(10px + env(safe-area-inset-top))}h2{font-size:20px;margin-top:28px}}
+@media(max-width:400px){.logo b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}

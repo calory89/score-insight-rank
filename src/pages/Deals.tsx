@@ -41,7 +41,7 @@ const Chip = ({
 }) => (
   <button
     onClick={onClick}
-    className={`text-[13px] rounded-full px-3.5 py-2 border transition-colors ${
+    className={`text-[13px] rounded-full px-3.5 py-2 min-h-[40px] whitespace-nowrap shrink-0 border transition-colors ${
       active
         ? "bg-[#111214] text-white border-[#111214]"
         : "bg-surface text-ink-muted border-hairline hover:border-hairline-strong"
@@ -103,7 +103,7 @@ const Deals = () => {
       <section className="max-w-[1140px] mx-auto px-5 sm:px-6 pt-10 sm:pt-16 pb-8">
         <div className="max-w-[760px]">
           <div className="text-[12px] uppercase tracking-[0.2em] text-ink-soft">Deals</div>
-          <h1 className="font-display text-[38px] md:text-[58px] text-ink mt-3 leading-[1.03] tracking-[-0.02em]">
+          <h1 className="font-display text-[34px] sm:text-[38px] md:text-[58px] text-ink mt-3 leading-[1.03] tracking-[-0.02em]">
             The best listings on earth, with the catch included.
           </h1>
           <p className="mt-5 text-ink-muted text-[17px] leading-relaxed">
@@ -113,28 +113,28 @@ const Deals = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-6 mt-10 max-w-[560px]">
+        <div className="grid grid-cols-3 gap-4 sm:gap-6 mt-10 max-w-[560px] [&>div]:min-w-0">
           <div>
-            <div className="font-display text-[30px] text-ink tabular leading-none">{all.length}</div>
-            <div className="text-[12px] uppercase tracking-[0.14em] text-ink-soft mt-2">Live deals</div>
+            <div className="font-display text-[24px] sm:text-[30px] text-ink tabular leading-none">{all.length}</div>
+            <div className="text-[12px] uppercase tracking-[0.08em] sm:tracking-[0.14em] text-ink-soft mt-2">Live deals</div>
           </div>
           <div>
-            <div className="font-display text-[30px] text-ink tabular leading-none">{countryCount}</div>
-            <div className="text-[12px] uppercase tracking-[0.14em] text-ink-soft mt-2">Countries</div>
+            <div className="font-display text-[24px] sm:text-[30px] text-ink tabular leading-none">{countryCount}</div>
+            <div className="text-[12px] uppercase tracking-[0.08em] sm:tracking-[0.14em] text-ink-soft mt-2">Countries</div>
           </div>
           <div>
-            <div className="font-display text-[30px] text-ink tabular leading-none">
+            <div className="font-display text-[24px] sm:text-[30px] text-ink tabular leading-none">
               {formatEUR(cheapest)}
             </div>
-            <div className="text-[12px] uppercase tracking-[0.14em] text-ink-soft mt-2">Cheapest</div>
+            <div className="text-[12px] uppercase tracking-[0.08em] sm:tracking-[0.14em] text-ink-soft mt-2">Cheapest</div>
           </div>
         </div>
       </section>
 
       {/* FILTERS */}
       <div className="sticky top-16 z-30 bg-paper/90 backdrop-blur-md border-y border-hairline">
-        <div className="max-w-[1140px] mx-auto px-5 sm:px-6 py-4 flex flex-col gap-3">
-          <div className="flex flex-wrap gap-2">
+        <div className="max-w-[1140px] mx-auto px-5 sm:px-6 py-3 sm:py-4 flex flex-col gap-2 sm:gap-3">
+          <div className="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto scrollbar-none -mx-5 px-5 sm:mx-0 sm:px-0">
             <Chip active={country === "all"} onClick={() => setCountry("all")}>
               All countries
             </Chip>
@@ -144,7 +144,7 @@ const Deals = () => {
               </Chip>
             ))}
           </div>
-          <div className="flex flex-wrap gap-2 items-center">
+          <div className="flex flex-nowrap sm:flex-wrap gap-2 items-center overflow-x-auto scrollbar-none -mx-5 px-5 sm:mx-0 sm:px-0">
             {PRICE_BANDS.map((b) => (
               <Chip key={b.key} active={band === b.key} onClick={() => setBand(b.key)}>
                 {b.label}

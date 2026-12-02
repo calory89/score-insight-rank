@@ -90,11 +90,11 @@ const DealCard = ({ deal }: { deal: Deal }) => {
             href={deal.url}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="rh-btn-tertiary text-[13px] inline-flex items-center gap-1.5"
+            className="rh-btn-tertiary text-[13px] inline-flex items-center gap-1.5 min-h-[40px] min-w-0"
           >
             {deal.source} <ExternalLink size={13} />
           </OriginalListingLink>
-          <Link to={analyzeHref} className="rh-btn-secondary !py-2.5 !px-4 !text-[13px]">
+          <Link to={analyzeHref} className="rh-btn-secondary !py-2.5 !px-4 !text-[13px] min-h-[40px] shrink-0">
             Score it <ArrowUpRight size={14} />
           </Link>
         </div>
