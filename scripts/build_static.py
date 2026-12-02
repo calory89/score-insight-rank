@@ -35,12 +35,14 @@ def pages(scope):
 # (title_es, why_great_es, why_cheap_es) before the snapshot is built. The function only translates homes that have
 # none, 12 a call, so this costs cents a day at most and nothing once they are done.
 def translate_missing():
-    url = os.environ.get("RH_FN_URL", "https://oykcsmextclpdnugixqz.supabase.co/functions/v1/realhunt-live-search")
+    # 2-dic-2026: through the site's own proxy (like the reads above). The direct functions URL answers 401 to this key
+    # since the legacy keys were turned off, so no new home got its Spanish texts from here after that.
+    url = os.environ.get("RH_FN_URL", f"{SUPA}/functions/v1/realhunt-live-search")
     for _ in range(10):
         try:
             req = urllib.request.Request(url, data=json.dumps({"action": "translate", "limit": 12}).encode(),
-                headers={"apikey": KEY, "Authorization": f"Bearer {KEY}", "Content-Type": "application/json", "User-Agent": "realhunt-static/1.0"})
-            d = json.load(urllib.request.urlopen(req, timeout=120))
+                headers={"apikey": KEY, "Authorization": f"Bearer {KEY}", "Content-Type": "application/json", "User-Agent": "realhunt-static/1.0", "Origin": "https://realhunt.co"})
+            d = json.load(urllib.request.urlopen(req, timeout=170))
             print("spanish texts:", d)
             if not d.get("translated") or not d.get("left"): return
         except Exception as e:
