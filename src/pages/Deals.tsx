@@ -55,7 +55,8 @@ const Chip = ({
 
 const Deals = () => {
   useDocumentMeta({
-    // 2-dic-2026: same title and description as the prerendered page (seo/prerender.ts); the tab used to change on load.
+    // 2-dic-2026 (SEO block 13): same title and description as the page's HTML (seo/prerender.ts); the old ones named
+    // deals that are no longer on the board
     title: "Deals: hand-checked property listings, scored · RealHunt",
     description:
       "A hand-checked board of property deals around the world, each one scored, with the catch spelled out and a link to the original listing.",

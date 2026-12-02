@@ -374,6 +374,17 @@ export function renderBody(T: Text, P: Pack, o: RenderOpts): string {
   const hr = o.href || ((x: string) => x);
   // idea 70: the monthly community fee as the listing states it, or that it does not (homes in a shared building)
   const fee = (h: Home) => (!W ? "" : Number(h.hoa_monthly) > 0 ? W.fee(P.ccy(Number(h.hoa_monthly), String(h.hoa_currency || "EUR").toUpperCase())) : h.hoa_unknown === true ? W.feeUnknown : "");
+  // 2-dic-2026 (SEO block 13): the card's title loses its closing "in <town>, <region>" when the line under it says the
+  // same place; 30 cards with the place twice read as stuffing ("Jutlandia Septentrional Casa ..." 13 times on a page).
+  // The photo's alt and the home's own page keep the full title.
+  const cardTitle = (t: string, h: Home) => {
+    for (const tail of [placeOf(h), ref(h).town]) {
+      if (!tail || tail.length < 3) continue;
+      const m = new RegExp(`[\\s,]+(?:in|en|near|cerca de|à|bei|w|в|bij|nahe)\\s+${tail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "iu").exec(t);
+      if (m && m.index >= 16) return t.slice(0, m.index);
+    }
+    return t;
+  };
   const card = (h: Home, i: number, badge = "", eager = false) => {
     const full = h.image_urls?.[0] ? toMedia(String(h.image_urls[0])) : ""; const small = full ? thumb(full) : ""; const set = full ? cardSrcSet(full) : undefined;
     const title = P.homeTitle(h) || ""; const why = firstSentence(P.homeWhy(h));
@@ -389,7 +400,7 @@ export function renderBody(T: Text, P: Pack, o: RenderOpts): string {
     return `<li${t2 && bySea(h) ? " data-sea" : ""}><a class="ls-card" href="${href(`/deal/${h.slug}`)}"><span class="ls-ph"${o.colors?.[h.slug] ? ` style="background:${esc(o.colors[h.slug])}"` : ""}>${img}`
       + (badge ? `<b class="ls-score ls-pick">${esc(badge)}</b>` : h.nota != null ? `<b class="ls-score ${Number(h.nota) >= 90 ? "is-top" : Number(h.nota) >= 80 ? "is-great" : "is-good"}">${esc(P.card.score)} ${esc(h.nota)}</b>` : "")
       + (drop >= 1 ? `<i class="ls-tag ls-drop">${esc(P.card.drop(drop))}</i>` : isNew(h) ? `<i class="ls-tag">${esc(P.card.isNew)}</i>` : "")
-      + `</span><span class="ls-b"><strong>${esc(P.money(h.price_eur))}${approx(h)}</strong><h3 class="ls-t">${esc(title)}</h3><small>${esc(placeOf(h))}</small>`
+      + `</span><span class="ls-b"><strong>${esc(P.money(h.price_eur))}${approx(h)}</strong><h3 class="ls-t">${esc(cardTitle(title, h))}</h3><small>${esc(placeOf(h))}</small>`
       + (meta(h) ? `<small class="ls-m">${esc(meta(h))}</small>` : "") + (fee(h) ? `<small class="ls-fee">${esc(fee(h))}</small>` : "") + (why && !badge ? `<em>${esc(why)}</em>` : "") + `</span></a></li>`;
   };
   const townA = (h: Home) => { const p = t2?.townLink[String(h.slug)]; return p ? `<a href="${href(p)}">${esc(placeOf(h))}</a>` : esc(placeOf(h)); };

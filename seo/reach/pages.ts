@@ -109,11 +109,20 @@ export function writeReachPages(c: ReachCtx): number {
       const h1 = t(`Property portals by country: where homes are listed for sale in ${nPC} countries`, `Portales inmobiliarios por país: dónde se anuncian las casas en venta en ${nPC} países`);
       const answer = t(`This is a directory of ${nPortals} property portals in ${nPC} countries: the national portals, the large classified sites and the portals made for foreign buyers, each with its web address. They are in the order RealHunt checks them when it looks for homes in that country. Being listed here is not a recommendation or a rating.`,
         `Este es un directorio de ${nPortals} portales inmobiliarios de ${nPC} países: los portales nacionales, las grandes webs de anuncios clasificados y los portales pensados para compradores extranjeros, cada uno con su dirección. Aparecen en el orden en que RealHunt los consulta cuando busca casas en ese país. Estar en la lista no es una recomendación ni una valoración.`);
-      const card = (pc: PortalCountry) => {
+      // 2-dic-2026 (SEO block 13): the line under each country said the same sentence 30 times ("median asking price" 8%
+      // of the page, flagged as stuffing); now one of three wordings, picked by the country so it stays put between builds
+      const card = (pc: PortalCountry, i: number) => {
         const f = homesIn.get(pc.key), name = cn(k, pc.country), src = srcOf(pc.key);
-        const rh = f ? t(`RealHunt lists <a href="/homes/${pc.key}">${k.num(f.n)} checked homes in ${esc(k.es ? k.inThe(name) : k.inThe(pc.country))}</a>, median asking price ${k.eur(f.medPrice)}.${src.length ? ` Their original listings are on ${src.map(([d, x]) => `${esc(d)} (${x})`).join(", ")}.` : ""}`,
-          `RealHunt publica <a href="/homes/${pc.key}">${k.num(f.n)} casas revisadas en ${esc(k.inThe(name))}</a>, con un precio de salida mediano de ${k.eur(f.medPrice)}.${src.length ? ` Sus anuncios originales están en ${k.list(src.map(([d, x]) => `${esc(d)} (${x})`))}.` : ""}`) : "";
-        const guide = f?.pages.guide ? ` <a href="/guide/${pc.key}">${esc(t("How to buy there", "Cómo se compra allí"))}</a>${f.pages.costs ? ` · <a href="/costs/${pc.key}">${esc(t("Costs and taxes", "Gastos e impuestos"))}</a>` : ""}` : "";
+        const a = f ? `<a href="/homes/${pc.key}">` : "", v = i % 3;
+        const where = esc(k.es ? k.inThe(name) : k.inThe(pc.country)), on = src.map(([d, x]) => `${esc(d)} (${x})`);
+        const rh = !f ? "" : k.es
+          ? [`RealHunt publica ${a}${k.num(f.n)} casas revisadas en ${where}</a>, con un precio de salida mediano de ${k.eur(f.medPrice)}.${on.length ? ` Sus anuncios originales están en ${k.list(on)}.` : ""}`,
+             `En RealHunt hay ${a}${k.num(f.n)} casas en ${where}</a>, revisadas una a una; la mitad piden ${k.eur(f.medPrice)} o menos.${on.length ? ` Se encontraron en ${k.list(on)}.` : ""}`,
+             `${a}${k.num(f.n)} casas en ${where}</a> en RealHunt, cada una revisada por una persona, con un precio mediano de ${k.eur(f.medPrice)}.${on.length ? ` De dónde salen: ${k.list(on)}.` : ""}`][v]
+          : [`RealHunt lists ${a}${k.num(f.n)} checked homes in ${where}</a>, median asking price ${k.eur(f.medPrice)}.${on.length ? ` Their original listings are on ${on.join(", ")}.` : ""}`,
+             `${a}${k.num(f.n)} homes in ${where}</a> are on RealHunt, each looked at by a person; half ask ${k.eur(f.medPrice)} or less.${on.length ? ` They were found on ${on.join(", ")}.` : ""}`,
+             `On RealHunt: ${a}${k.num(f.n)} homes in ${where}</a>, checked one by one, with a middle price of ${k.eur(f.medPrice)}.${on.length ? ` Where they come from: ${on.join(", ")}.` : ""}`][v];
+        const guide = f?.pages.guide ? ` <a href="/guide/${pc.key}">${esc(t("How to buy there", "Cómo se compra allí"))}</a>${f.pages.costs ? ` · <a href="/costs/${pc.key}">${esc(t("What it costs", "Gastos e impuestos"))}</a>` : ""}` : "";
         return `<li id="${esc(pc.key)}"><h3>${esc(name)}</h3><ol>${pc.portals.map((p) => `<li><a href="${esc(p.url)}" rel="noopener">${esc(es ? portalNameEs(p) : p.name)}</a><small>${esc(p.domain)}</small></li>`).join("")}</ol>${rh || guide ? `<p>${rh}${guide}</p>` : ""}</li>`;
       };
       const body = `<div class="rhx-answer"><p>${esc(answer)}</p><p>${esc(t(`List compiled on ${k.date(PORTALS_DATE)}. RealHunt has homes in ${withHomes} of these countries; the counts are of ${k.date(c.today)}.`, `Lista elaborada el ${k.date(PORTALS_DATE)}. RealHunt tiene casas en ${withHomes} de estos países; los recuentos son de ${k.date(c.today)}.`))}</p></div>`

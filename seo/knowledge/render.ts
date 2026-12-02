@@ -57,8 +57,15 @@ export function sourceLink(id: string, k: Kit, names: Names): string {
   if (!s) throw new Error(`knowledge: unknown source "${id}"`);
   return `<a href="${esc(s.url)}" rel="noopener">${esc((k.es && s.orgEs) || s.org)}</a>`;
 }
-export const cite = (ids: string[] | undefined, k: Kit, names: Names) =>
-  ids?.length ? `<p class="kn-cite">${esc(k.t(ids.length > 1 ? "Sources" : "Source", ids.length > 1 ? "Fuentes" : "Fuente"))}: ${ids.map((id) => sourceLink(id, k, names)).join(" · ")}</p>` : "";
+// 2-dic-2026 (SEO block 13): several of our country files in one line are named once ("RealHunt country files: Germany,
+// France, Italy") instead of "RealHunt country file: X" six times in a row (12 times on a page, flagged as stuffing)
+export const cite = (ids: string[] | undefined, k: Kit, names: Names) => {
+  if (!ids?.length) return "";
+  const files = ids.filter((id) => id.startsWith("data:") && id !== "data:canbuy");
+  const parts = ids.filter((id) => files.length < 2 || !files.includes(id)).map((id) => sourceLink(id, k, names));
+  if (files.length >= 2) parts.push(`${esc(k.t("RealHunt country files", "fichas de país de RealHunt"))}: ${files.map((id) => `<a href="/costs/${esc(id.slice(5))}">${esc(names(id.slice(5)))}</a>`).join(", ")}`);
+  return `<p class="kn-cite">${esc(k.t(ids.length > 1 ? "Sources" : "Source", ids.length > 1 ? "Fuentes" : "Fuente"))}: ${parts.join(" · ")}</p>`;
+};
 
 /** The list of sources at the end of a page: who, what, the address and the day it was read. */
 export function sourceList(ids: string[], k: Kit, names: Names): string {

@@ -26,6 +26,7 @@ import { audit, type Audit } from "./polishAudit";
 import { techAudit, techHeal } from "./tech/audit";
 import { hreflangTags, sitemapAlternates } from "./tech/locales";
 import { withSiteHead } from "./tech/siteHead";
+import { withShareCard } from "./tech/shareCard";
 import { writeReport } from "./tech/report";
 import { isUnconfirmed } from "../src/community/n9/status";
 
@@ -95,6 +96,12 @@ export function dealHash(r: any): string {
 }
 const setTitle = (h: string, t: string) => h.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(t)}</title>`);
 const setDesc = (h: string, d: string) => h.replace(/<meta name="description" content="[^"]*"\s*\/?>/, () => `<meta name="description" content="${esc(d)}" />`);
+const reEsc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** Sets the given og:/twitter: tags to `to` where they still say `from` (2-dic-2026, SEO block 13). */
+const syncCard = (h: string, keys: string[], from: string, to: string) => {
+  for (const k of keys) h = h.replace(new RegExp(`(<meta (?:property|name)="${k}" content=")${reEsc(esc(from))}"`), (_m, a: string) => `${a}${esc(to)}"`);
+  return h;
+};
 const setRobots = (h: string, noindex: boolean) => h.replace(/<meta name="robots" content="[^"]*"\s*\/?>/, () => `<meta name="robots" content="${noindex ? "noindex, follow" : "index, follow"}" />`);
 const setCanon = (h: string, u: string) => h.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, () => `<link rel="canonical" href="${esc(u)}" />`);
 /** The static content of a page: every <main class="rh-static ..."> inside #root. */
@@ -347,8 +354,10 @@ export function polish(root: string, opts: PolishOpts = {}): Audit {
         : [r.nota != null ? `RealHunt score ${r.nota} of 98` : "", [r.sqm ? `${r.sqm} m²` : "", r.bedrooms ? `${r.bedrooms} ${r.bedrooms === 1 ? "bedroom" : "bedrooms"}` : ""].filter(Boolean).join(", ")].filter(Boolean).map((x) => x + ".");
     }
     const d = polishDesc(pg.desc, { lang: pg.lang, kind: pg.kind, title: pg.title0, facts });
-    if (t !== pg.title) { pg.html = setTitle(pg.html, t); pg.title = t; }
-    if (d !== pg.desc) { pg.html = setDesc(pg.html, d); pg.desc = d; }
+    // 2-dic-2026 (SEO block 13): the share card (og:/twitter:) follows the new title and description when it said the same
+    // as the old ones; a card written on purpose with other words (the /top share title) is left alone
+    if (t !== pg.title) { pg.html = syncCard(setTitle(pg.html, t), ["og:title", "twitter:title"], pg.title, t); pg.title = t; }
+    if (d !== pg.desc) { pg.html = syncCard(setDesc(pg.html, d), ["og:description", "twitter:description"], pg.desc, d); pg.desc = d; }
   }
 
   // ---- 1b. robots, canonical and hreflang after the decisions above
@@ -474,7 +483,7 @@ export function polish(root: string, opts: PolishOpts = {}): Audit {
 
   // ---- 6b. what code can fix by itself (seo/tech/audit.ts), then the first paint of the pages the app takes over
   const techFixed = techHeal(pages, redirects);
-  for (const pg of pages.values()) { pg.html = withSiteHead(pg); pg.links = hrefs(rootOf(pg.html)); }
+  for (const pg of pages.values()) { pg.html = withShareCard({ html: withSiteHead(pg), lang: pg.lang }); pg.links = hrefs(rootOf(pg.html)); }
   // titles: when each one last changed, so a title that changes again within four weeks is seen (idea 1000)
   const tHash = (t: string) => crypto.createHash("sha1").update(t).digest("hex").slice(0, 8);
   const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);

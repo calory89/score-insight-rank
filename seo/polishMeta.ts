@@ -222,6 +222,14 @@ export function canBuyLead(title: string, lang: Lang): string | null {
   return who && where ? `${who[1]} in ${where[1]}` : null;
 }
 
+/** "Villa for under €80k for €79,800. Ranum." -> "Villa for €79,800. Ranum."; also "Flat for €39,000 in X for €39,000."
+ * and the Spanish "por menos de 80.000 € por 79.800 €". Only inside the first sentence, only when the exact price follows. */
+export function dedupePrice(text: string): string {
+  return text
+    .replace(/^([^.]*?)\s+(?:for\s+)?(?:under\s+|less than\s+)?€\d[\d,]*(?:\.\d+)?k?(?=\s[^.]*?\bfor €\d[\d,]*\.)/, "$1")
+    .replace(/^([^.]*?)\s+(?:por\s+)?(?:menos de\s+)?\d[\d.]*(?:,\d+)?\s?(?:k|mil)?\s?€(?=\s[^.]*?\bpor \d[\d.]* €)/, "$1");
+}
+
 export type DescCtx = { lang: Lang; kind: Kind; title: string; facts?: string[] };
 /** The description to use for a page. `facts`: for a home, short sentences from its data (size, bedrooms, score). */
 export function polishDesc(desc: string, { lang, kind, title, facts }: DescCtx): string {
@@ -229,6 +237,9 @@ export function polishDesc(desc: string, { lang, kind, title, facts }: DescCtx):
   if (!d) return d;
   for (const [re, to] of DESC_RULES[lang]) d = d.replace(re, to);
   if (kind === "canbuy") { const lead = canBuyLead(title, lang); if (lead && !d.startsWith(lead)) d = `${lead}: ${d}`; }
+  // 2-dic-2026 (SEO block 13): a home whose title already carries a price ("... for under €80k") got it twice in the
+  // description ("... for under €80k for €79,800."); the rounded one goes, the exact price stays
+  if (kind === "deal") d = dedupePrice(d);
   if (kind === "deal" && facts?.length) {
     // the closing sentence every home shares gives way to what this home is
     d = d.replace(/\s*Scored and ranked on RealHunt: the best homes in every country\.$/, "").replace(/\s*Con nota y puesto en RealHunt: las mejores casas de cada país\.$/, "");

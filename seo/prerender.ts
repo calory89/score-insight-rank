@@ -567,7 +567,7 @@ function build(root: string, es?: EsPass) {
   page(`${SITE}/insider`, "RealHunt Insider · The secret Top 5 of the week", "Invite 3 friends and unlock the secret weekly Top 5: the homes furthest below their country's typical price. Free.", DEF);
   // 1-dic-2026 (SEO block 3): the title had 16 characters; it now says what to write about (Spanish in seo/es-templates.json)
   page(`${SITE}/contact`, "Contact RealHunt: homes, listings, partners and press", "Write to the RealHunt team about a home, a listing, a partnership or press.", DEF,
-    `<main class="rh-static"><h1>Contact RealHunt</h1><p>Write to the RealHunt team about a home, a listing, a partnership or press.</p><p>Email: <!--email_off-->carlos@equinoxinvestmentgroup.com<!--/email_off--></p><p>RealHunt is run by Equinox Investment Group LLC. <a href="/about">About us</a>.</p></main>`);
+    `<main class="rh-static"><h1>Contact RealHunt</h1><p>Write to the RealHunt team about a home, a listing, a partnership or press.</p><p>Email: <!--email_off-->carlos@equinoxinvestmentgroup.com<!--/email_off--></p><p>To report a home that is sold or shows a wrong price, send us its RealHunt link and we check it against the original advert.</p><p>RealHunt is run by Equinox Investment Group LLC. <a href="/about">About us</a>.</p></main>`);
   for (const [k, n] of [["privacy", "Privacy policy"], ["terms", "Terms of use"], ["cookies", "Cookie policy"], ["takedown", "Listing and photo takedown requests"]] as const)
     page(`${SITE}/legal/${k}`, `${n} · RealHunt`, `${n} for RealHunt (realhunt.co), run by Equinox Investment Group LLC.`, DEF, undefined, [crumbs([["RealHunt", SITE + "/"], [n, `${SITE}/legal/${k}`]])]);
 
@@ -631,10 +631,14 @@ function build(root: string, es?: EsPass) {
       + `<h2>Questions buyers ask</h2>` + TOP_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")
       + `<h2>Before you buy off-plan</h2><p>Prices are starting prices published by each developer and can change. Check the developer's track record, who holds the land title, the payment schedule and what happens if delivery is late, and read the local rules for foreign buyers. See <a href="/top/how-we-rank">how we rank</a> and our <a href="/guide">buying guides</a>.</p></main>`;
     page(`${SITE}/top`, "Top 100 new builds by destination: Bali, Phuket, Tulum, Batumi, Koh Samui · RealHunt", `New property developments ranked in ${rows.map((r) => r.n).join(", ")}: ${total.toLocaleString("en")} projects checked, starting prices, main areas and the best of each.`, `${SITE}/top/bali/og.jpg`,
-      body, [crumbs([["RealHunt", SITE + "/"], ["Top 100 rankings", SITE + "/top"]]), faqLdTop(TOP_FAQ)], { group: "top" });
+      body, [crumbs([["RealHunt", SITE + "/"], ["Top 100 rankings", SITE + "/top"]]), faqLdTop(TOP_FAQ),
+        // 2-dic-2026 (SEO block 13): the five rankings as a list search engines can read (each one is an indexable page)
+        { "@context": "https://schema.org", "@type": "ItemList", name: "Top 100 new builds by destination", numberOfItems: rows.length, itemListElement: rows.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/top/${r.k}`, name: `${r.list.length < 100 ? `Top ${r.list.length}` : "Top 100"} new property developments in ${r.n}` })) }],
+      // 2-dic-2026 (SEO block 13): the share card of each ranking in the image sitemap (Google Images had none of /top)
+      { group: "top", images: rows.map((r) => `${SITE}/top/${r.k}/og.jpg`) });
   }
   page(`${SITE}/top/how-we-rank`, "How we rank the Top 100 · RealHunt", "The exact formula behind the RealHunt Top 100 rankings, our sources and review dates, and how we make money. Nobody pays to be listed or to rank higher.", `${SITE}/top/bali/og.jpg`,
-    `<main class="rh-static"><h1>How we rank</h1><p>Nobody pays to be listed or to rank higher.</p><p>Every project gets 10 scores from 0 to 100: price, value per m², location, beach, facilities, delivery, developer, space, visitor interest and listing detail. The grade is the plain average of the 10, and the ranking orders projects by it. Votes, saves and questions raise visitor interest. A verified developer gets 100 in listing detail.</p><p>Buyers pay nothing. Developers pay nothing to be listed, verify or rank. RealHunt earns 5% from the developer only if a buyer it introduced buys.</p><p>Resale homes use a different score: <a href="/method">how the home score works</a>.</p></main>`,
+    `<main class="rh-static"><h1>How we rank</h1><p>Nobody pays to be listed or to rank higher.</p><p>Every project gets 10 scores from 0 to 100: price, value per m², location, beach, facilities, delivery, developer, space, visitor interest and listing detail. The grade is the plain average of the 10, and the ranking orders projects by it. Votes, saves and questions raise visitor interest. A verified developer gets 100 in listing detail.</p><p>Buyers pay nothing. Developers pay nothing to be listed, verify or rank. RealHunt earns 5% from the developer only if a buyer it introduced buys.</p><p>Resale homes use a different score: <a href="/method">how the home score works</a>.</p><h2>The rankings</h2><ul>${TOPS.map(([k, n]) => `<li><a href="/top/${k}">New developments in ${esc(n)}</a></li>`).join("")}</ul></main>`,
     [crumbs([["RealHunt", SITE + "/"], ["Top 100 rankings", SITE + "/top"], ["How we rank", SITE + "/top/how-we-rank"]])], { group: "top" });
   // 2-dic-2026 (block 7): the destination in numbers, worked out from the ranked projects (same idea as DestNumbers in src/community/top.tsx).
   const destNums = (n: string, list: any[]) => {
@@ -656,7 +660,7 @@ function build(root: string, es?: EsPass) {
       `<main class="rh-static"><h1>${TN} new property developments in ${esc(n)}</h1><p>Ranked by demand: base score from price, price per m², area and build stage, then buyer votes, saves and questions.</p>${destNums(n, list)}<ol>${list.map((t) => `<li><a href="/top/${k}/${esc(t.slug)}">${esc(t.name)}</a>, ${esc(t.locality)}, from €${Number(t.price_eur).toLocaleString("en")} (${esc(t.developer)})</li>`).join("")}</ol>${KM[k] ? `<p>Before you pay a deposit, check what the developer publishes. Permits, handover dates and the sources behind them for off-plan projects in this area are in <a href="${KM[k][0]}">the ${esc(KM[k][1])} market file on Kolaboro</a>.</p>` : ""}</main>`,
       [crumbs([["RealHunt", SITE + "/"], ["Top 100 rankings", SITE + "/top"], [`${n} ${TN}`, tUrl]]),
        { "@context": "https://schema.org", "@type": "ItemList", name: `${TN} new builds in ${n}`, numberOfItems: list.length, itemListElement: list.map((t, i) => ({ "@type": "ListItem", position: i + 1, url: `${tUrl}/${t.slug}`, name: t.name })) }],
-      { group: "top" });
+      { group: "top", images: [`${tUrl}/og.jpg`] });
     for (const t of list) {
       if (!/^[a-z0-9-]+$/.test(t.slug)) continue;
       const u = `${tUrl}/${t.slug}`;
@@ -680,7 +684,10 @@ function build(root: string, es?: EsPass) {
   for (const [c, n] of [["indonesia", "Indonesia"], ["mexico", "Mexico"], ["albania", "Albania"], ["spain", "Spain"], ["portugal", "Portugal"], ["thailand", "Thailand"], ["turkey", "Turkey"], ["montenegro", "Montenegro"]]) page(`${SITE}/new-builds/${c}`, `New builds under €100,000 in ${n} · RealHunt`, `New-build projects in ${n} with units under €100,000, payment plans and verified developers. Ask the developer directly.`, DEF, undefined, undefined, { group: "top" });
   // 1-dic-2026 (SEO block 3): /deals had no file of its own, so it was served with the home page's title and description
   // and no canonical. It stays out of search (noindex), but shares and tabs now say what the page is.
-  page(`${SITE}/deals`, "Deals: hand-checked property listings, scored · RealHunt", "A hand-checked board of property deals around the world, each one scored, with the catch spelled out and a link to the original listing.", DEF, undefined, undefined, { noindex: true });
+  // 2-dic-2026 (SEO block 13): its HTML had no h1 and no text before the app started; now the same heading and lede as
+  // the app (src/pages/Deals.tsx) and the ways on. Still noindex.
+  page(`${SITE}/deals`, "Deals: hand-checked property listings, scored · RealHunt", "A hand-checked board of property deals around the world, each one scored, with the catch spelled out and a link to the original listing.", DEF,
+    `<main class="rh-static"><h1>The best listings on earth, with the catch included.</h1><p>A hand-checked board of property deals around the world, each one scored, with the catch spelled out and a link to the original listing.</p><p><a href="/">The best homes in every country</a> · <a href="/top">Top 100 new builds</a> · <a href="/extension">Score any listing with RealHunt Score</a></p></main>`, undefined, { noindex: true });
   page(`${SITE}/developers`, "Developer ranking · RealHunt", "Developers ranked by sales, buyer ratings and how fast they answer buyers on RealHunt.", DEF, undefined, undefined, { group: "top" });
 
   // ---------- For developers and agents ----------
