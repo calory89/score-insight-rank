@@ -336,10 +336,10 @@ export function TopProjectPage() {
     <div className="hunt-wrap hunt-page tp tp-detail">
       <Link to={`/top/${dest}`} className="hunt-link"><ChevronLeft size={15} /> {`${D.name} ${TL(dest)}`}</Link>
       <div className="tp-gallery">
-        {imgs.slice(0, 5).map((s, i) => <button key={s} className={i === 0 ? "is-hero" : ""} onClick={() => setLb(i)} aria-label={`Open photo ${i + 1}`}><img src={s} alt={`${p.name}, photo ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} decoding="async" /></button>)}
-        {imgs.length > 5 && <span className="tp-more">+{imgs.length - 5}</span>}
+        {imgs.slice(0, 5).map((s, i) => <button key={s} className={i === 0 ? "is-hero" : ""} onClick={() => setLb(i)} aria-label={getLang() === "es" ? `Abrir la foto ${i + 1} de ${imgs.length}` : `Open photo ${i + 1} of ${imgs.length}`}><img src={s} alt={getLang() === "es" ? `${p.name}, foto ${i + 1} de ${imgs.length}` : `${p.name}, photo ${i + 1} of ${imgs.length}`} loading={i < 2 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} decoding="async" /></button>)}
+        {imgs.length > 5 && <button type="button" className="tp-more b16-tp-more" onClick={() => setLb(5)} aria-label={getLang() === "es" ? `Ver las ${imgs.length} fotos` : `See all ${imgs.length} photos`}>+{imgs.length - 5}</button>}
       </div>
-      {lb !== null && <Lightbox images={imgs} start={lb} title={p.name} onClose={() => setLb(null)} />}
+      {lb !== null && <Lightbox images={imgs} start={lb} title={p.name} sub={p.price_eur ? `${getLang() === "es" ? "desde" : "from"} ${eur(p.price_eur)}` : undefined} onClose={() => setLb(null)} />}
       <div className="tp-head">
         <div>
           <span className="tp-badge"><Trophy size={14} /> #{p.rank} of {p.of} in {D.name}</span>

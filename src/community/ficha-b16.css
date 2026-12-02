@@ -1,0 +1,73 @@
+/* 2-dec-2026 block 16/30: home pages, second round (gallery, score against the country, similar homes, map, compare) */
+
+/* full-screen photos: price under the title, slideshow and listing buttons */
+.b16-lb-sub { display: block; font-size: 13px; font-weight: 500; opacity: .85; margin-top: 2px; }
+.b16-lb-tools { position: absolute; z-index: 3; top: 62px; left: 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+.hunt-lightbox .b16-lb-tools > * { display: inline-flex !important; flex-direction: row !important; white-space: nowrap; width: auto !important; height: auto; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.45); color: #fff !important; font: inherit; font-size: 14px; font-weight: 650; text-decoration: none; cursor: pointer; }
+.hunt-lightbox .b16-lb-tools > *:hover { background: rgba(0,0,0,.7); }
+.b16-lb-tools > *:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.hunt-lightbox .b16-lb-play[aria-pressed="true"] { background: #fff; color: #111 !important; }
+@media (max-width: 700px) { .b16-lb-tools { top: max(12px, env(safe-area-inset-top)); left: 12px; right: 64px; } .hunt-lightbox .b16-lb-tools > * { min-height: 40px; padding: 7px 12px; font-size: 13.5px; } }
+
+/* phone carousel on a narrow window with a mouse: arrow buttons */
+.b16-car-btn { display: none; }
+@media (max-width: 700px) and (hover: hover) and (pointer: fine) {
+  .b16-car-btn { display: grid; place-items: center; position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #111; box-shadow: 0 2px 10px rgba(0,0,0,.25); cursor: pointer; }
+  .b16-car-btn.is-prev { left: 10px; } .b16-car-btn.is-next { right: 10px; }
+  .b16-car-btn:disabled { opacity: 0; pointer-events: none; }
+}
+.hv-gallery { position: relative; }
+
+/* score card: rank in the country, the way to the similar homes that fix the weak part, the country median line */
+.rh-scores-head .b16-crank { display: block; margin-top: 2px; }
+.rh-scores-head .b16-crank a { color: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 4px 0; margin: -4px 0; }
+.rh-scores-head .b16-fix { display: inline-block; margin-top: 4px; background: none; border: 0; padding: 6px 0; font: inherit; font-size: 14px; font-weight: 650; color: var(--c-accent, #c2410c); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.rh-dim i { position: relative; overflow: visible !important; }
+.rh-dim i b { position: relative; }
+.b16-med { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: #111214; opacity: .55; border-radius: 1px; text-decoration: none; }
+.b16-med.is-key { position: relative; display: inline-block; top: 2px; height: 14px; margin: 0 4px 0 0; }
+.hunt.is-dark .b16-med { background: #fff; }
+.b16-med-key { margin: 8px 0 0; font-size: 13px; color: var(--c-ink-2, #55595f); }
+.b16-dim-cmp { display: inline; font-weight: 600; }
+.b16-share-score { display: inline-flex; align-items: center; gap: 4px; }
+.b16-strong { font-weight: 650; }
+
+/* similar homes: compare button on each card, score difference, "seen" tag, compare with the most alike */
+.b16-mc { position: relative; display: flex; min-width: 0; }
+.b16-mc > .hunt-minicard { flex: 1 1 auto !important; min-width: 0; width: 100%; }
+.hunt-similar .hunt-minigrid > .b16-mc { flex: 0 0 min(260px, 72vw); scroll-snap-align: start; }
+@media (max-width: 700px) { .hunt .hunt-similar .hunt-minigrid > .b16-mc { flex: 0 0 min(250px, 70vw); } }
+.b16-mc .b16-mc-cmp { position: absolute; z-index: 2; top: 8px; left: 8px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #111; box-shadow: 0 1px 6px rgba(0,0,0,.2); cursor: pointer; }
+.b16-mc .b16-mc-cmp.is-on { background: #111214; color: #fff; }
+.b16-mc .b16-mc-cmp:focus-visible { outline: 3px solid var(--c-focus, #c2410c); outline-offset: 2px; }
+.b16-nota-diff { display: block; margin-top: 4px; text-align: center; font-style: normal; font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,.92); color: #111; }
+.b16-nota-diff.is-up { color: #0b7d43; } .b16-nota-diff.is-down { color: #8a4b0f; }
+.b16-seen { position: absolute; z-index: 1; left: 56px; top: 16px; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(17,18,20,.75); color: #fff; }
+.b16-cmp3 { margin: 10px 0 0; font-size: 14px; }
+.b16-cmp-now { display: inline-flex; align-items: center; min-height: 40px; font-weight: 650; }
+
+/* two similar homes right after the score */
+.b16-teaser { margin: 18px 0 8px; }
+.b16-teaser-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+.b16-teaser-head h2 { font-size: 18px; margin: 0; }
+.b16-teaser-head .hunt-link { background: none; border: 0; padding: 8px 0; font: inherit; font-size: 14px; color: var(--c-accent, #c2410c); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.b16-teaser-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.b16-teaser-row .hunt-minicard img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; display: block; }
+.b16-teaser-row .hunt-minicard > div { padding: 8px 10px 10px; display: grid; gap: 2px; font-size: 13px; }
+.b16-teaser-row .hunt-minicard .r5-mf, .b16-teaser-row .hunt-minicard [class*="card-check"] { display: none; }
+
+/* map: route from the airport, other homes nearby */
+.b16-route { margin: 6px 0; font-size: 14px; }
+.b16-route a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
+.b16-close { margin: 12px 0 4px; }
+.b16-close h3 { font-size: 15px; margin: 0 0 6px; }
+.b16-close ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.b16-close li { display: block !important; }
+.b16-close a { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 8px 12px; border: 1px solid var(--c-line, #e2e3e6); border-radius: 12px; color: inherit; text-decoration: none; min-height: 44px; }
+.b16-close a:hover { border-color: var(--c-line-2, #c9cbd0); }
+.b16-close-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.b16-close small { grid-column: 1 / -1; color: var(--c-ink-2, #55595f); }
+
+/* Top 100 project page: the +N on the gallery opens the photos */
+button.b16-tp-more { border: 0; font: inherit; font-size: 13px; font-weight: 700; color: #fff !important; background: rgba(0,0,0,.65) !important; pointer-events: auto; cursor: pointer; min-height: 32px; padding: 5px 12px !important; }
+@media (prefers-reduced-motion: reduce) { .b16-car-btn { transition: none; } }

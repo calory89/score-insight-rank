@@ -20,6 +20,10 @@ import { useVote, SaveHeart, ShareButton, remember, rowCache, preloadImages } fr
 import COLORS from "@/data/card-colors.json";
 import { ThumbImg } from "./thumbimg";
 import { WhenVisible } from "@/lib/whenVisible";
+import OriginalListingLink from "@/components/realhunt/OriginalListingLink";
+import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { loadRows } from "./compareTools";
+import { kmBetween } from "./n10/logic";
 
 const HomesMap = lazy(() => import("./homesmap"));
 const num = (v: number = 0) => new Intl.NumberFormat("en").format(v);
@@ -200,17 +204,20 @@ export function DetailGallery({ deal }: { deal: Deal }) {
     <div className="hv-gallery" style={{ backgroundColor: cardColor(deal.slug) }}>
       <div className={"hv-mosaic n" + Math.min(imgs.length, 5)}>
         {imgs.slice(0, 5).map((u, n) => <button key={u + n} style={lq(u, n)} onClick={() => open(n)} aria-label={es ? `Abrir la foto ${n + 1} de ${imgs.length}` : `Open photo ${n + 1} of ${imgs.length}`}><PropertyImage {...offer(u, n)} src={u} fallback={imgs.find(x=>x!==u)} alt={alt(n)} loading={n===0?"eager":"lazy"} />{n === 4 && imgs.length > 5 && <span className="b6-more" aria-hidden="true">+{imgs.length - 5}</span>}</button>)}
-        {imgs.length > 1 && <button className="hv-mosaic-all" onClick={() => open(0)}><Grid2x2 size={16} /> <span translate="no">{isEs() ? `Ver las ${imgs.length} fotos` : `Show all ${imgs.length} photos`}</span></button>}
+        {/* 2-dec-2026 (block 16): "show all" opens at the photo you stopped at last time (first visit: the first one) */}
+        {imgs.length > 1 && <button className="hv-mosaic-all" onClick={() => open(i)}><Grid2x2 size={16} /> <span translate="no">{isEs() ? `Ver las ${imgs.length} fotos` : `Show all ${imgs.length} photos`}</span></button>}
       </div>
       <div className="hv-carousel" ref={track} tabIndex={0} role="region" aria-roledescription={es ? "carrusel" : "carousel"} aria-label={es ? `Fotos, ${imgs.length}` : `Photos, ${imgs.length}`} onKeyDown={keys} onScroll={(e) => setI(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
         {imgs.map((u, n) => <button key={u + n} style={lq(u, n)} onClick={() => open(n)} aria-label={es ? `Abrir la foto ${n + 1} de ${imgs.length}` : `Open photo ${n + 1} of ${imgs.length}`}><PropertyImage {...offer(u, n)} src={u} fallback={imgs.find(x=>x!==u)} alt={alt(n)} loading={n===0?"eager":"lazy"} /></button>)}
       </div>
       {/* 29-nov-2026 (round 4): the counter is a button that opens every photo, and a thin bar shows how far along you are */}
       {imgs.length > 1 && <button type="button" className="hv-carousel-count r4-count" onClick={() => open(i)} aria-label={es ? `Foto ${i + 1} de ${imgs.length}. Ver todas las fotos` : `Photo ${i + 1} of ${imgs.length}. See all the photos`}><Camera size={13} aria-hidden="true" /> {i + 1} / {imgs.length}</button>}
+      {/* 2-dec-2026 (block 16): on a narrow window with a mouse the carousel gets arrow buttons (a mouse cannot swipe) */}
+      {imgs.length > 1 && <><button type="button" className="b16-car-btn is-prev" disabled={i === 0} aria-label={es ? "Foto anterior" : "Previous photo"} onClick={() => track.current?.scrollBy({ left: -track.current.clientWidth, behavior: "smooth" })}><ChevronLeft size={20} aria-hidden="true" /></button><button type="button" className="b16-car-btn is-next" disabled={i >= imgs.length - 1} aria-label={es ? "Foto siguiente" : "Next photo"} onClick={() => track.current?.scrollBy({ left: track.current.clientWidth, behavior: "smooth" })}><ChevronRight size={20} aria-hidden="true" /></button></>}
       {imgs.length > 1 && <span className="r4-prog" aria-hidden="true"><i style={{ width: `${((i + 1) / imgs.length) * 100}%` }} /></span>}
       {/* 29-nov-2026 (round 6): play the listing's real video, or a short tour of its own photos */}
       <TourPlay deal={deal} />
-      {lb !== null && <Lightbox images={imgs} start={lb} title={niceTitle(deal)} onClose={() => setLb(null)} onIndex={toPhoto} />}
+      {lb !== null && <Lightbox images={imgs} start={lb} title={niceTitle(deal)} sub={deal.price_eur != null ? money(deal.price_eur) : undefined} listing={/^https?:\/\//i.test(String(deal.source_url || "")) ? <OriginalListingLink href={deal.source_url || undefined} className="b16-lb-listing"><ExternalLink size={15} aria-hidden="true" /> {t("View listing")}</OriginalListingLink> : undefined} onClose={() => setLb(null)} onIndex={toPhoto} />}
     </div>
   );
 }
@@ -255,6 +262,19 @@ export function Nearby({ deal }: { deal: Deal }) {
     setN(null);
     (supabase.rpc as any)("community_nearby", { p_slug: deal.slug }).then(({ data }: any) => setN(data || false)).catch(() => setN(false));
   }, [deal.slug]);
+  // 2-dec-2026 (block 16): other RealHunt homes within 30 km of this area (public snapshot, nearest first)
+  const [close, setClose] = useState<any[]>([]);
+  useEffect(() => {
+    setClose([]);
+    if (!n || !n.lat) return; let on = true;
+    loadRows().then((rows) => {
+      if (!on) return;
+      const out = rows.filter((r: any) => r.slug !== deal.slug && (r.image_urls || []).length > 0 && r.price_eur != null && !(r.publish_at && Date.parse(r.publish_at) > Date.now()) && !(Number(r.sold_reports) > 0))
+        .map((r: any) => [r, kmBetween(n, r)] as const).filter(([, k]) => k != null && k <= 30).sort((a, b) => (a[1] as number) - (b[1] as number)).slice(0, 3);
+      setClose(out.map(([r, k]) => ({ ...r, km: k })));
+    }).catch(() => {});
+    return () => { on = false; };
+  }, [n?.lat, n?.lng, deal.slug]);
   if (!n || !n.lat) return null;
   const regionOnly = n.approx && (deal.location_name || "").split(",").length <= 2;
   const items: [ReactNode, string, string][] = [];
@@ -281,7 +301,7 @@ export function Nearby({ deal }: { deal: Deal }) {
           <HomesMap params={{ scope: "all", country: deal.country }} focus={deal.slug} openFocus={false} around={{ lat: n.lat, lng: n.lng, zoom: regionOnly ? 7 : 11 }} embedded className="hm-detail" />
         </Suspense>
       </WhenVisible>
-      <p className="hunt-fine"><MapPin size={13} /> {deal.location_name}{regionOnly ? " · the seller only gives the region" : " · approximate area, not the exact house"}</p>
+      <p className="hunt-fine"><MapPin size={13} /> {deal.location_name}{regionOnly ? (es ? " · el vendedor solo da la región" : " · the seller only gives the region") : (es ? " · zona aproximada, no la casa exacta" : " · approximate area, not the exact house")}</p>
       <div className="b6-map-actions">
         <Link className="hunt-secondary r5-bigmap" to={`/map?country=${encodeURIComponent(deal.country)}&focus=${encodeURIComponent(deal.slug)}`}><MapPin size={16} aria-hidden="true" /> {t("Open the big map")}</Link>
         {/* 2-dec-2026 (block 6): the same area in Google Maps (street view, satellite, travel times); the point is the
@@ -289,6 +309,9 @@ export function Nearby({ deal }: { deal: Deal }) {
         <a className="hunt-secondary b6-gmaps" href={`https://www.google.com/maps/search/?api=1&query=${Number(n.lat).toFixed(4)},${Number(n.lng).toFixed(4)}`} target="_blank" rel="noopener noreferrer nofollow">{es ? "Ver la zona en Google Maps" : "See the area in Google Maps"}</a>
       </div>
       {items.length > 0 && <ul>{items.map(([i, a, b]) => <li key={a}>{i}<span>{a}</span><b>{b}</b></li>)}</ul>}
+      {/* 2-dec-2026 (block 16): the drive from the airport in Google Maps, to the area (not the exact house) */}
+      {n.airport?.name && !regionOnly && <p className="b16-route"><a className="hunt-link" href={`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${n.airport.name}${n.airport.code ? " (" + n.airport.code + ")" : ""}`)}&destination=${Number(n.lat).toFixed(4)},${Number(n.lng).toFixed(4)}&travelmode=driving`} target="_blank" rel="noopener noreferrer nofollow"><Plane size={13} aria-hidden="true" /> {es ? `Ruta desde el aeropuerto ${n.airport.code || ""} en Google Maps` : `Route from ${n.airport.code || "the"} airport in Google Maps`}</a></p>}
+      {close.length > 0 && <div className="b16-close"><h3>{es ? "Otras casas de RealHunt cerca" : "Other RealHunt homes nearby"}</h3><ul>{close.map((r) => <li key={r.slug}><Link to={`/deal/${encodeURIComponent(r.slug)}`}><span className="b16-close-name">{(es && r.title_es) || niceTitle(r)}</span><b>{money(r.price_eur)}</b><small>{r.km < 1 ? (es ? "menos de 1 km" : "under 1 km") : Math.round(r.km) === 1 ? (es ? "a 1 km" : "1 km away") : `${es ? "a unos" : "about"} ${Math.round(r.km)} km`}</small></Link></li>)}</ul></div>}
       <p className="hunt-fine">{car ? t("Distances are straight lines, measured from the town. The drive to the airport is an estimate: roads about a third longer, at about 70 km/h.") : t("Distances are straight lines, measured from the town.")}</p>
     </section>
   );

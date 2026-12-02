@@ -46,7 +46,7 @@ import { isGone, isUnconfirmed } from "./n9/status";
 import { returningSince } from "./n9/visit";
 import { SaveNudgeMount } from "./n9/mount";
 import { SourceLine, GroupBadge } from "./n10/inline";
-import { feed as feedV3, type FeedParams, type Row, Filters, StatusTags, VerifiedLine, CostPanel, Lightbox, SimilarHomes, InfoRequest, DropBar, Personalise, ExploreLinks, SwipePage, LeaderboardPage, InvitePage, CollectionPage, GuidePage, GUIDES, HomesPage, ServicesPage, AlertsPage, AdminInbox, AdminVerify, InstallButton, LangSwitch, useLangVersion, useReferralCapture, ShareSavedToggle, LivePodium, bumpStreak, streakNow, shareRow } from "./extras";
+import { feed as feedV3, type FeedParams, type Row, Filters, StatusTags, VerifiedLine, CostPanel, Lightbox, SimilarHomes, InfoRequest, DropBar, Personalise, ExploreLinks, SwipePage, LeaderboardPage, InvitePage, CollectionPage, GuidePage, GUIDES, HomesPage, ServicesPage, AlertsPage, AdminInbox, AdminVerify, InstallButton, LangSwitch, useLangVersion, useReferralCapture, ShareSavedToggle, LivePodium, bumpStreak, streakNow, shareRow, SimilarTeaser } from "./extras";
 import { CardCheck, CheckLayer } from "./check";
 import { CompareTray, CompareRoute, PriceWatch, SavedHomes, SavedSuggestions, SharedList } from "./compareTools";
 const slugCountryKey = (c?: string | null) => String(c || "").toLowerCase().trim().replace(/\s+/g, "-");
@@ -158,6 +158,7 @@ import { JumpNav } from "./round05";
 import "./nav-b5.css"; // 2-dic-2026 bloque 5: home y navegación
 import { RecentAboveFooter, NavB15Mount, FooterTops, rememberHome } from "./nav-b15"; // bloque 15: navegación, 2ª ronda
 import "./ficha-b6.css"; // 2-dic-2026 bloque 6: fichas (galería, nota, parecidas, mapa)
+import "./ficha-b16.css"; // 2-dic-2026 bloque 16: fichas, 2ª ronda
 import "./conv-b9.css"; // 2-dic-2026 bloque 9: conversión (compartir, extensión, email)
 import "./round06.css"; // 29-nov-2026 round 6: videos (play pill, quick tours row; the player is loaded on tap)
 import { TourRow } from "./round06";
@@ -1159,6 +1160,7 @@ function Detail() {
             {Number(d.views) > 0 && <>{num(d.views)} {t("views")}</>}{Number(d.views) > 0 && Number(d.saves) > 0 && ", "}{Number(d.saves) > 0 && <>{num(d.saves)} {t("saves")}</>}
           </p>}
           <ScoreBars deal={d} />
+          <SimilarTeaser deal={d as Row} />
           <DecisionFacts deal={d as Row}/><TaxPanel deal={d as Row}/><Nearby deal={d} />
           <Suspense fallback={null}><CheckedBlock deal={d as any} /></Suspense>
           <Availability dealId={d.id} />

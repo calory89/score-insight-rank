@@ -7,7 +7,8 @@ import { money } from "./api";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowRight, Check, Share2 } from "lucide-react";
 import { t } from "./i18n";
-import { isEs } from "@/lib/lang";
+import { isEs, esPlace } from "@/lib/lang";
+import { useCountryStats, ShareScore, WEAK_TO_MODE, askSimilar } from "./ficha-b16";
 
 export type Score = { n: number; d: Record<string, number>; a: string[] };
 let cache: Promise<Record<string, Score>> | null = null;
@@ -40,7 +41,7 @@ export function ScoreBadge({ deal }: { deal: any }) {
 
 // 2-dec-2026 (block 6): a plain word next to each part, and the share of homes on the site with a lower score
 const DIM_ES: Record<string, string> = { price: "Precio", value: "Precio por m²", space: "Espacio", condition: "Para entrar a vivir", extras: "Extras", water: "Mar y lagos", weather: "Buen tiempo", access: "Aeropuerto", costs: "Gastos de compra", photos: "Detalle del anuncio", interest: "Interés de compradores" };
-const dimName = (k: string, l: string, es: boolean) => (es && DIM_ES[k]) || t(l);
+export const dimName = (k: string, l: string, es: boolean) => (es && DIM_ES[k]) || t(l);
 function word(v: number, es: boolean) { return v >= 80 ? (es ? "muy bien" : "great") : v >= 60 ? (es ? "bien" : "good") : v >= 40 ? (es ? "regular" : "fair") : (es ? "flojo" : "weak"); }
 function useRank(n: number | undefined) {
   const [r, setR] = useState<number | null>(null);
@@ -56,29 +57,36 @@ export function ScoreBars({ deal }: { deal: any }) {
   const [open, setOpen] = useState<string | null>(null);
   const [all, setAll] = useState(false);
   const rank = useRank(s?.n);
+  // 2-dec-2026 (block 16): the same score against the homes of its own country
+  const cs = useCountryStats(deal, s?.n, s?.d);
   if (!s) return null;
   const list = DIMS.filter(([k]) => s.d[k] != null);
   const sorted = list.filter(([k]) => k !== "photos" && k !== "interest").sort((a, b) => s.d[b[0]] - s.d[a[0]]);
   const weak = sorted.length > 3 ? sorted.slice(-2).filter(([k]) => s.d[k] < 60).reverse() : [];
   const es = isEs();
+  const cname = cs ? (es ? esPlace(cs.country) : cs.country) : "";
+  const chref = cs ? `/homes/${encodeURIComponent(cs.country.toLowerCase().replace(/ /g, "-"))}` : "";
+  const fix = weak.map(([k]) => WEAK_TO_MODE[k]).find(Boolean);
+  const fixLabel: Record<string, [string, string]> = { cheaper: ["See cheaper similar homes", "Ver parecidas más baratas"], bigger: ["See bigger similar homes", "Ver parecidas más grandes"], sea: ["See similar homes nearer the sea", "Ver parecidas más cerca del mar"] };
   return (
     <section className="rh-scores" id="rh-score" tabIndex={-1}>
       {/* 2-dec-2026 (block 6): the score card is a real heading for screen readers and the jump row; it says where the
           home is weakest as well as best, and how it ranks against every home on the site */}
-      <div className="rh-scores-head"><span className={"hv-score is-big " + gtone(s.n)} aria-hidden="true">{s.n}</span><div><strong role="heading" aria-level={2}>{t("RealHunt score")}<span className="sr-only">{es ? `: ${s.n} sobre 100` : `: ${s.n} out of 100`}</span></strong><small>{es ? `Destaca en: ${sorted.slice(0, 2).map(([k, l]) => dimName(k, l, es)).join(", ")}` : `${t("Best at")}: ${sorted.slice(0, 2).map(([, l]) => t(l)).join(", ")}`}</small>{weak.length > 0 && <small className="b6-weak">{es ? `Más flojo en: ${weak.map(([k, l]) => dimName(k, l, es)).join(", ")}` : `Weakest at: ${weak.map(([, l]) => t(l)).join(", ")}`}</small>}{rank != null && <small className="b6-rank">{es ? `Mejor nota que el ${rank}% de las casas de RealHunt` : `Scores higher than ${rank}% of the homes on RealHunt`}</small>}</div></div>
+      <div className="rh-scores-head"><span className={"hv-score is-big " + gtone(s.n)} aria-hidden="true">{s.n}</span><div><strong role="heading" aria-level={2}>{t("RealHunt score")}<span className="sr-only">{es ? `: ${s.n} sobre 100` : `: ${s.n} out of 100`}</span></strong><small>{es ? `Destaca en: ${sorted.slice(0, 2).map(([k, l]) => dimName(k, l, es)).join(", ")}` : `${t("Best at")}: ${sorted.slice(0, 2).map(([, l]) => t(l)).join(", ")}`}</small>{weak.length > 0 && <small className="b6-weak">{es ? `Más flojo en: ${weak.map(([k, l]) => dimName(k, l, es)).join(", ")}` : `Weakest at: ${weak.map(([, l]) => t(l)).join(", ")}`}</small>}{rank != null && <small className="b6-rank">{es ? `Mejor nota que el ${rank}% de las casas de RealHunt` : `Scores higher than ${rank}% of the homes on RealHunt`}</small>}{cs && <small className="b16-crank"><Link to={chref}>{es ? `Nº ${cs.rank} de ${cs.count} en ${cname}` : `No. ${cs.rank} of ${cs.count} in ${cname}`}</Link>{cs.pct != null && (es ? ` · mejor que el ${cs.pct}% de las casas de ${cname}` : ` · higher than ${cs.pct}% of the homes in ${cname}`)}</small>}{fix && <button type="button" className="hunt-link b16-fix" onClick={() => askSimilar(fix)}>{fixLabel[fix][es ? 1 : 0]} ↓</button>}</div></div>
       <div className="rh-dims">
         {list.map(([k, l, h]) => (
           // 21-nov-2026: tap a part to read what it measures, without leaving the page (was a hover-only title)
           <div key={k} className={"rh-dim " + tone(s.d[k]) + (open === k ? " is-open" : "")}>
             <button type="button" className="rh-dim-btn" aria-expanded={all || open === k} aria-controls={"rh-dim-" + k} aria-label={`${dimName(k, l, es)}: ${s.d[k]} ${es ? "sobre 100" : "out of 100"}, ${word(s.d[k], es)}`} title={word(s.d[k], es)} onClick={() => { setAll(false); setOpen(open === k ? null : k); }}>
-              <span>{t(l)}</span><i aria-hidden="true"><b style={{ width: `${Math.max(4, s.d[k])}%` }} /></i><em>{s.d[k]}</em>
+              <span>{t(l)}</span><i aria-hidden="true"><b style={{ width: `${Math.max(4, s.d[k])}%` }} />{cs?.median[k] != null && <s className="b16-med" style={{ left: `${Math.min(99, Math.max(1, cs.median[k]))}%` }} />}</i><em>{s.d[k]}</em>
             </button>
-            <p id={"rh-dim-" + k} className="rh-dim-help" hidden={!all && open !== k}>{t(h)}</p>
+            <p id={"rh-dim-" + k} className="rh-dim-help" hidden={!all && open !== k}>{t(h)}{cs?.median[k] != null && cs.median[k] < 100 && <span className="b16-dim-cmp">{/[.!?]\s*$/.test(t(h)) ? "" : "."}{es ? ` En ${cname} la mitad de las casas saca ${cs.median[k]} o menos` : ` Half the homes in ${cname} get ${cs.median[k]} or less`}{cs.partPct[k] != null && cs.partPct[k] >= 5 && cs.partPct[k] <= 99 ? (es ? `; esta casa supera al ${cs.partPct[k]}% en esto.` : `; this one beats ${cs.partPct[k]}% of them here.`) : "."}</span>}</p>
           </div>
         ))}
       </div>
+      {cs && Object.keys(cs.median).length > 0 && <p className="b16-med-key"><s className="b16-med is-key" aria-hidden="true" /> {es ? `La raya fina marca la nota mediana de las casas de ${cname}.` : `The thin line marks the median score of the homes in ${cname}.`}</p>}
       {s.a.length > 0 && <ul className="rh-amen">{AMEN.filter(([k]) => s.a.includes(k)).map(([k, l]) => <li key={k}><Check size={13} /><span>{t(l)}</span></li>)}</ul>}
-      <div className="b6-score-tools"><button type="button" className="hunt-link" aria-pressed={all} onClick={() => { setAll(!all); setOpen(null); }}>{all ? (es ? "Ocultar las explicaciones" : "Hide the explanations") : (es ? "Explicar cada parte" : "Explain every part")}</button> · <Link className="hunt-link" to="/method">{es ? "Cómo se calcula la nota" : "How the score works"}</Link></div>
+      <div className="b6-score-tools"><button type="button" className="hunt-link" aria-pressed={all} onClick={() => { setAll(!all); setOpen(null); }}>{all ? (es ? "Ocultar las explicaciones" : "Hide the explanations") : (es ? "Explicar cada parte" : "Explain every part")}</button> · <Link className="hunt-link" to="/method">{es ? "Cómo se calcula la nota" : "How the score works"}</Link>{deal?.slug && <> · <ShareScore title={String((es && deal.title_es) || deal.title || "").trim() || "RealHunt"} slug={deal.slug} n={s.n} /></>}</div>
       <p className="hunt-fine">{t("Every home on RealHunt passed our hand check, so the score starts at 70. The rest compares it with every other home on the site, using the scores above. Extras and condition come from the listing: check them with the seller.")}</p>
     </section>
   );

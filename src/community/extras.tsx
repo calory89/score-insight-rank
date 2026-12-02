@@ -18,7 +18,7 @@ import {userRent} from "./buyer-state";
 // install button, language switch and the admin inbox.
 import { ReactNode, useEffect, useMemo, useRef, useState, type TouchEvent as RTouchEvent } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { SlidersHorizontal, ArrowUp, X, ChevronLeft, ChevronRight, MapPin, BadgeCheck, TrendingDown, Sparkles, Clock, Share2, Download, Mail, Check, Trophy, Users, Copy, Heart } from "lucide-react";
+import { SlidersHorizontal, ArrowUp, X, ChevronLeft, ChevronRight, MapPin, Play, Pause, ExternalLink, BadgeCheck, TrendingDown, Sparkles, Clock, Share2, Download, Mail, Check, Trophy, Users, Copy, Heart } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { COSTS, totalCost, bumpIx } from "@/lib/rh";
@@ -38,6 +38,10 @@ import { regionOf, slugify, isPriceCap, HOME_TYPES } from "./regions";
 import { thumb, onThumbError } from "@/lib/thumbs";
 import { HomesFilterLink } from "./homesFilterLink";
 import { photoOf } from "@/lib/a11y";
+import { readRecent } from "./nav-b15";
+import { CompareToggle } from "./compareTools";
+import { compareHref } from "./compareLogic";
+import { SIM_EVENT } from "./ficha-b16";
 export type FeedParams = { scope?: string; country?: string; category?: string; max_price?: number | null; min_price?: number | null; min_beds?: number | null; price_drop?: boolean; min_sqm?: number | null; sort?: string; limit?: number; offset?: number; ids?: string[]; q?: string; terms?: string[]; min_score?: number | null; need?: string[]; dim_min?: Record<string, number>; costs?: string; fresh?: boolean } & ExtraParams;
 // Guest pass: someone who opens an Insider's invite link (?ref=code) sees the Insider homes too, for
 // 7 days, so what an Insider shares never shows up blurred. The server checks the code belongs to an
@@ -232,17 +236,31 @@ export function CostPanel({ deal }: { deal: Row }) {
 }
 
 // ---------------------------------------------------------------- fullscreen gallery
-export function Lightbox({ images, start = 0, title, onClose, onIndex }: { images: string[]; start?: number; title: string; onClose: () => void; onIndex?: (n: number) => void }) {
+export function Lightbox({ images, start = 0, title, onClose, onIndex, sub, listing }: { images: string[]; start?: number; title: string; onClose: () => void; onIndex?: (n: number) => void; sub?: string; listing?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(()=>{const previous=document.activeElement as HTMLElement;closeRef.current?.focus();return()=>previous?.focus();},[]);
   const [i, setI] = useState(start);
   const [zoom, setZoom] = useState<number | null>(null);
+  // 2-dec-2026 (block 16): the phone's Back button closes the photos instead of leaving the home (one history entry
+  // while the photos are open, removed again when they close any other way)
+  const closeNow = useRef(onClose); closeNow.current = onClose;
+  useEffect(() => {
+    let pushed = false;
+    try { history.pushState({ ...(history.state || {}), rhLb: 1 }, ""); pushed = true; } catch { /* ignore */ }
+    const pop = () => { pushed = false; closeNow.current(); };
+    window.addEventListener("popstate", pop);
+    return () => { window.removeEventListener("popstate", pop); if (pushed && (history.state as any)?.rhLb) { try { history.back(); } catch { /* ignore */ } } };
+  }, []);
+  // 2-dec-2026 (block 16): a slideshow (play / pause, Space key), one photo every 3.5 s, stops at the last photo or
+  // as soon as you touch or zoom
+  const [play, setPlay] = useState(false);
+  const playRef = useRef(false); playRef.current = play;
   const [origin, setOrigin] = useState("50% 50%");
   useEffect(() => {
     const el = ref.current; if (el) el.scrollLeft = start * el.clientWidth;
     // 2-dec-2026 (block 6): Home and End jump to the first and last photo
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); if (e.key === "Home") jump(0); if (e.key === "End") jump(images.length - 1); };
+    const key = (e: KeyboardEvent) => { if (e.key === " " && images.length > 1 && !(e.target as HTMLElement)?.closest?.("button,a")) { e.preventDefault(); setPlay((v) => !v); return; } if (e.key === "Escape") onClose(); if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); if (e.key === "Home") jump(0); if (e.key === "End") jump(images.length - 1); };
     document.addEventListener("keydown", key); document.body.style.overflow = "hidden";
     return () => { document.removeEventListener("keydown", key); document.body.style.overflow = ""; };
   }, []);
@@ -250,7 +268,14 @@ export function Lightbox({ images, start = 0, title, onClose, onIndex }: { image
   const jump = (n: number) => { const el = ref.current; if (!el) return; el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" }); };
   // 2-dec-2026 (block 6): the photos either side of the one on screen download in the background, so a swipe never
   // lands on a blank slide; the gallery behind is told which photo you stopped at
-  useEffect(() => { preloadImages([images[i + 1], images[i - 1]].filter(Boolean) as string[]); onIndex?.(i); }, [i]);
+  useEffect(() => { preloadImages([images[i + 1], images[i - 1], images[i + 2]].filter(Boolean) as string[]); onIndex?.(i); }, [i]);
+  useEffect(() => {
+    if (!play) return;
+    if (i >= images.length - 1) { setPlay(false); return; }
+    const id = window.setTimeout(() => { if (playRef.current) go(1); }, 3500);
+    return () => window.clearTimeout(id);
+  }, [play, i]);
+  useEffect(() => { if (zoom !== null) setPlay(false); }, [zoom]);
   useEffect(() => { const th = strip.current?.querySelector<HTMLElement>('[aria-current="true"]'); if (th && strip.current) strip.current.scrollTo({ left: th.offsetLeft - strip.current.clientWidth / 2 + th.clientWidth / 2, behavior: "smooth" }); }, [i]);
   const strip = useRef<HTMLDivElement>(null);
   const es = isEs();
@@ -260,7 +285,7 @@ export function Lightbox({ images, start = 0, title, onClose, onIndex }: { image
   const drag = useRef<{ x: number; y: number; dy: number; on: boolean } | null>(null);
   const setPull = (dy: number) => { const el = ref.current; if (!el) return; el.style.transform = dy ? `translateY(${dy}px)` : ""; el.style.opacity = dy ? String(Math.max(0.35, 1 - dy / 400)) : ""; };
   const touch = {
-    onTouchStart: (e: RTouchEvent) => { if (zoom !== null || e.touches.length !== 1) { drag.current = null; return; } drag.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, dy: 0, on: false }; },
+    onTouchStart: (e: RTouchEvent) => { if (playRef.current) setPlay(false); if (zoom !== null || e.touches.length !== 1) { drag.current = null; return; } drag.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, dy: 0, on: false }; },
     onTouchMove: (e: RTouchEvent) => {
       const d = drag.current; if (!d) return;
       const dx = e.touches[0].clientX - d.x, dy = e.touches[0].clientY - d.y;
@@ -273,7 +298,12 @@ export function Lightbox({ images, start = 0, title, onClose, onIndex }: { image
     <div {...touch} onKeyDown={e=>{if(e.key!=="Tab")return;const nodes=Array.from(e.currentTarget.querySelectorAll<HTMLElement>("button:not([disabled]), [tabindex=\"0\"]"));const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}} className="hunt-lightbox" role="dialog" aria-modal="true" aria-label={es ? `Fotos de ${title}` : `${title} photos`}>
       <button ref={closeRef} className="hunt-lb-close" aria-label={es ? "Cerrar las fotos" : "Close photos"} onClick={onClose}><X size={22} /></button>
       {/* 2-dec-2026 (block 6): which home these photos are, on wide screens */}
-      <p className="b6-lb-title" aria-hidden="true">{title}</p>
+      <p className="b6-lb-title" aria-hidden="true">{title}{sub && <small className="b16-lb-sub">{sub}</small>}</p>
+      {/* 2-dec-2026 (block 16): the real listing one tap away while looking at its photos, and the slideshow button */}
+      <div className="b16-lb-tools">
+        {images.length > 2 && <button type="button" className="b16-lb-play" aria-pressed={play} onClick={() => setPlay(!play)}>{play ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />} <span>{play ? (es ? "Pausa" : "Pause") : (es ? "Pase de fotos" : "Slideshow")}</span></button>}
+        {listing}
+      </div>
       <div className={"hunt-lb-track" + (zoom !== null ? " is-zoomed" : "")} ref={ref} onScroll={(e) => setI(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
         {images.map((src, n) => <div key={n} className={"hunt-lb-slide" + (zoom === n ? " is-zoom" : "")}><PropertyImage src={src} fallback={images.find(x=>x!==src)} sizes="100vw" alt={es ? `${title}, foto ${n + 1} de ${images.length}` : `${title}, photo ${n + 1} of ${images.length}`} loading={Math.abs(n - start) < 2 ? "eager" : "lazy"}
           style={zoom === n ? { transformOrigin: origin } : undefined}
@@ -294,7 +324,7 @@ export function Lightbox({ images, start = 0, title, onClose, onIndex }: { image
 }
 
 // ---------------------------------------------------------------- small cards, similar homes
-export function MiniCard({ d, base }: { d: Row; base?: number | null }) {
+export function MiniCard({ d, base, baseNota, seen }: { d: Row; base?: number | null; baseNota?: number | null; seen?: boolean }) {
   const { call } = useCommunity() || {};
   // round 5: next to a home, a card says how much less or more it costs than that home, and its size and bedrooms
   const diff = base != null && d.price_eur != null ? Number(d.price_eur) - Number(base) : null;
@@ -303,7 +333,9 @@ export function MiniCard({ d, base }: { d: Row; base?: number | null }) {
   return (
     <Link className="hunt-minicard" to={`/deal/${d.slug}`} onMouseEnter={warm} onTouchStart={warm} onFocus={warm}>
       {/* 2-dec-2026 (block 6): the card carries its RealHunt score, the same badge as the feed, so two homes compare at a glance */}
-      <span className="b6-mini-score"><ScoreBadge deal={d} /></span>
+      <span className="b6-mini-score"><ScoreBadge deal={d} />{baseNota != null && (d as any).nota != null && Number((d as any).nota) !== Number(baseNota) && <em className={"b16-nota-diff " + (Number((d as any).nota) > Number(baseNota) ? "is-up" : "is-down")} title={isEs() ? "Nota frente a esta casa" : "Score against this home"}>{Number((d as any).nota) > Number(baseNota) ? "+" : "−"}{Math.abs(Number((d as any).nota) - Number(baseNota))}</em>}</span>
+      {/* 2-dec-2026 (block 16): homes you already opened say so, as in the feed */}
+      {seen && <span className="b16-seen">{isEs() ? "Vista" : "Seen"}</span>}
       <PropertyImage src={thumb(d.image_urls?.[0])} fallback={thumb(d.image_urls?.[0]) !== d.image_urls?.[0] ? d.image_urls?.[0] : d.image_urls?.[1]} alt={niceTitle(d)} loading="lazy" width={480} height={360} />
       <div><strong>{money(d.price_eur)}{diff != null && Math.abs(diff) >= 500 && <em className={"r5-diff " + (diff < 0 ? "is-less" : "is-more")} title={isEs() ? (diff < 0 ? "Menos que esta casa" : "Más que esta casa") : (diff < 0 ? "Less than this home" : "More than this home")}>{diff < 0 ? "−" : "+"}{money(Math.abs(diff))}</em>}</strong><CardCheck d={d as any} /><span>{niceTitle(d)}</span>{facts && <small className="r5-mf">{facts}</small>}<small><MapPin size={11} /> {d.location_name || d.country}</small></div>
     </Link>
@@ -311,20 +343,30 @@ export function MiniCard({ d, base }: { d: Row; base?: number | null }) {
 }
 // 21-nov-2026 (list2 34): quick switches over the similar homes: cheaper, bigger or nearer the sea, in the same
 // country (./n10/logic similarBy). A switch only shows when it has at least one home.
-const SIM_MODES: [SimMode, string][] = [["cheaper", "Cheaper"], ["bigger", "Bigger"], ["sea", "Nearer the sea"]];
+// 2-dec-2026 (block 16): two more switches, a better RealHunt score (closest price first) and nearest (within 60 km)
+const SIM_MODES: [SimMode, string][] = [["cheaper", "Cheaper"], ["bigger", "Bigger"], ["sea", "Nearer the sea"], ["better", "Better score"], ["near", "Nearest"]];
+const SIM_ES: Record<string, string> = { better: "Mejor nota", near: "Más cerca" };
+const seenSet = () => { try { return new Set(readRecent().map((r: any) => r.slug)); } catch { return new Set<string>(); } };
 export function SimilarHomes({ slug, deal }: { slug: string; deal?: Row }) {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [all, setAll] = useState<Row[] | null>(null);
   const [mode, setMode] = useState<SimMode | "">("");
   useEffect(() => { setRows(null); setMode(""); rpc("community_similar", { p_slug: slug, p_limit: 6 }).then(setRows).catch(() => setRows([])); }, [slug]);
+  // 2-dec-2026 (block 16): the score card can ask for one of the lists ("see cheaper similar homes")
+  const want = useRef<string>("");
+  useEffect(() => { const h = (e: Event) => { want.current = String((e as CustomEvent).detail || ""); setAsk((x) => x + 1); }; window.addEventListener(SIM_EVENT, h); return () => window.removeEventListener(SIM_EVENT, h); }, []);
+  const [ask, setAsk] = useState(0);
+  const seen = useMemo(seenSet, [slug]);
   useEffect(() => { if (!deal) return; let on = true; loadRows().then((r) => { if (on) setAll(r as Row[]); }).catch(() => {}); return () => { on = false; }; }, [slug, !!deal]);
   const alt = useMemo(() => {
     const out: Partial<Record<SimMode, Row[]>> = {};
     if (deal && all) for (const [m] of SIM_MODES) out[m] = similarBy(all as any, deal as any, m) as Row[];
     return out;
   }, [all, slug]);
+  useEffect(() => { const m = want.current as SimMode; if (m && (alt[m] || []).length) setMode(m); }, [ask, alt]);
   const shown = mode ? alt[mode] || [] : rows || [];
   const modes = SIM_MODES.filter(([m]) => (alt[m] || []).length > 0);
+  const baseNota = deal ? ((deal as any).nota ?? (all as any[] || []).find((r: any) => r.slug === slug)?.nota ?? null) : null;
   const es = isEs();
   // 2-dec-2026 (block 6): while the similar homes load, grey cards hold their place, so the page below does not jump
   if (rows === null && !modes.length) return <section className="hunt-similar b6-sim-wait" aria-busy="true"><h2>{t("Similar homes")}</h2><div className="hunt-minigrid">{[0, 1, 2].map((n) => <span key={n} className="b6-sim-ghost" />)}</div></section>;
@@ -336,13 +378,39 @@ export function SimilarHomes({ slug, deal }: { slug: string; deal?: Row }) {
       <h2>{t("Similar homes")}</h2>
       {modes.length > 0 && <div className="hunt-chips rh-sim-modes" role="group" aria-label={t("Show similar homes that are")}>
         <button type="button" aria-pressed={!mode} onClick={() => setMode("")}>{t("Most alike")}</button>
-        {modes.map(([m, label]) => <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(mode === m ? "" : m)}>{t(label)} <small className="b6-sim-n">{(alt[m] || []).length}</small></button>)}
+        {modes.map(([m, label]) => <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(mode === m ? "" : m)}>{(es && SIM_ES[m]) || t(label)} <small className="b6-sim-n">{(alt[m] || []).length}</small></button>)}
       </div>}
+      <p className="sr-only" aria-live="polite">{mode ? (es ? `${shown.length} casas` : `${shown.length} homes`) : ""}</p>
       {deal?.price_eur != null && <p className="r5-sim-sub">{isEs() ? "Puntuadas por RealHunt con el mismo método. La cifra pequeña es lo que cuesta de menos o de más que esta casa." : "Scored by RealHunt the same way. The small figure is how much less or more it costs than this home."}</p>}
-      <div className="hunt-minigrid" onTouchStart={(e) => e.stopPropagation()}>{shown.map((d) => <MiniCard key={d.id} d={d} base={deal?.price_eur} />)}</div>
+      {/* 2-dec-2026 (block 16): each card can go into the comparison, and says how its score differs from this home's */}
+      <div className="hunt-minigrid" onTouchStart={(e) => e.stopPropagation()}>{shown.map((d) => <div className="b16-mc" key={d.id}><MiniCard d={d} base={deal?.price_eur} baseNota={baseNota} seen={seen.has(d.slug)} /><CompareToggle deal={d} className="b16-mc-cmp" /></div>)}</div>
+      {(rows || []).length >= 1 && <p className="b16-cmp3"><Link className="hunt-link" to={compareHref([slug, ...(rows || []).slice(0, 3).map((r) => r.slug)])}>{es ? `Comparar esta casa con ${(rows || []).length >= 3 ? "las 3" : "las"} más parecidas` : `Compare this home with the ${(rows || []).length >= 3 ? "3 " : ""}most alike`} →</Link></p>}
       {deal?.country && <Link className="hunt-secondary r5-sim-all" to={`/homes/${cslug}`}>{isEs() ? "Ver todas las casas de este país" : `See every home in ${deal.country}`} <ChevronRight size={16} aria-hidden="true" /></Link>}
       {/* 2-dec-2026 (block 6): two more ways on from here: the homes of the same region, and all of them on the map */}
       {deal?.country && <p className="b6-sim-more">{region && <><Link className="hunt-link" to={`/homes/${cslug}/${slugify(region)}`}>{es ? `Casas en ${region}` : `Homes in ${region}`}</Link> · </>}<Link className="hunt-link" to={`/map?country=${encodeURIComponent(String(deal.country))}&focus=${encodeURIComponent(deal.slug)}`}><MapPin size={13} aria-hidden="true" /> {es ? "Verlas en el mapa" : "See them on the map"}</Link></p>}
+    </section>
+  );
+}
+
+// 2-dec-2026 (block 16): two similar homes right after the score, for people who never reach the end of the page:
+// better-scored homes at a close price, else cheaper ones (same country, real photos), and a jump to the full list.
+export function SimilarTeaser({ deal }: { deal: Row }) {
+  const [all, setAll] = useState<Row[] | null>(null);
+  useEffect(() => { let on = true; loadRows().then((r) => { if (on) setAll(r as Row[]); }).catch(() => {}); return () => { on = false; }; }, [deal.slug]);
+  const pick = useMemo(() => {
+    if (!all) return { m: "", l: [] as Row[] };
+    const b = similarBy(all as any, deal as any, "better", 2) as Row[];
+    if (b.length >= 2) return { m: "better", l: b };
+    return { m: "cheaper", l: similarBy(all as any, deal as any, "cheaper", 2) as Row[] };
+  }, [all, deal.slug]);
+  if (pick.l.length < 2) return null;
+  const es = isEs();
+  const head = pick.m === "better" ? (es ? "Con mejor nota y precio parecido" : "Better score, similar price") : (es ? "Parecidas y más baratas" : "Similar and cheaper");
+  const baseNota = (deal as any).nota ?? (all as any[] || []).find((r: any) => r.slug === deal.slug)?.nota ?? null;
+  return (
+    <section className="b16-teaser" aria-labelledby="b16-teaser-h">
+      <div className="b16-teaser-head"><h2 id="b16-teaser-h">{head}</h2><button type="button" className="hunt-link" onClick={() => { const el = document.getElementById("similar"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }}>{es ? "Ver todas las parecidas ↓" : "See all similar homes ↓"}</button></div>
+      <div className="b16-teaser-row">{pick.l.map((d) => <MiniCard key={d.id || d.slug} d={d} base={deal.price_eur} baseNota={baseNota} />)}</div>
     </section>
   );
 }
