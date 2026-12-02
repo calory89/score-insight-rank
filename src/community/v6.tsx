@@ -182,7 +182,9 @@ export function DetailGallery({ deal }: { deal: Deal }) {
   const [i, setI] = useState(()=>Math.min(storage.get<number>("rh.photo."+deal.slug,0),Math.max(0,imgs.length-1)));
   useEffect(()=>storage.set("rh.photo."+deal.slug,i),[deal.slug,i]);
   const track = useRef<HTMLDivElement>(null);
-  useEffect(() => {if(track.current)track.current.scrollLeft=track.current.clientWidth*i;}, [deal.id]);
+  // round 39: only when a later photo was open, and on the next frame (reading clientWidth while React commits forced a ~250 ms layout of the home page on phones)
+  const firstPhoto = useRef(true);
+  useEffect(() => { const first = firstPhoto.current; firstPhoto.current = false; if (first && !i) return; const f = requestAnimationFrame(() => { if (track.current) track.current.scrollLeft = track.current.clientWidth * i; }); return () => cancelAnimationFrame(f); }, [deal.id]);
   useEffect(() => { preloadImages(imgs.slice(i+1,i+2)); }, [deal.id,i]);
   if (!imgs.length) return null;
   const open = (n: number) => { setLb(n); bumpIx(); };
