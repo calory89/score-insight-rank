@@ -1,0 +1,19 @@
+/* 2-dec-2026 block 9/30: conversion (share rows, extension page for phones and other browsers, bottom install CTA) */
+.rh-share { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+.rh-share-b { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--c-line, #e3e1dc); border-radius: 999px; background: var(--c-card, #fff); color: inherit; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.rh-share-b:hover { border-color: currentColor; }
+.rh-share-b:focus-visible { outline: 2px solid var(--c-accent, #c2410c); outline-offset: 2px; }
+.hunt.is-dark .rh-share-b { background: #17181A; border-color: #2b2d31; color: #ECEDEE; }
+@media (max-width: 480px) { .rh-share { gap: 6px; } .rh-share-b { padding: 8px 12px; font-size: 13.5px; } }
+
+.xs-note { margin: 10px 0 0; padding: 10px 14px; border-radius: 12px; background: rgba(194, 65, 12, .08); font-size: 14px; line-height: 1.45; }
+.xs-note a { color: var(--c-accent, #c2410c); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.xs-end { margin: 40px 0 24px; padding: 28px 22px; border-radius: 20px; background: var(--c-soft, #f6f4ef); text-align: center; }
+.xs-end h2 { margin: 0 0 6px; }
+.xs-end p { margin: 0 0 14px; }
+.xs-end .xs-cta { justify-content: center; }
+.xs-end .xs-end-share { margin: 22px 0 0; font-size: 14px; opacity: .8; }
+.xs-end .rh-share { justify-content: center; }
+.hunt.is-dark .xs-end { background: #17181A; }
+.xs-page [id="how"] { scroll-margin-top: 80px; }
+.hunt .xs-cta button { border-radius: 999px; }

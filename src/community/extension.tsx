@@ -1,18 +1,48 @@
 // 8-oct-2026 (Carlos): realhunt.co/extension — download page for the "RealHunt Score" Chrome extension,
 // plus its privacy policy at /extension/privacy. Linked from the header ("Score any home").
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { t } from "./i18n";
+import { ShareRow, shareLink, shareEvent } from "./shareRow";
 
 const ZIP = "/realhunt-score.zip";
 const STORE = "https://chromewebstore.google.com/detail/realhunt-score/bhmlohilhgfcjfmoiaalblamplbcmeem"; // live on the Chrome Web Store
 
-function track(kind: string) {
-  try { (window as any).fbq?.("trackCustom", kind); } catch { /* no pixel */ }
+function track(kind: string, place = "hero") {
+  try { (window as any).fbq?.("trackCustom", kind, { place }); } catch { /* no pixel */ }
+  // Conversion block 9: the same click also goes to Google Analytics and Clarity, with where on the page it happened.
+  try { (window as any).gtag?.("event", "extension_click", { kind, place }); } catch { /* no analytics */ }
+  try { (window as any).clarity?.("event", `ext_${place}`); } catch { /* ignore */ }
+}
+
+// Conversion block 9: a Chrome extension only installs on a computer. On a phone the store just says "not available",
+// so there the main button sends the link to yourself instead; on Firefox/Safari on a computer we say which browsers work.
+type Dev = "desktop" | "mobile" | "other";
+function device(): Dev {
+  try {
+    const ua = navigator.userAgent || "";
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || ((navigator as any).maxTouchPoints > 1 && /Macintosh/.test(ua) && !/Chrome/.test(ua))) return "mobile";
+    if (/Chrome|Chromium|Edg\//.test(ua) && !/OPR\/|SamsungBrowser/.test(ua)) return "desktop";
+    return "other";
+  } catch { return "desktop"; }
+}
+
+const PITCH = "RealHunt Score: a free Chrome extension that puts a 0-100 score on any home listing (idealista, Zillow, Rightmove...). Install it on your computer:";
+function SendMeLink() {
+  const url = "https://realhunt.co/extension";
+  const native = typeof navigator !== "undefined" && !!(navigator as any).share;
+  const go = async () => {
+    if (native) { try { await (navigator as any).share({ title: "RealHunt Score", text: PITCH, url: shareLink(url, "self") }); shareEvent("extension_self", "native"); return; } catch { return; } }
+    shareEvent("extension_self", "email"); location.href = `mailto:?subject=${encodeURIComponent("RealHunt Score for my computer")}&body=${encodeURIComponent(`${PITCH}\n\n${shareLink(url, "self")}`)}`;
+  };
+  return <button type="button" className="hunt-primary" onClick={() => { track("ExtensionSendLink", "mobile"); go(); }}>{t("Send me the link for my computer")}</button>;
 }
 
 export function ExtensionPage() {
   useEffect(() => { document.title = `${t("RealHunt Score: see the real score of any home")} · RealHunt`; }, []);
+  const [dev, setDev] = useState<Dev>("desktop");
+  useEffect(() => { setDev(device()); }, []);
+  const install = (place: string) => <a className="hunt-primary" href={STORE} target="_blank" rel="noopener" onClick={() => track("ExtensionInstall", place)}>{t("Add to Chrome, free")}</a>;
   return (
     <div className="hunt-wrap xs-page">
       <section className="xs-hero">
@@ -20,15 +50,17 @@ export function ExtensionPage() {
         <h1>{t("See the score of any home, on any listing.")}</h1>
         <p>{t("Install RealHunt Score and every home on any property website, from the big portals (idealista, Fotocasa, Zillow, Rightmove, Zoopla, Boligsiden, SeLoger, ImmoScout24, Funda, Immobiliare) to any local agency with listings, in any country, gets a 0–100 score next to its price: price against similar homes nearby, what's within a walk, red flags like occupied, auction or needs renovation, and what the home really has. One honest line, and the reason for every point.")}</p>
         <div className="xs-cta">
-          {STORE
-            ? <a className="hunt-primary" href={STORE} target="_blank" rel="noopener" onClick={() => track("ExtensionInstall")}>{t("Add to Chrome, free")}</a>
-            : <a className="hunt-primary" href={ZIP} download onClick={() => track("ExtensionDownload")}>{t("Download for Chrome, free")}</a>}
+          {!STORE
+            ? <a className="hunt-primary" href={ZIP} download onClick={() => track("ExtensionDownload")}>{t("Download for Chrome, free")}</a>
+            : dev === "mobile" ? <SendMeLink /> : install("hero")}
           <a className="hunt-secondary" href="#how">{t("How it works")}</a>
         </div>
+        {dev === "mobile" && STORE && <p className="xs-note" role="note">{t("On a phone? RealHunt Score runs on a computer. Send yourself the link and install it there in 30 seconds.")} <a href={STORE} target="_blank" rel="noopener" onClick={() => track("ExtensionInstall", "mobile_store")}>{t("Open the Chrome Web Store")}</a></p>}
+        {dev === "other" && STORE && <p className="xs-note" role="note">{t("This browser cannot install it. Open realhunt.co/extension in Chrome, Edge, Brave or Arc, it takes 30 seconds.")}</p>}
         <p className="hunt-fine">{t("Works on Chrome, Edge, Brave and Arc on a computer. Free. No account needed to start.")}</p>
       </section>
 
-      <section className="xs-show">
+      <section className="xs-show" id={STORE ? "how" : undefined}>
         <img src="/extension/card.png" alt={t("RealHunt Score card on a listing")} loading="lazy" />
         <div>
           <h2>{t("Five things, every time")}</h2>
@@ -69,6 +101,15 @@ export function ExtensionPage() {
         <div><b>{t("Private")}</b><span>{t("Only runs on property sites. Never stores photos or descriptions. Delete everything in one click.")}</span></div>
         <div><b>{t("Shareable")}</b><span>{t("Turn any score into an image for WhatsApp, TikTok or Instagram.")}</span></div>
       </section>
+      {STORE && (
+        <section className="xs-end">
+          <h2>{t("See the score of the next home you open")}</h2>
+          <p>{t("Free, 30 seconds to install, works on any property website.")}</p>
+          <div className="xs-cta">{dev === "mobile" ? <SendMeLink /> : install("bottom")}</div>
+          <p className="xs-end-share">{t("Know someone looking for a home? Send them RealHunt Score.")}</p>
+          <ShareRow place="extension" url="https://realhunt.co/extension" title="RealHunt Score" text={PITCH} label={t("Share RealHunt Score")} />
+        </section>
+      )}
       <p className="hunt-fine"><Link to="/extension/privacy">{t("Privacy policy of the extension")}</Link></p>
     </div>
   );

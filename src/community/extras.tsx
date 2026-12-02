@@ -576,14 +576,19 @@ export function AlertForm({ countries, initial, compact = false, onApply }: { co
   const [cat, setCat] = useState(initial?.category || "");
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"" | "busy" | "ok" | string>("");
-  useEffect(() => { if (user?.email) setEmail(user.email); }, [user?.email]);
+  useEffect(() => { if (user?.email) setEmail(user.email); else { try { const l = localStorage.getItem("rh_last_email"); if (l) setEmail(l); } catch { /* ignore */ } } }, [user?.email]);
   const toggle = (c: string) => setPicked((p) => (p.includes(c) ? p.filter((x) => x !== c) : [...p, c]));
   const prefs = () => { try { localStorage.setItem("rh_prefs", JSON.stringify({ countries: picked, max, cat })); localStorage.setItem("rh_onb", "1"); } catch { /* ignore */ } };
   return (
     <form className={"hunt-alertform" + (compact ? " is-compact" : "")} onSubmit={async (e) => {
       e.preventDefault(); setState("busy"); prefs();
-      try { await rpc("community_save_alert", { p_email: email, p_countries: picked.length ? picked : countries, p_max_price: max, p_category: cat, p_source: "hunt" }); setState("ok"); }
-      catch (err) { setState((err as Error).message); }
+      try {
+        await rpc("community_save_alert", { p_email: email.trim(), p_countries: picked.length ? picked : countries, p_max_price: max, p_category: cat, p_source: "hunt" }); setState("ok");
+        // Conversion block 9: someone who just signed up for alerts is not asked for their email again by the bottom bar.
+        try { localStorage.setItem("rh_sub", "1"); localStorage.setItem("rh_last_email", email.trim().toLowerCase()); } catch { /* ignore */ }
+        try { (window as any).gtag?.("event", "sign_up", { method: "alert" }); } catch { /* no analytics */ }
+      }
+      catch (err) { const m = (err as Error).message || ""; setState(/fetch|network|timeout|failed/i.test(m) || !m ? t("Could not save it. Check your connection and try again.") : m); }
     }}>
       <div className="hunt-chips" role="group" aria-label="Countries">
         {countries.map((c) => <button type="button" key={c} aria-pressed={picked.includes(c)} onClick={() => toggle(c)}>{c}</button>)}
@@ -593,9 +598,9 @@ export function AlertForm({ countries, initial, compact = false, onApply }: { co
         <label><span>{t("Any type")}</span><select value={cat} onChange={(e) => setCat(e.target.value)}><option value="">{t("Any type")}</option>{categories.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
       </div>
       {onApply && <button type="button" className="hunt-secondary" onClick={() => { prefs(); onApply({ country: picked.length === 1 ? picked[0] : "", max_price: max < 100000 ? max : null, category: cat }); }}>{t("Show my homes")}</button>}
-      {state === "ok" ? <><p className="hunt-info-done"><Check size={16} /> Almost done: we sent you an email to confirm. Open it in the next few minutes (check spam too) and your alerts start.</p><AlertSurveyMount /></> : (
+      {state === "ok" ? <><p className="hunt-info-done" role="status"><Check size={16} /> {t("Almost done: we sent you an email to confirm. Open it in the next few minutes (check spam too) and your alerts start.")}</p><AlertSurveyMount /></> : (
         <div className="hunt-row">
-          <input type="email" required placeholder="you@email.com" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Email" />
+          <input type="email" required placeholder="you@email.com" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Email" autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck={false} enterKeyHint="send" />
           <button className="hunt-primary" disabled={state === "busy"}>{t("Email me new matches")}</button>
         </div>
       )}

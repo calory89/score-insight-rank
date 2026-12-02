@@ -9,7 +9,9 @@ import { track, eur, subscribeEmail, ixCount, consent } from "@/lib/rh";
 import { useAuth } from "@/contexts/AuthContext";
 import { useExperiment } from "@/lib/experiments";
 
-const SKIP = [/^\/admin/, /^\/auth/, /^\/network/, /^\/legal/, /^\/app/, /^\/dashboard/, /^\/settings/, /^\/reset-password/, /^\/analysis/, /^\/map/];
+const SKIP = [/^\/admin/, /^\/auth/, /^\/network/, /^\/legal/, /^\/app/, /^\/dashboard/, /^\/settings/, /^\/reset-password/, /^\/analysis/, /^\/map/,
+  // Conversion block 9: no email bar where the page already asks for one (alerts) or has a single job (install the extension, checkout, privacy).
+  /^(\/es)?\/alerts/, /^(\/es)?\/extension/, /^(\/es)?\/privacy/, /^(\/es)?\/terms/, /^(\/es)?\/cookies/];
 const K_SUB = "rh_sub", K_BAR = "rh_bar_off", K_POP = "rh_pop_ts";
 const get = (s: Storage, k: string) => { try { return s.getItem(k); } catch { return null; } };
 const set = (s: Storage, k: string, v: string) => { try { s.setItem(k, v); } catch {} };
@@ -104,13 +106,17 @@ const EmailCapture = () => {
     window.addEventListener("rh-ix", check); window.addEventListener("rh:consent", check);
     return () => { window.removeEventListener("rh-ix", check); window.removeEventListener("rh:consent", check); };
   }, []);
-  const skip = !ready || SKIP.some((r) => r.test(pathname)) || get(localStorage, K_SUB) === "1";
+  const { user } = useAuth();
+  // Conversion block 9: a signed-in visitor already gave us their email; don't ask again.
+  const skip = !ready || SKIP.some((r) => r.test(pathname)) || get(localStorage, K_SUB) === "1" || !!user?.email;
 
   // bar: after a short delay, unless dismissed in the last 7 days
   useEffect(() => {
     if (skip) { setBar(false); return; }
     const off = Number(get(localStorage, K_BAR) || 0);
-    if (Date.now() - off < 7 * 86400e3) return;
+    // Closed twice: rest for 30 days instead of 7 (conversion block 9, "sin molestar").
+    const rest = Number(get(localStorage, "rh_bar_n") || 0) >= 2 ? 30 : 7;
+    if (Date.now() - off < rest * 86400e3) return;
     const t = setTimeout(() => { setBar(true); track("capture_show", { meta: { kind: "banner" } }); }, 1200);
     return () => clearTimeout(t);
   }, [skip, pathname]);
@@ -164,7 +170,7 @@ const EmailCapture = () => {
     return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
   }, [pop]);
 
-  const closeBar = () => { setBar(false); set(localStorage, K_BAR, String(Date.now())); track("capture_dismiss", { meta: { kind: "banner" } }); };
+  const closeBar = () => { setBar(false); set(localStorage, K_BAR, String(Date.now())); set(localStorage, "rh_bar_n", String(Number(get(localStorage, "rh_bar_n") || 0) + 1)); track("capture_dismiss", { meta: { kind: "banner" } }); };
   const closePop = () => { setPop(false); if (popS.mode !== "done") track("capture_dismiss", { meta: { kind: "popup" } }); };
   const onBar = async (v: string) => { if (await barS.submit(v)) { setTimeout(() => setBar(false), 7000); } };
   const onPop = async (v: string) => { if (await popS.submit(v)) { setBar(false); setTimeout(() => setPop(false), 6000); } };

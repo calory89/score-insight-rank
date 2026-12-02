@@ -25,3 +25,5 @@ function sync(){[].forEach.call(bs,function(x){x.setAttribute('aria-pressed',x.c
 [].forEach.call(bs,function(b){b.addEventListener('click',function(){setTimeout(sync,0);try{var u=new URL(location.href),n=b.getAttribute('data-nb');if(n)u.searchParams.set('nb',n);else u.searchParams.delete('nb');history.replaceState(null,'',u.toString())}catch(e){}})});
 var q=null;try{q=new URLSearchParams(location.search).get('nb')}catch(e){}if(!q)return;
 for(var i=0;i<bs.length;i++){if(bs[i].getAttribute('data-nb')===q){bs[i].click();var l=document.querySelector('.nbs');if(l&&l.scrollIntoView)l.scrollIntoView({block:'start'});break}}})();
+/* 2-dic-2026 conversion block 9: share, save on this device and the RealHunt Score note live in cv.js. */
+(function(){if(window.__rhcv)return;var s=document.createElement('script');s.src='/rentals/cv.js?v=9';s.async=true;document.head.appendChild(s)})();

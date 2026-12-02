@@ -11,6 +11,7 @@ import { Lightbox } from "./extras";
 import { LegalBox, MoneyNote, PriceVsArea, QaList, ReviewAndReport, ReviewReply, ReviewsBox, VerifiedBox, VisitBadge, VisitBox } from "./topTrustUI";
 import { ArrowDown, ArrowUp, BadgeCheck, Camera, Bookmark, Building2, Check, ChevronLeft, ExternalLink, FileUp, Heart, Loader2, MapPin, MessageCircle, Share2, ShieldCheck, Trophy, X } from "lucide-react";
 import { t, getLang } from "./i18n";
+import { ShareRow, shareLink, shareEvent, copyText } from "./shareRow";
 
 const rpc = async (fn: string, args: Record<string, unknown> = {}) => { const { data, error } = await (supabase as any).rpc(fn, args); if (error) throw error; return data; };
 const ev = (n: string) => { try { (window as any).clarity?.("event", n); } catch { /* ignore */ } };
@@ -190,6 +191,7 @@ export function TopListPage() {
       <h1>{`${TL(dest)} new builds in ${D.name}`}</h1>
       <div className="tp-chips tp-dests">{TOP_ORDER.map((k) => <Link key={k} to={`/top/${k}`} aria-current={k === dest ? "page" : undefined} className={k === dest ? "is-on" : ""}>{TOP_DESTS[k].name}</Link>)}</div>
       <p>{`We picked the ${D.n || 100} best of ${D.checked} new-build projects in ${D.name}. Each one gets 10 scores from 0 to 100, and the grade is their average. Votes, saves and questions from buyers move projects up.`}</p>
+      <ShareRow place="top_list" title={`${TL(dest)} new builds in ${D.name} · RealHunt`} text={`${TL(dest)} new builds in ${D.name}, scored and ranked:`} label={t("Share this ranking")} />
       <HowItWorks dest={dest} />
       {rows && rows.length > 0 && <DestNumbers dest={dest} rows={rows} onArea={(a) => { reset(); setArea(a); }} onKind={(k) => { reset(); setKind(k); }} onStage={(v) => { reset(); setStage(v); }} onSea={(v) => { reset(); setSea(v); }} />}
       <div className="tp-filters">
@@ -258,8 +260,9 @@ export function TopProjectPage() {
     try { const r = await rpc("top_toggle", { p_slug: slug, p_kind: k }); if (r?.error) setNotice(r.error); else { ev("top_" + k); if (r.on && k === "vote") setNotice("Vote counted. It moves this project up."); load(); } } catch (e) { setNotice((e as Error).message); }
   };
   const share = async () => {
-    const url = `https://realhunt.co/top/${dest}/${slug}`; track("share"); ev("top_share");
-    try { if ((navigator as any).share) await (navigator as any).share({ title: p.name, text: `#${p.rank} in the ${D.name} ${TL(dest)} on RealHunt`, url }); else { await navigator.clipboard.writeText(url); setNotice("Link copied."); } } catch { /* cancelled */ }
+    // Conversion block 9: the shared link keeps the page language (/es/top/...) and says it came from a share.
+    const url = `https://realhunt.co${getLang() === "es" ? "/es" : ""}/top/${dest}/${slug}`; track("share"); ev("top_share");
+    try { if ((navigator as any).share) { await (navigator as any).share({ title: p.name, text: `#${p.rank} in the ${D.name} ${TL(dest)} on RealHunt`, url: shareLink(url, "native") }); shareEvent("top_project", "native"); } else if (await copyText(shareLink(url, "copy"))) { setNotice(t("Link copied.")); shareEvent("top_project", "copy"); } } catch { /* cancelled */ }
   };
   const send = async (e: React.FormEvent) => {
     e.preventDefault(); if (!user) { requireUser(); return; }
@@ -544,6 +547,7 @@ export function TopIndexPage() {
       <span className="hunt-eyebrow"><Trophy size={14} /> {t("RealHunt rankings")}</span>
       <h1>{t("Top 100 new builds, by destination")}</h1>
       <p>{t("In each destination we checked every new-build project for sale and kept up to 100 of the best. Each one gets 10 scores from 0 to 100, and buyers' votes, saves and questions move it up. Nobody can pay to be listed or to rank higher.")} <Link className="hunt-link" to="/top/how-we-rank">{t("How we rank")}</Link></p>
+      <ShareRow place="top_index" title="Top 100 new builds by destination · RealHunt" text={t("The 100 best new builds in Bali, Phuket, Tulum, Batumi and Koh Samui, scored and ranked:")} label={t("Share the rankings")} />
       <div className="tp-index">{TOP_ORDER.map((k, i) => (
         <Link key={k} to={`/top/${k}`} className="tp-index-card">
           {/* 1-dic-2026 speed: a 640 px WebP copy (~40 KB) instead of the 1200 px share image (~150 KB); the first card is

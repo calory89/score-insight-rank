@@ -63,3 +63,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.leaflet-marker-icon:
    (.more absoluto, inset 0, fondo oscuro): tapaba la pantalla con un velo gris y se comía los toques. */
 .rel p.more{position:static;inset:auto;background:none;color:#111214;display:block;font:600 14px/1.45 system-ui;margin:12px 0 0}
 .rel p.more a{color:#111214;text-decoration:underline;text-underline-offset:3px}
+/* 2-dic-2026 conversion block 9: share/save row, saved strip, RealHunt Score note (cv.js) */
+.cv-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.cv-b{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border:1px solid #e3e1dc;border-radius:999px;background:#fff;color:inherit;font:inherit;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
+.cv-b:hover{border-color:currentColor}
+.cv-b:focus-visible,.cv-x:focus-visible,.cv-saved a:focus-visible,.cv-ext a:focus-visible{outline:2px solid #c2410c;outline-offset:2px}
+.cv-save[aria-pressed="true"]{background:#fff1ea;border-color:#c2410c;color:#9a3412}
+.cv-saved{margin:6px 0 22px;padding:14px 16px;border:1px solid #e3e1dc;border-radius:14px;background:#faf9f6}
+.cv-saved h2{margin:0 0 8px;font-size:17px}
+.cv-saved ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.cv-saved li{display:flex;align-items:center;gap:8px;min-width:0}
+.cv-saved li a{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none}
+.cv-saved li a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cv-saved li img{width:56px;height:42px;object-fit:cover;border-radius:8px;flex:0 0 auto}
+.cv-x{flex:0 0 auto;width:40px;height:40px;border:0;border-radius:50%;background:none;font-size:22px;line-height:1;color:#6b6b6b;cursor:pointer}
+.cv-x:hover{background:#eee}
+.cv-saved .note{margin:8px 0 0}
+.cv-ext{display:block;margin:28px 0 8px;padding:14px 16px;border-radius:14px;background:rgba(194,65,12,.08);font-size:14.5px;line-height:1.5}
+.cv-ext a{color:#c2410c;font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0}
+@media (max-width:480px){.cv-row{gap:6px}.cv-b{padding:8px 12px;font-size:13.5px}}

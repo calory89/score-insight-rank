@@ -157,6 +157,7 @@ import "./round05.css"; // 29-nov-2026 round 5: body of a home page (costs, taxe
 import { JumpNav } from "./round05";
 import "./nav-b5.css"; // 2-dic-2026 bloque 5: home y navegación
 import "./ficha-b6.css"; // 2-dic-2026 bloque 6: fichas (galería, nota, parecidas, mapa)
+import "./conv-b9.css"; // 2-dic-2026 bloque 9: conversión (compartir, extensión, email)
 import "./round06.css"; // 29-nov-2026 round 6: videos (play pill, quick tours row; the player is loaded on tap)
 import { TourRow } from "./round06";
 import { realVideo } from "./tour";
@@ -231,7 +232,7 @@ function Shell({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Child pages set their own title in effects that run before this one, so they must be listed here or the
     // default title overwrites theirs (country pages, /method and /alerts showed the home title before 24-oct-2026).
-    if (/^\/(invite|submit|deal\/|find-my-home|extension|insider|blog|cheap-houses|new-builds|developers|inbox|compare|costs|research|agents|homes\/|homes$|method|alerts|can-i-buy|buying-costs|tools|about|top|guide|new|sitemap|what-100k-buys|price-drops|sources|swipe|map|leaderboard|winners|best|weather|saved|legal|hunter\/|b\/|live-search|press|embed|for-ai|editorial-policy|how-we-check-homes|what-we-reject|what-we-never-do|how-we-make-money|corrections)/.test(location.pathname)) return;
+    if (/^\/(invite|submit|deal\/|find-my-home|extension|insider|blog|cheap-houses|new-builds|developers|inbox|compare|costs|research|agents|homes\/|homes$|method|alerts|can-i-buy|buying-costs|tools|about|top|guide|new|sitemap|what-100k-buys|price-drops|sources|swipe|map|leaderboard|winners|best|weather|saved|hunt\/|legal|hunter\/|b\/|live-search|press|embed|for-ai|editorial-policy|how-we-check-homes|what-we-reject|what-we-never-do|how-we-make-money|corrections)/.test(location.pathname)) return;
     // 26-nov-2026 (514): the same words as the prerendered <title> (seo/prerender.ts), and the Spanish one on /es
     document.title = isEs() ? "RealHunt: las mejores casas de cada país, ordenadas por nota" : "RealHunt: the best homes in every country, ranked by score";
   }, [location.pathname]);
@@ -1764,6 +1765,8 @@ function Mine() {
   useEffect(() => { if(session && user) refresh(); }, [session?.token, user?.id]);
   const submissions = (data?.deals || []).filter((d:any) => (status === "all" || d.status === status) && matchesSubmission(d, query));
   const [guest, setGuest] = useState<GuestSave[]>(() => guestSaves());
+  // Conversion block 9: the tab said the home page title; now it says what the page is.
+  useEffect(() => { document.title = `${pathname.endsWith("saved") ? t("Saved homes") : t("My submissions")} · RealHunt`; }, [pathname]);
   useEffect(() => { const on = () => setGuest(guestSaves()); window.addEventListener("rh-guest-saves", on); return () => window.removeEventListener("rh-guest-saves", on); }, []);
   if (sharedRaw) return <div className="hunt-wrap hunt-profile"><h1>{t("Saved homes")}</h1><SharedList raw={sharedRaw} /><p className="hunt-fine"><Link to="/hunt/saved">{t("See your own saved homes")}</Link></p></div>;
   if (!user && pathname.endsWith("saved") && guest.length)
@@ -1786,6 +1789,7 @@ function Mine() {
           <button className="hunt-secondary" onClick={requireUser}>{t("Sign in")}</button>
         </div>
         <p className="hunt-fine">{t("Saved homes on another device? Sign in to see them here.")}</p>
+        {pathname.endsWith("saved") && <p className="hunt-fine">{t("Rather not check back?")} <Link className="hunt-link" to="/alerts">{t("Get new homes by email")}</Link> · <Link className="hunt-link" to="/top">{t("See the Top 100")}</Link></p>}
         {pathname.endsWith("saved") && <SavedSearches />}
         {pathname.endsWith("saved") && <SavedSuggestions />}
       </div>
