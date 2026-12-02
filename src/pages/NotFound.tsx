@@ -22,6 +22,11 @@ const NotFound = () => {
         <div className="mt-6 flex flex-wrap gap-2">
           <Link to="/" className="inline-flex min-h-11 items-center rounded-full border border-input px-4 text-sm font-medium">Best homes</Link>
           <Link to="/new" className="inline-flex min-h-11 items-center rounded-full border border-input px-4 text-sm font-medium">New homes</Link>
+          {/* 2-dic-2026 (bloque 5): las secciones grandes también, para que un enlace viejo no sea un callejón sin salida */}
+          <Link to="/top" className="inline-flex min-h-11 items-center rounded-full border border-input px-4 text-sm font-medium">Top 100</Link>
+          <Link to="/map" className="inline-flex min-h-11 items-center rounded-full border border-input px-4 text-sm font-medium">Map</Link>
+          <a href="/rentals" className="inline-flex min-h-11 items-center rounded-full border border-input px-4 text-sm font-medium">Rentals</a>
+          <Link to="/guide" className="inline-flex min-h-11 items-center rounded-full border border-input px-4 text-sm font-medium">Buying guides</Link>
           {COUNTRIES.map(([k, l]) => <Link key={k} to={`/homes/${k}`} className="inline-flex min-h-11 items-center rounded-full border border-input px-4 text-sm font-medium">{l}</Link>)}
           <Link to="/sitemap" className="inline-flex min-h-11 items-center rounded-full border border-input px-4 text-sm font-medium">Site map</Link>
         </div>

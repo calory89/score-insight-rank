@@ -8,10 +8,17 @@ import { Menu, X, Heart, Bell, MessageSquare, User, LogOut, ChevronDown, Briefca
 import { fbLead } from "@/lib/fbpixel";
 import AuthModal from "@/components/realhunt/AuthModal";
 
-const NAV_ITEMS = [
+// 2-dic-2026 (bloque 5, navegación): las secciones grandes de la web (Top 100, mapa, países, alquileres) también en
+// esta cabecera (la de /deals, /pricing, /sell...), que antes solo llevaba a la portada, guardadas y alertas.
+// "ext" = HTML estático fuera de la app (public/rentals): va con <a>, no con <Link>.
+// "wide" = solo en pantallas anchas (lg), para que la barra no se rompa en tabletas.
+const NAV_ITEMS: { to: string; label: string; ext?: boolean; wide?: boolean }[] = [
   { to: "/", label: "Explore" },
+  { to: "/top", label: "Top 100" },
+  { to: "/map", label: "Map" },
+  { to: "/homes", label: "Countries", wide: true },
+  { to: "/rentals", label: "Rentals", ext: true, wide: true },
   { to: "/account/saved", label: "Saved homes" },
-  { to: "/account/alerts", label: "Alerts" },
 ];
 const DEALS_PATHS = ["/", "/lake-como", "/find", "/ecobeachcity", "/account", "/saved", "/country", "/from", "/fit", "/map", "/swipe", "/guide", "/sell", "/legal", "/compare-homes", "/c/", "/network"];
 const MENU = [["/account/profile", "Profile", User], ["/account/saved", "Saved homes", Heart], ["/account/alerts", "Alerts", Bell], ["/account/requests", "My requests", MessageSquare], ["/network/app", "Developer panel", Briefcase]] as const;
@@ -39,8 +46,8 @@ const RHNav = () => {
       <nav className="max-w-[1240px] mx-auto flex items-center justify-between px-4 md:px-6 h-16">
         <Link to="/" className="inline-flex items-center gap-2.5 font-display text-[22px] tracking-tight text-ink leading-none"><LogoMark />RealHunt</Link>
 
-        <div className="hidden md:flex items-center gap-7 text-[14px]">
-          {NAV_ITEMS.map((item) => <Link key={item.to} to={item.to} aria-current={isActive(item.to) ? "page" : undefined} className={`transition-colors ${isActive(item.to) ? "text-ink font-medium" : "text-ink-muted hover:text-ink"}`}>{item.label}</Link>)}
+        <div className="hidden md:flex items-center gap-5 lg:gap-6 text-[14px]">
+          {NAV_ITEMS.map((item) => item.ext ? <a key={item.to} href={item.to} className={`transition-colors text-ink-muted hover:text-ink${item.wide ? " hidden lg:inline" : ""}`}>{item.label}</a> : <Link key={item.to} to={item.to} aria-current={isActive(item.to) ? "page" : undefined} className={`transition-colors ${isActive(item.to) ? "text-ink font-medium" : "text-ink-muted hover:text-ink"}${item.wide ? " hidden lg:inline" : ""}`}>{item.label}</Link>)}
 
           {!onDeals && <Link to={user ? "/app" : "/auth/sign-up"} onClick={() => { if (!user) fbLead({ content_name: "open_the_app", source: "nav_desktop" }); }} className="rh-btn-primary !px-5 !py-2.5 !text-[14px]">Open the app →</Link>}
           {user ? (
@@ -73,7 +80,8 @@ const RHNav = () => {
       {open && (
         <div className="md:hidden border-t border-hairline bg-paper">
           <div className="max-w-[1240px] mx-auto px-4 py-4 flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => <Link key={item.to} to={item.to} className="py-3 text-ink text-[15px] hairline-b">{item.label}</Link>)}
+            {NAV_ITEMS.map((item) => item.ext ? <a key={item.to} href={item.to} className="py-3 text-ink text-[15px] hairline-b">{item.label}</a> : <Link key={item.to} to={item.to} className="py-3 text-ink text-[15px] hairline-b">{item.label}</Link>)}
+            <Link to="/account/alerts" className="py-3 text-ink text-[15px] hairline-b">Alerts</Link>
             {user && MENU.map(([to, l, I]) => <Link key={to} to={to} className="py-3 text-ink text-[15px] hairline-b inline-flex items-center gap-2"><I size={15} className="text-ink-muted" /> {l}</Link>)}
             {user ? <button onClick={signOut} className="py-3 text-ink text-[15px] text-left inline-flex items-center gap-2"><LogOut size={15} className="text-ink-muted" /> Sign out</button> : <button onClick={() => setAuth(true)} className="py-3 text-ink text-[15px] hairline-b text-left">Sign in</button>}
             <Link to="/network" className="pt-3 mt-2 border-t border-hairline text-[13px] text-ink-muted">For developers</Link>

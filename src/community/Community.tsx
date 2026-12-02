@@ -155,6 +155,7 @@ import "./round03.css"; // 29-nov-2026 round 3: buttons and calls to action
 import "./round04.css"; // 29-nov-2026 round 4: top of a home page (gallery, price, score, key facts, view listing)
 import "./round05.css"; // 29-nov-2026 round 5: body of a home page (costs, taxes, area, your numbers, similar homes)
 import { JumpNav } from "./round05";
+import "./nav-b5.css"; // 2-dic-2026 bloque 5: home y navegación
 import "./round06.css"; // 29-nov-2026 round 6: videos (play pill, quick tours row; the player is loaded on tap)
 import { TourRow } from "./round06";
 import { realVideo } from "./tour";
@@ -305,7 +306,7 @@ function Shell({ children }: { children: ReactNode }) {
             <LogoMark />RealHunt
           </Link>
           <nav aria-label="Main navigation">
-            <Link to="/top" className="hunt-browse hunt-top100" aria-label="Top 100"><Trophy size={16} /> Top 100</Link>
+            <Link to="/top" className={"hunt-browse hunt-top100" + (location.pathname.startsWith("/top") ? " is-on" : "")} aria-label="Top 100" aria-current={location.pathname === "/top" ? "page" : undefined}><Trophy size={16} /> Top 100</Link>
             <Link to="/map" className="hunt-browse hunt-maplink" aria-current={location.pathname === "/map" ? "page" : undefined}><MapPin size={16} /> {t("Map")}</Link>
             {/* 26-nov-2026 (505, 534): the content sections in the desktop bar, with the current one marked; the Chrome
                 extension moved to the footer (Homes group) */}
@@ -313,6 +314,8 @@ function Shell({ children }: { children: ReactNode }) {
               const on = location.pathname === to || location.pathname.startsWith(to + "/");
               return <Link key={to} to={to} className={"hunt-sec" + (on ? " is-on" : "")} aria-current={on ? "page" : undefined}>{l}</Link>;
             })}
+            {/* 2-dic-2026 (bloque 5, navegación): los alquileres son páginas estáticas (public/rentals), por eso <a> y no <Link> */}
+            <a href={isEs() ? "/es/rentals" : "/rentals"} className="hunt-sec">{isEs() ? "Alquileres" : "Rentals"}</a>
             <Link to="/?search=1" className="hunt-browse">
               <Search size={16} />
               Search
@@ -918,7 +921,7 @@ function Home() {
           {(() => { const v = Object.values((feed?.countries_count || {}) as Record<string, number>); const n = v.reduce((a, b) => a + b, 0); return <>
             <li><b>{n ? num(n) : "\u2013"}</b> <span>{t("homes")}</span></li>
             <li><Link to="/homes" className="r1-stat-link"><b>{v.length || "\u2013"}</b> <span>{t("countries")}</span></Link></li>
-            <li><b>/100</b> <span>{isEs() ? "nota en cada casa" : "score on every home"}</span></li>
+            <li><Link to="/method" className="r1-stat-link"><b>/100</b> <span>{isEs() ? "nota" : "score"}<span className="r1-long">{isEs() ? " en cada casa" : " on every home"}</span></span></Link></li>
           </>; })()}
         </ul>
         <FindSearch value={q} inputRef={searchRef} />

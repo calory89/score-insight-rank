@@ -9,8 +9,8 @@ import { isEs } from "@/lib/lang";
 import { LangSwitch } from "./extras";
 import "./mobile-ux.css";
 
-const EN = { title: "More", close: "Close menu", lang: "Language", links: [["/homes", "Homes by country"], ["/new", "New homes"], ["/price-drops", "Price drops"], ["/guide", "Buying guides"], ["/tools", "Free calculators"], ["/costs", "Buying costs"], ["/research", "Research and data"], ["/blog", "Blog"], ["/me", "Profile"], ["/sitemap", "All pages"]] };
-const ES: typeof EN = { title: "Más", close: "Cerrar menú", lang: "Idioma", links: [["/homes", "Casas por país"], ["/new", "Casas nuevas"], ["/price-drops", "Bajadas de precio"], ["/guide", "Guías de compra"], ["/tools", "Calculadoras gratis"], ["/costs", "Costes de compra"], ["/research", "Estudios y datos"], ["/blog", "Blog"], ["/me", "Perfil"], ["/sitemap", "Todas las páginas"]] };
+const EN = { title: "More", close: "Close menu", lang: "Language", links: [["/homes", "Homes by country"], ["/rentals", "Rentals"], ["/new", "New homes"], ["/new-builds", "New builds"], ["/cheap-houses", "Cheap houses"], ["/price-drops", "Price drops"], ["/guide", "Buying guides"], ["/tools", "Free calculators"], ["/costs", "Buying costs"], ["/research", "Research and data"], ["/blog", "Blog"], ["/method", "How the score works"], ["/me", "Profile"], ["/sitemap", "All pages"]] };
+const ES: typeof EN = { title: "Más", close: "Cerrar menú", lang: "Idioma", links: [["/homes", "Casas por país"], ["/es/rentals", "Alquileres"], ["/new", "Casas nuevas"], ["/new-builds", "Obra nueva"], ["/cheap-houses", "Casas baratas"], ["/price-drops", "Bajadas de precio"], ["/guide", "Guías de compra"], ["/tools", "Calculadoras gratis"], ["/costs", "Costes de compra"], ["/research", "Estudios y datos"], ["/blog", "Blog"], ["/method", "Cómo funciona la nota"], ["/me", "Perfil"], ["/sitemap", "Todas las páginas"]] };
 
 export const moreLabel = () => (isEs() ? ES.title : EN.title);
 
@@ -35,7 +35,8 @@ export function MoreSheet({ onClose }: { onClose: () => void }) {
           <button ref={close} type="button" className="rh-fs-x" aria-label={x.close} onClick={onClose}><X size={20} /></button>
         </header>
         <nav className="rh-more-links" aria-label={x.title}>
-          {x.links.map(([to, l]) => <Link key={to} to={to} onClick={onClose}>{l}</Link>)}
+          {/* 2-dic-2026 (bloque 5): los alquileres son HTML estático fuera de la app, van con <a> */}
+          {x.links.map(([to, l]) => (/^\/(es\/)?rentals/.test(to) ? <a key={to} href={to}>{l}</a> : <Link key={to} to={to} onClick={onClose}>{l}</Link>))}
         </nav>
         <div className="rh-more-lang"><span>{x.lang}</span><LangSwitch /></div>
       </div>

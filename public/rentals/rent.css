@@ -28,3 +28,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}h1,h2,h3,.lead,.fx,.mt,
 .cta{display:flex;justify-content:center;width:100%;min-height:48px;align-items:center;text-align:center}.allph,.nbf{min-height:40px}.chips.nbs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px}.chips.nbs::-webkit-scrollbar{display:none}.chips.nbs li{flex-shrink:0}
 .facts th{width:46%;padding-right:10px}.lbc{bottom:calc(14px + env(safe-area-inset-bottom))}.lbx{top:calc(10px + env(safe-area-inset-top))}h2{font-size:20px;margin-top:28px}}
 @media(max-width:400px){.logo b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+/* 2-dic-2026 bloque 5 (navegación): Top 100 y Países en la cabecera (en el móvil entran en la fila que se desliza del bloque 4); fila de secciones en el
+   pie; "más como este" en la ficha de un piso; otras ciudades y "¿prefieres comprar?" */
+.fnav{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid #E2E3E6;font-size:14px}.fnav b{color:#111214}.fnav a{color:#313338;text-decoration:none}.fnav a:hover{text-decoration:underline}
+.rel{margin-top:8px}.rel h2{margin-top:40px}.rel .more{margin:12px 0 0;font-size:14px}.rel .more a{font-weight:600;text-decoration:none}.rel .more a:hover{text-decoration:underline}
+.xsell{margin:32px 0 0;padding:14px 16px;border:1px solid #E2E3E6;border-radius:14px;background:#F7F7F8;font-size:15px;color:#313338}.xsell a{font-weight:600}
+.jump{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:4px 0 14px;font-size:14px}.jump b{color:#62666E;font-weight:600}.jump a{color:#111214;font-weight:600;text-decoration:none;border-bottom:1px solid #C9CBD0}.jump a:hover{border-color:#111214}h2[id]{scroll-margin-top:72px}

@@ -106,7 +106,7 @@ const COUNTRIES: [string, string][] = [["spain", "Spain"], ["italy", "Italy"], [
 // appear inside the accordions on phones.
 type L = [string, string, boolean?];
 const GROUPS: { key: string; title: string; links: L[] }[] = [
-  { key: "homes", title: "Homes", links: [["/", "All homes"], ["/cheap-houses", "Cheap houses"], ["/new-builds", "New builds"], ["/new", "New homes"], ["/top", "Top 100 rankings"], ["/insider", "Insider"], ["/alerts", "Alerts"], ["/help-buying", "Help buying", true], ...COUNTRIES.map(([k, l]) => [`/homes/${k}`, `Homes in ${l}`, true] as L)] },
+  { key: "homes", title: "Homes", links: [["/", "All homes"], ["/map", "Map"], ["/rentals", "Rentals"], ["/cheap-houses", "Cheap houses"], ["/new-builds", "New builds"], ["/new", "New homes"], ["/top", "Top 100 rankings"], ["/insider", "Insider"], ["/alerts", "Alerts"], ["/help-buying", "Help buying", true], ...COUNTRIES.map(([k, l]) => [`/homes/${k}`, `Homes in ${l}`, true] as L)] },
   { key: "research", title: "Research", links: [["/blog", "Research"], ["/costs", "Real costs"], ["/research", "Data to quote"], ["/research/prices", "Prices by country"], ["/what-100k-buys", "What €100,000 buys"], ["/price-drops", "Price drops"], ["/sources", "Where the homes come from"], ["/research/property-portals", "Property portals by country"], ["/research/country-facts", "Key facts by country"], ["/research/open-data", "Open data"], ["/research/new-builds", "New-build report"], ["/method", "How the score works"], ["/top/how-we-rank", "How we rank"], ["/guide", "Guides", true]] },
   // 26-nov-2026 (batch 11: 507, 530): guides, calculators and the country pages get their own group
   { key: "learn", title: "Guides and tools", links: [["/homes", "All countries"], ["/guide", "Buying guides"], ["/tools", "Free calculators"], ["/costs", "Buying costs"], ["/can-i-buy", "Can I buy there?"], ["/countries", "Compare countries"], ["/extension", "Score any home"]] },
@@ -117,7 +117,7 @@ const GROUPS: { key: string; title: string; links: L[] }[] = [
 ];
 // 21-nov-2026: written whole in Spanish here ("Casas en Italia"): the split "Homes in" + country stayed English on /es pages
 // 26-nov-2026: the new group's words, written whole in Spanish (they are not in the dictionary)
-const ES_NEW: Record<string, string> = { "Guides and tools": "Guías y herramientas", "All countries": "Todos los países", "Buying guides": "Guías de compra", "Free calculators": "Calculadoras gratis", "Buying costs": "Costes de compra", "Can I buy there?": "¿Puedo comprar allí?", "Compare countries": "Comparar países", "Score any home": "Puntúa cualquier casa", "Contact": "Contacto" };
+const ES_NEW: Record<string, string> = { "Guides and tools": "Guías y herramientas", "All countries": "Todos los países", "Buying guides": "Guías de compra", "Free calculators": "Calculadoras gratis", "Buying costs": "Costes de compra", "Can I buy there?": "¿Puedo comprar allí?", "Compare countries": "Comparar países", "Score any home": "Puntúa cualquier casa", "Contact": "Contacto", "Map": "Mapa", "Rentals": "Alquileres" };
 const label = (s: string) => (s.startsWith("Homes in ") ? (isEs() ? `Casas en ${esPlace(s.slice(9))}` : s) : isEs() && ES_NEW[s] ? ES_NEW[s] : t(s));
 
 export function FooterLinks({ admin = false }: { admin?: boolean }) {
@@ -126,7 +126,8 @@ export function FooterLinks({ admin = false }: { admin?: boolean }) {
     <div className="rh-flinks">
       {GROUPS.map((g) => {
         const on = open === g.key;
-        const links: ReactNode[] = g.links.map(([to, l, m]) => <Link key={to} to={to} className={m ? "rh-fl-m" : undefined}>{label(l)}</Link>);
+        // 2-dic-2026 (bloque 5): /rentals es HTML estático (public/rentals), así que va con <a> y en español a /es/rentals
+        const links: ReactNode[] = g.links.map(([to, l, m]) => (to === "/rentals" ? <a key={to} href={isEs() ? "/es/rentals" : to} className={m ? "rh-fl-m" : undefined}>{label(l)}</a> : <Link key={to} to={to} className={m ? "rh-fl-m" : undefined}>{label(l)}</Link>));
         if (g.key === "legal" && admin) links.push(<Link key="mod" to="/hunt/admin">Moderation</Link>, <Link key="inbox" to="/hunt/inbox">Inbox</Link>);
         return (
           <div key={g.key} className={"rh-fgroup" + (on ? " is-open" : "")}>

@@ -79,7 +79,8 @@ export function RelatedBlock() {
   return (
     <section ref={box} className="rh-relwrap" onClick={(e) => {
       const a = (e.target as HTMLElement).closest("a"); const href = a?.getAttribute("href") || "";
-      if (!a || !href.startsWith("/") || a.target || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      // 2-dic-2026 (bloque 5): los alquileres son HTML estático fuera de la app; el navegador los abre él mismo
+      if (!a || !href.startsWith("/") || a.target || e.metaKey || e.ctrlKey || e.shiftKey || /^\/(es\/)?rentals(\/|$)/.test(href)) return;
       e.preventDefault(); navigate(isEsPath(href) ? stripEs(href) : href); window.scrollTo(0, 0);
     }}>
       {trail && (

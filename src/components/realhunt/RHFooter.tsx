@@ -20,9 +20,25 @@ const RHFooter = () => (
         <Link to="/for-agents" className="hover:text-ink transition-colors">For Agents</Link>
         <Link to="/legal/terms" className="hover:text-ink transition-colors">Terms</Link>
         <Link to="/legal/privacy" className="hover:text-ink transition-colors">Privacy</Link>
+        <Link to="/about" className="hover:text-ink transition-colors">About</Link>
         <a href="mailto:carlos@equinoxinvestmentgroup.com" className="hover:text-ink transition-colors">Contact</a>
       </nav>
     </div>
+    {/* 2-dic-2026 (bloque 5, navegación): una fila con las secciones grandes, para seguir mirando casas al llegar al final */}
+    <nav aria-label="Explore RealHunt" className="border-t border-hairline">
+      <div className="max-w-[1140px] mx-auto px-6 py-5 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-ink-soft">
+        <span className="font-medium text-ink">Keep exploring:</span>
+        <Link to="/" className="hover:text-ink transition-colors">All homes</Link>
+        <Link to="/top" className="hover:text-ink transition-colors">Top 100</Link>
+        <Link to="/map" className="hover:text-ink transition-colors">Map</Link>
+        <Link to="/homes" className="hover:text-ink transition-colors">Homes by country</Link>
+        <Link to="/new-builds" className="hover:text-ink transition-colors">New builds</Link>
+        <a href="/rentals" className="hover:text-ink transition-colors">Rentals</a>
+        <Link to="/guide" className="hover:text-ink transition-colors">Buying guides</Link>
+        <Link to="/tools" className="hover:text-ink transition-colors">Calculators</Link>
+        <Link to="/extension" className="hover:text-ink transition-colors">Score any home</Link>
+      </div>
+    </nav>
     <div className="border-t border-hairline">
       <div className="max-w-[1140px] mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[12px] text-ink-soft">
         <div className="flex items-center gap-3">

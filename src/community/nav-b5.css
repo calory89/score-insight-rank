@@ -1,0 +1,6 @@
+/* 2-dic-2026 bloque 5 (home y navegación) */
+/* La línea de cifras de la home en el móvil: "/100 score" sin "on every home", que se cortaba a media palabra */
+@media (max-width: 479.98px) { .hunt .r1-stats .r1-long { display: none; } }
+/* Top 100 marcado cuando estás en /top o en una de sus páginas */
+.hunt .hunt-header nav .hunt-top100.is-on { color: #111214; box-shadow: inset 0 -2px 0 #E8551F; }
+html.rh-dark .hunt .hunt-header nav .hunt-top100.is-on { color: #ECEDEE; }

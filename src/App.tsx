@@ -166,6 +166,17 @@ const CountryToFeed = () => {
   const name = raw.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()).replace(/^Usa$|^Us$/, "United States");
   return <Navigate to={toFeed(search, { country: name })} replace />;
 };
+// 2-dic-2026 (bloque 5): /rentals son páginas HTML estáticas (public/rentals), no pantallas de la app. Si un enlace
+// interno llega aquí sin recargar, se pide la página al servidor (una vez por minuto como máximo, por si acaso).
+const ToStatic = () => {
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const k = "rh-static:" + window.location.pathname;
+    try { if (Date.now() - Number(sessionStorage.getItem(k) || 0) < 60000) { setStuck(true); return; } sessionStorage.setItem(k, String(Date.now())); } catch { /* sin storage: se recarga igual */ }
+    window.location.replace(window.location.href);
+  }, []);
+  return stuck ? <NotFound /> : null;
+};
 const FindToDeal = () => { const { pathname } = useLocation(); return <Navigate to={"/deal/" + pathname.split("/")[2]} replace />; };
 
 const AppRoutes = () => (
@@ -327,6 +338,7 @@ const AppRoutes = () => (
       <Route path="/admin/activity" element={<AdminActivity />} />
       <Route path="/admin/activity/:tab" element={<AdminActivity />} />
       <Route path="/es/*" element={<EsHop />} />
+      <Route path="/rentals/*" element={<ToStatic />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   </Suspense>
