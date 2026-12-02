@@ -18,6 +18,7 @@ import {
   useLocation,
   useParams,
   useSearchParams,
+  useNavigationType,
 } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -896,8 +897,9 @@ function Home() {
   // 2-dic-2026 (round 36, speed): on a fresh load at the top of the page the first 8 cards are drawn in the first task
   // and the other 16 when the browser is idle (at most 1.2 s later), so the first screen does not wait for cards below
   // it. A visitor coming back (scrolled, or back/forward) gets them all at once, so the scroll position is kept.
+  const navType = useNavigationType(); // "POP": back/forward inside the app, the scroll keeper needs every card at once
   const [allCards, setAllCards] = useState(() => {
-    try { return window.scrollY > 0 || (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type !== "navigate"; } catch { return true; }
+    try { return (navType === "POP" && location.key !== "default") || window.scrollY > 0 || (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type !== "navigate"; } catch { return true; }
   });
   useEffect(() => {
     if (allCards || !feed) return;
