@@ -1,7 +1,7 @@
 ## RealHunt AI score
-Scored now: 209 · total: 1400 · approx cost (Haiku): $1.55
+Scored now: 1 · total: 1401 · approx cost (Haiku): $0.01
 
-### Homes to review (934)
+### Homes to review (935)
 | home | beauty | condition | cover ok | keep | flags |
 |---|---|---|---|---|---|
 | [es-tolox-townhouse-bar-roof-solarium-patio-76k](https://realhunt.co/deal/es-tolox-townhouse-bar-roof-solarium-patio-76k) | 35 | 25 | False | False | extensive water damage and staining, crumbling facade and deteriorating walls, d |
@@ -135,6 +135,7 @@ Scored now: 209 · total: 1400 · approx cost (Haiku): $1.55
 | [ro-masloc-family-house-garden-cellar-95k](https://realhunt.co/deal/ro-masloc-family-house-garden-cellar-95k) | 45 | 55 | False | False | exterior needs painting and refreshing, dated appearance, worn facade, cluttered |
 | [fi-aavasaksa-well-kept-house-barn-garage-59k](https://realhunt.co/deal/fi-aavasaksa-well-kept-house-barn-garage-59k) | 45 | 55 | False | False | 1969 construction, dated appearance, Modular/mobile home style, Worn exterior cl |
 | [fi-keminmaa-renovated-house-garage-128k](https://realhunt.co/deal/fi-keminmaa-renovated-house-garage-128k) | 45 | 55 | False | False | Dated exterior appearance, 1969 construction shows age, Utilitarian architecture |
+| [dk-vester-thorup-country-house-outbuildings-27k](https://realhunt.co/deal/dk-vester-thorup-country-house-outbuildings-27k) | 45 | 35 | False | False | needs extensive renovation, energy label G (worst rating), dated 1932, original  |
 | [ro-masloc-well-maintained-house-garden-cellar-89k](https://realhunt.co/deal/ro-masloc-well-maintained-house-garden-cellar-89k) | 48 | 55 | False | False | needs exterior renovation and repainting, dated appearance and weathered facade, |
 | [br-cabo-frio-spacious-house-garage-balcony-63k](https://realhunt.co/deal/br-cabo-frio-spacious-house-garage-balcony-63k) | 48 | 55 | False | False | dated interior design and furnishings, worn tile flooring throughout, small cram |
 | [fr-huelgoat-house-cellar-enclosed-plot-hangar-148k](https://realhunt.co/deal/fr-huelgoat-house-cellar-enclosed-plot-hangar-148k) | 48 | 55 | False | False | Exterior looks dated and neglected, Worn roof and chimney, Outdated interior dec |
