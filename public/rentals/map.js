@@ -84,3 +84,20 @@ if(window.__rhMap)ready(window.__rhMap);else window.__rhMapReady=ready;
 })();
 /* 2-dic-2026 bloque 15 (navegación): vistos hace poco, flechas ← → en la ficha y volver arriba viven en nav.js. */
 (function(){if(window.__rhnav15)return;var s=document.createElement('script');s.src='/rentals/nav.js?v=15';s.async=true;document.head.appendChild(s)})();
+/* 2-dic-2026 bloque 18 (accesibilidad, 2ª ronda): en las páginas de ciudad el mapa tiene 50-79 pines que se
+   recorren con Tab uno a uno; un enlace "Saltar el mapa" lleva a la lista. El mapa pasa de role=application (el
+   lector deja de leer con sus teclas normales) a una región con nombre que dice cuántos pisos hay y cómo moverse.
+   El icono "M" de metro de las tarjetas se lee "Metro". */
+(function(){try{var es=/^es/.test(document.documentElement.lang||'');var el=document.getElementById('map');
+if(el&&!el.classList.contains('small')&&!document.getElementById('rh-skipmap')){
+var after=el.nextElementSibling;while(after&&after.classList&&after.classList.contains('note'))after=after.nextElementSibling;
+if(after){if(!after.id)after.id='rh-aftermap';if(!after.hasAttribute('tabindex'))after.setAttribute('tabindex','-1');
+var a=document.createElement('a');a.id='rh-skipmap';a.className='rh-skipmap';a.href='#'+after.id;a.textContent=es?'Saltar el mapa: ir a la lista de pisos':'Skip the map: go to the list of flats';
+a.addEventListener('click',function(ev){ev.preventDefault();try{after.focus({preventScroll:true})}catch(x){after.focus()}after.scrollIntoView({block:'start'})});
+el.parentNode.insertBefore(a,el)}
+var n=document.querySelectorAll('.card[id^="c-"]').length;el.setAttribute('role','region');
+el.setAttribute('aria-label',(es?'Mapa de los ':'Map of the ')+(n?n+' ':'')+(es?'pisos (precio en cada pin)':'flats (rent on each pin)'));
+var h=document.createElement('p');h.id='rh-maphelp';h.className='sr-only';h.textContent=es?'Con el teclado: flechas para mover el mapa, + y - para acercar, Tab para ir de un pin a otro y Enter para abrir su ficha.':'With a keyboard: arrow keys move the map, + and - zoom, Tab goes from pin to pin and Enter opens its details.';
+el.parentNode.insertBefore(h,el);el.setAttribute('aria-describedby','rh-maphelp')}
+[].forEach.call(document.querySelectorAll('i.m'),function(i){if(i.textContent.trim()==='M'){i.setAttribute('role','img');i.setAttribute('aria-label','Metro')}});
+}catch(e){}})();

@@ -319,11 +319,14 @@ export function TranslateBar({ text }: { text: string }) {
     } catch { window.open(`https://translate.google.com/?sl=auto&tl=${lang}&op=translate&text=${encodeURIComponent(clean)}`, "_blank", "noopener"); }
     finally { setBusy(""); }
   };
+  // 2-dic-2026 bloque 18 (accesibilidad): grupo con nombre, cada idioma con su lang (el lector lo pronuncia bien),
+  // botón pulsado marcado, aviso de que puede abrir Google Translate en otra pestaña, y el texto traducido con su
+  // idioma y anunciado al llegar.
   return (
-    <div className="hv-translate">
-      <span><Languages size={15} /> Read in</span>
-      {LANGS.map(([k, l]) => <button key={k} className={out?.lang === k ? "is-on" : ""} onClick={() => go(k)} disabled={!!busy}>{busy === k ? <Loader2 size={13} className="animate-spin" /> : l}</button>)}
-      {out && <div className="hv-translate-out"><button aria-label="Close translation" onClick={() => setOut(null)}><X size={14} /></button><p>{out.text}</p><small>Machine translation in your browser.</small></div>}
+    <div className="hv-translate" role="group" aria-labelledby="hv-translate-lbl">
+      <span id="hv-translate-lbl"><Languages size={15} aria-hidden="true" /> Read in</span>
+      {LANGS.map(([k, l]) => <button key={k} type="button" lang={k} aria-pressed={out?.lang === k} aria-busy={busy === k || undefined} title={`${l} (may open Google Translate in a new tab)`} className={out?.lang === k ? "is-on" : ""} onClick={() => go(k)} disabled={!!busy}>{busy === k ? <Loader2 size={13} className="animate-spin" aria-hidden="true" /> : l}</button>)}
+      <div aria-live="polite">{out && <div className="hv-translate-out"><button type="button" aria-label="Close translation" onClick={() => setOut(null)}><X size={14} aria-hidden="true" /></button><p lang={out.lang}>{out.text}</p><small>Machine translation in your browser.</small></div>}</div>
     </div>
   );
 }

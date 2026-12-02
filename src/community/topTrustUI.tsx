@@ -2,6 +2,7 @@
 // the legal checklist per destination, review dates and error reports, public Q&A, price per m² against the area,
 // our own visits, independent lawyers, and the About page.
 import { fmtDay } from "@/lib/dates";
+import { isEs } from "@/lib/lang";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -83,7 +84,7 @@ export function LegalBox({ p, dest }: { p: any; dest: string }) {
       {T.permitNote && <p className="hunt-fine">{T.permitNote}</p>}
       <details className="tp-how">
         <summary><AlertTriangle size={14} /> What every foreign buyer in {D.name} should know ({T.checklist.length})</summary>
-        <ul className="tp-law">{T.checklist.map((c) => <li key={c.title}><b>{c.title}.</b> {c.text} <a href={c.source} target="_blank" rel="noopener nofollow">Source</a></li>)}</ul>
+        <ul className="tp-law">{T.checklist.map((c) => <li key={c.title}><b>{c.title}.</b> {c.text} <a href={c.source} target="_blank" rel="noopener nofollow" aria-label={isEs() ? `Fuente de «${c.title}»: ${host(c.source)} (se abre en otra pestaña)` : `Source for “${c.title}”: ${host(c.source)} (opens in a new tab)`}>Source</a></li>)}</ul>
       </details>
       <div className="tp-lawyers">
         <strong>Independent lawyers in {D.name}</strong>

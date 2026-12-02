@@ -95,8 +95,10 @@ const Contact = () => {
         <div className="md:col-span-7">
           <form onSubmit={onSubmit} className="rh-card !p-7 space-y-5">
             <div>
-              <label className="block text-[12px] uppercase tracking-wider text-ink-soft mb-1.5">Name</label>
+              <label htmlFor="ct-name" className="block text-[12px] uppercase tracking-wider text-ink-soft mb-1.5">Name</label>
               <input
+                id="ct-name"
+                autoComplete="name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -106,8 +108,13 @@ const Contact = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] uppercase tracking-wider text-ink-soft mb-1.5">Email</label>
+              <label htmlFor="ct-email" className="block text-[12px] uppercase tracking-wider text-ink-soft mb-1.5">Email</label>
               <input
+                id="ct-email"
+                autoComplete="email"
+                inputMode="email"
+                autoCapitalize="none"
+                spellCheck={false}
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -117,8 +124,10 @@ const Contact = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] uppercase tracking-wider text-ink-soft mb-1.5">Message</label>
+              <label htmlFor="ct-msg" className="block text-[12px] uppercase tracking-wider text-ink-soft mb-1.5">Message</label>
               <textarea
+                id="ct-msg"
+                aria-describedby="ct-msg-count"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 maxLength={2000}
@@ -126,7 +135,7 @@ const Contact = () => {
                 rows={6}
                 className="w-full px-4 py-3 rounded-xl border border-hairline bg-surface focus:border-ink/30 focus:outline-none transition resize-y"
               />
-              <p className="text-[11px] text-ink-soft mt-1.5">{message.length}/2000</p>
+              <p id="ct-msg-count" className="text-[11px] text-ink-soft mt-1.5">{message.length}/2000</p>
             </div>
             <button
               type="submit"

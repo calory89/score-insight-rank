@@ -143,3 +143,17 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.015em}
 .rh-totop:hover{background:#f4f2ee}
 .rh-totop:focus-visible{outline:2px solid #c2410c;outline-offset:2px}
 @media print{.rh-totop{display:none}}
+/* 2-dic-2026 bloque 18 (accesibilidad, 2ª ronda) */
+/* enlace "Saltar el mapa" (lo pone map.js): oculto hasta que llega el foco del teclado */
+.rh-skipmap{position:absolute;left:-9999px;top:auto}
+.rh-skipmap:focus{position:static;display:inline-block;margin:0 0 8px;padding:10px 14px;border-radius:10px;background:#111214;color:#fff;font:600 14px system-ui;text-decoration:none;outline:3px solid #D4420C;outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#rh-aftermap:focus{outline:none}
+/* zonas de toque de 24 px también en escritorio: miga de pan, "¿Prefieres comprar?" y créditos del mapa */
+@media (min-width:761px){.crumb a{display:inline-block;padding:5px 0;margin:-5px 0}}
+.xsell a{display:inline-block;padding:3px 0}
+.leaflet-control-attribution a{display:inline-block;padding:4px 2px}
+/* foco que no queda tapado por la cabecera fija al saltar con Tab (WCAG 2.4.11) */
+html{scroll-padding-top:72px}
+/* modo de alto contraste de Windows: anillos de foco, pines y botones pulsados siguen viéndose */
+@media (forced-colors:active){:focus-visible{outline:3px solid CanvasText!important;outline-offset:2px}.pin{border:2px solid CanvasText;forced-color-adjust:none}[aria-pressed="true"],[aria-current="page"]{outline:2px solid Highlight}.st,.m{forced-color-adjust:none}}

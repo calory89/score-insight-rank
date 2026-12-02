@@ -1,0 +1,75 @@
+/* 2-dic-2026 bloque 18: accesibilidad, segunda ronda (va más allá del bloque 8).
+   Ojo: el CSS de Community (trozo ToolsPage) se carga DESPUÉS de este fichero, así que con la misma especificidad
+   gana el suyo (por eso varias reglas de letra de 12 px del bloque 14 no se veían en vivo). Aquí todo va con
+   "html body" delante para ganar sin !important. */
+
+/* 1. ficha: las flechas del carrusel (bloque 16) salían como botones sueltos de 20 px en móviles táctiles y en el
+   ordenador porque ".hv-gallery button { display: block }" pisaba su "display: none". Ahora solo salen donde
+   tocaba (ventana estrecha con ratón) y con sus 40 px. */
+html body .hv-gallery .b16-car-btn { display: none; }
+@media (max-width: 700px) and (hover: hover) and (pointer: fine) {
+  html body .hv-gallery .b16-car-btn { display: grid; }
+}
+
+/* 2. foco que nunca queda tapado (WCAG 2.4.11): al saltar con Tab, el navegador deja aire bajo la cabecera fija y
+   sobre la barra de abajo (pestañas del móvil, barra de precio de la ficha) */
+html { scroll-padding-top: 72px; scroll-padding-bottom: 24px; }
+@media (max-width: 767px) { html { scroll-padding-bottom: 96px; } }
+
+/* 3. letra mínima de 12 px que se lee, en móvil Y escritorio (lo del bloque 14 lo pisaba el CSS de Community) */
+html body .tp-dims.is-mini .tp-dim, html body .tp-dims.is-mini .tp-dim em, html body .tp-nota small,
+html body .tp-move, html body .tp-chip-visit, html body .tp-chip-rev, html body .tp-rev-badge,
+html body .tp-guide dt { font-size: 12px; }
+html body .hunt .r6-tile-kind, html body .hunt .rh-kf .r4-of { font-size: 12px; }
+/* /deals y páginas viejas: etiquetas de 11 px (también en escritorio) */
+html body #deals-main .text-\[11px\], html body .text-\[11px\].uppercase, html body footer .text-\[11px\] { font-size: 12px; }
+/* /map: leyenda del mapa (10 px) */
+html body .r10-key { font-size: 12px; line-height: 1.2; }
+html body .hm small, html body .hm em { font-size: max(11.5px, 1em); }
+
+/* 4. aviso de cookies en el móvil: de 11,5 a 12 px (sigue en una fila) y "Cookie policy" con zona de toque de 24 px */
+@media (max-width: 700px) { html body .rh-cookie-banner p { font-size: 12px !important; } }
+html body .rh-cookie-banner p a { display: inline-block; padding: 4px 0; margin: -4px 0; }
+
+/* 5. zonas de toque de 24 px o más (WCAG 2.5.8) en enlaces sueltos que medían 15-21 px */
+/* cabecera vieja de escritorio (/deals, /pricing, /sell...): Explore, Top 100, Map... */
+html body header nav[aria-label="Main"] > div > a { display: inline-block; padding: 6px 0; }
+/* pie viejo: fila de Top 100 (Bali medía 23 px de ancho) */
+html body footer a[href^="/top/"] { display: inline-block; min-width: 24px; text-align: center; }
+/* ficha: "Cómo evitar estafas", "Lista para la visita" bajo el botón del anuncio */
+html body .hv-aside-fine a { display: inline-block; padding: 5px 0; margin: -5px 0; }
+/* ficha en escritorio: "Total con gastos de compra" y "¿Eres la inmobiliaria...?" (el bloque 4 lo hizo solo en el móvil) */
+html body .hunt .r4-jump { display: inline-block; padding-top: 4px; padding-bottom: 4px; }
+html body .hunt .hv-claim button.hunt-link { min-height: 24px; }
+/* Top 100: casillas plegables "Cómo funciona el ranking", "Lo que todo comprador extranjero debe saber" */
+html body .tp details > summary, html body .tp-legal details > summary { min-height: 32px; display: flex; align-items: center; gap: 6px; }
+/* ficha de proyecto del Top: enlaces del registro, catastro, empresa y abogados (17 px) */
+html body .tp-legal a { display: inline-block; padding: 4px 0; }
+/* /map: "877 de 998 casas en esta vista" (19 px) */
+html body .r10-grip { min-height: 32px; }
+/* enlaces sueltos (único hijo de su párrafo o línea de lista) en guías, /method, /homes/<país>, /extension */
+html body main ul:not([class]) > li > a:only-child:not([class]), html body main p > a:only-child:not([class]) { display: inline-block; padding-top: 3px; padding-bottom: 3px; }
+
+/* 6. campos de formulario: anillo de foco visible al llegar con el teclado (antes solo cambiaba un poco el borde) */
+html body form input:focus-visible, html body form textarea:focus-visible, html body form select:focus-visible {
+  outline: 3px solid #F2B705; outline-offset: 2px;
+}
+/* /sell: la caja de fotos se marca al llegar con Tab a su campo (antes el campo era invisible para el teclado) */
+html body label:has(> input[type="file"].sr-only:focus-visible) { outline: 3px solid #F2B705; outline-offset: 2px; }
+
+/* 7. modo de alto contraste de Windows (forced-colors): anillos de foco, chips pulsados y la nota siguen viéndose
+   (las sombras y los fondos de color desaparecen en ese modo) */
+@media (forced-colors: active) {
+  html body :focus-visible { outline: 3px solid CanvasText !important; outline-offset: 2px; }
+  html body [aria-pressed="true"], html body [aria-current="page"], html body .is-on { outline: 2px solid Highlight; }
+  html body .is-score, html body .rh-score, html body .tp-nota { border: 1px solid CanvasText; }
+  html body .b16-car-btn, html body .hv-tabbar a, html body .rh-cookie-banner button { border: 1px solid ButtonText; }
+}
+
+/* 8. barra de traducir la descripción: la zona que anuncia la traducción ocupa la fila entera cuando tiene texto */
+html body .hv-translate > div[aria-live]:not(:empty) { flex-basis: 100%; }
+
+/* 9. home: el campo "Pega el enlace de un anuncio" medía 22 px de ancho en el móvil (el botón "Send link" se quedaba
+   todo el ancho por una regla de móvil); ahora el campo ocupa la fila y el botón lo que necesita */
+html body .hunt .hunt-home .hunt-quick-row > .hunt-primary { width: auto; flex: 0 0 auto; white-space: nowrap; }
+html body .hunt-home .hunt-quick-row label { flex: 1 1 140px; }

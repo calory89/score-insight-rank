@@ -5,6 +5,7 @@ import "./index.css";
 import "./a11y-b8.css"; // 2-dic-2026 bloque 8: accesibilidad (zonas de toque, contraste, foco, menos movimiento)
 import "./lib/perf.css";
 import "./mobile-b14.css"; // 2-dic-2026 bloque 14: diseño móvil, segunda ronda (coherencia entre páginas, 40 px, letra mínima 12 px, filas deslizables)
+import "./a11y-b18.css"; // 2-dic-2026 bloque 18: accesibilidad, segunda ronda (foco no tapado, 24 px, letra 12 px, alto contraste)
 import { initLang, startLang } from "./lib/lang";
 import { installEsUrls, dropStaleAlternates } from "./lib/esPath";
 import { isChunkError, reloadForNewBuild } from "./lib/chunkReload";
