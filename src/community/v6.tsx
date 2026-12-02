@@ -182,6 +182,10 @@ export function DetailGallery({ deal }: { deal: Deal }) {
   useEffect(() => { preloadImages(imgs.slice(i+1,i+2)); }, [deal.id,i]);
   if (!imgs.length) return null;
   const open = (n: number) => { setLb(n); bumpIx(); };
+  // 2-dec-2026 (block 6): closing the full-screen photos leaves the gallery on the photo you were looking at, and the
+  // phone carousel moves with the arrow keys once it has focus
+  const toPhoto = (n: number) => { setI(n); const el = track.current; if (el && el.clientWidth) el.scrollLeft = el.clientWidth * n; };
+  const keys = (e: React.KeyboardEvent<HTMLDivElement>) => { const el = e.currentTarget; if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); el.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * el.clientWidth, behavior: "smooth" }); } else if (e.key === "Enter" && e.target === el) { e.preventDefault(); open(i); } };
   // 26-nov-2026 (list of 1,000, idea 5): each photo says which one it is ("..., photo 2 of 8"), in the page's language
   const es = isEs(), name = es && (deal as any).title_es ? String((deal as any).title_es) : niceTitle(deal);
   const alt = (n: number) => es ? `${name}, foto ${n + 1} de ${imgs.length}` : `${name}, photo ${n + 1} of ${imgs.length}`;
@@ -195,10 +199,10 @@ export function DetailGallery({ deal }: { deal: Deal }) {
   return (
     <div className="hv-gallery" style={{ backgroundColor: cardColor(deal.slug) }}>
       <div className={"hv-mosaic n" + Math.min(imgs.length, 5)}>
-        {imgs.slice(0, 5).map((u, n) => <button key={u + n} style={lq(u, n)} onClick={() => open(n)} aria-label={es ? `Abrir la foto ${n + 1} de ${imgs.length}` : `Open photo ${n + 1} of ${imgs.length}`}><PropertyImage {...offer(u, n)} src={u} fallback={imgs.find(x=>x!==u)} alt={alt(n)} loading={n===0?"eager":"lazy"} /></button>)}
+        {imgs.slice(0, 5).map((u, n) => <button key={u + n} style={lq(u, n)} onClick={() => open(n)} aria-label={es ? `Abrir la foto ${n + 1} de ${imgs.length}` : `Open photo ${n + 1} of ${imgs.length}`}><PropertyImage {...offer(u, n)} src={u} fallback={imgs.find(x=>x!==u)} alt={alt(n)} loading={n===0?"eager":"lazy"} />{n === 4 && imgs.length > 5 && <span className="b6-more" aria-hidden="true">+{imgs.length - 5}</span>}</button>)}
         {imgs.length > 1 && <button className="hv-mosaic-all" onClick={() => open(0)}><Grid2x2 size={16} /> <span translate="no">{isEs() ? `Ver las ${imgs.length} fotos` : `Show all ${imgs.length} photos`}</span></button>}
       </div>
-      <div className="hv-carousel" ref={track} onScroll={(e) => setI(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
+      <div className="hv-carousel" ref={track} tabIndex={0} role="region" aria-roledescription={es ? "carrusel" : "carousel"} aria-label={es ? `Fotos, ${imgs.length}` : `Photos, ${imgs.length}`} onKeyDown={keys} onScroll={(e) => setI(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
         {imgs.map((u, n) => <button key={u + n} style={lq(u, n)} onClick={() => open(n)} aria-label={es ? `Abrir la foto ${n + 1} de ${imgs.length}` : `Open photo ${n + 1} of ${imgs.length}`}><PropertyImage {...offer(u, n)} src={u} fallback={imgs.find(x=>x!==u)} alt={alt(n)} loading={n===0?"eager":"lazy"} /></button>)}
       </div>
       {/* 29-nov-2026 (round 4): the counter is a button that opens every photo, and a thin bar shows how far along you are */}
@@ -206,7 +210,7 @@ export function DetailGallery({ deal }: { deal: Deal }) {
       {imgs.length > 1 && <span className="r4-prog" aria-hidden="true"><i style={{ width: `${((i + 1) / imgs.length) * 100}%` }} /></span>}
       {/* 29-nov-2026 (round 6): play the listing's real video, or a short tour of its own photos */}
       <TourPlay deal={deal} />
-      {lb !== null && <Lightbox images={imgs} start={lb} title={niceTitle(deal)} onClose={() => setLb(null)} />}
+      {lb !== null && <Lightbox images={imgs} start={lb} title={niceTitle(deal)} onClose={() => setLb(null)} onIndex={toPhoto} />}
     </div>
   );
 }
@@ -254,18 +258,22 @@ export function Nearby({ deal }: { deal: Deal }) {
   if (!n || !n.lat) return null;
   const regionOnly = n.approx && (deal.location_name || "").split(",").length <= 2;
   const items: [ReactNode, string, string][] = [];
+  // 2-dec-2026 (block 6): the labels in the page's language, and anything under 1 km says so (a station 400 m away
+  // read "0 km")
+  const es = isEs();
+  const km = (v: number) => (v < 1 ? (es ? "menos de 1 km" : "under 1 km") : `${Math.round(v)} km`);
   if (!regionOnly) {
-    if (n.sea_km != null) items.push([<Waves size={18} />, "Sea", n.sea_km < 1 ? "under 1 km" : `${Math.round(n.sea_km)} km`]);
-    if (n.lake) items.push([<Droplets size={18} />, n.lake.name, `${n.lake.km < 1 ? "under 1" : Math.round(n.lake.km)} km`]);
-    if (n.shop) items.push([<ShoppingBasket size={18} />, `Shop · ${n.shop.name}`, `${n.shop.km < 1 ? "under 1" : Math.round(n.shop.km)} km`]);
-    if (n.train) items.push([<TrainFront size={18} />, `Train · ${n.train.name}`, `${Math.round(n.train.km)} km`]);
+    if (n.sea_km != null) items.push([<Waves size={18} />, es ? "Mar" : "Sea", km(n.sea_km)]);
+    if (n.lake) items.push([<Droplets size={18} />, n.lake.name, km(n.lake.km)]);
+    if (n.shop) items.push([<ShoppingBasket size={18} />, `${es ? "Tienda" : "Shop"} · ${n.shop.name}`, km(n.shop.km)]);
+    if (n.train) items.push([<TrainFront size={18} />, `${es ? "Tren" : "Train"} · ${n.train.name}`, km(n.train.km)]);
   }
   // 21-nov-2026 (list2 36): a rough drive next to the straight line, always marked as an estimate (./n10/logic byCar)
   const car = n.airport ? byCar(n.airport.km) : null;
   if (n.airport) items.push([<Plane size={18} />, `${n.airport.code} · ${n.airport.name.replace(/\s*\([A-Z]{3}\)$/, "").replace(/ (International )?Airport$/i, "")}`, `${regionOnly ? "~" : ""}${n.airport.km} km${car ? (isEs() ? ` · unos ${car.km} km y ${car.min} min en coche (aprox.)` : ` · about ${car.km} km, ${car.min} min by car (approx.)`) : ""}`]);
   return (
-    <section className="hv-nearby">
-      <h2>Where it is</h2>
+    <section className="hv-nearby" id="where" aria-labelledby="b6-where-h">
+      <h2 id="b6-where-h">{es ? "Dónde está" : "Where it is"}</h2>
       {/* Every home in the same country on one map, this one in orange and open; zoom and drag freely. */}
       {/* 26-nov-2026 (Tanda 16, 760): Leaflet and the tiles load only when the map comes near the screen */}
       <WhenVisible fallback={<div className="hm is-embedded hm-detail"><div className="hm-map" /></div>}>
@@ -274,7 +282,12 @@ export function Nearby({ deal }: { deal: Deal }) {
         </Suspense>
       </WhenVisible>
       <p className="hunt-fine"><MapPin size={13} /> {deal.location_name}{regionOnly ? " · the seller only gives the region" : " · approximate area, not the exact house"}</p>
-      <Link className="hunt-secondary r5-bigmap" to={`/map?country=${encodeURIComponent(deal.country)}&focus=${encodeURIComponent(deal.slug)}`}><MapPin size={16} aria-hidden="true" /> {t("Open the big map")}</Link>
+      <div className="b6-map-actions">
+        <Link className="hunt-secondary r5-bigmap" to={`/map?country=${encodeURIComponent(deal.country)}&focus=${encodeURIComponent(deal.slug)}`}><MapPin size={16} aria-hidden="true" /> {t("Open the big map")}</Link>
+        {/* 2-dec-2026 (block 6): the same area in Google Maps (street view, satellite, travel times); the point is the
+            area, never presented as the exact house */}
+        <a className="hunt-secondary b6-gmaps" href={`https://www.google.com/maps/search/?api=1&query=${Number(n.lat).toFixed(4)},${Number(n.lng).toFixed(4)}`} target="_blank" rel="noopener noreferrer nofollow">{es ? "Ver la zona en Google Maps" : "See the area in Google Maps"}</a>
+      </div>
       {items.length > 0 && <ul>{items.map(([i, a, b]) => <li key={a}>{i}<span>{a}</span><b>{b}</b></li>)}</ul>}
       <p className="hunt-fine">{car ? t("Distances are straight lines, measured from the town. The drive to the airport is an estimate: roads about a third longer, at about 70 km/h.") : t("Distances are straight lines, measured from the town.")}</p>
     </section>

@@ -1,4 +1,4 @@
-import { QUICK, DIMS } from "./scores";
+import { QUICK, DIMS, ScoreBadge } from "./scores";
 import { PTYPES, FEE_STEPS, SEA_STEPS, AIR_STEPS, type ExtraParams } from "./findFilters";
 import { AlertSurveyMount, HelpfulMount, TocMount } from "./n9/mount";
 import { GLOSSARY_OF } from "./knowledgeRoutes";
@@ -232,7 +232,7 @@ export function CostPanel({ deal }: { deal: Row }) {
 }
 
 // ---------------------------------------------------------------- fullscreen gallery
-export function Lightbox({ images, start = 0, title, onClose }: { images: string[]; start?: number; title: string; onClose: () => void }) {
+export function Lightbox({ images, start = 0, title, onClose, onIndex }: { images: string[]; start?: number; title: string; onClose: () => void; onIndex?: (n: number) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(()=>{const previous=document.activeElement as HTMLElement;closeRef.current?.focus();return()=>previous?.focus();},[]);
@@ -241,11 +241,21 @@ export function Lightbox({ images, start = 0, title, onClose }: { images: string
   const [origin, setOrigin] = useState("50% 50%");
   useEffect(() => {
     const el = ref.current; if (el) el.scrollLeft = start * el.clientWidth;
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); };
+    // 2-dec-2026 (block 6): Home and End jump to the first and last photo
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); if (e.key === "Home") jump(0); if (e.key === "End") jump(images.length - 1); };
     document.addEventListener("keydown", key); document.body.style.overflow = "hidden";
     return () => { document.removeEventListener("keydown", key); document.body.style.overflow = ""; };
   }, []);
   const go = (n: number) => { const el = ref.current; if (!el) return; el.scrollBy({ left: n * el.clientWidth, behavior: "smooth" }); };
+  const jump = (n: number) => { const el = ref.current; if (!el) return; el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" }); };
+  // 2-dec-2026 (block 6): the photos either side of the one on screen download in the background, so a swipe never
+  // lands on a blank slide; the gallery behind is told which photo you stopped at
+  useEffect(() => { preloadImages([images[i + 1], images[i - 1]].filter(Boolean) as string[]); onIndex?.(i); }, [i]);
+  useEffect(() => { const th = strip.current?.querySelector<HTMLElement>('[aria-current="true"]'); if (th && strip.current) strip.current.scrollTo({ left: th.offsetLeft - strip.current.clientWidth / 2 + th.clientWidth / 2, behavior: "smooth" }); }, [i]);
+  const strip = useRef<HTMLDivElement>(null);
+  const es = isEs();
+  const last = images.length > 1 && i === images.length - 1;
+  const toSimilar = () => { onClose(); window.setTimeout(() => document.getElementById("similar")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
   // 21-nov-2026: a downward swipe closes the photos, as in phone galleries (sideways swipes still change photo).
   const drag = useRef<{ x: number; y: number; dy: number; on: boolean } | null>(null);
   const setPull = (dy: number) => { const el = ref.current; if (!el) return; el.style.transform = dy ? `translateY(${dy}px)` : ""; el.style.opacity = dy ? String(Math.max(0.35, 1 - dy / 400)) : ""; };
@@ -260,17 +270,23 @@ export function Lightbox({ images, start = 0, title, onClose }: { images: string
     onTouchEnd: () => { const d = drag.current; drag.current = null; if (!d?.on) return; if (d.dy > 110) onClose(); else setPull(0); },
   };
   return (
-    <div {...touch} onKeyDown={e=>{if(e.key!=="Tab")return;const nodes=Array.from(e.currentTarget.querySelectorAll<HTMLElement>("button:not([disabled]), [tabindex=\"0\"]"));const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}} className="hunt-lightbox" role="dialog" aria-modal="true" aria-label={`${title} photos`}>
-      <button ref={closeRef} className="hunt-lb-close" aria-label="Close photos" onClick={onClose}><X size={22} /></button>
+    <div {...touch} onKeyDown={e=>{if(e.key!=="Tab")return;const nodes=Array.from(e.currentTarget.querySelectorAll<HTMLElement>("button:not([disabled]), [tabindex=\"0\"]"));const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}} className="hunt-lightbox" role="dialog" aria-modal="true" aria-label={es ? `Fotos de ${title}` : `${title} photos`}>
+      <button ref={closeRef} className="hunt-lb-close" aria-label={es ? "Cerrar las fotos" : "Close photos"} onClick={onClose}><X size={22} /></button>
+      {/* 2-dec-2026 (block 6): which home these photos are, on wide screens */}
+      <p className="b6-lb-title" aria-hidden="true">{title}</p>
       <div className={"hunt-lb-track" + (zoom !== null ? " is-zoomed" : "")} ref={ref} onScroll={(e) => setI(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
-        {images.map((src, n) => <div key={n} className={"hunt-lb-slide" + (zoom === n ? " is-zoom" : "")}><PropertyImage src={src} fallback={images.find(x=>x!==src)} sizes="100vw" alt={`${title}, photo ${n + 1} of ${images.length}`} loading={Math.abs(n - start) < 2 ? "eager" : "lazy"}
+        {images.map((src, n) => <div key={n} className={"hunt-lb-slide" + (zoom === n ? " is-zoom" : "")}><PropertyImage src={src} fallback={images.find(x=>x!==src)} sizes="100vw" alt={es ? `${title}, foto ${n + 1} de ${images.length}` : `${title}, photo ${n + 1} of ${images.length}`} loading={Math.abs(n - start) < 2 ? "eager" : "lazy"}
           style={zoom === n ? { transformOrigin: origin } : undefined}
           onClick={(e) => { if (zoom === n) { setZoom(null); return; } const r = e.currentTarget.getBoundingClientRect(); setOrigin(`${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`); setZoom(n); }} /></div>)}
       </div>
       {images.length > 1 && <>
-        <button className="hunt-lb-prev" aria-label="Previous photo" onClick={() => go(-1)}><ChevronLeft size={26} /></button>
-        <button className="hunt-lb-next" aria-label="Next photo" onClick={() => go(1)}><ChevronRight size={26} /></button>
+        <button className="hunt-lb-prev" aria-label={es ? "Foto anterior" : "Previous photo"} onClick={() => go(-1)} disabled={i === 0}><ChevronLeft size={26} /></button>
+        <button className="hunt-lb-next" aria-label={es ? "Foto siguiente" : "Next photo"} onClick={() => go(1)} disabled={last}><ChevronRight size={26} /></button>
         <span className="hunt-lb-count" aria-hidden="true">{i + 1} / {images.length}</span>
+        {/* 2-dec-2026 (block 6): a row of small photos to jump straight to one (wide screens), and after the last photo
+            a way on to the similar homes instead of a dead end */}
+        {images.length > 2 && <div className="b6-lb-strip" ref={strip} aria-label={es ? "Todas las fotos" : "All photos"}>{images.map((src, n) => <button key={n} type="button" aria-current={n === i ? "true" : undefined} aria-label={es ? `Ir a la foto ${n + 1}` : `Go to photo ${n + 1}`} onClick={() => jump(n)}><img src={thumb(src)} alt="" loading="lazy" decoding="async" width={96} height={64} onError={(e) => { const im = e.currentTarget; if (im.src !== src) im.src = src; else im.style.visibility = "hidden"; }} /></button>)}</div>}
+        {last && document.getElementById("similar") && <button type="button" className="b6-lb-next-homes" onClick={toSimilar}>{es ? "Ver casas parecidas" : "See similar homes"} <ChevronRight size={16} aria-hidden="true" /></button>}
         <span className="sr-only" aria-live="polite" aria-atomic="true">{photoOf(i + 1, images.length)}</span>
       </>}
     </div>
@@ -286,6 +302,8 @@ export function MiniCard({ d, base }: { d: Row; base?: number | null }) {
   const warm = () => { prefetchDetail(d.slug, call); preloadImages((d.image_urls || []).slice(0, 1)); };
   return (
     <Link className="hunt-minicard" to={`/deal/${d.slug}`} onMouseEnter={warm} onTouchStart={warm} onFocus={warm}>
+      {/* 2-dec-2026 (block 6): the card carries its RealHunt score, the same badge as the feed, so two homes compare at a glance */}
+      <span className="b6-mini-score"><ScoreBadge deal={d} /></span>
       <PropertyImage src={thumb(d.image_urls?.[0])} fallback={thumb(d.image_urls?.[0]) !== d.image_urls?.[0] ? d.image_urls?.[0] : d.image_urls?.[1]} alt={niceTitle(d)} loading="lazy" width={480} height={360} />
       <div><strong>{money(d.price_eur)}{diff != null && Math.abs(diff) >= 500 && <em className={"r5-diff " + (diff < 0 ? "is-less" : "is-more")} title={isEs() ? (diff < 0 ? "Menos que esta casa" : "Más que esta casa") : (diff < 0 ? "Less than this home" : "More than this home")}>{diff < 0 ? "−" : "+"}{money(Math.abs(diff))}</em>}</strong><CardCheck d={d as any} /><span>{niceTitle(d)}</span>{facts && <small className="r5-mf">{facts}</small>}<small><MapPin size={11} /> {d.location_name || d.country}</small></div>
     </Link>
@@ -307,17 +325,24 @@ export function SimilarHomes({ slug, deal }: { slug: string; deal?: Row }) {
   }, [all, slug]);
   const shown = mode ? alt[mode] || [] : rows || [];
   const modes = SIM_MODES.filter(([m]) => (alt[m] || []).length > 0);
+  const es = isEs();
+  // 2-dec-2026 (block 6): while the similar homes load, grey cards hold their place, so the page below does not jump
+  if (rows === null && !modes.length) return <section className="hunt-similar b6-sim-wait" aria-busy="true"><h2>{t("Similar homes")}</h2><div className="hunt-minigrid">{[0, 1, 2].map((n) => <span key={n} className="b6-sim-ghost" />)}</div></section>;
   if (!rows?.length && !modes.length) return null;
+  const region = deal ? regionOf(deal as any) : "";
+  const cslug = deal?.country ? encodeURIComponent(String(deal.country).toLowerCase().replace(/ /g, "-")) : "";
   return (
     <section className="hunt-similar" id="similar">
       <h2>{t("Similar homes")}</h2>
       {modes.length > 0 && <div className="hunt-chips rh-sim-modes" role="group" aria-label={t("Show similar homes that are")}>
         <button type="button" aria-pressed={!mode} onClick={() => setMode("")}>{t("Most alike")}</button>
-        {modes.map(([m, label]) => <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(mode === m ? "" : m)}>{t(label)}</button>)}
+        {modes.map(([m, label]) => <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(mode === m ? "" : m)}>{t(label)} <small className="b6-sim-n">{(alt[m] || []).length}</small></button>)}
       </div>}
       {deal?.price_eur != null && <p className="r5-sim-sub">{isEs() ? "Puntuadas por RealHunt con el mismo método. La cifra pequeña es lo que cuesta de menos o de más que esta casa." : "Scored by RealHunt the same way. The small figure is how much less or more it costs than this home."}</p>}
       <div className="hunt-minigrid" onTouchStart={(e) => e.stopPropagation()}>{shown.map((d) => <MiniCard key={d.id} d={d} base={deal?.price_eur} />)}</div>
-      {deal?.country && <Link className="hunt-secondary r5-sim-all" to={`/homes/${encodeURIComponent(String(deal.country).toLowerCase().replace(/ /g, "-"))}`}>{isEs() ? "Ver todas las casas de este país" : `See every home in ${deal.country}`} <ChevronRight size={16} aria-hidden="true" /></Link>}
+      {deal?.country && <Link className="hunt-secondary r5-sim-all" to={`/homes/${cslug}`}>{isEs() ? "Ver todas las casas de este país" : `See every home in ${deal.country}`} <ChevronRight size={16} aria-hidden="true" /></Link>}
+      {/* 2-dec-2026 (block 6): two more ways on from here: the homes of the same region, and all of them on the map */}
+      {deal?.country && <p className="b6-sim-more">{region && <><Link className="hunt-link" to={`/homes/${cslug}/${slugify(region)}`}>{es ? `Casas en ${region}` : `Homes in ${region}`}</Link> · </>}<Link className="hunt-link" to={`/map?country=${encodeURIComponent(String(deal.country))}&focus=${encodeURIComponent(deal.slug)}`}><MapPin size={13} aria-hidden="true" /> {es ? "Verlas en el mapa" : "See them on the map"}</Link></p>}
     </section>
   );
 }

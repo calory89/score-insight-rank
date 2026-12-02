@@ -4,6 +4,7 @@ import {BoardWorkspace, AccountNotifications} from "./OperationsTools";
 // Nothing here sends email or push: notifications live only inside the site.
 import { fmtDay } from "@/lib/dates";
 import { useEffect, useMemo, useRef, useState, type ReactNode, type TouchEvent } from "react";
+import { isEs } from "@/lib/lang";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Bell, X, Plus, Check, Share2, Trash2, Moon, Sun, Map as MapIcon, Scale, Flame, Heart, Bookmark, Trophy, Eye, Send, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -480,7 +481,8 @@ export function useHomeSwipe(slug?: string) {
   const handlers = {
     onTouchStart: (e: TouchEvent) => {
       const t = e.target as HTMLElement;
-      start.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, ok: !t.closest(".hunt-media, input, textarea, select, .leaflet-container, .hv-sheet") };
+      start.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, ok: !t.closest(".hunt-media, input, textarea, select, .leaflet-container, .hv-sheet, .hv-gallery, .hunt-lightbox, .hunt-minigrid, .r5-jump, .hm") };
+      // 2-dec-2026 (block 6): swiping through the photos, the similar homes row or the map no longer jumps to another home
     },
     onTouchEnd: (e: TouchEvent) => {
       const s = start.current; start.current = null;
@@ -491,15 +493,31 @@ export function useHomeSwipe(slug?: string) {
       if (to) navigate(`/deal/${encodeURIComponent(to)}`);
     },
   };
-  return { prev, next, handlers, pos: i >= 0 ? `${i + 1} of ${list.length}` : "" };
+  // 2-dec-2026 (block 6): on a computer the arrow keys move to the previous or next home, as a swipe does on a phone
+  // (not while typing, not with a modifier key, not while the full-screen photos are open)
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const el = e.target as HTMLElement | null;
+      if (el && el.closest("input, textarea, select, [contenteditable], .hv-carousel, .hunt-lightbox, .leaflet-container, .r5-jump, [role=dialog]")) return;
+      if (document.querySelector(".hunt-lightbox")) return;
+      const to = e.key === "ArrowRight" ? next : prev;
+      if (to) navigate(`/deal/${encodeURIComponent(to)}`);
+    };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [prev, next]);
+  return { prev, next, handlers, pos: i >= 0 ? (isEs() ? `${i + 1} de ${list.length}` : `${i + 1} of ${list.length}`) : "" };
 }
 export function HomeNav({ prev, next, pos }: { prev: string | null; next: string | null; pos: string }) {
   if (!prev && !next) return null;
+  const es = isEs();
   return (
-    <nav className="hv-homenav" aria-label="Other homes">
-      {prev ? <Link to={`/deal/${encodeURIComponent(prev)}`}><ChevronLeft size={16} /> Previous</Link> : <span />}
-      <small>{pos}{pos ? " · swipe to move" : ""}</small>
-      {next ? <Link to={`/deal/${encodeURIComponent(next)}`}>Next home <ChevronRight size={16} /></Link> : <span />}
+    <nav className="hv-homenav" aria-label={es ? "Otras casas" : "Other homes"}>
+      {prev ? <Link to={`/deal/${encodeURIComponent(prev)}`} rel="prev"><ChevronLeft size={16} aria-hidden="true" /> {es ? "Anterior" : "Previous"}</Link> : <span />}
+      <small>{pos}{pos ? (es ? " · desliza o usa ← →" : " · swipe or use ← →") : ""}</small>
+      {next ? <Link to={`/deal/${encodeURIComponent(next)}`} rel="next">{es ? "Casa siguiente" : "Next home"} <ChevronRight size={16} aria-hidden="true" /></Link> : <span />}
     </nav>
   );
 }

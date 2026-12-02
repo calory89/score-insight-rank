@@ -156,6 +156,7 @@ import "./round04.css"; // 29-nov-2026 round 4: top of a home page (gallery, pri
 import "./round05.css"; // 29-nov-2026 round 5: body of a home page (costs, taxes, area, your numbers, similar homes)
 import { JumpNav } from "./round05";
 import "./nav-b5.css"; // 2-dic-2026 bloque 5: home y navegación
+import "./ficha-b6.css"; // 2-dic-2026 bloque 6: fichas (galería, nota, parecidas, mapa)
 import "./round06.css"; // 29-nov-2026 round 6: videos (play pill, quick tours row; the player is loaded on tap)
 import { TourRow } from "./round06";
 import { realVideo } from "./tour";

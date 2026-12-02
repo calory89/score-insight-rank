@@ -1,0 +1,35 @@
+/* 2-dec-2026 block 6/30: home pages (gallery, score explained, similar homes, map) */
+.rh-scores-head .b6-weak, .rh-scores-head .b6-rank { display: block; margin-top: 2px; }
+.rh-scores-head .b6-rank { color: var(--c-ok, #1e7a46); font-weight: 600; }
+.b6-score-tools { margin: 10px 0 4px; font-size: 14px; }
+.b6-score-tools .hunt-link { background: none; border: 0; padding: 0; font: inherit; color: var(--c-accent, #c2410c); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* full-screen photos: thumbnails, title, way on to similar homes */
+.b6-lb-strip { position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); bottom: calc(max(18px, env(safe-area-inset-bottom)) + 36px); display: flex; gap: 6px; max-width: min(92vw, 820px); overflow-x: auto; scrollbar-width: none; padding: 4px; }
+.b6-lb-strip::-webkit-scrollbar { display: none; }
+.b6-lb-strip button { flex: 0 0 auto; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: #222; opacity: .6; cursor: pointer; line-height: 0; }
+.b6-lb-strip button[aria-current="true"] { border-color: #fff; opacity: 1; }
+.b6-lb-strip img { width: 72px; height: 48px; object-fit: cover; display: block; }
+@media (max-width: 700px), (max-height: 520px) { .b6-lb-strip { display: none; } }
+.b6-lb-title { position: absolute; z-index: 2; top: 18px; left: 20px; right: 80px; margin: 0; color: #fff; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .9; }
+@media (max-width: 700px) { .b6-lb-title { display: none; } }
+.hunt-lightbox .b6-lb-next-homes { position: absolute; z-index: 3; left: 50%; top: auto; bottom: calc(max(18px, env(safe-area-inset-bottom)) + 104px); transform: translateX(-50%); white-space: nowrap; background: #fff !important; color: #111 !important; width: auto; height: auto; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 12px 20px; min-height: 44px; background: #fff; color: #111; font-weight: 700; font-size: 15px; box-shadow: 0 6px 24px rgba(0,0,0,.35); cursor: pointer; }
+@media (max-width: 700px), (max-height: 520px) { .hunt-lightbox .b6-lb-next-homes { bottom: calc(max(18px, env(safe-area-inset-bottom)) + 40px); } }
+.hunt-lb-prev:disabled, .hunt-lb-next:disabled { opacity: .3; cursor: default; }
+
+/* gallery */
+.hv-mosaic > button { position: relative; }
+.b6-more { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.42); color: #fff; font-size: 26px; font-weight: 800; pointer-events: none; }
+.hv-carousel:focus-visible { outline: 3px solid var(--c-accent, #c2410c); outline-offset: -3px; }
+
+/* similar homes */
+.hunt-minicard { position: relative; }
+.b6-mini-score { position: absolute; top: 8px; right: 8px; z-index: 1; padding: 0 !important; display: block !important; }
+.b6-sim-n { font-size: 12px; opacity: .7; margin-left: 2px; }
+.b6-sim-more { margin: 10px 0 0; font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.b6-sim-ghost { display: block; flex: 0 0 min(72%, 260px); aspect-ratio: 4 / 4.4; border-radius: 16px; background: linear-gradient(100deg, #eceef0 30%, #f5f6f7 50%, #eceef0 70%); background-size: 220% 100%; animation: r5-sheen 1.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .b6-sim-ghost { animation: none; } }
+
+/* map */
+.b6-map-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.b6-map-actions .hunt-secondary { margin: 0; }

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { isEs } from "@/lib/lang";
 
 const PARTS: [string, string, string, string][] = [
+  ["photos", ".hv-gallery", "Photos", "Fotos"],
   ["costs", ".rh-chk-total", "Costs", "Costes"],
   ["price", ".rh-home-article", "Good price?", "¿Buen precio?"],
   ["yours", ".n10-yours", "Your numbers", "Tus números"],
@@ -12,6 +13,8 @@ const PARTS: [string, string, string, string][] = [
   ["taxes", ".rh-taxes", "Taxes", "Impuestos"],
   ["area", ".hv-nearby", "Area", "Zona"],
   ["similar", ".hunt-similar", "Similar homes", "Casas parecidas"],
+  // 2-dec-2026 (block 6): the questions and comments at the end of the page get their own chip
+  ["talk", "#discussion", "Questions", "Preguntas"],
 ];
 
 export function JumpNav({ slug }: { slug: string }) {
