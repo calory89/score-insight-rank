@@ -20,6 +20,8 @@ if(el.classList.contains('small')&&'IntersectionObserver' in window){var io=new 
 /* 2-dic-2026 bloque 5 (navegación): el filtro de barrio de una ciudad va en la dirección (?nb=Lincoln%20Park), así
    se puede compartir, volver atrás y llegar ya filtrado desde la ficha de un piso ("Ver todos en Lincoln Park"). */
 (function(){var bs=document.querySelectorAll('.nbf');if(!bs.length||!window.history||!history.replaceState)return;
-[].forEach.call(bs,function(b){b.addEventListener('click',function(){try{var u=new URL(location.href),n=b.getAttribute('data-nb');if(n)u.searchParams.set('nb',n);else u.searchParams.delete('nb');history.replaceState(null,'',u.toString())}catch(e){}})});
+/* bloque 8 (accesibilidad): cada botón de barrio dice si está pulsado (aria-pressed), igual que su estilo .on */
+function sync(){[].forEach.call(bs,function(x){x.setAttribute('aria-pressed',x.classList.contains('on')?'true':'false')})}sync();
+[].forEach.call(bs,function(b){b.addEventListener('click',function(){setTimeout(sync,0);try{var u=new URL(location.href),n=b.getAttribute('data-nb');if(n)u.searchParams.set('nb',n);else u.searchParams.delete('nb');history.replaceState(null,'',u.toString())}catch(e){}})});
 var q=null;try{q=new URLSearchParams(location.search).get('nb')}catch(e){}if(!q)return;
 for(var i=0;i<bs.length;i++){if(bs[i].getAttribute('data-nb')===q){bs[i].click();var l=document.querySelector('.nbs');if(l&&l.scrollIntoView)l.scrollIntoView({block:'start'});break}}})();

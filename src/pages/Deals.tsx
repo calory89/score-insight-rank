@@ -40,7 +40,9 @@ const Chip = ({
   children: React.ReactNode;
 }) => (
   <button
+    type="button"
     onClick={onClick}
+    aria-pressed={active}
     className={`text-[13px] rounded-full px-3.5 py-2 min-h-[40px] whitespace-nowrap shrink-0 border transition-colors ${
       active
         ? "bg-[#111214] text-white border-[#111214]"
@@ -105,6 +107,8 @@ const Deals = () => {
     <div className="min-h-screen bg-paper">
       <RHNav />
 
+      {/* 2-dic-2026 bloque 8 (accesibilidad): un <main> propio, así la cabecera y el pie quedan fuera de él (landmarks) */}
+      <main id="deals-main">
       {/* HEADER */}
       <section className="max-w-[1140px] mx-auto px-5 sm:px-6 pt-10 sm:pt-16 pb-8">
         <div className="max-w-[760px]">
@@ -141,29 +145,29 @@ const Deals = () => {
       {/* FILTERS */}
       <div className="sticky top-16 z-30 bg-paper/90 backdrop-blur-md border-y border-hairline">
         <div className="max-w-[1140px] mx-auto px-5 sm:px-6 py-3 sm:py-4 flex flex-col gap-2 sm:gap-3">
-          <div className="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto scrollbar-none -mx-5 px-5 sm:mx-0 sm:px-0">
+          <div role="group" aria-label="Country" className="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto scrollbar-none -mx-5 px-5 sm:mx-0 sm:px-0">
             <Chip active={country === "all"} onClick={() => setCountry("all")}>
               All countries
             </Chip>
             {countries.map((c) => (
               <Chip key={c.name} active={country === c.name} onClick={() => setCountry(c.name)}>
-                {flagOf(c.code)} {c.name}
+                <span aria-hidden="true">{flagOf(c.code)}</span> {c.name}
               </Chip>
             ))}
           </div>
-          <div className="flex flex-nowrap sm:flex-wrap gap-2 items-center overflow-x-auto scrollbar-none -mx-5 px-5 sm:mx-0 sm:px-0">
+          <div role="group" aria-label="Price, type and order" className="flex flex-nowrap sm:flex-wrap gap-2 items-center overflow-x-auto scrollbar-none -mx-5 px-5 sm:mx-0 sm:px-0">
             {PRICE_BANDS.map((b) => (
               <Chip key={b.key} active={band === b.key} onClick={() => setBand(b.key)}>
                 {b.label}
               </Chip>
             ))}
-            <span className="w-px h-6 bg-[var(--rh-hairline)] mx-1 hidden sm:block" />
+            <span aria-hidden="true" className="w-px h-6 bg-[var(--rh-hairline)] mx-1 hidden sm:block" />
             {TYPES.map((t) => (
               <Chip key={t.key} active={type === t.key} onClick={() => setType(t.key)}>
                 {t.label}
               </Chip>
             ))}
-            <span className="w-px h-6 bg-[var(--rh-hairline)] mx-1 hidden sm:block" />
+            <span aria-hidden="true" className="w-px h-6 bg-[var(--rh-hairline)] mx-1 hidden sm:block" />
             {SORTS.map((s) => (
               <Chip key={s.key} active={sort === s.key} onClick={() => setSort(s.key)}>
                 {s.label}
@@ -175,7 +179,8 @@ const Deals = () => {
 
       {/* GRID */}
       <section className="max-w-[1140px] mx-auto px-5 sm:px-6 py-12">
-        <div className="text-[13px] text-ink-soft mb-6 tabular">
+        <h2 className="sr-only">All deals</h2>
+        <div className="text-[13px] text-ink-soft mb-6 tabular" role="status" aria-live="polite">
           {filtered.length} {filtered.length === 1 ? "deal" : "deals"}
         </div>
 
@@ -235,6 +240,7 @@ const Deals = () => {
           </div>
         </section>
       </div>
+      </main>
 
       <RHFooter />
     </div>

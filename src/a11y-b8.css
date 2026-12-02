@@ -1,0 +1,22 @@
+/* 2-dic-2026 bloque 8 (accesibilidad). Cambios pequeños y sin tocar la marca:
+   - Enlaces sueltos pequeños (fuentes de datos de la ficha, enlaces de la home): zona de toque de ~24-26 px con
+     relleno vertical en el propio enlace inline (no mueve el texto ni cambia el alto de la línea).
+   - Contraste: el verde de "sube N puestos" del Top pasa de 4,4:1 a 5,2:1 sobre blanco.
+   - Foco de teclado visible en el buscador y sin desplazamiento suave si el sistema pide menos movimiento. */
+.rh-risk-src a, .r4-src a, .rh-taxes-note a, .n9-checked-by a, .n10-src a,
+.rh-faq .hunt-fine a, .r5-help .hunt-fine a, .b6-sim-more a,
+.hunt :is(p, li) > a.hunt-link, .hunt .hunt-fine a, .tp-tw td a, .tp-units td a {
+  padding-block: 5px !important; /* !important: ds.css (carga después) pone padding 0 a los .hunt-link dentro de un párrafo */
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+@media (max-width: 767px) {
+  .hunt .r1-stats a.r1-stat-link { padding-block: 4px; margin-block: -4px; }
+}
+body .tp-move.is-up { color: #0B7D43; }
+/* Campo de búsqueda: su borde ya cambia al enfocar; además un anillo claro para teclado (foco en el campo, no en el ratón) */
+.hunt .hv-search:has(input:focus-visible) { outline: 2px solid var(--c-accent, #D4420C); outline-offset: 2px; }
+#main-content:focus { outline: none; }
+/* El enlace "Saltar al contenido" sobre todo lo demás y con contraste claro */
+a[href="#main-content"]:focus { background: #111214 !important; color: #fff !important; outline: 3px solid #D4420C; outline-offset: 2px; }
+/* Menos movimiento: sin desplazamiento suave (las animaciones ya se cortan en index.css) */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }

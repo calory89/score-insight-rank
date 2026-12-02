@@ -10,7 +10,7 @@ import { useCommunity } from "./ctx";
 import { Lightbox } from "./extras";
 import { LegalBox, MoneyNote, PriceVsArea, QaList, ReviewAndReport, ReviewReply, ReviewsBox, VerifiedBox, VisitBadge, VisitBox } from "./topTrustUI";
 import { ArrowDown, ArrowUp, BadgeCheck, Camera, Bookmark, Building2, Check, ChevronLeft, ExternalLink, FileUp, Heart, Loader2, MapPin, MessageCircle, Share2, ShieldCheck, Trophy, X } from "lucide-react";
-import { t } from "./i18n";
+import { t, getLang } from "./i18n";
 
 const rpc = async (fn: string, args: Record<string, unknown> = {}) => { const { data, error } = await (supabase as any).rpc(fn, args); if (error) throw error; return data; };
 const ev = (n: string) => { try { (window as any).clarity?.("event", n); } catch { /* ignore */ } };
@@ -119,7 +119,7 @@ export function DimBars({ dims, keys, mini }: { dims: any; keys?: string[]; mini
 function Move({ rank, base }: { rank: number; base: number }) {
   const d = base - rank;
   if (!d) return <span className="tp-move is-flat">·</span>;
-  return d > 0 ? <span className="tp-move is-up" title={`${d} places up thanks to buyers`}><ArrowUp size={12} />{d}</span> : <span className="tp-move is-down" title={`${-d} places down`}><ArrowDown size={12} />{-d}</span>;
+  return d > 0 ? <span className="tp-move is-up" title={`${d} places up thanks to buyers`}><ArrowUp size={12} aria-hidden="true" />{d}<span className="sr-only"> {getLang() === "es" ? "puestos arriba" : "places up"}</span></span> : <span className="tp-move is-down" title={`${-d} places down`}><ArrowDown size={12} aria-hidden="true" />{-d}<span className="sr-only"> {getLang() === "es" ? "puestos abajo" : "places down"}</span></span>;
 }
 
 function HowItWorks({ dest }: { dest: string }) {

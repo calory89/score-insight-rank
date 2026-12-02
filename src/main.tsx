@@ -2,6 +2,7 @@ import "./lib/static-db";
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
+import "./a11y-b8.css"; // 2-dic-2026 bloque 8: accesibilidad (zonas de toque, contraste, foco, menos movimiento)
 import "./lib/perf.css";
 import { initLang, startLang } from "./lib/lang";
 import { installEsUrls, dropStaleAlternates } from "./lib/esPath";

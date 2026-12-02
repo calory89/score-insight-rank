@@ -42,7 +42,7 @@ html.rh-dark .rh-cookie-banner :is(.rh-cb-accept, .rh-cb-essential) { background
 @media (max-width: 400px) {
   .rh-cookie-banner > div { max-width: calc(100vw - 16px) !important; }
   .rh-cookie-banner p { min-width: 0; overflow-wrap: anywhere; }
-  .rh-cookie-banner p a { white-space: normal; display: inline-block; padding: 4px 0; }
+  .rh-cookie-banner p a { white-space: normal; display: inline-block; padding: 5px 0; margin: -1px 0; } /* bloque 8: 25 px de alto (mínimo 24 de WCAG 2.5.8) sin mover el texto */
 }
 /* tablets and small laptops: the home page keeps its action bar here too (src/community/rh2-design.css) */
 @media (min-width: 701px) and (max-width: 1099.98px) {

@@ -6,15 +6,15 @@ const RHFooter = () => (
     <div className="max-w-[1140px] mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-6">
       <div className="flex flex-wrap items-center gap-3">
         <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-hairline bg-surface text-[12px] text-ink-muted">
-          <FileSearch size={13} className="text-[#D4420C]" />
+          <FileSearch size={13} className="text-[#D4420C]" aria-hidden="true" />
           No black box, every number sourced
         </span>
         <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-hairline bg-surface text-[12px] text-ink-muted">
-          <ShieldCheck size={13} className="text-[#1E6B4F]" />
+          <ShieldCheck size={13} className="text-[#1E6B4F]" aria-hidden="true" />
           GDPR-friendly, we never sell your data
         </span>
       </div>
-      <nav className="flex flex-wrap items-center gap-x-6 gap-y-0 md:gap-y-2 md:justify-end text-[13px] text-ink-soft [&>a]:py-2.5 md:[&>a]:py-0">
+      <nav aria-label="About RealHunt" className="flex flex-wrap items-center gap-x-6 gap-y-0 md:gap-y-2 md:justify-end text-[13px] text-ink-soft [&>a]:py-2.5 md:[&>a]:py-1">
         <Link to="/method" className="hover:text-ink transition-colors">Method</Link>
         <Link to="/pricing" className="hover:text-ink transition-colors">Pricing</Link>
         <Link to="/for-agents" className="hover:text-ink transition-colors">For Agents</Link>
@@ -26,7 +26,7 @@ const RHFooter = () => (
     </div>
     {/* 2-dic-2026 (bloque 5, navegación): una fila con las secciones grandes, para seguir mirando casas al llegar al final */}
     <nav aria-label="Explore RealHunt" className="border-t border-hairline">
-      <div className="max-w-[1140px] mx-auto px-6 py-5 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-ink-soft">
+      <div className="max-w-[1140px] mx-auto px-6 py-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] text-ink-soft [&>a]:py-1.5">
         <span className="font-medium text-ink">Keep exploring:</span>
         <Link to="/" className="hover:text-ink transition-colors">All homes</Link>
         <Link to="/top" className="hover:text-ink transition-colors">Top 100</Link>
@@ -46,7 +46,7 @@ const RHFooter = () => (
           <span>·</span>
           <span>© {new Date().getFullYear()}</span>
         </div>
-        <span>Made with rigor in 🇪🇸 · realhunt.co</span>
+        <span>Made with rigor in <span role="img" aria-label="Spain">🇪🇸</span> · realhunt.co</span>
       </div>
     </div>
   </footer>

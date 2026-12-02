@@ -43,7 +43,7 @@ const RHNav = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-paper/85 backdrop-blur-md border-b border-hairline">
-      <nav className="max-w-[1240px] mx-auto flex items-center justify-between px-4 md:px-6 h-16">
+      <nav aria-label="Main" className="max-w-[1240px] mx-auto flex items-center justify-between px-4 md:px-6 h-16">
         <Link to="/" className="inline-flex items-center gap-2.5 font-display text-[22px] tracking-tight text-ink leading-none"><LogoMark />RealHunt</Link>
 
         <div className="hidden md:flex items-center gap-5 lg:gap-6 text-[14px]">
@@ -52,9 +52,9 @@ const RHNav = () => {
           {!onDeals && <Link to={user ? "/app" : "/auth/sign-up"} onClick={() => { if (!user) fbLead({ content_name: "open_the_app", source: "nav_desktop" }); }} className="rh-btn-primary !px-5 !py-2.5 !text-[14px]">Open the app →</Link>}
           {user ? (
             <div className="relative" ref={menuRef}>
-              <button onClick={() => setMenu((v) => !v)} className="inline-flex items-center gap-2 pl-1 pr-2 py-1 rounded-full border border-hairline bg-white hover:border-ink">
+              <button type="button" onClick={() => setMenu((v) => !v)} aria-label="Account menu" aria-haspopup="menu" aria-expanded={menu} className="inline-flex items-center gap-2 pl-1 pr-2 py-1 rounded-full border border-hairline bg-white hover:border-ink">
                 {avatar ? <img src={avatar} alt="" className="h-8 w-8 rounded-full object-cover" referrerPolicy="no-referrer" /> : <span className="h-8 w-8 rounded-full bg-ink text-paper inline-flex items-center justify-center text-[13px] font-medium">{initial}</span>}
-                <ChevronDown size={14} className="text-ink-muted" />
+                <ChevronDown size={14} className="text-ink-muted" aria-hidden="true" />
               </button>
               {menu && (
                 <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-hairline bg-white shadow-xl p-2 z-50">
@@ -73,12 +73,12 @@ const RHNav = () => {
         <div className="md:hidden flex items-center gap-1.5">
 
           {user ? <Link to="/account/saved" aria-label="Account" className="p-1">{avatar ? <img src={avatar} alt="" className="h-8 w-8 rounded-full object-cover" referrerPolicy="no-referrer" /> : <span className="h-8 w-8 rounded-full bg-ink text-paper inline-flex items-center justify-center text-[13px]">{initial}</span>}</Link> : <button onClick={() => setAuth(true)} className="px-3 py-1.5 rounded-full border border-ink text-[13px] font-medium">Sign in</button>}
-          <button className="p-2 -mr-2 text-ink" onClick={() => setOpen((v) => !v)} aria-label={open ? "Close menu" : "Open menu"}>{open ? <X size={20} /> : <Menu size={20} />}</button>
+          <button type="button" className="p-2.5 -mr-2.5 text-ink" onClick={() => setOpen((v) => !v)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="rh-nav-mobile">{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </nav>
 
       {open && (
-        <div className="md:hidden border-t border-hairline bg-paper">
+        <div id="rh-nav-mobile" className="md:hidden border-t border-hairline bg-paper">
           <div className="max-w-[1240px] mx-auto px-4 py-4 flex flex-col gap-1">
             {NAV_ITEMS.map((item) => item.ext ? <a key={item.to} href={item.to} className="py-3 text-ink text-[15px] hairline-b">{item.label}</a> : <Link key={item.to} to={item.to} className="py-3 text-ink text-[15px] hairline-b">{item.label}</Link>)}
             <Link to="/account/alerts" className="py-3 text-ink text-[15px] hairline-b">Alerts</Link>
