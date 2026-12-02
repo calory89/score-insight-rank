@@ -43,7 +43,8 @@ describe("one count for the whole site (idea 52)", () => {
     // round 9: the hub writes the count with its thousands separator ("1,146 homes")
     expect(text(out.get("/cheap-houses")!.body)).toContain(`${String(want.homes).replace(/\B(?=(\d{3})+(?!\d))/g, ",")} homes in ${want.countries} countries`);
     expect(out.get("/homes")!.title).toBe(`Homes for sale by country: ${want.homes} homes in ${want.countries} countries`);
-    expect(text(outEs.get("/homes")!)).toContain(`${want.homes} viviendas en ${want.countries} países`);
+    // 2-dic-2026: past 999 homes the Spanish hub writes the count with its thousands point ("1.366 viviendas")
+    expect(text(outEs.get("/homes")!)).toContain(`${String(want.homes).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} viviendas en ${want.countries} países`);
   });
 });
 
