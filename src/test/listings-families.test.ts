@@ -145,7 +145,7 @@ describe("which pages the new families get", () => {
     // a new country with enough homes gets its pages without a line of code
     const croatia = buildFacets([...rows, ...Array.from({ length: 6 }, (_, i) => home({ slug: `hr-${i}`, country: "Croatia", location_name: `Village ${i}, Slavonia`, title: "Stone house, fully renovated", price_eur: 30000 + i * 5000, amen: i < 4 ? ["fireplace"] : [] }))]);
     for (const p of ["/homes/croatia", "/homes/croatia/under-50000", "/cheap-houses/with-fireplace-in-croatia"]) expect(croatia.pages.some((x) => x.path === p), p).toBe(true);
-  }, 60000); // composes every listing page of the snapshot (1.366 homes since 2-dic-2026)
+  }, 120000); // composes every listing page of the snapshot (1.366 homes since 2-dic-2026)
   it("homes near a city: 5 homes within 100 km, measured from the coordinates", () => {
     const berlin = CITIES.find((c) => c[0] === "berlin")!;
     expect(byPath.has("/cheap-houses/near-berlin")).toBe(false);

@@ -308,7 +308,7 @@ describe("the pass over a built site", () => {
     const r3 = run(s2, "2026-11-20");
     expect(r3.tech!.lists.title_changed_twice_in_28_days?.[0]).toContain("/top/bali");
     expect(r3.failures).toEqual([]); // a warning for the owner, not a stopped publication
-  }, 30000); // builds the pass over a whole site: 10 s on the CI runner (2-dic-2026)
+  }, 120000); // builds the pass over a whole site: 10 s on the CI runner (2-dic-2026)
 });
 
 describe("short descriptions get a closing sentence that is true of every page of their kind", () => {

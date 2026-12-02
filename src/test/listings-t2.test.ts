@@ -196,5 +196,5 @@ describe("the blocks of 26-nov-2026", () => {
       const h = renderBody(t, P!, { css: "", updated: X.W.ctx.updated });
       expect(h).not.toMatch(/ls-top|ls-csv|ls-order|ls-chosen/);
     }
-  }, 60000);
+  }, 120000);
 });

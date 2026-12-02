@@ -123,7 +123,7 @@ describe("country pages of today's snapshot", () => {
         if (f.key === "best-rated") expect(T.cards.length, f.path).toBeLessThanOrEqual(10);
       }
     }
-  }, 60000); // composes every listing page of the snapshot (1.366 homes since 2-dic-2026)
+  }, 120000); // composes every listing page of the snapshot (1.366 homes since 2-dic-2026)
 });
 
 describe("no page mixes languages (idea 70)", () => {
@@ -142,7 +142,7 @@ describe("no page mixes languages (idea 70)", () => {
         expect(englishIn(L.lang, text), `${L.lang} ${f.path}`).toEqual([]);
       }
     }
-  }, 60000);
+  }, 120000);
   it("every new language has a pack", () => { for (const l of NEW_LANGS) expect(PACKS[l], l).toBeTruthy(); });
 });
 

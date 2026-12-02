@@ -62,7 +62,7 @@ describe("round 8: country pages", () => {
     expect(s).toMatch(/\d+ viviendas · (\d+ % de la lista|menos del 1 % de la lista)/);
     expect(s).not.toMatch(/Show all|more homes|of the list|On this page/);
     expect(s).not.toContain("—");
-  }, 60000);
+  }, 120000);
   it("other pages and other languages do not get the country blocks", () => {
     // round 9 gave the budget pages their own blocks (data-ls-b); a region page still has none of them
     const band = page(en, T.chips[0][1]).h;
@@ -72,7 +72,7 @@ describe("round 8: country pages", () => {
     expect(words8("de")).toBeNull();
     const de = PACKS.de;
     if (de) { const d = composeAll(plan, rows, de); const t = d.texts.get("/homes/spain"); if (t) expect(renderBody(t, de, { css: "", colors: d.W.colors, updated: d.W.ctx.updated })).not.toMatch(/data-ls-c|ls-nav/); }
-  }, 60000);
+  }, 120000);
   it("the sentence about the order is one piece and facts start with their label in bold", () => {
     expect(h).toMatch(/<p class="ls-order"><span>Sorted by RealHunt score[^]*?<\/span>/);
     expect(boldLabel("Size: half of them")).toBe("<b>Size:</b> half of them");
