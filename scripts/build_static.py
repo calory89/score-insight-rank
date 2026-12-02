@@ -69,7 +69,9 @@ for r in rows:
     if not p: continue
     for k in ("views", "saves", "comments", "life_up", "life_down", "life_net", "week_up", "week_down", "week_net"):
         if isinstance(p.get(k), (int, float)) and (r.get(k) or 0) < p[k]: r[k] = p[k]
-    if p.get("price_eur") == r.get("price_eur") and p.get("nota") is not None:
+    # 2-dic-2026: only a complete grade is kept. A home snapshotted before the nightly job filled its sub-scores has
+    # dims {"interest": 0} and a placeholder 70; keeping that froze 98 new homes at 70 until their price changed.
+    if p.get("price_eur") == r.get("price_eur") and p.get("nota") is not None and isinstance(p.get("dims"), dict) and "price" in p["dims"]:
         r["nota"], r["dims"] = p["nota"], p.get("dims", r.get("dims"))
 # 21-nov-2026 (list 2 ideas 70 and 85): the kind of home (property_type) and the bathrooms stored in the database.
 # A stored kind is kept only when it is one the site knows (src/community/homeLead.ts KIND_BY_NAME); without one the
