@@ -19,7 +19,11 @@ export function syncMainLandmark(doc: Document = document) {
 let seen = false;
 export default function RouteA11y() {
   const { pathname } = useLocation();
-  const pop = useNavigationType() === "POP";
+  const navType = useNavigationType();
+  const pop = navType === "POP";
+  // ronda 30: a redirect (<Navigate replace>, e.g. /saved -> /hunt/saved on the first load) is not a move by the
+  // visitor, so the heading does not take focus (it showed the dashed focus box to mouse users)
+  const redirect = navType === "REPLACE";
   useEffect(() => {
     const wrap = document.getElementById("main-content");
     const mo = wrap && new MutationObserver(() => syncMainLandmark());
@@ -28,11 +32,11 @@ export default function RouteA11y() {
     return () => mo?.disconnect();
   }, []);
   useEffect(() => {
-    if (!seen || pop) { seen = true; return; }
+    if (!seen || pop || redirect) { seen = true; return; }
     let n = 0, t = 0; // the new page may still be loading its chunk: try for about 2 s
     const tick = () => { if (!focusMainHeading() && ++n < 20) t = window.setTimeout(tick, 100); };
     t = window.setTimeout(tick, 60);
     return () => clearTimeout(t);
-  }, [pathname, pop]);
+  }, [pathname, pop, redirect]);
   return null;
 }

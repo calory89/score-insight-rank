@@ -600,3 +600,6 @@ a[href="#main-content"]:focus { position: fixed !important; top: 8px; left: 8px;
 /* ronda 29: the yes/no filters (price dropped, confirmed in 30 days, quiet) put the box above an upper-case label,
    because ".hunt label" makes every label a column; they read as one line: box, then the words */
 .hunt .hunt-filter-row label.hunt-check { flex-direction: row; text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; color: var(--c-ink, #111214); align-self: end; min-height: 44px; }
+
+/* ronda 30: an icon inside a text link sat on its own line above the words (svg is display:block site-wide) */
+.hunt a.hunt-link > svg { display: inline-block; vertical-align: -2px; margin-right: 2px; }

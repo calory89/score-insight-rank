@@ -921,7 +921,7 @@ export function GuidePage() {
       <span className="hunt-eyebrow">{t("Guides")}</span>
       <h1>{t("Guides to buying a home abroad")}</h1>
       <p>{t("The steps, papers and taxes to buy a house as a foreigner, country by country, in plain words.")}</p>
-      <ul className="tp-law">{Object.entries(GUIDES).sort((x, y) => x[1].name.localeCompare(y[1].name)).map(([k, x]) => <li key={k}><Link className="hunt-link" to={`/guide/${k}`}>{x.name}</Link>{DESTS[k]?.purchase_costs_pct ? `: about ${DESTS[k].purchase_costs_pct}% on top of the price` : ""}</li>)}</ul>
+      <ul className="tp-law">{Object.entries(GUIDES).sort((x, y) => x[1].name.localeCompare(y[1].name)).map(([k, x]) => <li key={k}><Link className="hunt-link" to={`/guide/${k}`}>{x.name}</Link>{DESTS[k]?.purchase_costs_pct ? (getLang() === "es" ? `: unos ${String(DESTS[k].purchase_costs_pct).replace(/\./g, ",")} % además del precio` : `: about ${DESTS[k].purchase_costs_pct}% on top of the price`) : ""}</li>)}</ul>
       <p><Link className="hunt-secondary" to="/countries">{t("Compare two countries")}</Link> <Link className="hunt-secondary" to="/costs">{t("Real buying costs by country")}</Link></p>
     </div>
   );
