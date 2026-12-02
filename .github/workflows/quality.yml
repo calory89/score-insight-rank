@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15 # 2-dic-2026: tests + build take ~9 min with 1.366 homes in six languages
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
