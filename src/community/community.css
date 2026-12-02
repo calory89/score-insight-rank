@@ -1914,7 +1914,10 @@
 .hv-rank em { font-style: normal; color: #16A34A; margin-left: 2px; }
 .hv-rank.is-up { animation: hvBeat .6s ease 2; }
 .hv-page { animation: hvPage .28s cubic-bezier(.2,.8,.2,1); }
-@keyframes hvPage { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* 3-dic-2026 (round 39): opacity only. A transform on .hv-page, even while it fades in, makes it the containing block of
+   the fixed bottom bars (.hv-detailbar, .hv-tabbar): they were drawn down the page and then jumped to the bottom of the
+   screen, a layout shift of 0.113 on every home page on phones. */
+@keyframes hvPage { from { opacity: 0; } to { opacity: 1; } }
 
 /* welcome */
 .hv-welcome { position: fixed; inset: 0; z-index: 200; background: #0C0D0E; color: #fff; overflow: hidden; cursor: pointer; }
