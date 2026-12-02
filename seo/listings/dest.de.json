@@ -134,5 +134,25 @@
   "can_foreigners_buy": "Ja für Wohnungen und Häuser; beim Grundstück kommt es auf die Staatsangehörigkeit an. Bürger der EU und des EWR kaufen Wohnungen, Häuser und Grundstücke wie Rumänen. Bürger anderer Länder können Wohnungen und Häuser kaufen, das Grundstück unter einem Haus oder Ackerland aber in der Regel nicht auf ihren Namen besitzen, außer ein Staatsvertrag erlaubt es; der übliche Weg ist eine rumänische Gesellschaft.",
   "purchase_costs_breakdown": "Notargebühren nach einer landesweiten Tabelle von etwa 0,44 % bis 2,2 % des Preises (ein Notar ist Pflicht); Eintragung im Grundbuch (Cartea Funciară) von etwa 0,15 % für Privatpersonen; keine Übertragungssteuer für den Käufer (der Verkäufer zahlt Steuer auf den Verkauf); Rechtsberatung von etwa 1 % nach Wunsch, den Makler bezahlt meist der Verkäufer.",
   "annual_property_tax": "Gebäudesteuer, die der Gemeinderat festlegt: 0,08 % bis 0,2 % des Steuerwerts für eine Wohnimmobilie, dazu eine eigene Grundsteuer; seit 2026 ergibt sich der Steuerwert aus einer landesweiten Tabelle (Gesetz 239/2025), die den meisten Wohnungen und Häusern einen höheren Steuerwert gibt als vorher."
+ },
+ "brazil": {
+  "can_foreigners_buy": "Ja für Wohnungen und Häuser in Städten und Orten: Ausländer kaufen städtische Immobilien wie Brasilianer, nur mit einer Steuernummer CPF und ohne Aufenthaltserlaubnis. Ländliches Land ist beschränkt (Wohnsitz und oft eine Genehmigung der INCRA, Größengrenzen), und Land im 150-km-Streifen an einer Landgrenze braucht die Zustimmung des Nationalen Verteidigungsrats.",
+  "purchase_costs_breakdown": "Kommunale Grunderwerbsteuer (ITBI) für den Käufer, die jede Stadt festlegt, meist 2 % bis 3 % (Rio de Janeiro 2 %, São Paulo 3 %); notarielle Urkunde (escritura) und Grundbuchgebühren nach Tabellen der Bundesstaaten, zusammen etwa 1 % bis 2 %; eine rechtliche Prüfung für etwa 1 % bis 2 % ist ratsam; den Makler bezahlt in der Regel der Verkäufer.",
+  "annual_property_tax": "IPTU, die kommunale Grundsteuer, die jede Stadt auf den Schätzwert festlegt; einen landesweiten Satz gibt es nicht, genannt werden oft etwa 0,3 % bis 1,5 %. Ländliches Land zahlt stattdessen die bundesweite ITR."
+ },
+ "panama": {
+  "can_foreigners_buy": "Ja. Die Verfassung Panamas gibt Ausländern fast dieselben Eigentumsrechte wie Bürgern, ein Wohnsitz ist nicht nötig; in manchen ländlichen und indigenen Gebieten gibt es Grenzen.",
+  "purchase_costs_breakdown": "Übertragungssteuer (ITBI) von 2 % auf den höheren Wert aus Preis und Katasterwert, meist vom Verkäufer bezahlt, der außerdem 3 % als Vorauszahlung auf den Veräußerungsgewinn leistet; der Käufer zahlt etwa 2 % bis 4 % für Anwalt, notarielle Urkunde und öffentliches Register; Neubauten vom Bauträger haben eine eigene, gestaffelte Übertragungssteuer.",
+  "annual_property_tax": "Gestaffelte Steuer auf den eingetragenen Wert. Ein eingetragener Hauptwohnsitz zahlt auf die ersten 120.000 US$ nichts, 0,5 % bis 700.000 US$ und 0,7 % darüber; andere Immobilien zahlen höhere Sätze, bis etwa 1 %."
+ },
+ "thailand": {
+  "can_foreigners_buy": "Nur Wohnungen, und nur innerhalb einer Quote. Ausländer können eine Eigentumswohnung im eigenen Namen voll besitzen, solange ausländische Eigentümer höchstens 49 % der Wohnfläche des Gebäudes halten und das Geld aus dem Ausland kommt (Devisenformular ab 50.000 US$). Land können Ausländer nicht besitzen, ein Haus hält man daher über eine eingetragene Pacht des Grundstücks (bis 30 Jahre) oder ein anderes eingetragenes Recht.",
+  "purchase_costs_breakdown": "Übertragungsgebühr von 2 % des amtlichen Schätzwerts, oft nach Vertrag zwischen Käufer und Verkäufer geteilt; der Verkäufer zahlt bei einem Verkauf innerhalb von fünf Jahren eine besondere Geschäftssteuer von 3,3 % (sonst 0,5 % Stempelsteuer) und eine Quellensteuer; eine Grundstückspacht wird für 1 % der gesamten Pacht eingetragen; den Makler bezahlt in der Regel der Verkäufer.",
+  "annual_property_tax": "Grund- und Gebäudesteuer auf den amtlichen Schätzwert, mit Sätzen nach Nutzung: eine Wohnung oder ein Haus, das nicht der gemeldete Hauptwohnsitz des Eigentümers ist, zahlt ab 0,02 %, gewerbliches oder ungenutztes Land mehr, bis 1,2 %."
+ },
+ "turkey": {
+  "can_foreigners_buy": "Ja für Bürger der meisten Länder, auf Gegenseitigkeit. In militärischen Sperr- und Sicherheitszonen können Ausländer nicht kaufen, deshalb gehört eine militärische Freigabe zum Ablauf, und eine Person darf im ganzen Land höchstens 30 Hektar besitzen.",
+  "purchase_costs_breakdown": "Grundbuchgebühr (tapu harcı) von 4 % des Preises, gesetzlich 2 % für den Käufer und 2 % für den Verkäufer, oft zahlt aber der Käufer alles; eine Gebühr des Umlauffonds beim Grundbuchamt; Mehrwertsteuer bei manchen Neubauten; Rechtsberatung nach Wunsch, die Maklerprovision (meist 2 % bis 4 %) zahlt oft jede Seite selbst.",
+  "annual_property_tax": "Grundsteuer (emlak vergisi), an die Gemeinde in zwei Raten zu zahlen: für Wohnungen und Häuser 0,1 % des Steuerwerts, in einer Großstadtgemeinde 0,2 %. Die Sätze bleiben 2026 gleich, neue Bewertungen haben die Beträge in großen Städten aber stark erhöht."
  }
 }

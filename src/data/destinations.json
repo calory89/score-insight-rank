@@ -680,5 +680,81 @@
       "https://www.jarniascyril.com/?p=22124"
     ],
     "as_of": 2026
+  },
+  "brazil": {
+    "can_foreigners_buy": "Yes for homes in towns and cities: foreigners buy urban property like Brazilians, with only a CPF tax number and no residence permit. Rural land is restricted (residence and often INCRA authorisation, size limits), and land within 150 km of a land border needs National Defence Council approval.",
+    "purchase_costs_pct": "4-7",
+    "purchase_costs_breakdown": "Municipal transfer tax (ITBI) paid by the buyer, set by each city and usually 2% to 3% (Rio de Janeiro 2%, São Paulo 3%); notary deed (escritura) and land registry fees on state scales, together about 1% to 2%; legal review of about 1% to 2% is advisable; the seller normally pays the agent.",
+    "annual_property_tax": "IPTU, the municipal property tax, set by each city on the assessed value; there is no national rate, and it is often quoted at about 0.3% to 1.5%. Rural land pays the federal ITR instead.",
+    "rental_income_tax": null,
+    "holiday_rental_gross_yield_pct": null,
+    "holiday_rental_yield_note": null,
+    "long_term_gross_yield_pct": null,
+    "holiday_rental_rules": null,
+    "sources": [
+      "https://www.globalpropertyguide.com/latin-america/brazil/taxes-and-costs",
+      "https://www.globalpropertyguide.com/latin-america/brazil/buying-guide",
+      "https://www.riotimesonline.com/buying-property-brazil-foreigner-2026-guide/",
+      "https://gpg-pdf.chambers.com/view/826355218/195",
+      "https://globallawexperts.com/news/buying-property-in-brazil-a-legal-guide-for-foreign-investors"
+    ],
+    "as_of": 2026
+  },
+  "panama": {
+    "can_foreigners_buy": "Yes. Panama's constitution gives foreigners almost the same right to own property as citizens, and no residence is needed; there are limits in some rural and indigenous areas.",
+    "purchase_costs_pct": "2-4",
+    "purchase_costs_breakdown": "Transfer tax (ITBI) of 2% of the higher of the price and the cadastral value, usually paid by the seller, who also makes a 3% advance payment on the capital gain; the buyer pays about 2% to 4% in legal fees, notary deed and Public Registry fees; new homes bought from a developer have their own progressive transfer tax.",
+    "annual_property_tax": "Progressive tax on the registered value. A registered primary residence pays nothing on the first US$120,000, 0.5% from there to US$700,000 and 0.7% above; other properties pay higher rates, up to about 1%.",
+    "rental_income_tax": null,
+    "holiday_rental_gross_yield_pct": null,
+    "holiday_rental_yield_note": null,
+    "long_term_gross_yield_pct": null,
+    "holiday_rental_rules": null,
+    "sources": [
+      "https://www.globalpropertyguide.com/latin-america/panama/taxes-and-costs",
+      "https://www.globalpropertyguide.com/Latin-America/Panama/Buying-Guide",
+      "https://kraemerlaw.com/en/articles/panama-real-estate-taxes-guide/",
+      "https://www.avenidabalboa.com/en/buying-apartment-panama-guide",
+      "https://www.expatfocus.com/panama/guide/panama-selling-property"
+    ],
+    "as_of": 2026
+  },
+  "thailand": {
+    "can_foreigners_buy": "Only flats, and only within a quota. Foreigners can own a condominium unit freehold in their own name, as long as foreign owners hold no more than 49% of the building's floor area and the money comes from abroad (a foreign exchange form for US$50,000 and above). Foreigners cannot own land, so a house is held through a registered lease of the land (up to 30 years) or another registered right.",
+    "purchase_costs_pct": "1-3",
+    "purchase_costs_breakdown": "Transfer fee of 2% of the official appraised value, often split between buyer and seller as the contract says; the seller pays specific business tax of 3.3% on a sale within five years (otherwise 0.5% stamp duty) and withholding tax; a lease of land is registered for 1% of the total rent; the seller normally pays the agent.",
+    "annual_property_tax": "Land and building tax on the official appraised value, at rates set by use: a home that is not the owner's registered main home pays from 0.02%, and commercial or unused land pays more, up to 1.2%.",
+    "rental_income_tax": null,
+    "holiday_rental_gross_yield_pct": null,
+    "holiday_rental_yield_note": null,
+    "long_term_gross_yield_pct": null,
+    "holiday_rental_rules": null,
+    "sources": [
+      "https://thethaiger.com/legal/property/buying/",
+      "https://www.mondaq.com/real-estate/1652126/multilaw-real-estate-guide-2025-thailand",
+      "https://thailand.go.th/event-detail/010_014",
+      "https://sansiri.com/internationalbuyers/content02.html",
+      "https://www.globalpropertyguide.com/Asia/Thailand/Buying-Guide"
+    ],
+    "as_of": 2026
+  },
+  "turkey": {
+    "can_foreigners_buy": "Yes for citizens of most countries, under reciprocity. Foreigners cannot buy in military forbidden and security zones, so a military clearance is part of the process, and one person may own at most 30 hectares in the whole country.",
+    "purchase_costs_pct": "2-5",
+    "purchase_costs_breakdown": "Title deed fee (tapu harcı) of 4% of the price, by law 2% for the buyer and 2% for the seller, though the buyer often pays all of it; a revolving fund fee at the land registry; VAT on some new buildings; legal help is optional, and the agent's fee (usually 2% to 4%) is often paid by each side.",
+    "annual_property_tax": "Property tax (emlak vergisi) paid to the municipality in two instalments: for homes, 0.1% of the tax value, or 0.2% inside a metropolitan municipality. The rates stay the same in 2026, but new valuations have raised the amounts a lot in big cities.",
+    "rental_income_tax": null,
+    "holiday_rental_gross_yield_pct": null,
+    "holiday_rental_yield_note": null,
+    "long_term_gross_yield_pct": null,
+    "holiday_rental_rules": null,
+    "sources": [
+      "https://www.gov.uk/how-to-buy-property-in-turkey",
+      "https://gib.gov.tr/en/references-and-resources/frequently-asked-questions",
+      "https://www.globalpropertyguide.com/middle-east/turkey/buying-guide",
+      "https://wise.com/gb/blog/buying-land-in-turkey",
+      "https://www.expatfocus.com/?p=25086"
+    ],
+    "as_of": 2026
   }
 }

@@ -134,5 +134,25 @@
   "can_foreigners_buy": "Tak w przypadku mieszkań i domów; z gruntem zależy to od obywatelstwa. Obywatele UE i EOG kupują mieszkania, domy i grunty tak jak Rumuni. Obywatele innych państw mogą kupować mieszkania i domy, ale zwykle nie mogą mieć na swoje nazwisko gruntu pod domem ani ziemi rolnej, chyba że pozwala na to umowa międzynarodowa; zwykle stosuje się rumuńską spółkę.",
   "purchase_costs_breakdown": "Opłaty notarialne według krajowej tabeli, od około 0,44% do 2,2% ceny (notariusz jest obowiązkowy); wpis do księgi wieczystej (Cartea Funciară) za około 0,15% dla osób fizycznych; brak podatku od przeniesienia własności dla kupującego (podatek od sprzedaży płaci sprzedający); pomoc prawna, około 1%, jest opcjonalna, a pośrednikowi płaci zwykle sprzedający.",
   "annual_property_tax": "Podatek od budynków ustalany przez radę gminy, od 0,08% do 0,2% wartości podatkowej dla budynku mieszkalnego, oraz osobny podatek od gruntu; od 2026 roku wartość podatkowa wynika z krajowej tabeli (ustawa 239/2025), która dla większości domów i mieszkań daje wyższą wartość podatkową niż wcześniej."
+ },
+ "brazil": {
+  "can_foreigners_buy": "Tak w przypadku domów i mieszkań w miastach i miasteczkach: cudzoziemcy kupują nieruchomości miejskie tak jak Brazylijczycy, potrzebują tylko numeru podatkowego CPF i nie potrzebują zezwolenia na pobyt. Grunty rolne są ograniczone (pobyt i często zgoda INCRA, limity powierzchni), a ziemia w pasie 150 km od granicy lądowej wymaga zgody Rady Obrony Narodowej.",
+  "purchase_costs_breakdown": "Gminny podatek od przeniesienia własności (ITBI) płacony przez kupującego, ustalany przez każde miasto, zwykle od 2% do 3% (Rio de Janeiro 2%, São Paulo 3%); akt notarialny (escritura) i opłaty za księgę wieczystą według stanowych tabel, razem około 1% do 2%; warto zlecić sprawdzenie prawne za około 1% do 2%; pośrednikowi płaci zwykle sprzedający.",
+  "annual_property_tax": "IPTU, gminny podatek od nieruchomości, ustalany przez każde miasto od wartości szacunkowej; nie ma stawki krajowej, często podaje się około 0,3% do 1,5%. Grunty rolne płacą zamiast tego federalny podatek ITR."
+ },
+ "panama": {
+  "can_foreigners_buy": "Tak. Konstytucja Panamy daje cudzoziemcom prawie takie same prawa własności jak obywatelom i nie trzeba mieszkać w kraju; w niektórych obszarach wiejskich i rdzennych obowiązują ograniczenia.",
+  "purchase_costs_breakdown": "Podatek od przeniesienia własności (ITBI) w wysokości 2% od wyższej z kwot: ceny lub wartości katastralnej, zwykle płacony przez sprzedającego, który wpłaca też 3% zaliczki na zysk ze sprzedaży; kupujący płaci około 2% do 4% za prawnika, akt notarialny i Rejestr Publiczny; nowe mieszkania od dewelopera mają własny, progresywny podatek od przeniesienia.",
+  "annual_property_tax": "Progresywny podatek od wartości wpisanej do rejestru. Zarejestrowane główne miejsce zamieszkania nie płaci nic od pierwszych 120 000 USD, 0,5% powyżej do 700 000 USD i 0,7% powyżej tej kwoty; inne nieruchomości płacą wyższe stawki, do około 1%."
+ },
+ "thailand": {
+  "can_foreigners_buy": "Tylko mieszkania i tylko w ramach limitu. Cudzoziemiec może mieć na własność mieszkanie w kondominium na swoje nazwisko, o ile cudzoziemcy nie mają więcej niż 49% powierzchni budynku, a pieniądze pochodzą z zagranicy (formularz wymiany walut od 50 000 USD). Cudzoziemcy nie mogą mieć ziemi, więc dom posiada się przez zarejestrowaną dzierżawę gruntu (do 30 lat) lub inne zarejestrowane prawo.",
+  "purchase_costs_breakdown": "Opłata za przeniesienie w wysokości 2% urzędowej wartości szacunkowej, często dzielona między kupującego i sprzedającego zgodnie z umową; sprzedający płaci 3,3% specjalnego podatku od działalności przy sprzedaży w ciągu pięciu lat (w przeciwnym razie 0,5% opłaty skarbowej) i podatek u źródła; dzierżawę gruntu rejestruje się za 1% całego czynszu; pośrednikowi płaci zwykle sprzedający.",
+  "annual_property_tax": "Podatek od gruntów i budynków od urzędowej wartości szacunkowej, ze stawkami zależnymi od użytkowania: dom lub mieszkanie, które nie jest zameldowanym głównym miejscem zamieszkania właściciela, płaci od 0,02%, a grunt komercyjny lub nieużytkowany więcej, do 1,2%."
+ },
+ "turkey": {
+  "can_foreigners_buy": "Tak dla obywateli większości państw, na zasadzie wzajemności. Cudzoziemcy nie mogą kupować w wojskowych strefach zakazanych i strefach bezpieczeństwa, więc zgoda wojskowa jest częścią procedury, a jedna osoba może mieć w całym kraju najwyżej 30 hektarów.",
+  "purchase_costs_breakdown": "Opłata za akt własności (tapu harcı) w wysokości 4% ceny, z mocy prawa 2% dla kupującego i 2% dla sprzedającego, choć często całość płaci kupujący; opłata na fundusz obrotowy w urzędzie ksiąg wieczystych; VAT przy niektórych nowych budynkach; pomoc prawna jest opcjonalna, a prowizję pośrednika (zwykle od 2% do 4%) często płaci każda strona osobno.",
+  "annual_property_tax": "Podatek od nieruchomości (emlak vergisi) płacony gminie w dwóch ratach: dla budynków mieszkalnych 0,1% wartości podatkowej albo 0,2% w gminie metropolitalnej. Stawki w 2026 roku się nie zmieniają, ale nowe wyceny mocno podniosły kwoty w dużych miastach."
  }
 }
