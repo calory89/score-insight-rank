@@ -194,7 +194,7 @@ export function FindSearch({ value, inputRef }: { value: string; inputRef?: RefO
           aria-activedescendant={showList && active >= 0 && opts[active] ? `${listId}-${active}` : undefined}
           onFocus={() => { clearTimeout(blurT.current); setOpen(true); }} onBlur={() => { blurT.current = setTimeout(() => setOpen(false), 160); }}
           onClick={() => setOpen(true)} onKeyDown={onKey} onChange={(e) => { setText(e.target.value); setOpen(true); }}
-          placeholder={t("Try: 2 bed by the sea under €150k")} aria-label={t("Search homes")} aria-keyshortcuts="/" enterKeyHint="search" autoComplete="off" spellCheck={false} />
+          placeholder={typeof window !== "undefined" && window.innerWidth < 480 ? (isEs() ? "Prueba: 2 hab. junto al mar" : "Try: 2 bed by the sea") /* block 10: the long hint was cut on phones */ : t("Try: 2 bed by the sea under €150k")} aria-label={t("Search homes")} aria-keyshortcuts="/" enterKeyHint="search" autoComplete="off" spellCheck={false} />
         {text && <button type="button" aria-label={t("Clear search")} onClick={() => { setText(""); inputRef?.current?.focus(); }}><X size={16} /></button>}
         {!text && <kbd className="rf-kbd" aria-hidden="true">/</kbd>}
         <button type="submit" className="rf-go"><Search size={18} aria-hidden="true" /><span>{t("Search")}</span></button>

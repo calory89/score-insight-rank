@@ -7,7 +7,7 @@ import { ArrowRight, ChevronUp, SearchX } from "lucide-react";
 import { isEs } from "@/lib/lang";
 import { money } from "./api";
 import { NearThumb } from "./thumbimg";
-import { factsLine, num, tone, type MapHome } from "./mapLogic";
+import { factsLine, num, tone, seenSlugs, type MapHome } from "./mapLogic";
 
 export function MapEmpty({ onClear }: { onClear?: () => void }) {
   const es = isEs();
@@ -25,11 +25,20 @@ const MAX = 30;
 // A row opens the home; the pin (or the group) of the row under the mouse or the focus stands out on the map.
 export function MapList({ rows, total, onHot }: { rows: MapHome[]; total: number; onHot: (slug: string | null) => void }) {
   const es = isEs();
-  const [sort, setSort] = useState<"score" | "price">("score");
+  // 2-dic-2026 block 10: two more orders (biggest, lowest price per m²), kept while you move around the site
+  type S = "score" | "price" | "size" | "ppsqm";
+  const [sort, setSort0] = useState<S>(() => { try { const v = sessionStorage.getItem("rh-map-sort"); return v === "price" || v === "size" || v === "ppsqm" ? v : "score"; } catch { return "score"; } });
+  const setSort = (v: S) => { setSort0(v); try { sessionStorage.setItem("rh-map-sort", v); } catch { /* private mode */ } };
+  const seen = useMemo(() => seenSlugs(), [rows]);
   const [open, setOpen] = useState(false); // phone: the sheet is folded until asked for
   const sorted = useMemo(() => {
     const byPrice = (a: MapHome, b: MapHome) => (Number(a.price_eur) || 0) - (Number(b.price_eur) || 0);
-    return [...rows].sort(sort === "price" ? byPrice : (a, b) => (Number(b.nota) || 0) - (Number(a.nota) || 0) || byPrice(a, b)).slice(0, MAX);
+    const ppsqm = (d: MapHome) => { const p = Number(d.price_eur) || 0, m = Number(d.sqm) || 0; return p > 0 && m >= 15 ? p / m : 9e9; };
+    const cmp = sort === "price" ? byPrice
+      : sort === "size" ? (a: MapHome, b: MapHome) => (Number(b.sqm) || 0) - (Number(a.sqm) || 0) || byPrice(a, b)
+      : sort === "ppsqm" ? (a: MapHome, b: MapHome) => ppsqm(a) - ppsqm(b) || byPrice(a, b)
+      : (a: MapHome, b: MapHome) => (Number(b.nota) || 0) - (Number(a.nota) || 0) || byPrice(a, b);
+    return [...rows].sort(cmp).slice(0, MAX);
   }, [rows, sort]);
   const n = rows.length;
   const head = n === total
@@ -46,6 +55,8 @@ export function MapList({ rows, total, onHot }: { rows: MapHome[]; total: number
         <div className="r10-sort" role="group" aria-label={es ? "Ordenar la lista" : "Sort the list"}>
           <button type="button" aria-pressed={sort === "score"} onClick={() => setSort("score")}>{es ? "Mejor nota" : "Best score"}</button>
           <button type="button" aria-pressed={sort === "price"} onClick={() => setSort("price")}>{es ? "Más baratas" : "Lowest price"}</button>
+          <button type="button" aria-pressed={sort === "size"} onClick={() => setSort("size")}>{es ? "Más grandes" : "Biggest"}</button>
+          <button type="button" aria-pressed={sort === "ppsqm"} onClick={() => setSort("ppsqm")}>{es ? "Menos €/m²" : "Lowest €/m²"}</button>
         </div>
       </div>
       <div className="r10-list-body" id="r10-list" tabIndex={-1}>
@@ -63,7 +74,7 @@ export function MapList({ rows, total, onHot }: { rows: MapHome[]; total: number
                   {score > 0 && <span className={"r10-score " + tone(score)} title={es ? "Nota RealHunt sobre 100" : "RealHunt score out of 100"}>{score}</span>}
                 </span>
                 <span className="r10-item-text">
-                  <b>{money(d.price_eur)}{Number(d.price_drop) > 0 ? <em>{es ? "Ha bajado" : "Price dropped"}</em> : null}</b>
+                  <b>{money(d.price_eur)}{Number(d.price_drop) > 0 ? <em>{es ? "Ha bajado" : "Price dropped"}</em> : null}{seen.has(d.slug) ? <em className="r10-seen">{es ? "Vista" : "Seen"}</em> : null}</b>
                   {facts && <small className="r10-item-facts">{facts}</small>}
                   <span>{title}</span>
                   <small>{d.location_name || ""}</small>

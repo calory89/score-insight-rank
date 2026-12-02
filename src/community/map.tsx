@@ -13,7 +13,9 @@ const HomesMap = lazy(() => import("./homesmap"));
 
 export default function MapView() {
   const p0 = new URLSearchParams(location.search);
-  const [f, setF] = useState<FeedParams>(() => ({ scope: "all", country: p0.get("country") || "", category: p0.get("type") || "", max_price: Number(p0.get("price")) || null, min_sqm: Number(p0.get("sqm")) || null, q: p0.get("q") || undefined } as FeedParams));
+  const [f, setF] = useState<FeedParams>(() => ({ scope: "all", country: p0.get("country") || "", category: p0.get("type") || "", max_price: Number(p0.get("price")) || null, min_sqm: Number(p0.get("sqm")) || null, q: p0.get("q") || undefined,
+    // 2-dic-2026 block 10: the other filters also live in the address (share the link, back keeps them)
+    min_price: Number(p0.get("from")) || null, min_beds: Number(p0.get("beds")) || null, min_score: Number(p0.get("score")) || null, price_drop: p0.get("drop") === "1" || undefined } as FeedParams));
   const [focus] = useState<string | null>(p0.get("focus"));
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [n, setN] = useState<number | null>(null);
@@ -31,11 +33,11 @@ export default function MapView() {
   useEffect(() => {
     try {
       const u = new URL(location.href); const put = (k: string, v: unknown) => { if (v) u.searchParams.set(k, String(v)); else u.searchParams.delete(k); };
-      put("country", f.country); put("type", f.category); put("price", f.max_price); put("sqm", f.min_sqm); put("q", f.q);
+      put("country", f.country); put("type", f.category); put("price", f.max_price); put("sqm", f.min_sqm); put("q", f.q); put("from", (f as any).min_price); put("beds", (f as any).min_beds); put("score", (f as any).min_score); put("drop", (f as any).price_drop ? 1 : 0);
       const next = u.pathname + u.search + u.hash;
       if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", next);
     } catch { /* ignore */ }
-  }, [f.country, f.category, f.max_price, f.min_sqm, f.q]);
+  }, [f.country, f.category, f.max_price, f.min_sqm, f.q, (f as any).min_price, (f as any).min_beds, (f as any).min_score, (f as any).price_drop]);
   // ...and each filter that is on shows as a chip over the map, with a cross to take it off (on a phone the filters are folded)
   const fx = f as any;
   const TYPE: Record<string, [string, string]> = { beach: ["By the sea", "Junto al mar"], village: ["Village houses", "Casas de pueblo"], city: ["In town", "En ciudad"] };

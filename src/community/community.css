@@ -3081,3 +3081,7 @@ html.rh-dark, html.rh-dark body { background: #0C0D0E; }
 }
 .hunt .hunt-page .tp-guide h2 { margin: 0 0 10px; font-size: 18px; }
 .hunt .hunt-page .tp-glance h2, .hunt .hunt-page .tp-faq h2 { margin: 28px 0 10px; }
+/* 2-dic-2026 block 10: a Top 100 select that is filtering stands out, and the empty list has a way back */
+.tp-selects select.is-on, .tp-chips select.is-on { border-color: #111214; background: #F4F4F5; box-shadow: inset 0 0 0 1px #111214; }
+.tp-none .hunt-link { background: none; border: 0; padding: 8px 0; font: inherit; font-weight: 600; cursor: pointer; }
+.hunt.is-dark .tp-selects select.is-on, .hunt.is-dark .tp-chips select.is-on { border-color: #fff; background: #26282C; box-shadow: inset 0 0 0 1px #fff; }

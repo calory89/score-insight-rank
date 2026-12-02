@@ -143,9 +143,10 @@ export function TopListPage() {
   const D = TOP_DESTS[dest];
   const { user, requireUser, setNotice } = useCommunity();
   const [rows, setRows] = useState<any[] | null>(null);
-  const [area, setArea] = useState("All");
-  const [kind, setKind] = useState("All");
   const qs0 = new URLSearchParams(loc.search);
+  // 2-dic-2026 block 10: area and type are kept in the address too (a shared link or back keeps them)
+  const [area, setArea] = useState(qs0.get("area") || "All");
+  const [kind, setKind] = useState(qs0.get("kind") || "All");
   const [sort, setSort] = useState(qs0.get("sort") || "rank");
   const [maxP, setMaxP] = useState(qs0.get("max") || "");
   const [sea, setSea] = useState(qs0.get("sea") || "");
@@ -155,9 +156,10 @@ export function TopListPage() {
   const [amen, setAmen] = useState<string[]>((qs0.get("amen") || "").split(",").filter(Boolean));
   useEffect(() => {
     const q = new URLSearchParams();
+    if (area !== "All") q.set("area", area); if (kind !== "All") q.set("kind", kind);
     if (sort !== "rank") q.set("sort", sort); if (maxP) q.set("max", maxP); if (sea) q.set("sea", sea); if (stage) q.set("stage", stage); if (own) q.set("own", own); if (minScore) q.set("min", minScore); if (amen.length) q.set("amen", amen.join(","));
     const s2 = q.toString(); window.history.replaceState(null, "", loc.pathname + (s2 ? "?" + s2 : ""));
-  }, [sort, maxP, sea, stage, own, minScore, amen]);
+  }, [area, kind, sort, maxP, sea, stage, own, minScore, amen]);
   const reset = () => { setArea("All"); setKind("All"); setSort("rank"); setMaxP(""); setSea(""); setStage(""); setOwn(""); setMinScore(""); setAmen([]); };
   const load = () => rpc("top_list", { p_dest: dest }).then((r) => setRows(r || [])).catch(() => setRows([]));
   useEffect(() => {
@@ -178,6 +180,7 @@ export function TopListPage() {
     else if (DIMS.some(([k]) => k === sort)) r = [...r].sort((a, b) => (b.dims?.[sort] ?? -1) - (a.dims?.[sort] ?? -1) || a.rank - b.rank);
     return r;
   }, [rows, area, kind, sort, maxP, sea, stage, own, minScore, amen]);
+  const kindN = (k: string) => (rows || []).filter((x) => (k === "Under €100k" ? x.price_eur <= 100000 : x.ptype === k)).length;
   const miniKeys = DIMS.some(([k]) => k === sort) && !["price", "beach", "facilities", "location"].includes(sort) ? [sort, "price", "beach", "facilities"] : ["price", "beach", "facilities", "location"];
   const filtered = sort !== "rank" || maxP || sea || stage || own || minScore || amen.length > 0 || area !== "All" || kind !== "All";
   const vote = async (x: any, k: "vote" | "save") => {
@@ -196,19 +199,19 @@ export function TopListPage() {
       {rows && rows.length > 0 && <DestNumbers dest={dest} rows={rows} onArea={(a) => { reset(); setArea(a); }} onKind={(k) => { reset(); setKind(k); }} onStage={(v) => { reset(); setStage(v); }} onSea={(v) => { reset(); setSea(v); }} />}
       <div className="tp-filters">
         <div className="tp-chips">{["All", ...areasFor(dest).map((a) => a[0]), "Other"].map((a) => <button key={a} aria-pressed={area === a} onClick={() => setArea(a)}>{a}</button>)}</div>
-        <div className="tp-chips">{["All", "Under €100k", "Villas", "Apartments", "Townhouses"].map((a) => <button key={a} aria-pressed={kind === a} onClick={() => setKind(a)}>{a}</button>)}
-          <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort"><option value="rank">Rank</option><option value="price">Lowest price</option><option value="sea">Closest to the sea</option><option value="votes">Most votes</option>{DIMS.map(([k, l]) => <option key={k} value={k}>{`Best ${l.toLowerCase()} score`}</option>)}</select></div>
+        <div className="tp-chips">{["All", "Under €100k", "Villas", "Apartments", "Townhouses"].filter((a) => a === "All" || a === kind || !rows || kindN(a) >= 3 /* block 10: a quick filter needs 3 projects (Carlos's rule) */).map((a) => <button key={a} aria-pressed={kind === a} onClick={() => setKind(a)}>{a}</button>)}
+          <select value={sort} className={sort !== "rank" ? "is-on" : undefined} onChange={(e) => setSort(e.target.value)} aria-label="Sort"><option value="rank">Rank</option><option value="price">Lowest price</option><option value="sea">Closest to the sea</option><option value="votes">Most votes</option>{DIMS.map(([k, l]) => <option key={k} value={k}>{`Best ${l.toLowerCase()} score`}</option>)}</select></div>
         <div className="tp-selects">
-          <select value={maxP} onChange={(e) => setMaxP(e.target.value)} aria-label="Maximum price"><option value="">Any price</option><option value="100000">Up to €100k</option><option value="150000">Up to €150k</option><option value="250000">Up to €250k</option><option value="500000">Up to €500k</option></select>
-          <select value={sea} onChange={(e) => setSea(e.target.value)} aria-label="Distance to the sea"><option value="">Any distance to the sea</option><option value="0.5">Under 500 m to the sea</option><option value="1">Under 1 km to the sea</option><option value="2">Under 2 km to the sea</option><option value="5">Under 5 km to the sea</option></select>
-          <select value={stage} onChange={(e) => setStage(e.target.value)} aria-label="Build stage"><option value="">Any build stage</option><option value="ready">Ready now</option><option value="2026">Ready by 2026</option><option value="2027">Ready by 2027</option><option value="2028">Ready by 2028</option></select>
-          <select value={own} onChange={(e) => setOwn(e.target.value)} aria-label="Ownership"><option value="">Any ownership</option><option value="freehold">Freehold</option><option value="leasehold">Leasehold</option></select>
-          <select value={minScore} onChange={(e) => setMinScore(e.target.value)} aria-label="Minimum grade"><option value="">Any grade</option><option value="70">Grade 70+</option><option value="75">Grade 75+</option><option value="80">Grade 80+</option><option value="85">Grade 85+</option></select>
+          <select value={maxP} className={maxP ? "is-on" : undefined} onChange={(e) => setMaxP(e.target.value)} aria-label="Maximum price"><option value="">Any price</option><option value="100000">Up to €100k</option><option value="150000">Up to €150k</option><option value="250000">Up to €250k</option><option value="500000">Up to €500k</option></select>
+          <select value={sea} className={sea ? "is-on" : undefined} onChange={(e) => setSea(e.target.value)} aria-label="Distance to the sea"><option value="">Any distance to the sea</option><option value="0.5">Under 500 m to the sea</option><option value="1">Under 1 km to the sea</option><option value="2">Under 2 km to the sea</option><option value="5">Under 5 km to the sea</option></select>
+          <select value={stage} className={stage ? "is-on" : undefined} onChange={(e) => setStage(e.target.value)} aria-label="Build stage"><option value="">Any build stage</option><option value="ready">Ready now</option><option value="2026">Ready by 2026</option><option value="2027">Ready by 2027</option><option value="2028">Ready by 2028</option></select>
+          <select value={own} className={own ? "is-on" : undefined} onChange={(e) => setOwn(e.target.value)} aria-label="Ownership"><option value="">Any ownership</option><option value="freehold">Freehold</option><option value="leasehold">Leasehold</option></select>
+          <select value={minScore} className={minScore ? "is-on" : undefined} onChange={(e) => setMinScore(e.target.value)} aria-label="Minimum grade"><option value="">Any grade</option><option value="70">Grade 70+</option><option value="75">Grade 75+</option><option value="80">Grade 80+</option><option value="85">Grade 85+</option></select>
         </div>
-        <div className="tp-chips tp-amen">{AMEN_FILTER.map((k) => { const on = amen.includes(k); return <button key={k} aria-pressed={on} onClick={() => setAmen(on ? amen.filter((a) => a !== k) : [...amen, k])}>{on ? <Check size={13} /> : null}<span>{AMEN.find((a) => a[0] === k)?.[1]}</span></button>; })}</div>
-        {rows && filtered && <p className="tp-count">{`${list.length} of ${rows.length} projects match.`} <button className="hunt-link" onClick={reset}>Clear filters</button></p>}
+        <div className="tp-chips tp-amen">{AMEN_FILTER.filter((k) => amen.includes(k) || !rows || rows.filter((x) => (x.amen || []).includes(k)).length >= 3).map((k) => { const on = amen.includes(k); return <button key={k} aria-pressed={on} onClick={() => setAmen(on ? amen.filter((a) => a !== k) : [...amen, k])}>{on ? <Check size={13} /> : null}<span>{AMEN.find((a) => a[0] === k)?.[1]}</span></button>; })}</div>
+        {rows && filtered && <p className="tp-count" role="status">{`${list.length} of ${rows.length} projects match.`} <button className="hunt-link" onClick={reset}>Clear filters</button></p>}
       </div>
-      {rows === null ? <Loader2 className="animate-spin" /> : list.length === 0 ? <p>No projects match. Try another filter.</p> : (
+      {rows === null ? <Loader2 className="animate-spin" /> : list.length === 0 ? <p className="tp-none">No projects match. Try another filter. <button className="hunt-link" onClick={reset}>Clear filters</button></p> : (
         <ol className="tp-list">{list.map((x) => (
           <li key={x.slug} className="tp-row">
             <div className="tp-rank"><b>#{x.rank}</b><Move rank={x.rank} base={x.base_rank} /></div>

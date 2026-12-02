@@ -124,7 +124,7 @@ export default function HomesMap({ params, rows, focus, around, embedded = false
     const addTiles = () => { try { if (!m.hasLayer(street) && !m.hasLayer(sat)) (sat0 ? sat : street).addTo(m); } catch { /* the map was closed */ } };
     (m as any)._hmTiles = addTiles;
     if (around || focus) addTiles(); else setTimeout(addTiles, 2500);
-    L.control.zoom({ position: "bottomright", zoomInTitle: t("Zoom in"), zoomOutTitle: t("Zoom out") }).addTo(m);
+    L.control.zoom({ position: "bottomright", zoomInTitle: es ? "Acercar" : "Zoom in", zoomOutTitle: es ? "Alejar" : "Zoom out" /* block 10: Spanish titles (t() is a no-op) */ }).addTo(m);
     if (!embedded) L.control.scale({ imperial: false, position: "bottomleft", maxWidth: 90 }).addTo(m); // round 10: how far is that, in km
     (m as any)._hmLayers = { street, sat };
     layer.current = L.layerGroup().addTo(m);
