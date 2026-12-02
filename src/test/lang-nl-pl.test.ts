@@ -80,7 +80,8 @@ describe("how each language writes amounts, dates and places", () => {
     expect(nl.qPrice("instapklaar huis te koop in Spanje")).toBe("Wat kost een instapklaar huis in Spanje?");
     expect(nl.qCount("woningen met 2 slaapkamers te koop in Spanje")).toBe("Hoeveel woningen met 2 slaapkamers staan er te koop in Spanje?");
     expect(nl.fType(1, 12)).toBe("Type: 1 appartement en 12 huizen.");
-    for (const { f, T } of of("nl").pages) expect(JSON.stringify(T), f.path).not.toMatch(/\b(je|jij|jou|jouw|jullie)\b/i);
+    // 2-dic-2026: letters around the word count as letters ("Rousthøje", a Danish village, is not "je")
+    for (const { f, T } of of("nl").pages) expect(JSON.stringify(T), f.path).not.toMatch(/(?<!\p{L})(je|jij|jou|jouw|jullie)(?!\p{L})/iu);
     expect(JSON.stringify(UI.nl!.hub.faq) + UI.nl!.enHomes + UI.nl!.footAbout).not.toMatch(/\b(je|jij|jou|jouw|jullie)\b/i);
   });
   it("Polish: 50 000 €, no space in a four-digit amount, 13 listopada 2026, countries after their preposition", () => {
@@ -154,7 +155,11 @@ describe("the translated titles and buying rules", () => {
 describe("which pages Dutch and Polish get", () => {
   it("no page is left out for a missing title or place name, and every country with homes has its page", () => {
     for (const lang of ["nl", "pl"]) {
-      expect(of(lang).dropped.filter((d) => /title|place|buying rules/.test(d.why)), lang).toEqual([]);
+      // A country with no buying rules in English (src/data/destinations.json) has none to translate: its pages wait
+      // for the English text, never for an invented one.
+      const en = JSON.parse(fs.readFileSync("src/data/destinations.json", "utf8"));
+      const rules = (d: { why: string }) => { const m = /buying rules of (\S+)/.exec(d.why); return m ? !!en[m[1]]?.can_foreigners_buy : false; };
+      expect(of(lang).dropped.filter((d) => /title|place/.test(d.why) || rules(d)), lang).toEqual([]);
       const cc = new Set(of(lang).pages.map((p) => p.f.cc).filter(Boolean));
       for (const c of ["spain", "italy", "sweden", "denmark", "france", "greece", "bulgaria", "poland", "germany", "portugal"]) expect(cc.has(c), `${lang} ${c}`).toBe(true);
     }
