@@ -13,8 +13,9 @@ const SHORT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août
 const dayN = (d: string) => { const n = Number(d.slice(8, 10)); return n === 1 ? "1er" : String(n); };
 
 // [name, "en ..."]
-const COUNTRY: Record<string, [string, string]> = {
+export const COUNTRY: Record<string, [string, string]> = {
   Thailand: ["Thaïlande", "en Thaïlande"], Brazil: ["Brésil", "au Brésil"], Panama: ["Panama", "au Panama"], Turkey: ["Turquie", "en Turquie"], Finland: ["Finlande", "en Finlande"], Romania: ["Roumanie", "en Roumanie"], // 3-dic-2026 (round 43)
+  Tunisia: ["Tunisie", "en Tunisie"], Guatemala: ["Guatemala", "au Guatemala"], Austria: ["Autriche", "en Autriche"], Montenegro: ["Monténégro", "au Monténégro"], Belgium: ["Belgique", "en Belgique"], Chile: ["Chili", "au Chili"], Serbia: ["Serbie", "en Serbie"], Argentina: ["Argentine", "en Argentine"], Ecuador: ["Équateur", "en Équateur"], Croatia: ["Croatie", "en Croatie"], "South Africa": ["Afrique du Sud", "en Afrique du Sud"], Morocco: ["Maroc", "au Maroc"], Senegal: ["Sénégal", "au Sénégal"], Mauritius: ["Maurice", "à Maurice"], Egypt: ["Égypte", "en Égypte"], Indonesia: ["Indonésie", "en Indonésie"],
   Spain: ["Espagne", "en Espagne"], Italy: ["Italie", "en Italie"], "United States": ["États-Unis", "aux États-Unis"], Denmark: ["Danemark", "au Danemark"], France: ["France", "en France"],
   Sweden: ["Suède", "en Suède"], Japan: ["Japon", "au Japon"], Poland: ["Pologne", "en Pologne"], Germany: ["Allemagne", "en Allemagne"], Netherlands: ["Pays-Bas", "aux Pays-Bas"],
   Greece: ["Grèce", "en Grèce"], Portugal: ["Portugal", "au Portugal"], Switzerland: ["Suisse", "en Suisse"], Mexico: ["Mexique", "au Mexique"], Canada: ["Canada", "au Canada"],

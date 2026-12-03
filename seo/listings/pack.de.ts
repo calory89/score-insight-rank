@@ -11,8 +11,9 @@ const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "A
 const SHORT = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."];
 
 // [name, "in ..."]
-const COUNTRY: Record<string, [string, string]> = {
+export const COUNTRY: Record<string, [string, string]> = {
   Thailand: ["Thailand", "in Thailand"], Brazil: ["Brasilien", "in Brasilien"], Panama: ["Panama", "in Panama"], Turkey: ["Türkei", "in der Türkei"], Finland: ["Finnland", "in Finnland"], Romania: ["Rumänien", "in Rumänien"], // 3-dic-2026 (round 43)
+  Tunisia: ["Tunesien", "in Tunesien"], Guatemala: ["Guatemala", "in Guatemala"], Austria: ["Österreich", "in Österreich"], Montenegro: ["Montenegro", "in Montenegro"], Belgium: ["Belgien", "in Belgien"], Chile: ["Chile", "in Chile"], Serbia: ["Serbien", "in Serbien"], Argentina: ["Argentinien", "in Argentinien"], Ecuador: ["Ecuador", "in Ecuador"], Croatia: ["Kroatien", "in Kroatien"], "South Africa": ["Südafrika", "in Südafrika"], Morocco: ["Marokko", "in Marokko"], Senegal: ["Senegal", "im Senegal"], Mauritius: ["Mauritius", "auf Mauritius"], Egypt: ["Ägypten", "in Ägypten"], Indonesia: ["Indonesien", "in Indonesien"],
   Spain: ["Spanien", "in Spanien"], Italy: ["Italien", "in Italien"], "United States": ["USA", "in den USA"], Denmark: ["Dänemark", "in Dänemark"], France: ["Frankreich", "in Frankreich"],
   Sweden: ["Schweden", "in Schweden"], Japan: ["Japan", "in Japan"], Poland: ["Polen", "in Polen"], Germany: ["Deutschland", "in Deutschland"], Netherlands: ["Niederlande", "in den Niederlanden"],
   Greece: ["Griechenland", "in Griechenland"], Portugal: ["Portugal", "in Portugal"], Switzerland: ["Schweiz", "in der Schweiz"], Mexico: ["Mexiko", "in Mexiko"], Canada: ["Kanada", "in Kanada"],

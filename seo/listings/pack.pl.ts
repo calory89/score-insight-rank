@@ -23,8 +23,9 @@ const pl = plPL;
 const verb = (n: number, sg: string, plural: string) => pl(n, sg, plural, sg);
 
 // [name, "w ..."]
-const COUNTRY: Record<string, [string, string]> = {
+export const COUNTRY: Record<string, [string, string]> = {
   Thailand: ["Tajlandia", "w Tajlandii"], Brazil: ["Brazylia", "w Brazylii"], Panama: ["Panama", "w Panamie"], Turkey: ["Turcja", "w Turcji"], Finland: ["Finlandia", "w Finlandii"], Romania: ["Rumunia", "w Rumunii"], // 3-dic-2026 (round 43)
+  Tunisia: ["Tunezja", "w Tunezji"], Guatemala: ["Gwatemala", "w Gwatemali"], Austria: ["Austria", "w Austrii"], Montenegro: ["Czarnogóra", "w Czarnogórze"], Belgium: ["Belgia", "w Belgii"], Chile: ["Chile", "w Chile"], Serbia: ["Serbia", "w Serbii"], Argentina: ["Argentyna", "w Argentynie"], Ecuador: ["Ekwador", "w Ekwadorze"], Croatia: ["Chorwacja", "w Chorwacji"], "South Africa": ["Republika Południowej Afryki", "w Republice Południowej Afryki"], Morocco: ["Maroko", "w Maroku"], Senegal: ["Senegal", "w Senegalu"], Mauritius: ["Mauritius", "na Mauritiusie"], Egypt: ["Egipt", "w Egipcie"], Indonesia: ["Indonezja", "w Indonezji"],
   Spain: ["Hiszpania", "w Hiszpanii"], Italy: ["Włochy", "we Włoszech"], "United States": ["Stany Zjednoczone", "w Stanach Zjednoczonych"], Denmark: ["Dania", "w Danii"], France: ["Francja", "we Francji"],
   Sweden: ["Szwecja", "w Szwecji"], Japan: ["Japonia", "w Japonii"], Poland: ["Polska", "w Polsce"], Germany: ["Niemcy", "w Niemczech"], Netherlands: ["Holandia", "w Holandii"],
   Greece: ["Grecja", "w Grecji"], Portugal: ["Portugalia", "w Portugalii"], Switzerland: ["Szwajcaria", "w Szwajcarii"], Mexico: ["Meksyk", "w Meksyku"], Canada: ["Kanada", "w Kanadzie"],
