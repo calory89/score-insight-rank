@@ -1,7 +1,7 @@
 ## RealHunt AI score
-Scored now: 1 · total: 1401 · approx cost (Haiku): $0.01
+Scored now: 98 · total: 1499 · approx cost (Haiku): $0.68
 
-### Homes to review (935)
+### Homes to review (962)
 | home | beauty | condition | cover ok | keep | flags |
 |---|---|---|---|---|---|
 | [es-tolox-townhouse-bar-roof-solarium-patio-76k](https://realhunt.co/deal/es-tolox-townhouse-bar-roof-solarium-patio-76k) | 35 | 25 | False | False | extensive water damage and staining, crumbling facade and deteriorating walls, d |
@@ -136,6 +136,7 @@ Scored now: 1 · total: 1401 · approx cost (Haiku): $0.01
 | [fi-aavasaksa-well-kept-house-barn-garage-59k](https://realhunt.co/deal/fi-aavasaksa-well-kept-house-barn-garage-59k) | 45 | 55 | False | False | 1969 construction, dated appearance, Modular/mobile home style, Worn exterior cl |
 | [fi-keminmaa-renovated-house-garage-128k](https://realhunt.co/deal/fi-keminmaa-renovated-house-garage-128k) | 45 | 55 | False | False | Dated exterior appearance, 1969 construction shows age, Utilitarian architecture |
 | [dk-vester-thorup-country-house-outbuildings-27k](https://realhunt.co/deal/dk-vester-thorup-country-house-outbuildings-27k) | 45 | 35 | False | False | needs extensive renovation, energy label G (worst rating), dated 1932, original  |
+| [us-chicago-lakeview-2912-300k](https://realhunt.co/deal/us-chicago-lakeview-2912-300k) | 45 | 50 | False | False | exterior courtyard looks institutional and dated, dark, narrow alley-like approa |
 | [ro-masloc-well-maintained-house-garden-cellar-89k](https://realhunt.co/deal/ro-masloc-well-maintained-house-garden-cellar-89k) | 48 | 55 | False | False | needs exterior renovation and repainting, dated appearance and weathered facade, |
 | [br-cabo-frio-spacious-house-garage-balcony-63k](https://realhunt.co/deal/br-cabo-frio-spacious-house-garage-balcony-63k) | 48 | 55 | False | False | dated interior design and furnishings, worn tile flooring throughout, small cram |
 | [fr-huelgoat-house-cellar-enclosed-plot-hangar-148k](https://realhunt.co/deal/fr-huelgoat-house-cellar-enclosed-plot-hangar-148k) | 48 | 55 | False | False | Exterior looks dated and neglected, Worn roof and chimney, Outdated interior dec |
@@ -879,6 +880,16 @@ Scored now: 1 · total: 1401 · approx cost (Haiku): $0.01
 | [gr-vasilitsi-renovated-house-sea-views-109k](https://realhunt.co/deal/gr-vasilitsi-renovated-house-sea-views-109k) | 72 | 65 | True | False | renovated in 2005, needs updating, visible wear on roof tiles, sparse furnishing |
 | [pa-san-carlos-renovated-colonial-house-garden-146k](https://realhunt.co/deal/pa-san-carlos-renovated-colonial-house-garden-146k) | 72 | 68 | False | False | overgrown vegetation obscuring facade, dated colonial style needs modernization, |
 | [si-lenart-renovated-detached-house-garden-150k](https://realhunt.co/deal/si-lenart-renovated-detached-house-garden-150k) | 72 | 70 | False | False | 2010 renovations now 14 years old, aging appearance, Oil heating system outdated |
+| [us-chicago-west-ridge-6327-255k](https://realhunt.co/deal/us-chicago-west-ridge-6327-255k) | 72 | 75 | False | False | exterior facade shows age and weathering, building entrance looks dated, ivy ove |
+| [us-chicago-edison-park-7349-875k](https://realhunt.co/deal/us-chicago-edison-park-7349-875k) | 72 | 70 | True | False | needs updating to current taste, dated interior finishes, not turnkey ready, req |
+| [us-chicago-portage-park-4850-500k](https://realhunt.co/deal/us-chicago-portage-park-4850-500k) | 72 | 78 | False | False | exterior needs updating, dated facade, front entrance appears cramped, bathroom  |
+| [us-chicago-west-loop-6-279k](https://realhunt.co/deal/us-chicago-west-loop-6-279k) | 72 | 75 | False | False | exterior facade shows age and wear, concrete ceiling visible in units, sparse fu |
+| [us-chicago-old-norwood-park-6022-230k](https://realhunt.co/deal/us-chicago-old-norwood-park-6022-230k) | 72 | 75 | False | True | exterior courtyard feels cramped and institutional, photo 0 has dated aesthetic  |
+| [dk-copenhagen-amager-lombardigade-5-5445k](https://realhunt.co/deal/dk-copenhagen-amager-lombardigade-5-5445k) | 72 | 70 | False | False | courtyard photo shows worn grass and fencing, building facade appears aged and w |
+| [us-chicago-dunning-6137-535k](https://realhunt.co/deal/us-chicago-dunning-6137-535k) | 72 | 78 | False | False | exterior needs paint and curb appeal work, front lawn appears neglected with gre |
+| [us-chicago-norwood-park-4945-575k](https://realhunt.co/deal/us-chicago-norwood-park-4945-575k) | 72 | 75 | False | True | exterior looks dated and tired, front facade needs curb appeal update, ivy overg |
+| [dk-copenhagen-vanlose-bogholder-all-15-4345k](https://realhunt.co/deal/dk-copenhagen-vanlose-bogholder-all-15-4345k) | 72 | 75 | True | False | needs bathroom renovation, dated kitchen cabinets, living room unfurnished and b |
+| [us-chicago-rogers-park-1930-258k](https://realhunt.co/deal/us-chicago-rogers-park-1930-258k) | 72 | 75 | False | False | exterior needs updating and landscaping, photo 0 shows dated brick facade, overg |
 | [it-san-siro-95k-057133](https://realhunt.co/deal/it-san-siro-95k-057133) | 75 | 72 | False | True | exterior looks aged and weathered, overgrown vegetation and clutter in courtyard |
 | [dk-hurup-66k-a04f4a](https://realhunt.co/deal/dk-hurup-66k-a04f4a) | 75 | 78 | False | True | Cover photo out of focus with obstructed view, Historic 1850s building may feel  |
 | [dk-hygum-90k-715977](https://realhunt.co/deal/dk-hygum-90k-715977) | 75 | 80 | False | True | Photo 0 exterior looks dated and industrial, Brick facade shows weathering, Sett |
@@ -935,7 +946,23 @@ Scored now: 1 · total: 1401 · approx cost (Haiku): $0.01
 | [dk-oland-renovated-house-outbuildings-106k](https://realhunt.co/deal/dk-oland-renovated-house-outbuildings-106k) | 78 | 85 | False | True | exterior photo shows dated brick facade, overgrown landscaping needs maintenance |
 | [dk-ramme-renovated-villa-underfloor-heating-106k](https://realhunt.co/deal/dk-ramme-renovated-villa-underfloor-heating-106k) | 78 | 85 | False | True | exterior needs facade refresh, dated brick appearance, cluttered courtyard in co |
 | [dk-nordborg-single-storey-villa-terrace-104k](https://realhunt.co/deal/dk-nordborg-single-storey-villa-terrace-104k) | 78 | 82 | False | True | front exterior looks dated and modest, 1965 construction shows age in Photo 0, g |
+| [dk-copenhagen-amager-amagerbrogade-66-6695k](https://realhunt.co/deal/dk-copenhagen-amager-amagerbrogade-66-6695k) | 78 | 75 | True | False | needs modernization and updates, vintage plumbing and electrical likely, top flo |
+| [us-chicago-river-north-747-470k](https://realhunt.co/deal/us-chicago-river-north-747-470k) | 78 | 82 | False | False | exterior facade looks aged and weathered, cover photo shows dated building exter |
+| [dk-copenhagen-osterbro-holsteinsgade-9-16995k](https://realhunt.co/deal/dk-copenhagen-osterbro-holsteinsgade-9-16995k) | 78 | 75 | True | False | needs modernization and updates, dated interior finishes visible, facade shows a |
+| [dk-copenhagen-frederiksberg-aboulevard-51-8245k](https://realhunt.co/deal/dk-copenhagen-frederiksberg-aboulevard-51-8245k) | 78 | 75 | False | True | photo 0 shows aged building exterior with worn materials, balcony railings appea |
+| [us-chicago-lakeview-3600-287k](https://realhunt.co/deal/us-chicago-lakeview-3600-287k) | 78 | 82 | False | True | exterior photo shows aging brutalist tower facade, HOA fees not disclosed, only  |
+| [us-chicago-west-town-1903-550k](https://realhunt.co/deal/us-chicago-west-town-1903-550k) | 78 | 82 | False | True | exterior facade aging and weathered, street-level photo uninviting for cover, bu |
+| [us-chicago-bucktown-2239-575k](https://realhunt.co/deal/us-chicago-bucktown-2239-575k) | 78 | 82 | False | True | exterior looks construction-adjacent with temporary fencing, photo 0 has pink-ti |
+| [dk-copenhagen-sydhavn-schubertsvej-12-6395k](https://realhunt.co/deal/dk-copenhagen-sydhavn-schubertsvej-12-6395k) | 78 | 75 | True | False | balcony needs maintenance and updates, kitchen cabinets dated terracotta color,  |
+| [dk-copenhagen-frederiksberg-radmand-steins-alle-33-4195k](https://realhunt.co/deal/dk-copenhagen-frederiksberg-radmand-steins-alle-33-4195k) | 78 | 75 | True | False | needs modernization, dated bathroom, compact 74 m² space, requires interior upda |
+| [us-chicago-west-town-1403-560k](https://realhunt.co/deal/us-chicago-west-town-1403-560k) | 78 | 82 | False | False | exterior facade aging and weathered, photo 0 shows dated brick exterior, neighbo |
+| [us-chicago-logan-square-1951-300k](https://realhunt.co/deal/us-chicago-logan-square-1951-300k) | 78 | 75 | False | True | exterior facade looks weathered and dated, street-level photo appears grey and u |
+| [us-chicago-old-town-1512-550k](https://realhunt.co/deal/us-chicago-old-town-1512-550k) | 78 | 82 | False | False | exterior facade aging and weathered, ivy overgrowth obscures entrance appeal, na |
+| [us-chicago-bridgeport-514-809k](https://realhunt.co/deal/us-chicago-bridgeport-514-809k) | 78 | 82 | False | False | exterior facade aging, needs refreshing, photo 0 shows tired brick and dated app |
+| [us-chicago-streeterville-680-315k](https://realhunt.co/deal/us-chicago-streeterville-680-315k) | 78 | 82 | False | False | construction debris visible in street-level photos, photos 0-2 show active const |
 | [es-golf-del-sur-250k-061726](https://realhunt.co/deal/es-golf-del-sur-250k-061726) | 82 | 85 | False | True | Photo 0 interior looks dated and dark, Worn roller blinds need replacement, Olde |
 | [us-aventura-18011-1904-350k](https://realhunt.co/deal/us-aventura-18011-1904-350k) | 82 | 85 | False | True | Marina view in cover photo lacks appeal, Exterior shot not representative of int |
 | [us-pembroke-pines-8956-245k](https://realhunt.co/deal/us-pembroke-pines-8956-245k) | 82 | 85 | False | True | cover photo lacks curb appeal, exterior view uninviting for listing showcase |
 | [es-tenerife-mesa-del-mar-penthouse-ocean-teide-view-186k](https://realhunt.co/deal/es-tenerife-mesa-del-mar-penthouse-ocean-teide-view-186k) | 82 | 75 | True | False | communal pool closed indefinitely, community fees not disclosed, building facade |
+| [us-chicago-ukrainian-village-827-785k](https://realhunt.co/deal/us-chicago-ukrainian-village-827-785k) | 88 | 90 | False | True | exterior photo shows industrial aesthetic that may not appeal universally, rooft |
+| [us-chicago-south-loop-2001-624k](https://realhunt.co/deal/us-chicago-south-loop-2001-624k) | 88 | 90 | False | False | exterior facade aging and weathered, building looks industrial and dated, street |
