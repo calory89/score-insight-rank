@@ -14,6 +14,7 @@
 // Data: src/data/deal-meta.json and public/data/rh-static.json (refreshed daily by rh-og-cards.yml and
 // scripts/build_static.py), plus the blog, search, top and destination JSON files in src/data.
 import path from "path";
+import { withLcpPreload } from "./lcpPreload";
 import fs from "fs";
 import { weatherShell } from "../src/pages/wx/shell";
 import { DIMS, AMEN } from "../src/community/dims";
@@ -72,6 +73,7 @@ export function renderHtml(html: string, { url, title, desc, image, body, ld, o 
   let h = html;
   if (body) h = h.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
   if (o.head) h = h.replace("</head>", () => o.head + "</head>");
+  h = withLcpPreload(h, body); // round 40: the most important image is asked for from the top of <head>
   // 10-nov-2026: Spanish copies live under /es/. Both versions carry the three alternate links.
   if (o.alt) h = h.replace("</head>", () => `<link rel="alternate" hreflang="en" href="${esc(o.alt!.en)}" /><link rel="alternate" hreflang="es" href="${esc(o.alt!.es)}" /><link rel="alternate" hreflang="x-default" href="${esc(o.alt!.en)}" /></head>`);
   if (o.lang === "es") h = h.replace('<html lang="en">', '<html lang="es">').replace('<meta property="og:locale" content="en_US" />', '<meta property="og:locale" content="es_ES" />');
