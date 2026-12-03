@@ -28,7 +28,7 @@ background:var(--c-bg);color:var(--c-ink);font-family:var(--f-body);min-height:1
 .hunt.is-dark{--c-bg:#0C0D0E;--c-surface-3:#26282B;--c-fill:#1D1E21;--c-fill-hover:#26282B;--c-ink:#ECEDEE;--c-ink-2:#CDCFD3;--c-ink-3:#A2A6AD;--c-line:#2A2C30;--c-accent:#FF8F62;--c-accent-ink:#FF8F62;--c-warn-soft:#2B1F10}
 .rh-static{max-width:760px;margin:0 auto;padding:24px 16px;font:16px/1.55 var(--f-body)}
 .rh-static ul,.rh-static ol{padding-left:20px}.rh-static li{margin:4px 0}
-.lx-skip{position:absolute;left:-9999px}.lx-skip:focus{left:12px;top:12px;z-index:9;background:var(--c-bg);color:var(--c-ink);padding:10px 14px;border-radius:10px}
+.lx-skip{position:absolute;left:-9999px;padding:10px 14px}.lx-skip:focus{left:12px;top:12px;z-index:9;background:var(--c-bg);color:var(--c-ink);border-radius:10px}
 .lx-top{position:sticky;top:0;z-index:5;background:var(--c-bg);border-bottom:1px solid var(--c-line)}
 .lx-bar{max-width:1176px;margin:0 auto;padding:0 16px;min-height:56px;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
 .lx-logo{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:800 19px/1 var(--f-display);letter-spacing:-.02em;color:var(--c-ink);text-decoration:none;margin-right:auto}
@@ -45,7 +45,7 @@ background:var(--c-bg);color:var(--c-ink);font-family:var(--f-body);min-height:1
 .lx-notice p{margin:0;max-width:86ch}
 #main>.rh-static{padding-top:22px}
 .rh-static[data-ls] .lx-en{font-size:13.5px;color:var(--c-ink-3);margin:-6px 0 14px}
-.rh-static[data-ls] .lx-m{display:inline-block;font:700 10px/1 var(--f-body);letter-spacing:.04em;padding:2px 4px;margin-left:4px;border:1px solid currentColor;border-radius:4px;vertical-align:1px;opacity:.75;text-decoration:none}
+.rh-static[data-ls] .lx-m{display:inline-block;font:700 12px/1 var(--f-body);letter-spacing:.04em;padding:2px 4px;margin-left:4px;border:1px solid currentColor;border-radius:4px;vertical-align:1px;text-decoration:none}
 .rh-static[data-ls] a:focus-visible,.lx-top a:focus-visible,.lx-lang summary:focus-visible,.lx-foot a:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px;border-radius:6px}
 .lx-foot{border-top:1px solid var(--c-line);margin-top:8px}
 .lx-foot div{max-width:1176px;margin:0 auto;padding:22px 16px 40px;font-size:14px;line-height:1.6;color:var(--c-ink-3)}
@@ -73,11 +73,11 @@ export function renderDoc(d: Doc): string {
     ...d.ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`),
     `<style>${CSS}</style>`,
   ].join("");
-  const langs = `<details class="lx-lang"><summary aria-label="${esc(ui.langLabel)}">${esc(ui.name)}</summary><ul>`
+  const langs = `<details class="lx-lang"><summary aria-label="${esc(ui.langLabel)}: ${esc(ui.name)}">${esc(ui.name)}</summary><ul>`
     + d.versions.map(([l, name, p]) => `<li><a href="${esc(p)}" hreflang="${esc(l)}" lang="${esc(l)}"${l === d.lang ? ' aria-current="page"' : ""}>${esc(name)}</a></li>`).join("") + `</ul></details>`;
   const header = `<header class="lx-top"><div class="lx-bar"><a class="lx-logo" href="/${d.lang}"><img src="/favicon-32.png" alt="" width="28" height="28" />RealHunt</a>`
     + `<nav class="lx-nav" aria-label="${esc(ui.navLabel)}"><a href="/${d.lang}">${esc(ui.navAll)}</a><a class="lx-opt" href="/${d.lang}#countries">${esc(ui.navCountries)}</a></nav>${langs}</div></header>`;
-  const notice = ui.notice ? `<div class="lx-notice"><p>${esc(ui.notice)}</p></div>` : "";
+  const notice = ui.notice ? `<aside class="lx-notice" aria-label="${esc(ui.langLabel)}"><p>${esc(ui.notice)}</p></aside>` : "";
   const footer = `<footer class="lx-foot"><div><p>${esc(ui.footAbout)}</p><p>${esc(ui.footEnglish)}</p>`
     + `<p><a href="/${d.lang}">${esc(ui.navAll)}</a>${d.versions.filter(([l]) => l !== d.lang).map(([l, name, p]) => `<a href="${esc(p)}" hreflang="${esc(l)}" lang="${esc(l)}">${esc(name)}</a>`).join("")}</p>`
     + `<p>${[["/method", ui.footMethod], ["/about", ui.footWho], ["/contact", ui.footContact], ["/legal/privacy", ui.footPrivacy], ["/legal/terms", ui.footTerms]].map(([p, t]) => `<a href="${p}" hreflang="en">${esc(t)} <span class="lx-m" title="${esc(ui.enTitle)}">EN</span></a>`).join("")}</p></div></footer>`;
