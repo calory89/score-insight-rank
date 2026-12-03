@@ -67,7 +67,6 @@ export function HomeCard({ deal, pos, href: ext, origPrice, rent, dist, noRank }
   const ai = !!deal.ai_checked;
   const cheap = String(deal.why_cheap || "").trim();
   const flags: string[] = Array.isArray(deal.ai_flags) ? deal.ai_flags.filter((f: string) => FLAG_LABEL[f]) : [];
-  const label = `${pos}. ${title}, ${money(deal.price_eur)}${origPrice ? ` (${origPrice})` : ""}${rent ? " " + t("a month") : ""}${s ? `, ${t("RealHunt score")} ${s.n}` : ""}${ai ? `, ${t("AI-checked, not yet by a person")}` : ""}`;
   const es = isEs();
   const photos: string[] = Array.isArray(deal.image_urls) ? deal.image_urls : [];
   const [peek, setPeek] = useState(false); // desktop: the second photo is only asked for once the mouse is on the card
@@ -102,7 +101,9 @@ export function HomeCard({ deal, pos, href: ext, origPrice, rent, dist, noRank }
   const [imgRef, near] = useNear<HTMLImageElement>(pos <= 6);
   return (
     <div className={"hx-wrap" + (gone ? " is-gone" : "")} onMouseEnter={() => { warm?.(); startPeek(); }} onMouseLeave={stopPeek} onTouchStart={warm} onFocus={warm}>
-      <Tag {...linkProps} className={"hx-card" + (pos <= 3 && !noRank ? " is-podium is-p" + pos : "") + (wasSeen ? " is-seen" : "")} aria-label={label + (video ? (es ? ", el anuncio tiene vídeo" : ", the listing has a video") : "")} onClick={() => { if (!ext) markSeen(deal.slug); }}>
+      <Tag {...linkProps} className={"hx-card" + (pos <= 3 && !noRank ? " is-podium is-p" + pos : "") + (wasSeen ? " is-seen" : "")} onClick={() => { if (!ext) markSeen(deal.slug); }}>
+        {/* round 42: the card is named by what it shows (axe label-content-name-mismatch); what it does not show is said here */}
+        {(ai || video) && <span className="sr-only">{ai ? t("AI-checked, not yet by a person") + ". " : ""}{video ? (es ? "El anuncio tiene vídeo. " : "The listing has a video. ") : ""}</span>}
         <span className="hx-img">
           {img ? <img ref={imgRef} src={near ? thumb(img) : BLANK} srcSet={near ? cardSrcSet(img) : undefined} sizes={near && cardSrcSet(img) ? CARD_SIZES : undefined} alt={`${title}, ${where(deal)}`} width={480} height={360} loading={pos <= 3 ? "eager" : "lazy"} fetchPriority={pos === 1 ? "high" : "auto"} decoding="async" onError={(e) => { if (near) onThumbError(e.currentTarget, img); }} /> : null}
           {peek && photos[peekN] ? <img className="hx-img2" src={thumb(photos[peekN])} alt="" width={480} height={360} loading="lazy" decoding="async" onLoad={(e) => e.currentTarget.classList.add("is-in")} onError={(e) => onThumbError(e.currentTarget, photos[peekN])} /> : null}

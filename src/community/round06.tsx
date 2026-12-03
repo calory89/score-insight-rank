@@ -85,7 +85,9 @@ export function TourRow({ rows }: { rows: any[] }) {
           return (
             <button key={d.id || d.slug} type="button" className="r6-tile" onPointerEnter={() => { void loadPlayer(); }}
               onClick={(e) => { last.current = e.currentTarget; setOpen(n); note("tour_open", v ? "home_video" : "home_photos"); }}
-              aria-label={v ? (es ? `Ver el vídeo: ${name}` : `Play the video: ${name}`) : (es ? `Ver el tour de fotos, ${secs} segundos: ${name}` : `Play the photo tour, ${secs} seconds: ${name}`)}>
+              >
+              {/* round 42: the name is the visible text with what the button does in front (axe label-content-name-mismatch) */}
+              <span className="sr-only">{v ? (es ? "Ver el vídeo: " : "Play the video: ") : (es ? "Ver el tour de fotos: " : "Play the photo tour: ")}</span>
               {img ? <NearThumb src={img} now={n < 3} /> : null}
               <span className="r6-tile-top">
                 <span className={"r6-tile-kind" + (v ? " is-video" : "")} translate="no">{v ? (es ? "Vídeo" : "Video") : `${secs} s`}</span>

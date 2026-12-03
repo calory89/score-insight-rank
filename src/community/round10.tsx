@@ -68,7 +68,8 @@ export function MapList({ rows, total, onHot }: { rows: MapHome[]; total: number
           return (
             <div key={d.slug} className="r10-item" onMouseEnter={() => onHot(d.slug)} onMouseLeave={() => onHot(null)}>
               <Link to={`/deal/${encodeURIComponent(d.slug)}`} className="r10-item-main" onFocus={() => onHot(d.slug)} onBlur={() => onHot(null)}
-                aria-label={(es ? "Abrir la casa: " : "Open this home: ") + `${money(d.price_eur)}, ${title}`}>
+                >
+                <span className="sr-only">{es ? "Abrir la casa: " : "Open this home: "}</span>
                 <span className="r10-item-img">
                   {d.image_urls?.[0] ? <NearThumb src={d.image_urls[0]} now={false} wait={0} width={120} height={90} /> : null}
                   {score > 0 && <span className={"r10-score " + tone(score)} title={es ? "Nota RealHunt sobre 100" : "RealHunt score out of 100"}>{score}</span>}

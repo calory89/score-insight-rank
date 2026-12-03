@@ -67,7 +67,7 @@ let blocking = 0;
 for (const [mode, opts] of [["phone", { ...devices["iPhone 13"], deviceScaleFactor: 1 }], ["desktop", { viewport: { width: 1366, height: 900 } }]]) {
   const ctx = await browser.newContext(opts);
   await ctx.addInitScript(() => { try { localStorage.setItem("rh_consent", "essential"); } catch { /* private mode */ } });
-  for (const p of PAGES) {
+  for (const p of (process.env.A11Y_PAGES ? process.env.A11Y_PAGES.split(",") : PAGES)) {
     let r; try { r = await scan(ctx, p, mode === "phone"); } catch (e) { r = { fail: String(e).slice(0, 200) }; }
     report.pages[`${mode} ${p}`] = r;
     const bad = (r.axe || []).filter(v => BLOCKING.has(v.impact));

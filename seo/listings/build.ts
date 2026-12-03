@@ -219,7 +219,7 @@ function homesHub(plan: ListingPlan, P: Pack, W: World, css: string) {
     const name = P.country(String(c.country));
     const prices = c.homes.map((x) => x.price_eur);
     const img = full ? `<img src="${esc(small)}"${set ? ` srcset="${esc(set)}" sizes="${esc(CARD_SIZES)}"` : ""} alt="${esc(`${P.homeTitle(h!) || ""}, ${name}`)}" width="480" height="360" ${i === 0 ? 'fetchpriority="high"' : i < 3 ? "" : 'loading="lazy"'} decoding="async" />` : "";
-    return `<li><a class="ls-card" href="${esc(c.path)}"><span class="ls-ph"${h && W.colors[h.slug] ? ` style="background:${esc(W.colors[h.slug])}"` : ""}>${img}</span><span class="ls-b"><h3 class="ls-t">${esc(name)}</h3>`
+    return `<li><a class="ls-card" href="${esc(c.path)}"><span class="ls-ph"${h && W.colors[h.slug] ? ` style="background:${esc(W.colors[h.slug])}"` : ""}>${img}</span><span class="ls-b"><h2 class="ls-t">${esc(name)}</h2>`
       + `<small>${c.homes.length} · ${esc(P.kpi.from)} ${esc(P.money(Math.min(...prices)))} · ${esc(P.kpi.median)} ${esc(P.money(median(prices)))}</small></span></a></li>`;
   };
   const guides: Record<string, unknown> = read("src/data/guides.json");
