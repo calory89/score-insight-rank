@@ -331,7 +331,7 @@ export function polish(root: string, opts: PolishOpts = {}): Audit {
     for (const k of ["og:title", "twitter:title"]) h = h.replace(new RegExp(`(<meta (?:property|name)="${k}" content=")[^"]*"`), (_m, a: string) => `${a}${esc(sp.title)}"`);
     for (const k of ["og:description", "twitter:description"]) h = h.replace(new RegExp(`(<meta (?:property|name)="${k}" content=")[^"]*"`), (_m, a: string) => `${a}${esc(sp.desc)}"`);
     h = h.replace(/(<meta property="og:url" content=")[^"]*"/, (_m, a: string) => `${a}${abs(sp.path)}"`);
-    h = setRoot(setRobots(setCanon(setDesc(setTitle(h, sp.title), sp.desc), abs(sp.path)), false), sp.body);
+    h = setRoot(setRobots(setCanon(setDesc(setTitle(h, sp.title), sp.desc), abs(sp.path)), !!sp.noindex), sp.body);
     const file = path.join(root, sp.path.slice(1), "index.html");
     const pg = readPage(sp.path, file, h);
     pg.made = true; pg.label = sp.label; pg.trail = []; pg.alt = {};

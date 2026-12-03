@@ -117,7 +117,7 @@ const SQUEEZE: Record<Lang, [RegExp, string | ((m: string, w: string) => string)
     [/ in the United States\b/, " in the US"],
     [/ in the United Kingdom\b/, " in the UK"],
     // 1-dic-2026: a region page names its country in brackets; when the title is too long, the brackets go first
-    [/^(Homes in .+?) \([^)]+\)( under )/, "$1$2"],
+    [/^((?:Homes|Houses|Flats|Apartments|Villas) in .+?) \([^)]+\)( under )/, "$1$2"], // 3-dic-2026: flats too (round 43)
   ],
   es: [
     [/ en venta(?= en | por |$| \()/, ""],
@@ -133,7 +133,7 @@ const SQUEEZE: Record<Lang, [RegExp, string | ((m: string, w: string) => string)
     // la condición ya está en la descripción y en la página; el título se queda con la pregunta
     [/\? Con condiciones$/, "?"],
     // una página de región lleva el país entre paréntesis; si el título no cabe, el paréntesis es lo primero que sale
-    [/^(Casas en .+?) \([^)]+\)( por menos de )/, "$1$2"],
+    [/^((?:Casas|Pisos|Viviendas|Villas) en .+?) \([^)]+\)( por menos de )/, "$1$2"], // 3-dic-2026: también pisos (ronda 43)
   ],
 };
 

@@ -235,7 +235,7 @@ export function renderRelated(pg: Pg, rows: Row[]): string {
 }
 
 // ------------------------------------------------------------------------------------------ HTML site map
-export type SitemapPage = { path: string; lang: Lang; title: string; desc: string; label: string; body: string };
+export type SitemapPage = { path: string; lang: Lang; title: string; desc: string; label: string; body: string; noindex?: boolean };
 /** /sitemap (the groups, and the main pages in full) and /sitemap/<group> (every indexable page of the group), in
  * English and in Spanish. Every indexable page is two clicks from /sitemap, which every page links to. */
 export function sitemapPages(c: RelCtx): SitemapPage[] {
@@ -269,6 +269,9 @@ export function sitemapPages(c: RelCtx): SitemapPage[] {
       const homes = list.filter((pg) => pg.kind === "deal").length;
       const inner = groups.filter((g) => g.key !== "main").map((g) => { const l = list.filter((pg) => groupOf(pg) === g.key); return l.length ? `<h2>${esc(name(g))}</h2><ul>${sorted(l).map(li).join("")}</ul>` : ""; }).join("");
       out.push({
+        // 3-dic-2026 (round 43): a country with only a handful of pages gets a site map for visitors, but not one for
+        // search engines (under 150 words: a thin page). Its links still count (noindex, follow).
+        noindex: list.length < 8,
         path: `${pre}/sitemap/${cc}`, lang, title: `${s.smCountryTitle(c.inThe(cc, lang))} · RealHunt`, desc: s.smCountryDesc(c.inThe(cc, lang), homes, list.length - homes), label: c.nameOf(cc, lang),
         body: `<main ${attrs}><h1>${esc(s.smCountryTitle(c.inThe(cc, lang)))}</h1><p>${esc(s.smIntro(list.length))}</p>${inner}<h2>${esc(s.smByCountry)}</h2><p>${ccs.filter((x) => x !== cc).map((x) => `<a href="${pre}/sitemap/${x}">${esc(c.nameOf(x, lang))}</a>`).join(" · ")}</p><h2>${esc(s.siteMap)}</h2><p><a href="${pre}/sitemap">${esc(s.siteMap)}</a> · <a href="${pre}/sitemap/${groups.some((g) => g.key === "homes") ? "homes" : "countries"}">${esc(name(GROUPS.find((g) => g.key === (groups.some((x) => x.key === "homes") ? "homes" : "countries"))!))}</a></p></main>`,
       });
