@@ -14,6 +14,7 @@ const dayN = (d: string) => { const n = Number(d.slice(8, 10)); return n === 1 ?
 
 // [name, "en ..."]
 const COUNTRY: Record<string, [string, string]> = {
+  Thailand: ["Thaïlande", "en Thaïlande"], Brazil: ["Brésil", "au Brésil"], Panama: ["Panama", "au Panama"], Turkey: ["Turquie", "en Turquie"], Finland: ["Finlande", "en Finlande"], Romania: ["Roumanie", "en Roumanie"], // 3-dic-2026 (round 43)
   Spain: ["Espagne", "en Espagne"], Italy: ["Italie", "en Italie"], "United States": ["États-Unis", "aux États-Unis"], Denmark: ["Danemark", "au Danemark"], France: ["France", "en France"],
   Sweden: ["Suède", "en Suède"], Japan: ["Japon", "au Japon"], Poland: ["Pologne", "en Pologne"], Germany: ["Allemagne", "en Allemagne"], Netherlands: ["Pays-Bas", "aux Pays-Bas"],
   Greece: ["Grèce", "en Grèce"], Portugal: ["Portugal", "au Portugal"], Switzerland: ["Suisse", "en Suisse"], Mexico: ["Mexique", "au Mexique"], Canada: ["Canada", "au Canada"],

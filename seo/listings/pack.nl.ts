@@ -13,6 +13,7 @@ const SHORT = ["jan.", "feb.", "mrt.", "apr.", "mei", "jun.", "jul.", "aug.", "s
 
 // [name, "in ..."]
 const COUNTRY: Record<string, [string, string]> = {
+  Thailand: ["Thailand", "in Thailand"], Brazil: ["Brazilië", "in Brazilië"], Panama: ["Panama", "in Panama"], Turkey: ["Turkije", "in Turkije"], Finland: ["Finland", "in Finland"], Romania: ["Roemenië", "in Roemenië"], // 3-dic-2026 (round 43)
   Spain: ["Spanje", "in Spanje"], Italy: ["Italië", "in Italië"], "United States": ["Verenigde Staten", "in de Verenigde Staten"], Denmark: ["Denemarken", "in Denemarken"], France: ["Frankrijk", "in Frankrijk"],
   Sweden: ["Zweden", "in Zweden"], Japan: ["Japan", "in Japan"], Poland: ["Polen", "in Polen"], Germany: ["Duitsland", "in Duitsland"], Netherlands: ["Nederland", "in Nederland"],
   Greece: ["Griekenland", "in Griekenland"], Portugal: ["Portugal", "in Portugal"], Switzerland: ["Zwitserland", "in Zwitserland"], Mexico: ["Mexico", "in Mexico"], Canada: ["Canada", "in Canada"],

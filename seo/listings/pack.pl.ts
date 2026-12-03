@@ -24,6 +24,7 @@ const verb = (n: number, sg: string, plural: string) => pl(n, sg, plural, sg);
 
 // [name, "w ..."]
 const COUNTRY: Record<string, [string, string]> = {
+  Thailand: ["Tajlandia", "w Tajlandii"], Brazil: ["Brazylia", "w Brazylii"], Panama: ["Panama", "w Panamie"], Turkey: ["Turcja", "w Turcji"], Finland: ["Finlandia", "w Finlandii"], Romania: ["Rumunia", "w Rumunii"], // 3-dic-2026 (round 43)
   Spain: ["Hiszpania", "w Hiszpanii"], Italy: ["Włochy", "we Włoszech"], "United States": ["Stany Zjednoczone", "w Stanach Zjednoczonych"], Denmark: ["Dania", "w Danii"], France: ["Francja", "we Francji"],
   Sweden: ["Szwecja", "w Szwecji"], Japan: ["Japonia", "w Japonii"], Poland: ["Polska", "w Polsce"], Germany: ["Niemcy", "w Niemczech"], Netherlands: ["Holandia", "w Holandii"],
   Greece: ["Grecja", "w Grecji"], Portugal: ["Portugalia", "w Portugalii"], Switzerland: ["Szwajcaria", "w Szwajcarii"], Mexico: ["Meksyk", "w Meksyku"], Canada: ["Kanada", "w Kanadzie"],
