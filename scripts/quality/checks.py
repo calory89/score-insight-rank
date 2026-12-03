@@ -38,7 +38,7 @@ KIND_ALIASES = {
 # Idea 922: words that promise money, in the 7 languages of the site (seo/tech/rules.ts RETURNS covers en and es).
 # A title or text may *deny* a promise ("no guaranteed returns"); NEGATED skips those.
 SALES_WORDS = {
-    "en": r"guaranteed (returns?|yields?|income|rent(al income)?|profits?)|risk[- ]free investment|will (double|appreciate|rise in value)|rental yield|high yield|passive income|roi\b",
+    "en": r"guaranteed (returns?|yields?|income|rent(al income)?|profits?)|risk[- ]free investment|will (double|appreciate|rise in value)|rental yield|high yield|passive income|(?-i:ROI)\b",  # 3-dic-2026: only the acronym, not «Nogent-le-Roi»
     "es": r"rentabilidad(es)?( garantizada)?|rentas? garantizadas?|inversión sin riesgo|se revalorizará|beneficios? asegurados?|ingresos pasivos",
     "de": r"rendite|garantierte (miete|einnahmen|rendite)|risikolose (anlage|investition)|passives einkommen|mietrendite",
     "fr": r"rendement( locatif)?|rentabilité|revenus? garantis?|investissement sans risque|revenu passif",
@@ -355,7 +355,7 @@ def check_places(ctx):
         if not name: out.append(_home(r, "no location_name")); continue
         if name != str(r.get("location_name")): out.append(_home(r, "location_name has extra spaces or odd characters"))
         if name.isupper() or name.islower(): out.append(_home(r, f"location_name {name!r} is all upper or lower case"))
-        parts = [p.strip() for p in name.split(",")]
+        parts = [p.strip(" ()") for p in re.split(r"[,()]", name) if p.strip(" ()")]  # 3-dic-2026: "Pisa (Tuscany)", "(Imperia, Liguria)"
         alias = {place_key(a): a for a in table.get("aliases", {})}
         for p in parts: by[alias.get(place_key(p), place_key(p))].add(p)
     for k, spellings in by.items():
