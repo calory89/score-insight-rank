@@ -19,8 +19,8 @@ export function KeyFacts({ deal }: { deal: any }) {
     <ul className={"rh-kf n" + list.length} aria-label={isEs() ? "Datos clave" : "Key facts"}>
       {list.map((f) => f.k === "score" ? (
         <li key={f.k} className="is-score">
-          <button type="button" onClick={toScore} aria-label={`${f.value} ${isEs() ? "Nota" : t(f.label)}. ${isEs() ? "Mira qué mide cada parte" : "See what each part measures"}`}>
-            <strong className={(s && s.n >= 90 ? "is-top" : s && s.n >= 80 ? "is-great" : "is-good")}>{f.value}</strong><i className="r4-of" aria-hidden="true">/100</i>{" "}<span>{t(f.label)}<em className="r4-why" aria-hidden="true">{isEs() ? "ver por qué" : "see why"}<ChevronRight size={12} /></em></span>
+          <button type="button" onClick={toScore}>{/* round 49: named by what it shows; "see why" is now read too */}
+            <strong className={(s && s.n >= 90 ? "is-top" : s && s.n >= 80 ? "is-great" : "is-good")}>{f.value}</strong><i className="r4-of" aria-hidden="true">/100</i>{" "}<span>{t(f.label)}<em className="r4-why">{isEs() ? "ver por qué" : "see why"}<ChevronRight size={12} /></em></span>
           </button>
         </li>
       ) : (

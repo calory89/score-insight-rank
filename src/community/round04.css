@@ -84,7 +84,7 @@
 .hunt .rh-ph-quiet { align-items: center; gap: 4px 0; }
 .hunt .rh-ph-quiet > .r4-vs { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; padding: 3px 10px 3px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; line-height: 1.3; background: var(--c-fill); color: var(--c-ink-2); }
 .hunt .rh-ph-quiet > .r4-vs::before { content: "\2191"; font-weight: 700; }
-.hunt .rh-ph-quiet > .r4-vs.is-below { background: color-mix(in srgb, var(--c-good) 13%, transparent); color: var(--c-good); }
+.hunt .rh-ph-quiet > .r4-vs.is-below { background: color-mix(in srgb, var(--c-good) 13%, transparent); color: color-mix(in srgb, var(--c-good) 70%, #000); } /* round 49: 4.5:1 on its tint */
 .hunt .rh-ph-quiet > .r4-vs.is-below::before { content: "\2193"; }
 .hunt .rh-ph-quiet > .r4-vs::after { content: none !important; }
 

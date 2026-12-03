@@ -36,7 +36,7 @@ export function TourPlay({ deal }: { deal: any }) {
     <>
       <button ref={btn} type="button" className={"r6-play" + (video ? " is-video" : "")} onPointerEnter={() => { void loadPlayer(); }} onFocus={() => { void loadPlayer(); }}
         onClick={() => { setOpen(true); note("tour_open", video ? "detail_video" : "detail_photos"); }}
-        aria-label={video ? (es ? "Ver el vídeo del anuncio" : "Play the listing's video") : (es ? `Ver el tour de fotos, ${secs} segundos` : `Play the photo tour, ${secs} seconds`)}>
+        >{/* round 49: named by its visible text (axe label-content-name-mismatch) */}
         <span className="r6-play-ic" aria-hidden="true"><Play size={15} fill="currentColor" strokeWidth={0} /></span>
         <span className="r6-play-t" translate="no">{label}</span>
         {!video && <span className="r6-play-s" translate="no">{secs} s</span>}
