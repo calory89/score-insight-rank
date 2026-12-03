@@ -1158,5 +1158,13 @@
   },
   "hist_relisted": {
     "message": "Retirado e publicado de novo este ano: há margem para negociar"
+  },
+  "top_country": {
+    "message": "As melhores casas no RealHunt: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

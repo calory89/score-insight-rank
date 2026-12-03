@@ -10,7 +10,8 @@
     FI: [3.8, 3, 4.5, 25], IE: [4.0, 3, 6.0, 30], GB: [4.6, 4, 5.0, 25], US: [6.5, 3, 6.0, 30], CA: [4.9, 2.5, 4.5, 25], AU: [6.2, 5, 4.0, 30],
     NZ: [6.0, 1, 4.5, 30], ID: [9.0, 8, 8.0, 15], TH: [6.5, 3, 6.0, 20], PH: [8.0, 7, 6.0, 20], VN: [9.0, 4, 5.0, 20], MY: [4.5, 4, 4.5, 30], MX: [10.5, 6, 7.0, 20], CR: [8.0, 4, 7.0, 20], MA: [5.0, 6, 6.0, 20], TR: [30, 5, 6.0, 10], CY: [4.5, 6, 5.0, 25], MT: [3.6, 6, 4.5, 30], PL: [7.0, 3, 6.0, 25], GR: [4.0, 7, 5.0, 25], HR: [4.5, 5, 5.5, 25], CZ: [5.0, 2, 4.0, 30], AE: [4.8, 6, 6.5, 25],
   };
-  const CUR_CC = { IDR: "ID", THB: "TH", PHP: "PH", VND: "VN", MYR: "MY", MXN: "MX", CRC: "CR", MAD: "MA", TRY: "TR", GBP: "GB", USD: "US", DKK: "DK", SEK: "SE", NOK: "NO", CHF: "CH", AUD: "AU", NZD: "NZ", CAD: "CA", PLN: "PL", CZK: "CZ", AED: "AE" };
+  const CUR_CC = { IDR: "ID", THB: "TH", PHP: "PH", VND: "VN", MYR: "MY", MXN: "MX", CRC: "CR", MAD: "MA", TRY: "TR", GBP: "GB", USD: "US", DKK: "DK", SEK: "SE", NOK: "NO", CHF: "CH", AUD: "AU", NZD: "NZ", CAD: "CA", PLN: "PL", CZK: "CZ", AED: "AE",
+    HUF: "HU", RON: "RO", BGN: "BG", BRL: "BR", ARS: "AR", CLP: "CL", COP: "CO", PEN: "PE", ZAR: "ZA", EGP: "EG", ILS: "IL", INR: "IN", JPY: "JP", SGD: "SG", GEL: "GE", ALL: "AL", PYG: "PY", RSD: "RS", UYU: "UY", DOP: "DO", GTQ: "GT", BAM: "BA", MKD: "MK", UAH: "UA", ISK: "IS", MUR: "MU", TND: "TN", KES: "KE", NGN: "NG" };
   RHS.ccFromCur = (c) => CUR_CC[c] || null;
   RHS.countryDefaults = (cc) => { const v = C[cc] || [4.5, 6, 5.0, 25]; return { rate: v[0], costs: v[1], yield: v[2], years: v[3], known: !!C[cc] }; };
 

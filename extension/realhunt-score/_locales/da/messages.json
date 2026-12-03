@@ -1158,5 +1158,13 @@
   },
   "hist_relisted": {
     "message": "Taget af markedet og sat til salg igen i år: plads til forhandling"
+  },
+  "top_country": {
+    "message": "Se de bedste boliger i $P1$ på RealHunt",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

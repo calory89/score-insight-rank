@@ -573,5 +573,13 @@
   },
   "cmd_toggle": {
     "message": "Vis eller skjul RealHunt-kortet"
+  },
+  "top_country": {
+    "message": "Se de beste boligene i $P1$ på RealHunt",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

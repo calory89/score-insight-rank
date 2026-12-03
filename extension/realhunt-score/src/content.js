@@ -553,7 +553,7 @@
     report();
   }
 
-  const countryName = (cc) => ({ ES: "Spain", PT: "Portugal", IT: "Italy", FR: "France", DE: "Germany", GB: "United Kingdom", US: "USA", DK: "Denmark", SE: "Sweden", NO: "Norway", NL: "Netherlands", BE: "Belgium", AT: "Austria", CH: "Switzerland", IE: "Ireland", ID: "Indonesia", TH: "Thailand", MX: "Mexico", CA: "Canada", AU: "Australia", GR: "Greece", HR: "Croatia", CY: "Cyprus", MT: "Malta", TR: "Turkey", PL: "Poland", AE: "UAE" })[cc] || "";
+  const countryName = (cc) => ({ ES: "Spain", PT: "Portugal", IT: "Italy", FR: "France", DE: "Germany", GB: "United Kingdom", US: "USA", DK: "Denmark", SE: "Sweden", NO: "Norway", NL: "Netherlands", BE: "Belgium", AT: "Austria", CH: "Switzerland", IE: "Ireland", ID: "Indonesia", TH: "Thailand", MX: "Mexico", CA: "Canada", AU: "Australia", GR: "Greece", HR: "Croatia", CY: "Cyprus", MT: "Malta", TR: "Turkey", PL: "Poland", AE: "UAE" })[cc] || (() => { try { return cc ? new Intl.DisplayNames(["en"], { type: "region" }).of(cc) || "" : ""; } catch { return ""; } })(); // v0.19: every country, so the map search finds homes anywhere
   const FREE = { es: "GRATIS", da: "GRATIS", de: "GRATIS", it: "GRATIS", pt: "GRÁTIS", fr: "GRATUIT", nl: "GRATIS", sv: "GRATIS", nb: "GRATIS" }[RHS.lang] || "FREE";
   function gateHtml(g) {
     if (g.step === "code") return `<div class="gate"><b>${esc(T("code_title"))}</b><br><span>${esc(T("code_sent", [g.email]))}</span>
@@ -673,10 +673,17 @@
     return L.filter(Boolean).join("\n");
   }
 
+  // v0.19: countries with homes on RealHunt (realhunt.co/homes/<slug>)
+  const RH_COUNTRY = { FR: "france", DK: "denmark", ES: "spain", US: "united-states", IT: "italy", GR: "greece", PT: "portugal", SE: "sweden", PL: "poland", JP: "japan", CA: "canada", NL: "netherlands", DE: "germany", MX: "mexico", BG: "bulgaria", CH: "switzerland", FI: "finland", GB: "united-kingdom", RO: "romania", UY: "uruguay", DO: "dominican-republic", CY: "cyprus", SI: "slovenia", TR: "turkey", IE: "ireland", TH: "thailand", CZ: "czech-republic", CO: "colombia", PA: "panama", BR: "brazil", TN: "tunisia", GT: "guatemala", AT: "austria", SN: "senegal", MU: "mauritius", EG: "egypt", ME: "montenegro", BE: "belgium", NO: "norway", CL: "chile", RS: "serbia", AR: "argentina", EC: "ecuador", HR: "croatia", ZA: "south-africa", MA: "morocco", ID: "indonesia", EE: "estonia", LV: "latvia", NI: "nicaragua", BO: "bolivia", PE: "peru", PY: "paraguay" };
+  const localCountry = (cc) => { try { return new Intl.DisplayNames([chrome.i18n.getUILanguage()], { type: "region" }).of(cc) || cc; } catch { return cc; } };
   function siteLink(me) {
     const c = me.ins && me.ins.city;
-    const u = (c ? c.url : "https://realhunt.co/best") + "?utm_source=extension&utm_medium=card&utm_campaign=" + encodeURIComponent(A.id);
-    return `<a class="cta" href="${esc(u)}" target="_blank" rel="noopener" data-a="site">🏆 ${esc(c ? T("top10_city", [c.name]) : T("top10_any"))} →</a>`;
+    // v0.19: no city page yet -> the country's best homes on RealHunt when we have that country
+    const cc = !c && me.f ? (me.f.country || RHS.siteCountry(location.hostname) || RHS.ccFromCur(me.f.currency)) : null;
+    const cs = cc && RH_COUNTRY[cc];
+    const u = (c ? c.url : cs ? "https://realhunt.co/homes/" + cs : "https://realhunt.co/best") + "?utm_source=extension&utm_medium=card&utm_campaign=" + encodeURIComponent(A.id);
+    const label = c ? T("top10_city", [c.name]) : cs ? T("top_country", [localCountry(cc)]) : T("top10_any");
+    return `<a class="cta" href="${esc(u)}" target="_blank" rel="noopener" data-a="site">🏆 ${esc(label)} →</a>`;
   }
 
   const noteFacts = (me) => ({ url: me.url, price: me.f.price, cur: me.f.currency, score: me.r && me.r.score, sqm: me.f.sqm || null, rooms: me.f.rooms || null, city: me.f.city || (me.ins && me.ins.city && me.ins.city.name) || null, deal: me.f.deal || "sale", ptype: me.f.ptype || null, country: me.f.country || null, portal: A.id });
@@ -1367,7 +1374,9 @@
   // The extension loads on every site but only wakes up on pages about homes (any agency or portal, any country).
   const known = ["idealista", "zillow", "rightmove"].includes(A.id);
   // v0.18: the big portals of every country wake up faster (checked right away and more often while their app builds the page)
-  const PORTAL = /(^|\.)(redfin|realtor|homes|trulia|apartments|zumper|hotpads|rent|zoopla|onthemarket|primelocation|fotocasa|habitaclia|pisos|yaencontre|milanuncios|kyero|thinkspain|immobiliare|casa|idealista|imovirtual|supercasa|boligsiden|boligportal|bolighub|home|edc|nybolig|danbolig|estate|boliga|lejebolig|hemnet|booli|blocket|finn|funda|pararius|jaap|immowelt|immobilienscout24|immonet|kleinanzeigen|seloger|leboncoin|bienici|logic-immo|pap|domain|realestate|rumah123|lamudi|propertyguru|ddproperty|rumah|99|propertyfinder|bayut|dubizzle|daft|myhome|otodom|olx|sreality|ingatlan|imot|spitogatos|xe|aplaceinthesun|properstar|green-acres|point2homes|remax|century21|engelvoelkers|sothebysrealty|christiesrealestate|realtor|centris|kijiji|trademe|property24|privateproperty)\.[a-z.]{2,7}$/i.test(location.hostname);
+  const PORTAL = /(^|\.)(redfin|realtor|homes|trulia|apartments|zumper|hotpads|rent|zoopla|onthemarket|primelocation|fotocasa|habitaclia|pisos|yaencontre|milanuncios|kyero|thinkspain|immobiliare|casa|idealista|imovirtual|supercasa|boligsiden|boligportal|bolighub|home|edc|nybolig|danbolig|estate|boliga|lejebolig|hemnet|booli|blocket|finn|funda|pararius|jaap|immowelt|immobilienscout24|immonet|kleinanzeigen|seloger|leboncoin|bienici|logic-immo|pap|domain|realestate|rumah123|lamudi|propertyguru|ddproperty|rumah|99|propertyfinder|bayut|dubizzle|daft|myhome|otodom|olx|sreality|ingatlan|imot|spitogatos|xe|aplaceinthesun|properstar|green-acres|point2homes|remax|century21|engelvoelkers|sothebysrealty|christiesrealestate|realtor|centris|kijiji|trademe|property24|privateproperty)\.[a-z.]{2,7}$/i.test(location.hostname)
+    // v0.19: the big portals of the rest of the world (Eastern Europe, Balkans, Baltics, Caucasus, Latin America, Africa, Asia)
+    || /(^|\.)(otthonterkep|ingatlanbazar|jofogas|nehnutelnosti|reality|bazos|aruodas|domoplius|kv|city24|ss|njuskalo|nekretnine|halooglasi|4zida|realitica|merrjep|indomio|homes|alo|imoti|storia|imobiliare|publi24|imoradar24|bezrealitky|idnes|sreality|nepremicnine|bolha|korter|binebi|infocasas|inmuebles24|vivanuncios|zonaprop|argenprop|portalinmobiliario|yapo|toctoc|fincaraiz|metrocuadrado|ciencuadras|plusvalia|properati|urbania|adondevivir|encuentra24|imovelweb|vivareal|zapimoveis|chavesnamao|mubawab|avito|sarouty|tayara|jumia|buyrentkenya|propertypro|meqasa|lamudi|dotproperty|hipflat|thailand-property|fazwaz|batdongsan|realestate|khmer24|ikman|lankapropertyweb|magicbricks|99acres|nobroker|zameen|graana)\.[a-z.]{2,7}$/i.test(location.hostname);
   const check = () => { try { return known || RHS.looksLikeProperty(document, location.href); } catch { return false; } };
   // v0.11: start only after the site has finished loading and its own scripts have settled (React/Next "hydration"),
   // so we never touch a page while its framework is still building it

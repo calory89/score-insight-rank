@@ -1550,5 +1550,13 @@
   },
   "hist_relisted": {
     "message": "Taken off the market and listed again this year: room to negotiate"
+  },
+  "top_country": {
+    "message": "See the best homes in $P1$ on RealHunt",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

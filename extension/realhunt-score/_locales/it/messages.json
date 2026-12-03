@@ -1158,5 +1158,13 @@
   },
   "hist_relisted": {
     "message": "Tolto dal mercato e ripubblicato quest'anno: margine di trattativa"
+  },
+  "top_country": {
+    "message": "Le migliori case su RealHunt: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

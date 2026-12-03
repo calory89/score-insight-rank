@@ -573,5 +573,13 @@
   },
   "cmd_toggle": {
     "message": "Afficher ou masquer la carte RealHunt"
+  },
+  "top_country": {
+    "message": "Les meilleures maisons sur RealHunt : $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

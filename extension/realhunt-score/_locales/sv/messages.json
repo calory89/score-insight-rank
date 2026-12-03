@@ -573,5 +573,13 @@
   },
   "cmd_toggle": {
     "message": "Visa eller dölj RealHunt-kortet"
+  },
+  "top_country": {
+    "message": "Se de bästa husen i $P1$ på RealHunt",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

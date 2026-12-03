@@ -1158,5 +1158,13 @@
   },
   "hist_relisted": {
     "message": "Vom Markt genommen und dieses Jahr neu inseriert: Verhandlungsspielraum"
+  },
+  "top_country": {
+    "message": "Die besten Häuser auf RealHunt: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -18,20 +18,29 @@
 
   // ---------------------------------------------------------------- money and size in many languages
   const CUR = [
-    [/€|\bEUR\b|euros?\b/i, "EUR"], [/£|\bGBP\b/i, "GBP"], [/\bUS\$|\bUSD\b|(?<![A-Z])\$(?!\s?[A-Z])/, "USD"], [/\bCHF\b|\bFr\.\s/i, "CHF"],
+    [/€|\bEUR\b|euros?\b/i, "EUR"], [/£|\bGBP\b/i, "GBP"], [/\bUS\$|\bU\$S|\bUSD\b|(?<![A-Z])\$(?!\s?[A-Z])/, "USD"], [/\bCHF\b|\bFr\.\s/i, "CHF"],
     [/\bDKK\b|\bkr\.?(?=\s|$)|\bkroner\b/i, "DKK"], [/\bSEK\b/i, "SEK"], [/\bNOK\b/i, "NOK"], [/\bzł|\bPLN\b/i, "PLN"], [/\bKč|\bCZK\b/i, "CZK"],
     [/\bFt\b|\bHUF\b/i, "HUF"], [/\blei\b|\bRON\b/i, "RON"], [/\bлв|\bBGN\b/i, "BGN"], [/₺|\bTL\b|\bTRY\b/, "TRY"], [/R\$|\bBRL\b/, "BRL"],
     [/\bA\$|\bAUD\b/, "AUD"], [/\bC\$|\bCAD\b/, "CAD"], [/\bNZ\$|\bNZD\b/, "NZD"], [/\bAED\b|د\.إ/, "AED"], [/\bSAR\b|ر\.س/, "SAR"], [/₪|\bILS\b|\bNIS\b/, "ILS"],
     [/\bZAR\b|\bR\s?\d/, "ZAR"], [/₹|\bINR\b|\bRs\.?/, "INR"], [/\bRp\b|\bIDR\b/, "IDR"], [/฿|\bTHB\b/, "THB"], [/\bRM\b|\bMYR\b/, "MYR"], [/\bS\$|\bSGD\b/, "SGD"],
     [/₱|\bPHP\b/, "PHP"], [/₫|\bVND\b/, "VND"], [/¥|円|\bJPY\b/, "JPY"], [/₩|원|\bKRW\b/, "KRW"], [/\bHK\$|\bHKD\b/, "HKD"], [/\bNT\$|\bTWD\b/, "TWD"],
     [/\bMXN\b|\bMX\$/, "MXN"], [/\bARS\b|\bUSD\b/, "ARS"], [/\bCLP\b|\bUF\b/, "CLP"], [/\bCOP\b/, "COP"], [/\bS\/\.?|\bPEN\b/, "PEN"], [/\bEGP\b|ج\.م/, "EGP"], [/\bMAD\b|\bDH\b/, "MAD"],
+    // v0.19: more of the world (Caucasus, Balkans, Latin America, Africa)
+    [/₾|\bGEL\b|ლარი/, "GEL"], [/\bLek[eë]?\b|\d\s?ALL\b|\bALL\s?\d/, "ALL"], [/₲|\bGs\.?(?=\s|\d)|\bPYG\b/, "PYG"], [/\bRSD\b|\bдин/, "RSD"],
+    [/\$U\b|\bUYU\b/, "UYU"], [/₡|\bCRC\b/, "CRC"], [/RD\$|\bDOP\b/, "DOP"], [/\bGTQ\b/, "GTQ"], [/\bBAM\b/, "BAM"], [/\bMKD\b|\d\s?ден/, "MKD"],
+    [/₴|\bUAH\b|грн/, "UAH"], [/\bISK\b/, "ISK"], [/\bMUR\b/, "MUR"], [/\bXOF\b|\bF\s?CFA\b|\bFCFA\b/, "XOF"], [/\bTND\b|\d\s?DT\b/, "TND"], [/\bKES\b|\bKSh\b/, "KES"], [/₦|\bNGN\b/, "NGN"], [/\bBs\.?(?=\s?\d)|\bBOB\b/, "BOB"], [/\bNIO\b/, "NIO"],
   ];
-  const TLD_CUR = { dk: "DKK", se: "SEK", no: "NOK", pl: "PLN", cz: "CZK", hu: "HUF", ro: "RON", bg: "BGN", tr: "TRY", br: "BRL", au: "AUD", ca: "CAD", nz: "NZD", ae: "AED", sa: "SAR", il: "ILS", za: "ZAR", in: "INR", id: "IDR", th: "THB", my: "MYR", sg: "SGD", ph: "PHP", vn: "VND", jp: "JPY", kr: "KRW", hk: "HKD", tw: "TWD", mx: "MXN", ar: "ARS", cl: "CLP", co: "COP", pe: "PEN", eg: "EGP", ma: "MAD", ch: "CHF", uk: "GBP", us: "USD", com: null };
-  const TLD_COUNTRY = { dk: "DK", se: "SE", no: "NO", fi: "FI", de: "DE", at: "AT", ch: "CH", fr: "FR", be: "BE", nl: "NL", es: "ES", pt: "PT", it: "IT", ie: "IE", uk: "GB", pl: "PL", cz: "CZ", hu: "HU", ro: "RO", gr: "GR", hr: "HR", bg: "BG", tr: "TR", ee: "EE", lv: "LV", lt: "LT", cy: "CY", mt: "MT", ca: "CA", mx: "MX", br: "BR", ar: "AR", cl: "CL", co: "CO", pe: "PE", au: "AU", nz: "NZ", ae: "AE", sa: "SA", il: "IL", za: "ZA", eg: "EG", ma: "MA", in: "IN", id: "ID", th: "TH", my: "MY", sg: "SG", ph: "PH", vn: "VN", jp: "JP", kr: "KR", hk: "HK", tw: "TW" };
+  const TLD_CUR = { dk: "DKK", se: "SEK", no: "NOK", pl: "PLN", cz: "CZK", hu: "HUF", ro: "RON", bg: "BGN", tr: "TRY", br: "BRL", au: "AUD", ca: "CAD", nz: "NZD", ae: "AED", sa: "SAR", il: "ILS", za: "ZAR", in: "INR", id: "IDR", th: "THB", my: "MYR", sg: "SGD", ph: "PHP", vn: "VND", jp: "JPY", kr: "KRW", hk: "HKD", tw: "TWD", mx: "MXN", ar: "ARS", cl: "CLP", co: "COP", pe: "PEN", eg: "EGP", ma: "MAD", ch: "CHF", uk: "GBP", us: "USD", com: null,
+    ge: "GEL", al: "ALL", py: "PYG", rs: "RSD", uy: "UYU", cr: "CRC", do: "DOP", gt: "GTQ", ba: "BAM", mk: "MKD", ua: "UAH", is: "ISK", mu: "MUR", sn: "XOF", tn: "TND", ke: "KES", ng: "NGN", bo: "BOB", ni: "NIO", ec: "USD", pa: "USD", sv: "USD", kh: "USD" };
+  const TLD_COUNTRY = { dk: "DK", se: "SE", no: "NO", fi: "FI", de: "DE", at: "AT", ch: "CH", fr: "FR", be: "BE", nl: "NL", es: "ES", pt: "PT", it: "IT", ie: "IE", uk: "GB", pl: "PL", cz: "CZ", hu: "HU", ro: "RO", gr: "GR", hr: "HR", bg: "BG", tr: "TR", ee: "EE", lv: "LV", lt: "LT", cy: "CY", mt: "MT", ca: "CA", mx: "MX", br: "BR", ar: "AR", cl: "CL", co: "CO", pe: "PE", au: "AU", nz: "NZ", ae: "AE", sa: "SA", il: "IL", za: "ZA", eg: "EG", ma: "MA", in: "IN", id: "ID", th: "TH", my: "MY", sg: "SG", ph: "PH", vn: "VN", jp: "JP", kr: "KR", hk: "HK", tw: "TW",
+    ge: "GE", al: "AL", py: "PY", rs: "RS", si: "SI", sk: "SK", lu: "LU", is: "IS", uy: "UY", cr: "CR", do: "DO", ec: "EC", gt: "GT", pa: "PA", sv: "SV", ba: "BA", mk: "MK", ua: "UA", mu: "MU", sn: "SN", tn: "TN", ke: "KE", ng: "NG", kh: "KH", cv: "CV", bo: "BO", ni: "NI", hn: "HN" };
   RHS.tld = (host = location.hostname) => host.split(".").pop();
-  RHS.siteCountry = (host = location.hostname) => TLD_COUNTRY[RHS.tld(host)] || null;
+  // v0.19: country portals of international sites (hu.green-acres.com, me.green-acres.com...)
+  const SUB_CC = /^([a-z]{2})\.(?:green-acres)\.com$/i;
+  RHS.siteCountry = (host = location.hostname) => { const sm = String(host || "").replace(/^www\./, "").match(SUB_CC); return (sm && ({ me: "ME" }[sm[1].toLowerCase()] || TLD_COUNTRY[sm[1].toLowerCase()])) || TLD_COUNTRY[RHS.tld(host)] || null; };
   RHS.curFrom = (s, host = location.hostname) => { const t = String(s || ""); const tl = RHS.tld(host);
     if (/\bkr\.?(?=\s|$)|\bkroner\b/i.test(t) && (tl === "se" || tl === "no")) return tl === "se" ? "SEK" : "NOK";
+    if (tl === "ni" && /C\$/.test(t)) return "NIO"; // v0.19: córdoba, not Canadian dollars
     for (const [re, c] of CUR) if (re.test(t)) return c; return TLD_CUR[RHS.tld(host)] || (TLD_COUNTRY[RHS.tld(host)] && "EUR") || null; };
 
   // number parser that understands 1.250.000 / 1,250,000 / 1 250 000 / 1'250'000 / 1.250,50 / 2,5 mio / 1.2M / 3.5 lakh / 2 crore
@@ -65,7 +74,9 @@
     }
     return best;
   };
-  RHS.rooms = (s) => { const lab = String(s || "").match(/\b(?:bed(?:room)?s?|dormitorios?|habitaciones?|kamar(?: tidur)?|chambres?|camere|quartos?|zimmer|værelser|slaapkamers|sovrum|soverom)\s*[:\-]?\s*(\d{1,2})\b/i); if (lab && +lab[1] < 40) return +lab[1]; const it = String(s || "").match(/\b(mono|bi|tri|quadri|penta|pluri)locale\b/i); const m = String(s || "").match(/(?<![\d.,])(\d{1,2})\s*(hab|dorm|bed|bd|rooms?|værelser|vær|zimmer|zi\.|pièces|pi[eè]ce|chambres?|locali|camere|quartos?|kamers|slaapkamers|rum|sov|pokoj|pok|szob|oda|chambre|habitaciones|bdr|br\b|LDK|DK|K\b)/i); if (m) return +m[1]; const tp = String(s || "").match(/\bT([0-9])(?:\+\d)?\b/); if (tp) return +tp[1] || 1; if (it) return { mono: 1, bi: 2, tri: 3, quadri: 4, penta: 5, pluri: 5 }[it[1].toLowerCase()] || null; return null; };
+  // v0.19: "3 bedrooms 2 bathrooms" / "3 bedrooms 1,216 sq ft": the number before the word wins over the number after it
+  const BED_FIRST = /(?<![\d.,])(\d{1,2})\s*(?:bed(?:room)?s?|dormitorios?|habitaciones?|chambres?|camere|quartos?|schlafzimmer|slaapkamers|sovrum|soverom|værelser)\b/i;
+  RHS.rooms = (s) => { const bf = String(s || "").match(BED_FIRST); if (bf && +bf[1] > 0 && +bf[1] < 40) return +bf[1]; const lab = String(s || "").match(/\b(?:bed(?:room)?s?|schlafzimmer|dormitorios?|habitaciones?|kamar(?: tidur)?|chambres?|camere|quartos?|zimmer|værelser|slaapkamers|sovrum|soverom)\s*[:\-]?\s*(\d{1,2})\b(?![.,]\d|\s?(?:m²|m2|sq|ft|€|\$|%))/i); if (lab && +lab[1] < 40) return +lab[1]; const it = String(s || "").match(/\b(mono|bi|tri|quadri|penta|pluri)locale\b/i); const m = String(s || "").match(/(?<![\d.,])(\d{1,2})\s*(hab|dorm|bed|bd|rooms?|værelser|vær|zimmer|zi\.|pièces|pi[eè]ce|chambres?|locali|camere|quartos?|kamers|slaapkamers|rum|sov|pokoj|pok|szob|oda|chambre|habitaciones|bdr|br\b|LDK|DK|K\b)/i); if (m) return +m[1]; const tp = String(s || "").match(/\bT([0-9])(?:\+\d)?\b/); if (tp) return +tp[1] || 1; if (it) return { mono: 1, bi: 2, tri: 3, quadri: 4, penta: 5, pluri: 5 }[it[1].toLowerCase()] || null; return null; };
 
   // v0.14: number words ("three-bedroom", "tres dormitorios") and bathrooms
   const NUMW = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, single: 1, double: 2, uno: 1, una: 1, un: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, um: 1, "duas": 2, "três": 3, quatro: 4, due: 2, tre: 3, quattro: 4, cinque: 5, deux: 2, trois: 3, quatre: 4, cinq: 5, zwei: 2, drei: 3, vier: 4, fünf: 5, to: 2, tre_: 3, fire: 4, fem: 5 };
