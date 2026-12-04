@@ -131,3 +131,18 @@ export function why(home: Row, rankPct: number | null, es: boolean): string[] {
     : (es ? "La nota compara esta casa con todas las demás de RealHunt." : "The score compares this home with every other home on RealHunt.");
   return [s1, s2, s3];
 }
+
+// ------------------------------------------------------------------ 4-dic-2026 (ideas 16, 17): score over time
+export type Hist = { days: string[]; h: Record<string, [number, number, number | null][]> };
+export type Pt = { day: string; nota: number; price: number | null };
+/** The points of one home, oldest first, with their dates. */
+export function historyOf(hist: Hist | null | undefined, slug: string): Pt[] {
+  const pts = hist?.h?.[slug] || [];
+  return pts.map(([i, nota, price]) => ({ day: hist!.days[i], nota, price })).filter((p) => !!p.day);
+}
+/** Idea 17: the price went down and the grade went up since the first record. */
+export function cheaperAndBetter(pts: Pt[]): { from: Pt; to: Pt } | null {
+  if (pts.length < 2) return null;
+  const from = pts[0], to = pts[pts.length - 1];
+  return from.price != null && to.price != null && to.price < from.price && to.nota > from.nota ? { from, to } : null;
+}

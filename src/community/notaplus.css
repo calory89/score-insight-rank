@@ -35,3 +35,16 @@
 @media (prefers-reduced-motion: reduce) { .np-shape, .np-dot { transition: none; } }
 .np-medal.is-deal { background: #FFE4E6; color: #881337; border-color: #FDA4AF; }
 .np-medal.is-deal::before { content: "🔥 "; }
+/* 4-dic-2026 (ideas 16, 17): score over time */
+.np-hist { margin: 0 0 12px; }
+.np-hist h3 { font-size: .95rem; margin: 0 0 6px; }
+.np-hist svg { width: 100%; max-width: 360px; height: auto; display: block; overflow: visible; }
+.np-hist-line { fill: none; stroke: #16A34A; stroke-width: 2.2; stroke-linejoin: round; }
+.np-hist-dot { fill: #16A34A; stroke: #fff; stroke-width: 1.5; }
+.np-hist-v { font-size: 9.5px; font-weight: 700; fill: #14532D; }
+.np-hist-d { font-size: 9px; fill: var(--rh-ink-muted, #666); }
+.np-good { margin: 0 0 6px; padding: 8px 10px; border-radius: 10px; background: #DCFCE7; color: #14532D; font-weight: 600; font-size: .9rem; }
+.np-fine { font-size: .78rem; color: var(--rh-ink-muted, #666); margin: 4px 0 0; }
+.hunt.is-dark .np-hist-dot { stroke: #17181A; }
+.hunt.is-dark .np-hist-v { fill: #86EFAC; }
+.hunt.is-dark .np-good { background: #12261A; color: #86EFAC; }

@@ -35,3 +35,14 @@ describe("notaLogic", () => {
     for (const es of [true, false]) { const w = why(rows[10], 60, es); expect(w).toHaveLength(3); expect(w[0]).toContain(String(rows[10].nota)); expect(w.join(" ")).not.toContain("—"); }
   });
 });
+
+import { historyOf, cheaperAndBetter } from "@/community/notaLogic";
+describe("score over time (ideas 16, 17)", () => {
+  const hist = { days: ["2026-11-20", "2026-11-25", "2026-12-01"], h: { a: [[0, 88, 100000], [2, 92, 90000]] as [number, number, number | null][], b: [[1, 90, 50000]] as [number, number, number | null][] } };
+  it("dates the points", () => expect(historyOf(hist, "a")).toEqual([{ day: "2026-11-20", nota: 88, price: 100000 }, { day: "2026-12-01", nota: 92, price: 90000 }]));
+  it("flags cheaper and better only when both happened", () => {
+    expect(cheaperAndBetter(historyOf(hist, "a"))?.to.nota).toBe(92);
+    expect(cheaperAndBetter(historyOf(hist, "b"))).toBeNull();
+    expect(cheaperAndBetter([{ day: "x", nota: 90, price: 100 }, { day: "y", nota: 95, price: 120 }])).toBeNull();
+  });
+});

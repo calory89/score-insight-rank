@@ -17,6 +17,9 @@ jobs:
       - run: pip install pillow==11.0.0
       - name: refresh homes from the database
         run: python3 scripts/build_static.py
+      # 4-dic-2026: each home's grade and price per day (public/data/nota-history.json), for the score-over-time chart
+      - name: score history
+        run: python3 scripts/nota_history.py || true
       # Every listing address ever published, so one that later drops under its minimum of homes can redirect
       # to its parent (seo/listings). Never stops the daily data.
       - name: remember listing addresses

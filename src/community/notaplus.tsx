@@ -6,12 +6,43 @@ import { isEs, esPlace } from "@/lib/lang";
 import { loadRows } from "./compareTools";
 import { DIMS } from "./dims";
 import { t } from "./i18n";
-import { STAR, simulate, personal, medals, nearlyFree, why, type Row } from "./notaLogic";
+import { STAR, simulate, personal, medals, nearlyFree, why, historyOf, cheaperAndBetter, type Row, type Hist, type Pt } from "./notaLogic";
 import "./notaplus.css";
 
 const ES: Record<string, string> = { price: "Precio", value: "€/m²", space: "Espacio", condition: "Estado", extras: "Extras", water: "Agua", weather: "Clima", access: "Aeropuerto", costs: "Gastos" };
 const EN: Record<string, string> = { price: "Price", value: "€/m²", space: "Space", condition: "Condition", extras: "Extras", water: "Water", weather: "Weather", access: "Airport", costs: "Costs" };
 const WKEY = "rh_my_weights";
+
+// 4-dic-2026 (ideas 16, 17): the grade day by day since RealHunt first recorded it, and a flag when the price went down
+// while the grade went up. Shown only when the home has at least two different records.
+function History({ slug, es }: { slug: string; es: boolean }) {
+  const [pts, setPts] = useState<Pt[]>([]);
+  useEffect(() => { let on = true; fetch("/data/nota-history.json").then((r) => (r.ok ? r.json() : null)).then((h: Hist | null) => { if (on) setPts(historyOf(h, slug)); }).catch(() => {}); return () => { on = false; }; }, [slug]);
+  if (pts.length < 2) return null;
+  const W = 300, H = 90, pad = 18;
+  const t0 = Date.parse(pts[0].day), t1 = Math.max(Date.parse(pts[pts.length - 1].day), t0 + 864e5);
+  const lo = Math.min(...pts.map((p) => p.nota)) - 2, hi = Math.max(...pts.map((p) => p.nota)) + 2;
+  const x = (d: string) => pad + ((Date.parse(d) - t0) / (t1 - t0)) * (W - 2 * pad);
+  const y = (v: number) => H - pad - ((v - lo) / (hi - lo || 1)) * (H - 2 * pad);
+  // a step line: the grade holds until the next record
+  const path = pts.map((p, i) => (i === 0 ? `M${x(p.day)},${y(p.nota)}` : `H${x(p.day)}V${y(p.nota)}`)).join("") + `H${W - pad}`;
+  const fmt = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString(es ? "es-ES" : "en-GB", { day: "numeric", month: "short" });
+  const good = cheaperAndBetter(pts);
+  const money = (v: number | null) => (v == null ? "" : v.toLocaleString(es ? "es-ES" : "en-GB") + " €");
+  return (
+    <div className="np-hist">
+      <h3>{es ? "La nota con el tiempo" : "The score over time"}</h3>
+      {good && <p className="np-good">{es ? `Ha bajado de precio (${money(good.from.price)} a ${money(good.to.price)}) y su nota ha subido de ${good.from.nota} a ${good.to.nota}.` : `Its price went down (${money(good.from.price)} to ${money(good.to.price)}) and its score went up from ${good.from.nota} to ${good.to.nota}.`}</p>}
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={pts.map((p) => `${fmt(p.day)}: ${p.nota}`).join(", ")}>
+        <path className="np-hist-line" d={path} />
+        {pts.map((p) => <g key={p.day}><circle className="np-hist-dot" cx={x(p.day)} cy={y(p.nota)} r={3.5} /><text className="np-hist-v" x={x(p.day)} y={y(p.nota) - 7} textAnchor="middle">{p.nota}</text></g>)}
+        <text className="np-hist-d" x={pad} y={H - 3}>{fmt(pts[0].day)}</text>
+        <text className="np-hist-d" x={W - pad} y={H - 3} textAnchor="end">{fmt(pts[pts.length - 1].day)}</text>
+      </svg>
+      <p className="np-fine">{es ? "La nota también cambia cuando entran casas nuevas, porque compara cada casa con las demás." : "The score also moves when new homes come in, because it compares each home with the others."}</p>
+    </div>
+  );
+}
 const readW = (): Record<string, number> => { try { return JSON.parse(localStorage.getItem(WKEY) || "{}") || {}; } catch { return {}; } };
 
 function Star({ d, es, pick, onPick }: { d: Record<string, number>; es: boolean; pick: string | null; onPick: (k: string | null) => void }) {
@@ -81,6 +112,7 @@ export default function NotaPlus({ deal }: { deal: Row & Record<string, any> }) 
         </div>
         <div>
           {lines.length > 0 && <ol className="np-why">{lines.map((l, i) => <li key={i}>{l}</li>)}</ol>}
+          {deal.slug && <History slug={deal.slug} es={es} />}
           {sim && (
             <div className="np-sim">
               <label htmlFor="np-range"><b>{es ? "Simulador de precio" : "Price simulator"}</b></label>
