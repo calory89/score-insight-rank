@@ -76,7 +76,8 @@ import { PriceHead, CheckedLine } from "./pricehead";
 import { seedBootRow, openedHere } from "./bootrow";
 seedBootRow(rowCache); // a home page opened directly paints from the row in its own HTML (seo/dealShell.ts)
 const NotaPlus = lazy(() => import("./notaplus"));
-const PlacePlus = lazy(() => import("./placeplus")); // 4-dic-2026: score star, why, simulator, medals, own score
+const PlacePlus = lazy(() => import("./placeplus"));
+const LifePlus = lazy(() => import("./lifeplus")); // 4-dic-2026: score star, why, simulator, medals, own score
 const MapView = lazy(() => import("./map"));
 const LiveSearchPage = lazy(() => import("./livesearch"));
 const HomesMap = lazy(() => import("./homesmap"));
@@ -1179,7 +1180,7 @@ function Detail() {
           <ScoreBars deal={d} />
           <Suspense fallback={null}><NotaPlus deal={d as any} /></Suspense>
           <SimilarTeaser deal={d as Row} />
-          <DecisionFacts deal={d as Row}/><TaxPanel deal={d as Row}/><Nearby deal={d} /><WhenVisible><Suspense fallback={null}><PlacePlus deal={d as any} /></Suspense></WhenVisible>
+          <DecisionFacts deal={d as Row}/><TaxPanel deal={d as Row}/><Nearby deal={d} /><WhenVisible><Suspense fallback={null}><PlacePlus deal={d as any} /></Suspense></WhenVisible><WhenVisible><Suspense fallback={null}><LifePlus deal={d as any} /></Suspense></WhenVisible>
           <Suspense fallback={null}><CheckedBlock deal={d as any} /></Suspense>
           <Availability dealId={d.id} />
           <CostPanel deal={d as Row} />

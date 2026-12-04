@@ -344,8 +344,8 @@ export function MiniCard({ d, base, baseNota, seen }: { d: Row; base?: number | 
 // 21-nov-2026 (list2 34): quick switches over the similar homes: cheaper, bigger or nearer the sea, in the same
 // country (./n10/logic similarBy). A switch only shows when it has at least one home.
 // 2-dec-2026 (block 16): two more switches, a better RealHunt score (closest price first) and nearest (within 60 km)
-const SIM_MODES: [SimMode, string][] = [["cheaper", "Cheaper"], ["bigger", "Bigger"], ["sea", "Nearer the sea"], ["better", "Better score"], ["near", "Nearest"]];
-const SIM_ES: Record<string, string> = { better: "Mejor nota", near: "Más cerca" };
+const SIM_MODES: [SimMode, string][] = [["cheaper", "Cheaper"], ["bigger", "Bigger"], ["sea", "Nearer the sea"], ["better", "Better score"], ["near", "Nearest"], ["abroad", "In other countries"]];
+const SIM_ES: Record<string, string> = { better: "Mejor nota", near: "Más cerca", abroad: "En otros países" };
 const seenSet = () => { try { return new Set(readRecent().map((r: any) => r.slug)); } catch { return new Set<string>(); } };
 export function SimilarHomes({ slug, deal }: { slug: string; deal?: Row }) {
   const [rows, setRows] = useState<Row[] | null>(null);

@@ -33,3 +33,5 @@
 .hunt.is-dark .np-medal { background: #3A2E0A; color: #FDE68A; border-color: #78350F; }
 .hunt.is-dark .np-medal.is-free { background: #0F2E1C; color: #BBF7D0; border-color: #14532D; }
 @media (prefers-reduced-motion: reduce) { .np-shape, .np-dot { transition: none; } }
+.np-medal.is-deal { background: #FFE4E6; color: #881337; border-color: #FDA4AF; }
+.np-medal.is-deal::before { content: "🔥 "; }

@@ -71,7 +71,7 @@ export default function NotaPlus({ deal }: { deal: Row & Record<string, any> }) 
       {(meds.length > 0 || free) && (
         <ul className="np-medals" aria-label={es ? "Medallas" : "Medals"}>
           {free && <li className="np-medal is-free">{es ? "Casi gratis por m²" : "Nearly free per m²"}</li>}
-          {meds.map((m) => <li key={m.k} className="np-medal">{es ? m.es.replace(deal.country || "@@", place(deal.country)) : m.en}</li>)}
+          {meds.map((m) => <li key={m.k} className={"np-medal" + (m.k === "deal" ? " is-deal" : "")}>{es ? m.es.replace(deal.country || "@@", place(deal.country)) : m.en}</li>)}
         </ul>
       )}
       <div className="np-grid">

@@ -114,6 +114,10 @@ describe("similar homes (34)", () => {
     expect(similarBy(rows, d, "sea", 6, NOW).map((r) => r.slug)).toEqual(["big"]);
     expect(similarBy(rows, { ...d, sqm: null }, "bigger", 6, NOW)).toEqual([]);
   });
+  it("in other countries: close price and size, best score, one per country (idea 40)", () => {
+    const more = [...rows, { slug: "fr2", country: "France", price_eur: 85000, sqm: 75, nota: 91, image_urls: img }, { slug: "fr3", country: "France", price_eur: 78000, sqm: 68, nota: 89, image_urls: img }, { slug: "pt", country: "Portugal", price_eur: 95000, sqm: 80, nota: 93, image_urls: img }, { slug: "pt-big", country: "Portugal", price_eur: 79000, sqm: 200, nota: 99, image_urls: img }];
+    expect(similarBy(more, d, "abroad", 6, NOW).map((r) => r.slug)).toEqual(["pt", "fr2"]);
+  });
 });
 
 describe("small helpers", () => {

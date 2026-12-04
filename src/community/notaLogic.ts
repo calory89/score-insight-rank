@@ -71,6 +71,9 @@ export type Medal = { k: string; en: string; es: string };
 export function medals(rows: Row[], home: Row): Medal[] {
   const out: Medal[] = [];
   const c = home.country || "";
+  // 4-dic-2026 (idea 41): the deal detector. A grade of 95 or more and a price part of 75 or more (cheaper than about
+  // three in four comparable homes): both come from the same published score, nothing is guessed.
+  if (Number(home.nota) >= 95 && Number((home.dims as any)?.price) >= 75) out.push({ k: "deal", en: "RealHunt deal: 95+ and a low price", es: "Chollo RealHunt: 95+ y precio bajo" });
   const inC = rows.filter((r) => r.country === c);
   const ppm = (r: Row) => (Number(r.price_eur) > 0 && Number(r.sqm) > 0 ? Number(r.price_eur) / Number(r.sqm) : null);
   const mine = ppm(home);

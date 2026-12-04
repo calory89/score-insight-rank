@@ -108,7 +108,7 @@ export function logByHome(events: LogEvent[] | null | undefined, query = ""): { 
 }
 
 // ------------------------------------------------------------------------------------------ similar homes (34)
-export type SimMode = "cheaper" | "bigger" | "sea" | "better" | "near";
+export type SimMode = "cheaper" | "bigger" | "sea" | "better" | "near" | "abroad";
 export type SimRow = { id?: string; slug: string; country?: string | null; price_eur?: number | null; sqm?: number | null; nota?: number | null; image_urls?: string[] | null; nearby?: { sea_km?: number | null } | null; sold_reports?: number | null; available_reports?: number | null; publish_at?: string | null; lat?: number | string | null; lng?: number | string | null };
 const seaKm = (r: SimRow) => n(r.nearby?.sea_km);
 /** Straight-line distance in km between two rows with coordinates, or null. */
@@ -124,7 +124,7 @@ export function kmBetween(a: { lat?: any; lng?: any } | null | undefined, b: { l
  *  nearest first; the coordinates of this home come from its own row when the record has none). */
 export function similarBy(rows: SimRow[], d: SimRow, mode: SimMode, limit = 6, now: number = Date.now()): SimRow[] {
   const price = n(d.price_eur), sqm = n(d.sqm), sea = seaKm(d);
-  const ok = (r: SimRow) => r.slug !== d.slug && r.country === d.country && !isGone(r as StatusRow) && (r.image_urls || []).length > 0 && n(r.price_eur) != null
+  const ok = (r: SimRow) => r.slug !== d.slug && (mode === "abroad" ? !!r.country && r.country !== d.country : r.country === d.country) && !isGone(r as StatusRow) && (r.image_urls || []).length > 0 && n(r.price_eur) != null
     && !(ms(r.publish_at) != null && ms(r.publish_at)! > now);
   let pool = rows.filter(ok);
   const own = n(d.lat) != null ? d : rows.find((r) => r.slug === d.slug) || d;
@@ -134,6 +134,15 @@ export function similarBy(rows: SimRow[], d: SimRow, mode: SimMode, limit = 6, n
   if (mode === "sea") pool = pool.filter((r) => seaKm(r) != null && (sea == null ? seaKm(r)! <= 5 : seaKm(r)! < sea));
   if (mode === "better") { const mine = n(d.nota) ?? n(own.nota); pool = mine != null && price ? pool.filter((r) => (n(r.nota) || 0) > mine) : []; }
   if (mode === "near") pool = pool.filter((r) => { const k = kmBetween(own, r); if (k == null || k > 60) return false; dist.set(r.slug, k); return true; });
+  // 4-dic-2026 (Carlos, idea 40): the same kind of home in other countries: a price within 25 % and, when both give it,
+  // a size within 30 %, the best score first and one home per country, so the list shows where else it exists.
+  if (mode === "abroad") {
+    if (!price) return [];
+    const best = new Map<string, SimRow>();
+    pool.filter((r) => Math.abs(Number(r.price_eur) - price) <= price * 0.25 && (sqm == null || n(r.sqm) == null || Math.abs(n(r.sqm)! - sqm) <= sqm * 0.3))
+      .sort((a, b) => (n(b.nota) || 0) - (n(a.nota) || 0)).forEach((r) => { if (!best.has(String(r.country))) best.set(String(r.country), r); });
+    return [...best.values()].slice(0, limit);
+  }
   const key = (r: SimRow) => mode === "sea" ? seaKm(r)! : mode === "near" ? dist.get(r.slug)! : mode === "better" ? Math.abs(Number(r.price_eur) - price!) : -(n(r.nota) || 0);
   return pool.sort((a, b) => key(a) - key(b) || (n(b.nota) || 0) - (n(a.nota) || 0)).slice(0, limit);
 }

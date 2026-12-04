@@ -127,3 +127,7 @@
 }
 /* 26-nov-2026 (batch 18): clear all */
 .rh-cmp-clear { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; font-size: 13px; }
+/* 4-dic-2026 (idea 34): vote among friends */
+.rh-cmp-vote-ask { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: #FEF9C3; color: #713F12; font-weight: 600; }
+.rh-cmp-vote { margin-top: 6px; width: 100%; justify-content: center; }
+@media print { .rh-cmp-vote, .rh-cmp-vote-ask { display: none; } }

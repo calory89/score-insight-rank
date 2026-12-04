@@ -11,7 +11,7 @@ import { loadRows } from "./compareTools";
 import { thumb, onThumbError } from "@/lib/thumbs";
 import { money } from "./api";
 import { t } from "./i18n";
-import { tr } from "@/lib/lang";
+import { tr, isEs } from "@/lib/lang";
 import { useCommunity } from "./ctx";
 import { useBuyerGroup } from "./check";
 import { GROUPS, type Group } from "./checkLogic";
@@ -74,6 +74,13 @@ export default function ComparePage() {
   const { setNotice } = useCommunity();
   const [stored, setStored] = usePreference<string[]>(COMPARE_KEY, []);
   const fromUrl = parseIds(new URLSearchParams(loc.search).get("ids"));
+  // 4-dic-2026 (Carlos, idea 34): a vote among friends. The link carries "vote=1"; each friend taps the home they
+  // would pick and sends the answer back by WhatsApp. Nothing is stored or counted on our side.
+  const voting = new URLSearchParams(loc.search).get("vote") === "1";
+  const es = isEs();
+  const waText = (text: string) => `https://wa.me/?text=${encodeURIComponent(text)}`;
+  const askVote = () => window.open(waText(`${es ? "¿Cuál elegirías tú? Toca la que más te guste y mándame tu voto:" : "Which one would you pick? Tap your favourite and send me your vote:"} ${location.origin}${es ? "/es" : ""}${compareHref(ids)}&vote=1`), "_blank", "noopener");
+  const vote = (h: CompareRow) => window.open(waText(`${es ? "Mi voto:" : "My vote:"} ${String(h.title || h.slug).trim()} ${location.origin}${es ? "/es" : ""}/deal/${encodeURIComponent(h.slug)}`), "_blank", "noopener");
   const ids = fromUrl.length ? fromUrl : parseIds((stored || []).join(","));
   const key = ids.join(",");
   const { rows, failed } = useSnapshotRows();
@@ -172,12 +179,14 @@ export default function ComparePage() {
             <select value={group} onChange={(e) => setGroup(e.target.value as Group)}>{GROUPS.map(([g, l]) => <option key={g} value={g}>{t(l)}</option>)}</select>
           </label>
           {n > 0 && <button type="button" className="hunt-secondary" onClick={share}><Share2 size={16} aria-hidden="true" /> {t("Share link")}</button>}
+          {n >= 2 && <button type="button" className="hunt-secondary" onClick={askVote}><Share2 size={16} aria-hidden="true" /> {es ? "Que voten tus amigos" : "Let friends vote"}</button>}
           {n > 0 && <button type="button" className="hunt-secondary" onClick={() => window.print()}><Printer size={16} aria-hidden="true" /> {t("Print")}</button>}
           {n > 0 && <button type="button" className="hunt-secondary" onClick={csv}><Download size={16} aria-hidden="true" /> {t("Download CSV")}</button>}
           {n >= 2 && calcHref && <Link className="hunt-secondary" to={calcHref}><Calculator size={16} aria-hidden="true" /> {t("Buying costs calculator")}</Link>}
           {ids.length > 0 && <button type="button" className="hunt-link rh-cmp-clear" onClick={() => setIds([])}><Trash2 size={15} aria-hidden="true" /> {t("Clear all")}</button>}
           {ids.length < MAX_COMPARE && <button type="button" className="hunt-primary" aria-expanded={adding} onClick={() => setAdding((v) => !v)}><Plus size={16} aria-hidden="true" /> {t("Add home")}</button>}
         </div>
+        {voting && n >= 2 && <p className="rh-cmp-vote-ask" role="status">{es ? "Te han pedido tu voto: mira las casas y toca «Mi voto» en la que elegirías. Se abre WhatsApp con tu respuesta." : "You were asked to vote: look at the homes and tap \u201cMy vote\u201d on the one you would pick. WhatsApp opens with your answer."}</p>}
         {adding && rows && <AddHome rows={rows} ids={ids} onAdd={add} onClose={() => setAdding(false)} />}
       </div>
 
@@ -204,6 +213,7 @@ export default function ComparePage() {
                     </Link>
                     <b className="rh-cmp-price">{money(h.price_eur)}</b>
                     <Link to={`/deal/${encodeURIComponent(h.slug)}`} className="rh-cmp-title">{String(h.title || "").trim()}</Link>
+                    {voting && n >= 2 && <button type="button" className="hunt-primary rh-cmp-vote" onClick={() => vote(h)}>{es ? "Mi voto" : "My vote"}</button>}
                     <button type="button" className="rh-cmp-x" aria-label={`${t("Remove")}: ${h.title}`} onClick={() => remove(h.slug)}><X size={16} aria-hidden="true" /></button>
                   </div>
                 ))}

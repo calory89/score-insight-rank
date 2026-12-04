@@ -1,0 +1,18 @@
+/* 4-dic-2026: living in the home's country (lifeplus.tsx) */
+.lp { margin: 18px 0; padding: 16px; border: 1px solid #E2E3E6; border-radius: 16px; background: #fff; }
+.lp h2 { font-size: 1.15rem; margin: 0 0 10px; }
+.lp-row { display: flex; flex-direction: column; gap: 4px; font-size: .88rem; margin: 0 0 10px; max-width: 340px; }
+.lp-row select, .lp-row input { padding: 8px; border-radius: 10px; border: 1px solid #D4D6DA; background: #fff; font-size: 1rem; }
+.lp-big { margin: 4px 0 12px; line-height: 1.45; }
+.lp-big b { display: block; font-size: 2rem; color: #15803D; line-height: 1.1; }
+.lp-out { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: #F0FDF4; }
+.lp-facts { list-style: none; padding: 0; margin: 6px 0 10px; }
+.lp-facts li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 7px 0; border-bottom: 1px solid #EEF0F2; font-size: .93rem; }
+.lp-facts small { font-weight: 400; color: var(--rh-ink-muted, #666); }
+.lp-year { font-size: .72rem; color: var(--rh-ink-muted, #777); }
+.lp-facts .lp-year { grid-column: 1 / -1; }
+.hunt.is-dark .lp { background: #17181A; border-color: #2A2C30; }
+.hunt.is-dark .lp-out { background: #12261A; }
+.hunt.is-dark .lp-row select, .hunt.is-dark .lp-row input { background: #1F2124; color: inherit; border-color: #2A2C30; }
+.hunt.is-dark .lp-facts li { border-color: #2A2C30; }
+.hunt.is-dark .lp-big b { color: #4ADE80; }
