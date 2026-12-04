@@ -48,3 +48,11 @@
 .hunt.is-dark .np-hist-dot { stroke: #17181A; }
 .hunt.is-dark .np-hist-v { fill: #86EFAC; }
 .hunt.is-dark .np-good { background: #12261A; color: #86EFAC; }
+/* 4-dic-2026 (idea 48): the new blocks of a home page rise in gently when they appear */
+@keyframes rh-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.np, .pp, .lp { animation: rh-rise .45s ease-out both; }
+.np-medal { animation: rh-rise .4s ease-out both; }
+.np-medal:nth-child(2) { animation-delay: .06s; } .np-medal:nth-child(3) { animation-delay: .12s; } .np-medal:nth-child(4) { animation-delay: .18s; }
+.np-shape { animation: rh-grow .7s cubic-bezier(.2,.8,.2,1) both; transform-origin: 120px 120px; transform-box: view-box; }
+@keyframes rh-grow { from { transform: scale(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .np, .pp, .lp, .np-medal, .np-shape { animation: none; } }

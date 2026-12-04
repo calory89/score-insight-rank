@@ -357,11 +357,30 @@ describe("files a crawler reads first", () => {
     const handlers: Record<string, (e: any) => void> = {};
     new Function("self", "caches", "location", "fetch", sw)({ addEventListener: (k: string, f: (e: any) => void) => { handlers[k] = f; }, skipWaiting() {} }, {}, { origin: "https://realhunt.co" }, () => {});
     const asked = (url: string) => { let took = false; handlers.fetch({ request: { url, method: "GET", headers: { has: () => false } }, respondWith: () => { took = true; }, waitUntil() {} }); return took; };
+    // 4-dic-2026 (idea 46): pages and the homes data are not taken unless they are navigations or the snapshot, and
+    // those go to the network first (the offline copy is only for no connection, checked below)
     expect(asked("https://realhunt.co/homes/spain")).toBe(false);
-    expect(asked("https://realhunt.co/data/rh-static.json")).toBe(false);
+    expect(asked("https://realhunt.co/seo-audit.json")).toBe(false);
     expect(asked("https://realhunt.co/sw.js")).toBe(false);
     expect(asked("https://realhunt.co/seo-audit.json")).toBe(false);
     expect(sw).toContain('r.type === "basic"');
+  });
+  it("online, a page and the snapshot always come from the network; the kept copy only answers without connection (idea 46)", async () => {
+    const sw = fs.readFileSync(path.join(root, "public/sw.js"), "utf8");
+    const handlers: Record<string, (e: any) => void> = {};
+    const kept = new Map<string, string>();
+    const cache = { put: async (rq: any, r: any) => { kept.set(rq.url, r.body); }, keys: async () => [...kept.keys()], delete: async () => true, match: async (rq: any) => (kept.has(rq.url) ? { body: kept.get(rq.url) } : undefined) };
+    const cachesApi = { open: async () => cache, match: async () => undefined, keys: async () => [] };
+    let online = true, n = 0;
+    const net = async () => { if (!online) throw new Error("offline"); n++; return { ok: true, status: 200, type: "basic", body: "fresh" + n, clone() { return { body: this.body }; } }; };
+    new Function("self", "caches", "location", "fetch", "Response", sw)({ addEventListener: (k: string, f: (e: any) => void) => { handlers[k] = f; }, skipWaiting() {} }, cachesApi, { origin: "https://realhunt.co" }, net, { error: () => ({ body: "error" }) });
+    const get = (url: string, mode = "navigate") => new Promise<any>((res) => handlers.fetch({ request: { url, mode, method: "GET", headers: { has: () => false } }, respondWith: (p: Promise<any>) => res(p), waitUntil() {} }));
+    expect((await get("https://realhunt.co/deal/a")).body).toBe("fresh1");
+    expect((await get("https://realhunt.co/deal/a")).body).toBe("fresh2");
+    await new Promise((r) => setTimeout(r, 0));
+    online = false;
+    expect((await get("https://realhunt.co/deal/a")).body).toBe("fresh2");
+    expect((await get("https://realhunt.co/data/rh-static.json", "cors")).body).toBe("error");
   });
 });
 
