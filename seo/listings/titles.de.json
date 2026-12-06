@@ -6554,5 +6554,437 @@
 "us-evansville-house-60k-whcl": {
 "en": "Updated, move-in-ready 3-bedroom house with a garage in Evansville",
 "t": "Renoviertes, bezugsfertiges Haus mit 3 Schlafzimmern und Garage in Evansville"
+},
+"dk-pandrup-house-53k-9416": {
+"en": "Country house of 238 m² with a workshop, garage and big garden in Pandrup",
+"t": "Landhaus mit 238 m², Werkstatt, Garage und großem Garten in Pandrup"
+},
+"dk-uggerby-house-27k-b363": {
+"en": "1935 red-brick villa with 217 m² and a 100 m² basement in Uggerby",
+"t": "Rotklinker-Villa von 1935 mit 217 m² und 100 m² Keller in Uggerby"
+},
+"dk-balling-house-53k-0cdb": {
+"en": "Well-kept 244 m² villa with three living rooms in central Balling",
+"t": "Gepflegte Villa mit 244 m² und drei Wohnzimmern im Zentrum von Balling"
+},
+"dk-oddense-house-40k-1c97": {
+"en": "183 m² villa on an 845 m² plot in Oddense",
+"t": "Villa mit 183 m² auf 845 m² Grundstück in Oddense"
+},
+"dk-vigerslev-house-46k-56a4": {
+"en": "Country house of 175 m² with a 1998 roof on 1,941 m² in Vigerslev",
+"t": "Landhaus mit 175 m², Dach von 1998, auf 1.941 m² in Vigerslev"
+},
+"dk-borris-house-46k-11ae": {
+"en": "Villa with a small workshop and walled garden in Borris near Skjern Å",
+"t": "Villa mit kleiner Werkstatt und ummauertem Garten in Borris nahe der Skjern Å"
+},
+"dk-helnaes-farmhouse-66k-3fa6": {
+"en": "Four-winged 1666 half-timbered farmhouse on almost a hectare on Helnæs",
+"t": "Vierflügeliger Fachwerkhof von 1666 auf fast einem Hektar auf Helnæs"
+},
+"dk-orso-house-57k-09cf": {
+"en": "198 m² house with a garage, terrace and large garden in Ørsø",
+"t": "Haus mit 198 m², Garage, Terrasse und großem Garten in Ørsø"
+},
+"dk-nr-naeraa-house-40k-f5a6": {
+"en": "Country villa with field views on a 1,853 m² plot in Nørre Nærå",
+"t": "Landvilla mit Blick auf die Felder auf 1.853 m² Grundstück in Nørre Nærå"
+},
+"dk-vognsild-house-33k-90b8": {
+"en": "1946 yellow-brick villa with five bedrooms and a 109 m² basement in Vognsild",
+"t": "Gelbklinker-Villa von 1946 mit fünf Schlafzimmern und 109 m² Keller in Vognsild"
+},
+"dk-pederstrup-farmhouse-65k-0199": {
+"en": "Farm with 3.1 hectares of fields and woodland and a renovated top floor near Tjele",
+"t": "Hof mit 3,1 Hektar Feldern und Wald und renoviertem Obergeschoss bei Tjele"
+},
+"dk-snedsted-house-40k-22e9": {
+"en": "Secluded 257 m² property on 3,727 m² among fields outside Snedsted",
+"t": "Abgelegenes Anwesen mit 257 m² auf 3.727 m² zwischen Feldern bei Snedsted"
+},
+"dk-bronderslev-house-66k-ddc1": {
+"en": "Family villa with six rooms, two bathrooms and views near Brønderslev",
+"t": "Familienvilla mit sechs Zimmern, zwei Bädern und Aussicht bei Brønderslev"
+},
+"dk-hundelev-house-30k-e4fd": {
+"en": "Roomy 180 m² villa between Hjørring and Løkken in Hundelev",
+"t": "Geräumige Villa mit 180 m² zwischen Hjørring und Løkken in Hundelev"
+},
+"dk-ballum-house-36k-1e6c": {
+"en": "1777 red-brick country house on a 4,375 m² plot in Ballum",
+"t": "Rotklinker-Landhaus von 1777 auf 4.375 m² Grundstück in Ballum"
+},
+"dk-bylderup-bov-farmhouse-66k-2860": {
+"en": "Country property of 271 m² with an integrated garage on 3,669 m² near Bylderup-Bov",
+"t": "Landanwesen mit 271 m² und integrierter Garage auf 3.669 m² bei Bylderup-Bov"
+},
+"dk-haarslev-house-53k-81cc": {
+"en": "197 m² house with a large plot, good workshop and fibre internet in Hårslev",
+"t": "Haus mit 197 m², großem Grundstück, guter Werkstatt und Glasfaser in Hårslev"
+},
+"dk-toftlund-house-66k-7baf": {
+"en": "Charming 200 m² villa among open fields near Toftlund",
+"t": "Charmante Villa mit 200 m² zwischen offenen Feldern bei Toftlund"
+},
+"dk-faster-house-80k-ceca": {
+"en": "The old school in Faster with 440 m² of living space",
+"t": "Die alte Schule in Faster mit 440 m² Wohnfläche"
+},
+"dk-ebberup-farmhouse-50k-739e": {
+"en": "Thatched four-winged farmhouse of 209 m² on almost 7,000 m² near Ebberup",
+"t": "Reetgedeckter Vierseithof mit 209 m² auf fast 7.000 m² bei Ebberup"
+},
+"dk-jerslev-j-house-40k-1738": {
+"en": "Bright 1931 house at the edge of the forest in Jerslev",
+"t": "Helles Haus von 1931 am Waldrand in Jerslev"
+},
+"dk-bovling-farmhouse-40k-4ab5": {
+"en": "Country property with a horse stable on an 8,549 m² plot in Bøvling",
+"t": "Landanwesen mit Pferdestall auf 8.549 m² Grundstück in Bøvling"
+},
+"dk-sulsted-house-80k-afb8": {
+"en": "Unusual 407 m² villa near Aalborg in Ajstrup",
+"t": "Außergewöhnliche Villa mit 407 m² bei Aalborg in Ajstrup"
+},
+"dk-sillerslev-house-66k-7d56": {
+"en": "262 m² L-shaped villa with 1980s character in Sillerslev on Mors",
+"t": "L-förmige Villa mit 262 m² im Stil der 1980er in Sillerslev auf Mors"
+},
+"dk-sdr-rubjerg-house-37k-4917": {
+"en": "Low-priced house with a wood stove and small garden in Sønder Rubjerg",
+"t": "Günstiges Haus mit Holzofen und kleinem Garten in Sønder Rubjerg"
+},
+"dk-gedsted-house-33k-4b0c": {
+"en": "Former mission house mid-renovation in central Gedsted",
+"t": "Ehemaliges Missionshaus mitten in der Renovierung im Zentrum von Gedsted"
+},
+"dk-agerbaek-house-94k-6448": {
+"en": "330 m² property with two separate homes, renovated in 2015, in Agerbæk",
+"t": "Anwesen mit 330 m² und zwei getrennten Wohnungen, 2015 renoviert, in Agerbæk"
+},
+"dk-dejbjerg-house-44k-edb0": {
+"en": "Charming 172 m² house on a 4,063 m² plot in Dejbjerg",
+"t": "Charmantes Haus mit 172 m² auf 4.063 m² Grundstück in Dejbjerg"
+},
+"dk-haestrup-stationsby-house-30k-b971": {
+"en": "Move-in-ready house with field views 10 minutes from Hjørring",
+"t": "Bezugsfertiges Haus mit Feldblick 10 Minuten von Hjørring"
+},
+"dk-helstrup-house-44k-bcab": {
+"en": "Roomy two-storey villa on a quiet street in Helstrup near Randers",
+"t": "Geräumige zweistöckige Villa in ruhiger Straße in Helstrup bei Randers"
+},
+"dk-jordlose-house-46k-8ed5": {
+"en": "1911 red-brick villa with high ceilings in Jordløse",
+"t": "Rotklinker-Villa von 1911 mit hohen Decken in Jordløse"
+},
+"dk-alstrup-house-49k-e6d8": {
+"en": "Country house with a double garage and summer room near Vester Hjermitslev",
+"t": "Landhaus mit Doppelgarage und Sommerzimmer bei Vester Hjermitslev"
+},
+"dk-balling-farmhouse-53k-79ee": {
+"en": "Four-winged farm with about 2 hectares of land between Balling and Oddense",
+"t": "Vierseithof mit etwa 2 Hektar Land zwischen Balling und Oddense"
+},
+"dk-n-sejerslev-house-50k-0ffd": {
+"en": "Country house on a 5,900 m² plot with a park-like garden near Højer",
+"t": "Landhaus auf 5.900 m² mit parkähnlichem Garten bei Højer"
+},
+"dk-sondrup-house-30k-8869": {
+"en": "House with wide field views five minutes from Aars",
+"t": "Haus mit weitem Feldblick fünf Minuten von Aars"
+},
+"dk-lunde-farmhouse-40k-69cd": {
+"en": "Older farm on 1.6 hectares with room for horses near Lunde",
+"t": "Älterer Hof auf 1,6 Hektar mit Platz für Pferde bei Lunde"
+},
+"dk-golstrup-farmhouse-60k-b90a": {
+"en": "Former farm on 15,254 m², 8 km from Løkken's beaches",
+"t": "Ehemaliger Hof auf 15.254 m², 8 km von den Stränden von Løkken"
+},
+"dk-solbjerg-house-53k-9c26": {
+"en": "Well-kept 210 m² villa with a large enclosed garden in Solbjerg",
+"t": "Gepflegte Villa mit 210 m² und großem eingefriedetem Garten in Solbjerg"
+},
+"dk-oster-gasse-house-66k-2c6e": {
+"en": "1890 house with two flats and a large garden in Gasse",
+"t": "Haus von 1890 mit zwei Wohnungen und großem Garten in Gasse"
+},
+"dk-bladstrup-house-53k-4d9c": {
+"en": "184 m² villa with a farmyard feel on 5,682 m² in Bladstrup",
+"t": "Villa mit 184 m² und Hofcharakter auf 5.682 m² in Bladstrup"
+},
+"dk-vittrup-house-47k-dfb1": {
+"en": "1915 house with outbuildings on a 1,778 m² plot in Vittrup near Løkken",
+"t": "Haus von 1915 mit Nebengebäuden auf 1.778 m² in Vittrup bei Løkken"
+},
+"dk-fragdrup-house-66k-893f": {
+"en": "222 m² property with field views on 7,500 m² near Hobro",
+"t": "Anwesen mit 222 m² und Feldblick auf 7.500 m² bei Hobro"
+},
+"dk-stenvad-house-33k-ba34": {
+"en": "1948 villa with a garden in the village of Stenvad",
+"t": "Villa von 1948 mit Garten im Dorf Stenvad"
+},
+"dk-gram-house-66k-a1ca": {
+"en": "Two-unit property near Gram Castle and Gram Å",
+"t": "Anwesen mit zwei Wohneinheiten nahe Schloss Gram und der Gram Å"
+},
+"dk-oddense-house-46k-2c69": {
+"en": "Bright 148 m² house with a garden in Oddense",
+"t": "Helles Haus mit 148 m² und Garten in Oddense"
+},
+"dk-lystrup-house-17k-765c": {
+"en": "Low-priced 1902 house with a sunroom and garden in Lystrup",
+"t": "Günstiges Haus von 1902 mit Wintergarten und Garten in Lystrup"
+},
+"dk-haestrup-house-33k-c4f9": {
+"en": "Villa with a private back garden five minutes from Hjørring",
+"t": "Villa mit privatem Garten hinter dem Haus fünf Minuten von Hjørring"
+},
+"dk-agersted-house-33k-1617": {
+"en": "Red-brick house with a big garden and vegetable plot in Agersted",
+"t": "Rotklinkerhaus mit großem Garten und Gemüsebeet in Agersted"
+},
+"dk-brande-house-66k-3b1f": {
+"en": "Former village school, a red-brick villa of 210 m² in Uhre",
+"t": "Ehemalige Dorfschule, eine Rotklinker-Villa mit 210 m² in Uhre"
+},
+"dk-havbro-house-27k-4cb8": {
+"en": "Red-brick villa in the middle of Havbro",
+"t": "Rotklinker-Villa mitten in Havbro"
+},
+"dk-vandborg-house-26k-788d": {
+"en": "Single-storey villa with country views in Vandborg",
+"t": "Einstöckige Villa mit Blick aufs Land in Vandborg"
+},
+"dk-sonderlev-house-46k-aebd": {
+"en": "Solid 1910 villa with a big outbuilding near Lønstrup",
+"t": "Solide Villa von 1910 mit großem Nebengebäude bei Lønstrup"
+},
+"dk-lintrup-house-80k-2c7c": {
+"en": "270 m² house on a 1,360 m² plot in central Lintrup",
+"t": "Haus mit 270 m² auf 1.360 m² Grundstück im Zentrum von Lintrup"
+},
+"dk-gronhoj-house-60k-9286": {
+"en": "199 m² house surrounded by fields in Grønhøj near Karup",
+"t": "Haus mit 199 m² inmitten von Feldern in Grønhøj bei Karup"
+},
+"dk-sdr-rubjerg-house-64k-933c": {
+"en": "Yellow-brick villa with six rooms, two bathrooms and a workshop near Løkken",
+"t": "Gelbklinker-Villa mit sechs Zimmern, zwei Bädern und Werkstatt bei Løkken"
+},
+"dk-lunde-house-49k-a287": {
+"en": "Village house with a wood stove, sunroom and garage in Lunde",
+"t": "Dorfhaus mit Holzofen, Wintergarten und Garage in Lunde"
+},
+"dk-hammershoj-house-44k-d722": {
+"en": "Two-family villa of 215 m² to renovate in Hammershøj",
+"t": "Zweifamilienvilla mit 215 m² zum Renovieren in Hammershøj"
+},
+"dk-gislev-house-46k-4aac": {
+"en": "Thatched 1893 house with history in Gislev",
+"t": "Reetgedecktes Haus von 1893 mit Geschichte in Gislev"
+},
+"dk-hove-house-53k-6f12": {
+"en": "Well-kept 1925 villa with open country views near Lemvig",
+"t": "Gepflegte Villa von 1925 mit freiem Blick aufs Land bei Lemvig"
+},
+"dk-nr-vinge-house-50k-d951": {
+"en": "160 m² house with solar panels near Tjele Langsø",
+"t": "Haus mit 160 m² und Solaranlage nahe dem Tjele Langsø"
+},
+"dk-jerslev-j-house-40k-f168": {
+"en": "1905 town house with a large double carport in Jerslev",
+"t": "Stadthaus von 1905 mit großem Doppelcarport in Jerslev"
+},
+"dk-gundersted-house-40k-45a2": {
+"en": "Villa with nature views and a 90 m² basement in Gundersted near Nibe",
+"t": "Villa mit Naturblick und 90 m² Keller in Gundersted bei Nibe"
+},
+"dk-ostermarie-house-66k-644d": {
+"en": "Unusual 258 m² house with a courtyard garden in Østermarie on Bornholm",
+"t": "Außergewöhnliches Haus mit 258 m² und Innenhofgarten in Østermarie auf Bornholm"
+},
+"dk-fasterholt-house-80k-aed4": {
+"en": "Atmospheric 271 m² house in the heart of Fasterholt",
+"t": "Stimmungsvolles Haus mit 271 m² im Herzen von Fasterholt"
+},
+"dk-vorning-house-40k-68cf": {
+"en": "148 m² villa with a garage and new sewer connection in Vorning",
+"t": "Villa mit 148 m², Garage und neuem Kanalanschluss in Vorning"
+},
+"dk-pederstrup-house-66k-97ef": {
+"en": "Half-timbered house with a view of the water near Spodsbjerg",
+"t": "Fachwerkhaus mit Blick aufs Wasser bei Spodsbjerg"
+},
+"dk-lindbj-tvede-house-30k-2e7d": {
+"en": "144 m² villa on a 1,792 m² plot near Randers",
+"t": "Villa mit 144 m² auf 1.792 m² Grundstück bei Randers"
+},
+"dk-harring-farmhouse-80k-3885": {
+"en": "296 m² farmhouse split into two homes near Snedsted",
+"t": "Bauernhaus mit 296 m², aufgeteilt in zwei Wohnungen, bei Snedsted"
+},
+"dk-v-hvidbjerg-house-64k-e517": {
+"en": "216 m² family villa with a large garden in Vester Hvidbjerg on Mors",
+"t": "Familienvilla mit 216 m² und großem Garten in Vester Hvidbjerg auf Mors"
+},
+"dk-norreby-house-37k-fd63": {
+"en": "Mid-1800s half-timbered house on 2,822 m² in Nørreby",
+"t": "Fachwerkhaus aus der Mitte des 19. Jahrhunderts auf 2.822 m² in Nørreby"
+},
+"dk-tullebolle-house-50k-69ad": {
+"en": "Partly renovated 1900 villa in Tullebølle on Langeland",
+"t": "Teilrenovierte Villa von 1900 in Tullebølle auf Langeland"
+},
+"dk-salling-farmhouse-53k-a0d3": {
+"en": "Four-winged country property on 4,100 m² near Løgstør",
+"t": "Vierflügeliges Landanwesen auf 4.100 m² bei Løgstør"
+},
+"dk-sperring-house-53k-fa6b": {
+"en": "Large single-storey villa at the end of a gravel road in Sperring",
+"t": "Große einstöckige Villa am Ende eines Schotterwegs in Sperring"
+},
+"dk-glatved-house-46k-23f0": {
+"en": "1916 country villa of 178 m² on a 1,520 m² plot near Balle",
+"t": "Landvilla von 1916 mit 178 m² auf 1.520 m² Grundstück bei Balle"
+},
+"dk-torslev-house-37k-1b24": {
+"en": "1907 villa of 155 m² with a 50 m² garage near the Limfjord in Torslev",
+"t": "Villa von 1907 mit 155 m² und 50 m² Garage nahe dem Limfjord in Torslev"
+},
+"dk-em-house-26k-43b1": {
+"en": "155 m² country house with field views towards Thise church near Vrå",
+"t": "Landhaus mit 155 m² und Feldblick bis zur Kirche von Thise bei Vrå"
+},
+"dk-karup-house-94k-ac77": {
+"en": "Renovated 1905 former village shop, now a 360 m² family house in Karup near Sæby",
+"t": "Renovierter ehemaliger Dorfladen von 1905, heute ein Familienhaus mit 360 m² in Karup bei Sæby"
+},
+"dk-trekroner-house-27k-8da7": {
+"en": "Large 213 m² 1957 house with a sunroom on a 2,258 m² plot near Fjerritslev",
+"t": "Großes Haus von 1957 mit 213 m² und Wintergarten auf 2.258 m² bei Fjerritslev"
+},
+"dk-gronning-house-47k-44e5": {
+"en": "Solid 216 m² red-brick house with open field views in Grønning",
+"t": "Solides Rotklinkerhaus mit 216 m² und freiem Feldblick in Grønning"
+},
+"dk-borglum-house-57k-160e": {
+"en": "Move-in ready 161 m² house in Børglum, a short drive from Løkken",
+"t": "Bezugsfertiges Haus mit 161 m² in Børglum, nicht weit von Løkken"
+},
+"dk-gottrup-house-27k-df30": {
+"en": "Roomy 214 m² house with large living rooms in Gøttrup near Fjerritslev",
+"t": "Geräumiges Haus mit 214 m² und großen Wohnräumen in Gøttrup bei Fjerritslev"
+},
+"dk-tinglev-house-93k-a542": {
+"en": "Former bakery turned 257 m² family house with a 2,100 m² garden in Tinglev",
+"t": "Ehemalige Bäckerei, heute ein Familienhaus mit 257 m² und 2.100 m² Garten in Tinglev"
+},
+"dk-skovsgaard-house-40k-77a3": {
+"en": "1939 house of 115 m² with an 80 m² basement on a quiet road in Skovsgård",
+"t": "Haus von 1939 mit 115 m² und 80 m² Keller in ruhiger Straße in Skovsgård"
+},
+"dk-aalegaardsmark-farmhouse-46k-9769": {
+"en": "220 m² farmhouse on a 9,200 m² plot outside Fjerritslev",
+"t": "Bauernhaus mit 220 m² auf 9.200 m² Grundstück bei Fjerritslev"
+},
+"dk-mintebjerg-farmhouse-80k-00a6": {
+"en": "1877 farmhouse with 224 m² plus a 76 m² flat on 5,164 m² on Als",
+"t": "Bauernhaus von 1877 mit 224 m² plus 76 m² Wohnung auf 5.164 m² auf Als"
+},
+"dk-morup-molle-house-34k-2332": {
+"en": "180 m² white house with green views and an extra plot in Morup Mølle",
+"t": "Weißes Haus mit 180 m², Blick ins Grüne und Zusatzgrundstück in Morup Mølle"
+},
+"dk-norrevejle-farmhouse-26k-3d1c": {
+"en": "148 m² farmhouse on a 5,140 m² plot 1 km from the Limfjord near Roslev",
+"t": "Bauernhaus mit 148 m² auf 5.140 m², 1 km vom Limfjord bei Roslev"
+},
+"dk-korsholm-house-27k-0f10": {
+"en": "Charming 170 m² 1935 house in Korsholm near Fjerritslev",
+"t": "Charmantes Haus von 1935 mit 170 m² in Korsholm bei Fjerritslev"
+},
+"dk-bejstrup-house-37k-3817": {
+"en": "Well-kept 1907 house with a 210 m² former shop building in Bejstrup",
+"t": "Gepflegtes Haus von 1907 mit 210 m² großem ehemaligem Ladengebäude in Bejstrup"
+},
+"dk-tvede-house-67k-e648": {
+"en": "190 m² house with a big workshop and balcony views in Tvede near Randers",
+"t": "Haus mit 190 m², großer Werkstatt und Balkonblick in Tvede bei Randers"
+},
+"dk-sonderup-farmhouse-86k-c6c2": {
+"en": "Four-wing farmhouse of 243 m² on 3,700 m² at the edge of Sønderup",
+"t": "Vierseithof mit 243 m² auf 3.700 m² am Rand von Sønderup"
+},
+"dk-hem-house-64k-c642": {
+"en": "1877 country house of 177 m² on a 4,964 m² plot outside Hem",
+"t": "Landhaus von 1877 mit 177 m² auf 4.964 m² Grundstück bei Hem"
+},
+"dk-gronbjerg-house-53k-aab0": {
+"en": "197 m² house with five bedrooms on a 1,665 m² plot near Grønbjerg",
+"t": "Haus mit 197 m² und fünf Schlafzimmern auf 1.665 m² bei Grønbjerg"
+},
+"dk-sevel-house-40k-f0ae": {
+"en": "1902 white house of 138 m² with a garage in central Sevel",
+"t": "Weißes Haus von 1902 mit 138 m² und Garage im Zentrum von Sevel"
+},
+"dk-rangstrup-house-80k-e22e": {
+"en": "Former dairy turned 240 m² house with 705 m² of outbuildings in Rangstrup",
+"t": "Ehemalige Molkerei, heute ein Haus mit 240 m² und 705 m² Nebengebäuden in Rangstrup"
+},
+"dk-lihme-house-53k-f793": {
+"en": "1911 house of 150 m² with a wood stove and a large workshop in Lihme",
+"t": "Haus von 1911 mit 150 m², Holzofen und großer Werkstatt in Lihme"
+},
+"dk-orte-house-60k-3913": {
+"en": "Thatched 165 m² country house near Frøbjerg Bavnehøj in Orte",
+"t": "Reetgedecktes Landhaus mit 165 m² nahe Frøbjerg Bavnehøj in Orte"
+},
+"dk-broby-farmhouse-60k-abd8": {
+"en": "Brick farmhouse of 192 m² on 2,045 m² half an hour from Odense",
+"t": "Backstein-Bauernhaus mit 192 m² auf 2.045 m², eine halbe Stunde von Odense"
+},
+"dk-thorshoj-house-53k-4fcb": {
+"en": "186 m² house with a big basement in the village of Thorshøj",
+"t": "Haus mit 186 m² und großem Keller im Dorf Thorshøj"
+},
+"dk-taebring-house-50k-3664": {
+"en": "Brick 163 m² house from 1979 with a fjord view in Tæbring",
+"t": "Backsteinhaus von 1979 mit 163 m² und Fjordblick in Tæbring"
+},
+"dk-fjaltring-house-73k-32d0": {
+"en": "Country house of 202 m² with a barn 800 m from the North Sea in Fjaltring",
+"t": "Landhaus mit 202 m² und Scheune 800 m von der Nordsee in Fjaltring"
+},
+"dk-mogelthorum-house-60k-8905": {
+"en": "Former village school turned 192 m² house on 5,843 m² near Thorum",
+"t": "Ehemalige Dorfschule, heute ein Haus mit 192 m² auf 5.843 m² bei Thorum"
+},
+"dk-junget-house-66k-7c92": {
+"en": "195 m² house with a big kitchen-diner and two bathrooms in Junget",
+"t": "Haus mit 195 m², großer Wohnküche und zwei Bädern in Junget"
+},
+"dk-aalso-house-64k-2879": {
+"en": "1913 brick house of 190 m² with a greenhouse garden in Ålsø near Grenaa",
+"t": "Backsteinhaus von 1913 mit 190 m² und Gewächshausgarten in Ålsø bei Grenaa"
+},
+"dk-espe-farmhouse-93k-ba1f": {
+"en": "Roomy 258 m² farmhouse with five bedrooms in Espe on Funen",
+"t": "Geräumiges Bauernhaus mit 258 m² und fünf Schlafzimmern in Espe auf Fünen"
+},
+"dk-andst-house-53k-0deb": {
+"en": "183 m² house with two bathrooms and a carport in Andst near Vejen",
+"t": "Haus mit 183 m², zwei Bädern und Carport in Andst bei Vejen"
+},
+"dk-hassing-house-60k-994e": {
+"en": "1975 house of 202 m² with a 120 m² workshop on 3,500 m² in Hassing",
+"t": "Haus von 1975 mit 202 m² und 120 m² Werkstatt auf 3.500 m² in Hassing"
+},
+"dk-gaarde-house-44k-0c20": {
+"en": "1955 house of 130 m² with an 80 m² basement and south-facing garden in Gårde",
+"t": "Haus von 1955 mit 130 m², 80 m² Keller und Südgarten in Gårde"
 }
 }
