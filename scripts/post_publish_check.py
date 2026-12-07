@@ -26,12 +26,12 @@ def get(url, tries=4):
         time.sleep(3)
 
 problems = []
-deadline = time.time() + 900
+deadline = time.time() + 1500  # 7-dic-2026: the deploy once took over 15 min to reach every edge
 while True:
     st, body = get(f"{SITE}/build.json")
     live = (json.loads(body).get("commit") if st == 200 and body.strip().startswith("{") else None)
     if not want or live == want: break
-    if time.time() > deadline: print(f"::error::build {want} not live after 15 min (live: {live})"); sys.exit(1)
+    if time.time() > deadline: print(f"::error::build {want} not live after 25 min (live: {live})"); sys.exit(1)
     time.sleep(20)
 print("live build:", live)
 
