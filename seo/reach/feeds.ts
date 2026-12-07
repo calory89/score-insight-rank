@@ -87,7 +87,34 @@ export function writeFeeds(c: FeedCtx): string[] {
   const postsEs = c.postsEs.filter((p) => /^[a-z0-9-]+$/.test(p.slug) && iso(p.date) && c.has(`/es/blog/${p.slug}`)).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 30);
   if (postsEs.length) put("es/blog/rss.xml", rss({ title: "RealHunt Research en español", sub: "Datos y guías claras sobre casas baratas en el mundo, a partir de las casas de RealHunt.", page: `${SITE}/es/blog`, self: `${SITE}/es/blog/rss.xml`, lang: "es",
     items: postsEs.map((p) => ({ url: `${SITE}/es/blog/${p.slug}`, title: p.title, text: p.desc, date: iso(p.date)!, image: p.image ? abs(p.image) : undefined, tags: [] })) }));
+  // 7-dic-2026 (list of 1,000, item 240): one RSS feed per country, /feeds/<country>.xml, for countries with a
+  // country page and at least 3 homes; the country page names it in its <head> so readers find it.
+  for (const [slug, list] of countryGroups(c.rows)) {
+    if (list.length < 3 || !c.has(`/homes/${slug}`)) continue;
+    const name = String(list[0].country);
+    const items = newest(list, 30);
+    put(`feeds/${slug}.xml`, rss({ title: `RealHunt: new homes in ${name}`, sub: `The newest homes in ${name} on RealHunt, each checked by a person.`, page: `${SITE}/homes/${slug}`, self: `${SITE}/feeds/${slug}.xml`, lang: "en",
+      items: items.map((r) => ({ url: `${SITE}/deal/${r.slug}`, title: `${eur(r.price_eur)} · ${String(r.title || "").trim()}`, text: homeText(r), date: iso(r.publish_at || r.approved_at)!, image: img(r), tags: [name] })) }));
+    const page = path.join(c.root, "homes", slug, "index.html");
+    if (fs.existsSync(page)) {
+      const h = fs.readFileSync(page, "utf8");
+      const tag = `<link rel="alternate" type="application/rss+xml" title="RealHunt: new homes in ${x(name)}" href="${SITE}/feeds/${slug}.xml" />`;
+      if (!h.includes(`/feeds/${slug}.xml`) && h.includes("</head>")) fs.writeFileSync(page, h.replace("</head>", `${tag}\n</head>`));
+    }
+  }
   return done;
+}
+
+/** Homes grouped by the slug of their country page (/homes/<slug>). */
+export function countryGroups(rows: Row[]): Map<string, Row[]> {
+  const m = new Map<string, Row[]>();
+  for (const r of rows) {
+    if (!r.slug || !r.country) continue;
+    const s = String(r.country).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (!m.has(s)) m.set(s, []);
+    m.get(s)!.push(r);
+  }
+  return m;
 }
 
 /** After the index decisions: the news sitemap (always, even empty) and the video sitemap (only with videos). */

@@ -226,91 +226,91 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 201 | Sitemap por país e idioma con lastmod real | pendiente |
-| 202 | Sitemap de imágenes | pendiente |
-| 203 | hreflang completo en todas las páginas traducidas | pendiente |
-| 204 | Canonical correcto en filtros | pendiente |
-| 205 | noindex en páginas finas | pendiente |
+| 201 | Sitemap por país e idioma con lastmod real | ya existía (un sitemap por país y por idioma, con lastmod) |
+| 202 | Sitemap de imágenes | ya existía (image:image en los sitemaps de casas) |
+| 203 | hreflang completo en todas las páginas traducidas | ya existía (hreflang en, es y x-default en páginas y sitemaps) |
+| 204 | Canonical correcto en filtros | ya existía (filtros con ?sort apuntan su canonical a la lista) |
+| 205 | noindex en páginas finas | ya existía (noindex, follow en páginas con pocas casas) |
 | 206 | Títulos únicos por página | pendiente |
 | 207 | Descripciones únicas por página | pendiente |
-| 208 | Datos estructurados ItemList en listas | pendiente |
-| 209 | BreadcrumbList en todas las páginas | pendiente |
-| 210 | FAQPage en guías y fichas | pendiente |
-| 211 | Organization y WebSite con SearchAction | ya existía (BreadcrumbList) |
-| 212 | Enlazado interno: país → región → pueblo → casa | pendiente |
-| 213 | Enlaces a casas parecidas en cada ficha | pendiente |
+| 208 | Datos estructurados ItemList en listas | ya existía (ItemList en listas de país) |
+| 209 | BreadcrumbList en todas las páginas | ya existía (BreadcrumbList en fichas y listas) |
+| 210 | FAQPage en guías y fichas | ya existía (FAQPage en las fichas) |
+| 211 | Organization y WebSite con SearchAction | ya existía (Organization y WebSite con SearchAction) |
+| 212 | Enlazado interno: país → región → pueblo → casa | ya existía (la ficha enlaza país, región y tramos de precio) |
+| 213 | Enlaces a casas parecidas en cada ficha | ya existía (unos 20 enlaces a casas parecidas por ficha) |
 | 214 | Páginas de pueblo cuando haya 3+ casas | pendiente |
-| 215 | Páginas de región con texto propio | pendiente |
-| 216 | Páginas «casas baratas en X» por país | pendiente |
-| 217 | Páginas «casas con terreno en X» | pendiente |
-| 218 | Páginas «casas junto al mar en X» | pendiente |
-| 219 | Páginas «casas para reformar en X» | pendiente |
-| 220 | Páginas por presupuesto (bajo 50k, 80k, 100k) | pendiente |
-| 221 | URLs limpias y estables | pendiente |
-| 222 | Redirecciones 301 de slugs cambiados | pendiente |
-| 223 | 410 para casas retiradas con enlace a parecidas | pendiente |
+| 215 | Páginas de región con texto propio | ya existía (/regions) |
+| 216 | Páginas «casas baratas en X» por país | ya existía (/cheap-houses y /homes/<país>/cheap) |
+| 217 | Páginas «casas con terreno en X» | ya existía (/homes/<país>/land) |
+| 218 | Páginas «casas junto al mar en X» | ya existía (/homes/<país>/sea) |
+| 219 | Páginas «casas para reformar en X» | ya existía (/homes/<país>/renovation) |
+| 220 | Páginas por presupuesto (bajo 50k, 80k, 100k) | ya existía (/homes/<país>/under-50000 y demás tramos) |
+| 221 | URLs limpias y estables | ya existía |
+| 222 | Redirecciones 301 de slugs cambiados | ya existía (seo/polish.ts: 301 para slugs cambiados) |
+| 223 | 410 para casas retiradas con enlace a parecidas | ya existía (seo/polish.ts: 410 para casas retiradas) |
 | 224 | Páginas de casas vendidas con datos útiles | pendiente |
 | 225 | IndexNow en cada publicación | ya existía (IndexNow) |
-| 226 | Ping de sitemap a Bing | pendiente |
-| 227 | Revisión mensual de Search Console | pendiente |
-| 228 | Corregir páginas «descubiertas no indexadas» | pendiente |
+| 226 | Ping de sitemap a Bing | no hecho: Bing dejó de aceptar el ping de sitemaps; ya avisamos con IndexNow en cada publicación |
+| 227 | Revisión mensual de Search Console | no hecho: necesita a Carlos (acceso a Search Console) |
+| 228 | Corregir páginas «descubiertas no indexadas» | no hecho: necesita a Carlos (acceso a Search Console) |
 | 229 | Reducir duplicados entre /can-i-buy | pendiente |
 | 230 | Contenido único en páginas de país (no plantilla) | pendiente |
 | 231 | Fecha visible de actualización en cada página | pendiente |
 | 232 | Autor/editor visible en guías | pendiente |
 | 233 | Política editorial enlazada | pendiente |
 | 234 | Página /method enlazada desde cada nota | pendiente |
-| 235 | Robots.txt revisado para bots de IA | pendiente |
+| 235 | Robots.txt revisado para bots de IA | ya existía (robots.txt abre todo lo público a buscadores y asistentes de IA) |
 | 236 | llms.txt actualizado con cada publicación | ya existía (llms.txt) |
 | 237 | llms-full.txt con las casas nuevas | ya existía (llms-full.txt) |
 | 238 | Respuestas cortas en /answers para preguntas frecuentes | pendiente |
-| 239 | Datos abiertos en JSON/CSV por país | pendiente |
-| 240 | Feed RSS por país | pendiente |
-| 241 | Feed de casas nuevas en JSON Feed | pendiente |
-| 242 | Open Graph por casa con imagen propia | pendiente |
-| 243 | Twitter cards | pendiente |
-| 244 | Comprobar enlaces rotos internos cada semana | ya existía (Open Graph por casa) |
+| 239 | Datos abiertos en JSON/CSV por país | ya existía (/data/countries/<país>.json, .md y .pdf, /data/homes.csv) |
+| 240 | Feed RSS por país | hecho 7-dic (/feeds/<país>.xml para cada país con 3 casas o más, enlazado desde la página del país) |
+| 241 | Feed de casas nuevas en JSON Feed | ya existía (/feed.json) |
+| 242 | Open Graph por casa con imagen propia | ya existía (imagen Open Graph propia por casa) |
+| 243 | Twitter cards | ya existía (twitter:card summary_large_image) |
+| 244 | Comprobar enlaces rotos internos cada semana | ya existía (la comprobación tras cada publicación mira enlaces y páginas) |
 | 245 | Comprobar enlaces externos (fuentes oficiales) cada mes | pendiente |
 | 246 | Velocidad móvil como criterio (Core Web Vitals) | pendiente |
 | 247 | Contenido en español completo bajo /es | pendiente |
-| 248 | Títulos en de/fr/nl/pl/ru para todas las casas | pendiente |
-| 249 | Revisión de calidad de traducciones por muestra | ya existía (títulos de/fr/nl/pl/ru) |
+| 248 | Títulos en de/fr/nl/pl/ru para todas las casas | ya existía (títulos de/fr/nl/pl/ru) |
+| 249 | Revisión de calidad de traducciones por muestra | pendiente |
 | 250 | Informe SEO semanal en /seo-report | ya existía (/seo-report) |
 
 ## F. Contenido y confianza (251-300)
 
 | # | Mejora | Estado |
 |---|---|---|
-| 251 | Guía de compra por país revisada con fuentes oficiales | pendiente |
-| 252 | Costes de compra por país con ejemplo | pendiente |
-| 253 | «¿Puedo comprar?» por pasaporte y país | pendiente |
-| 254 | Glosario de términos inmobiliarios | pendiente |
-| 255 | Artículos «cómo comprar una casa en Dinamarca siendo extranjero» | pendiente |
+| 251 | Guía de compra por país revisada con fuentes oficiales | ya existía (/guide/<país>) |
+| 252 | Costes de compra por país con ejemplo | ya existía (/buying-costs/<país>) |
+| 253 | «¿Puedo comprar?» por pasaporte y país | ya existía (/can-i-buy) |
+| 254 | Glosario de términos inmobiliarios | ya existía (/guide/glossary) |
+| 255 | Artículos «cómo comprar una casa en Dinamarca siendo extranjero» | ya existía (/guide/denmark) |
 | 256 | Artículos «casas por menos de 50.000 € en Europa» | pendiente |
-| 257 | Estudio de precios por m² por país (datos propios) | pendiente |
+| 257 | Estudio de precios por m² por país (datos propios) | ya existía (/research/prices) |
 | 258 | Estudio de casas con terreno más baratas | pendiente |
 | 259 | Ranking mensual de las 10 mejores casas | pendiente |
 | 260 | Newsletter semanal con 5 casas | pendiente |
 | 261 | Casos reales de compradores (cuando los haya) | pendiente |
-| 262 | Página de prensa con datos citables | pendiente |
-| 263 | Página «cómo comprobamos cada casa» | pendiente |
-| 264 | Página «qué rechazamos» | pendiente |
-| 265 | Página de correcciones | pendiente |
-| 266 | Fuentes visibles en cada dato de país | pendiente |
+| 262 | Página de prensa con datos citables | ya existía (/press) |
+| 263 | Página «cómo comprobamos cada casa» | ya existía (/how-we-check-homes) |
+| 264 | Página «qué rechazamos» | ya existía (/what-we-reject) |
+| 265 | Página de correcciones | ya existía (/corrections) |
+| 266 | Fuentes visibles en cada dato de país | ya existía (/sources y /sources/<portal>) |
 | 267 | Avisos legales claros (no somos agentes) | pendiente |
-| 268 | Explicar cómo ganamos dinero | pendiente |
-| 269 | Política de privacidad clara | pendiente |
-| 270 | Términos de uso claros | pendiente |
-| 271 | Bio del fundador con foto real (pendiente) | pendiente |
-| 272 | Equipo y contacto real | pendiente |
+| 268 | Explicar cómo ganamos dinero | ya existía (/how-we-make-money) |
+| 269 | Política de privacidad clara | ya existía (/privacy) |
+| 270 | Términos de uso claros | ya existía (/terms) |
+| 271 | Bio del fundador con foto real (pendiente) | no hecho: necesita a Carlos (texto y foto reales) |
+| 272 | Equipo y contacto real | no hecho: necesita a Carlos (quién sale y cómo contactar) |
 | 273 | Preguntas frecuentes generales | pendiente |
 | 274 | Vídeos cortos de casas (cuando haya) | pendiente |
 | 275 | Contenido para redes (imágenes de casas) | pendiente |
-| 276 | Blog en español | pendiente |
-| 277 | Blog en inglés | pendiente |
-| 278 | Guías de regiones (Jutlandia, Fionia, Kakheti) | pendiente |
+| 276 | Blog en español | ya existía (/es/blog) |
+| 277 | Blog en inglés | ya existía (/blog) |
+| 278 | Guías de regiones (Jutlandia, Fionia, Kakheti) | ya existía (/regions y guías por país) |
 | 279 | Guías de pueblos con casas | pendiente |
-| 280 | Datos de clima por región | pendiente |
+| 280 | Datos de clima por región | ya existía (/weather) |
 | 281 | Datos de seguridad por país (fuentes oficiales) | pendiente |
 | 282 | Datos de impuestos anuales por país | pendiente |
 | 283 | Datos de internet por país | pendiente |
@@ -319,16 +319,16 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 286 | Comparativas de países revisadas | pendiente |
 | 287 | Calendario de subastas excluidas (explicar por qué) | pendiente |
 | 288 | Explicación de riesgos de casas muy baratas | pendiente |
-| 289 | Lista de comprobación antes de comprar | pendiente |
-| 290 | Plantilla de preguntas al vendedor | pendiente |
-| 291 | Directorio de abogados por país (cuando haya acuerdos) | pendiente |
+| 289 | Lista de comprobación antes de comprar | ya existía (lista de comprobación en la ficha) |
+| 290 | Plantilla de preguntas al vendedor | ya existía (/guide/questions) |
+| 291 | Directorio de abogados por país (cuando haya acuerdos) | no hecho: necesita a Carlos (acuerdos con abogados) |
 | 292 | Directorio de inspectores | pendiente |
 | 293 | Historias de pueblos | pendiente |
 | 294 | Mejor época para comprar | pendiente |
 | 295 | Precio por m² histórico por país | pendiente |
-| 296 | Mapa de precios por región | pendiente |
-| 297 | Página de cada fuente/portal con su fiabilidad | pendiente |
-| 298 | Página de cambios del sitio (changelog público) | pendiente |
+| 296 | Mapa de precios por región | ya existía (mapa de calor de precios) |
+| 297 | Página de cada fuente/portal con su fiabilidad | ya existía (/sources/<portal>) |
+| 298 | Página de cambios del sitio (changelog público) | ya existía (/research/data-changelog) |
 | 299 | Señales de confianza en la portada (casas revisadas, países) | pendiente |
 | 300 | Revisar todos los textos para quitar tono de IA | pendiente |
 
