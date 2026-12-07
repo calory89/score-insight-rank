@@ -497,3 +497,9 @@ export function alertsLink(sp: URLSearchParams): string {
   const qs = out.toString();
   return "/alerts" + (qs ? "?" + qs : "");
 }
+
+/** Whether this page may use the microphone at all (voice search): false when the site's Permissions-Policy header
+ * switches it off. Browsers without that API (Safari, Firefox) answer true and ask the visitor as usual. */
+export function micAllowed(doc: any): boolean {
+  try { const pp = doc?.permissionsPolicy || doc?.featurePolicy; return typeof pp?.allowsFeature === "function" ? !!pp.allowsFeature("microphone") : true; } catch { return true; }
+}

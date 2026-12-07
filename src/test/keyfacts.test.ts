@@ -53,7 +53,7 @@ describe("square feet for US and UK homes (list of 1,000, idea 45)", () => {
   });
 });
 
-import { plotSqm } from "@/community/keyfactsLogic";
+import { plotSqm, plotLabel, oneRoom } from "@/community/keyfactsLogic";
 describe("plot from the listing text (list of 1,000, item 187)", () => {
   it("reads m² plots and hectares, and leaves sizes alone", () => {
     expect(plotSqm("A villa on a 1,520 m² plot near Balle")).toBe(1520);
@@ -66,5 +66,24 @@ describe("plot from the listing text (list of 1,000, item 187)", () => {
     const p = f.find((x) => x.k === "plot");
     expect(p?.value).toBe("9,200 m²");
     expect(p?.pitches).toBe(1.3);
+  });
+});
+
+describe("words under the key facts (7-dic-2026)", () => {
+  it("names the plot and, for a big one, the football pitches, in English and in Spanish", () => {
+    expect(plotLabel(undefined, false)).toBe("Plot");
+    expect(plotLabel(undefined, true)).toBe("Parcela");
+    expect(plotLabel(2.1, false)).toBe("Plot, about 2.1 football pitches");
+    expect(plotLabel(2.1, true)).toBe("Parcela, unos 2,1 campos de fútbol");
+    expect(plotLabel(1, false)).toBe("Plot, about one football pitch");
+    expect(plotLabel(1, true)).toBe("Parcela, como un campo de fútbol");
+    expect(plotLabel(0.8, false)).toBe("Plot, about 0.8 of a football pitch");
+    expect(plotLabel(0.8, true)).toBe("Parcela, unos 0,8 campos de fútbol");
+  });
+  it("says Bedroom and Bathroom for one", () => {
+    expect(oneRoom("beds", false)).toBe("Bedroom");
+    expect(oneRoom("baths", false)).toBe("Bathroom");
+    expect(oneRoom("beds", true)).toBe("Dormitorio");
+    expect(oneRoom("baths", true)).toBe("Baño");
   });
 });

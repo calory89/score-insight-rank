@@ -112,6 +112,20 @@
   .hunt .rh-kf .r4-why { display: none; } /* four tiles in 350 px: the tile keeps "81 /100 Score" */
   .hunt .rh-kf.n4 > li.is-per strong, .hunt .rh-kf.n5 > li.is-per strong { letter-spacing: -.5px; }
 }
+/* 7-dic-2026: the plot tile ("15,254 m²" and "Plot, about 2.1 football pitches") needs the width of two tiles on a
+   phone, and every row stays full: six tiles are four and then plot + score, five are three and then plot (two
+   columns) + score, four are two and two, three are one + plot (two columns) + score. The score tile is as tall
+   as the tile next to it. */
+.hunt .rh-kf > li.is-score > button { flex: 1 1 auto; }
+.hunt .rh-kf.has-plot > li.is-plot > span { white-space: normal; overflow-wrap: anywhere; }
+.hunt .rh-kf.n6 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hunt .rh-kf.n6 > li.is-plot, .hunt .rh-kf.n6 > li.is-score { grid-column: span 2; }
+@media (max-width: 560px) {
+  .hunt .rh-kf.has-plot.n5 > li.is-plot { grid-column: span 2; }
+  .hunt .rh-kf.has-plot.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hunt .rh-kf.has-plot.n3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hunt .rh-kf.has-plot.n3 > li.is-plot { grid-column: span 2; }
+}
 
 /* ---------------------------------------------------------------- the lines under the price */
 /* "Original advert found online on ..." carries a green dot: it is the proof the advert is still up */

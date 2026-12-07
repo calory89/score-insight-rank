@@ -6,8 +6,6 @@ import {PropertyImage, ComparePick} from "./BuyerTools";
 import {storage, usePreference} from "./buyer-state";
 import {t} from "./i18n";
 import { isEs } from "@/lib/lang";
-// the sheet is fetched on the first tap only (26-nov-2026: keeps /map under its speed budget)
-const MoreSheet = lazy(() => import("./moresheet").then((m) => ({ default: m.MoreSheet })));
 // RealHunt v4 UX (23-sep-2026): visual cards with the price on the photo, double tap to vote,
 // one-tap story sharing, a mobile tab bar, a sticky action bar on the home page and instant
 // navigation (cached rows, prefetched detail, preloaded photos).
@@ -20,6 +18,9 @@ import { useCommunity } from "./ctx";
 import { bumpStreak, niceTitle, dealUrl, shareText, type Row } from "./extras";
 import { celebrate, cardColor, CardMeta } from "./v6";
 import { ScoreBadge } from "./scores";
+// the sheet is fetched on the first tap only (26-nov-2026: keeps /map under its speed budget). It sits under the
+// imports: the dev server reads "react" as a constant at its import line, so a use above it fails there.
+const MoreSheet = lazy(() => import("./moresheet").then((m) => ({ default: m.MoreSheet })));
 
 const num = (v: number = 0) => new Intl.NumberFormat("en").format(v);
 // Local activity counters for the profile badges (votes, saves, shares, homes opened).
@@ -233,16 +234,19 @@ export function SaveHeart({ deal, className = "hv-save" }: { deal: Deal; classNa
   const { user, session, setSession, call, setNotice } = useCommunity();
   const [busy, setBusy] = useState(false);
   const [, bump] = useState(0);
+  // 7-dic-2026: the mark pops only at the moment of saving, not on every page that shows a home saved before
+  const [pop, setPop] = useState(false);
+  const popNow = () => { setPop(true); setTimeout(() => setPop(false), 450); };
   useEffect(() => { const on = () => bump((n) => n + 1); window.addEventListener("rh-guest-saves", on); return () => window.removeEventListener("rh-guest-saves", on); }, []);
   const saved = user ? !!session?.saved.includes(deal.id) : isGuestSaved(deal.id);
   return (
-    <button className={className + (saved ? " is-on" : "")} disabled={busy} aria-pressed={saved} aria-label={saved ? "Remove from saved" : "Save this home"}
+    <button className={className + (saved ? " is-on" : "") + (pop ? " is-pop" : "")} disabled={busy} aria-pressed={saved} aria-label={saved ? "Remove from saved" : "Save this home"}
       onClick={async (e) => {
         e.preventDefault(); e.stopPropagation();
         if (!user) {
           // No account needed to save: kept in this browser and moved to the account on sign-in.
           const now = toggleGuestSave(deal as any);
-          if (now) rememberSavedPrice(deal.slug, deal.price_eur, true);
+          if (now) { rememberSavedPrice(deal.slug, deal.price_eur, true); popNow(); }
           setNotice(now ? savedNotice(deal as any, true) : "Removed from saved.");
           if (now) { bumpStat("saves"); track("community_save", { find: deal.slug, meta: { guest: true } }); }
           bumpIx();
@@ -253,7 +257,7 @@ export function SaveHeart({ deal, className = "hv-save" }: { deal: Deal; classNa
           await call("save", { id: deal.id, saved: !saved });
           setSession((s: Session) => ({ ...s, saved: saved ? s.saved.filter((x) => x !== deal.id) : [...s.saved, deal.id] }));
           setNotice(saved ? "Removed from saved." : savedNotice(deal as any, false));
-          if (!saved) {bumpStat("saves");track("community_save",{find:deal.slug});rememberSavedPrice(deal.slug, deal.price_eur, true);}
+          if (!saved) {bumpStat("saves");track("community_save",{find:deal.slug});rememberSavedPrice(deal.slug, deal.price_eur, true);popNow();}
           bumpIx();
         } catch (err) { setNotice((err as Error).message); } finally { setBusy(false); }
       }}>

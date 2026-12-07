@@ -22,6 +22,15 @@ export function plotSqm(text: string): number | null {
   return null;
 }
 const PITCH_M2 = 105 * 68;
+/** The words under the plot size: "Plot", and for a big one how many football pitches (105 x 68 m) it is. */
+export function plotLabel(pitches: number | undefined, es: boolean): string {
+  if (!pitches) return es ? "Parcela" : "Plot";
+  const n = es ? String(pitches).replace(".", ",") : String(pitches);
+  if (es) return pitches === 1 ? "Parcela, como un campo de fútbol" : `Parcela, unos ${n} campos de fútbol`;
+  return pitches === 1 ? "Plot, about one football pitch" : pitches < 1 ? `Plot, about ${n} of a football pitch` : `Plot, about ${n} football pitches`;
+}
+/** "1 Bedroom", "1 Bathroom": the label of a tile whose number is one. */
+export const oneRoom = (k: "beds" | "baths", es: boolean): string => (k === "beds" ? (es ? "Dormitorio" : "Bedroom") : es ? "Baño" : "Bathroom");
 
 export function keyFacts(d: { price_eur?: number | null; sqm?: number | null; bedrooms?: number | null; bathrooms?: number | null; title?: string | null; why_great?: string | null; why_cheap?: string | null; country?: string | null }, score?: number | null): KeyFact[] {
   const out: KeyFact[] = [];

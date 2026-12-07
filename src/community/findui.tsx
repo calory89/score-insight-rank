@@ -14,7 +14,7 @@ import { t } from "./i18n";
 import {
   parseQuery, buildPlaces, suggestPlaces, placeLabel, applyParsed, describeParamsWithPlaces, removeChip, canonicalSearch, paramsToFeed, norm,
   LIFESTYLES, lifestyleOn, toggleLifestyle, loadSaved, storeSaved, addSaved, markOpened, removeSaved, countNew, alertsLink,
-  type Chip, type Place, type Suggestion, type SavedSearch, type Parsed,
+  micAllowed, type Chip, type Place, type Suggestion, type SavedSearch, type Parsed,
 } from "./smartsearch";
 import "./find.css";
 
@@ -98,7 +98,7 @@ export function FindSearch({ value, inputRef }: { value: string; inputRef?: RefO
       const i = cards.indexOf(document.activeElement as HTMLElement);
       const next = cards[e.key === "j" ? Math.min(cards.length - 1, i + 1) : Math.max(0, i < 0 ? 0 : i - 1)];
       if (!next) return;
-      e.preventDefault(); next.focus(); next.scrollIntoView({ block: "center", behavior: "smooth" });
+      e.preventDefault(); next.focus({ preventScroll: true }); next.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     };
     window.addEventListener("keydown", on);
     return () => window.removeEventListener("keydown", on);
@@ -272,14 +272,18 @@ export function FindSearch({ value, inputRef }: { value: string; inputRef?: RefO
 function VoiceButton({ onText }: { onText: (v: string) => void }) {
   const SR: any = typeof window !== "undefined" ? (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition : null;
   const [on, setOn] = useState(false);
-  if (!SR) return null;
+  // 7-dic-2026: the button is only there when it can work. The site's own Permissions-Policy header may switch the
+  // microphone off (it does today), and a visitor may have refused it: in both cases there is no button, not a dead one.
+  const [off, setOff] = useState(() => !micAllowed(typeof document !== "undefined" ? document : null));
+  if (!SR || off) return null;
   const listen = () => {
     try {
       const r = new SR(); r.lang = isEs() ? "es-ES" : "en-US"; r.interimResults = false; r.maxAlternatives = 1;
       r.onresult = (e: any) => { const v = String(e?.results?.[0]?.[0]?.transcript || "").trim(); if (v) onText(v); };
-      r.onend = () => setOn(false); r.onerror = () => setOn(false);
+      r.onend = () => setOn(false);
+      r.onerror = (e: any) => { setOn(false); if (/not-allowed|service-not-allowed/.test(String(e?.error || ""))) setOff(true); };
       setOn(true); r.start();
-    } catch { setOn(false); }
+    } catch { setOn(false); setOff(true); }
   };
   return <button type="button" className={"rf-voice" + (on ? " is-on" : "")} aria-pressed={on} aria-label={isEs() ? "Buscar con la voz" : "Search by voice"} title={isEs() ? "Buscar con la voz" : "Search by voice"} onClick={listen}><Mic size={16} aria-hidden="true" /></button>;
 }

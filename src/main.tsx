@@ -9,11 +9,13 @@ import "./a11y-b18.css"; // 2-dic-2026 bloque 18: accesibilidad, segunda ronda (
 import { initLang, startLang } from "./lib/lang";
 import { installEsUrls, dropStaleAlternates } from "./lib/esPath";
 import { isChunkError, reloadForNewBuild } from "./lib/chunkReload";
+import { installCalmScroll } from "./lib/calmScroll";
 
 // 1-dic-2026: a file of the previous build is gone after a publish -> one quiet reload (src/lib/chunkReload.ts).
 window.addEventListener("vite:preloadError", (e) => { if (reloadForNewBuild()) e.preventDefault(); });
 window.addEventListener("unhandledrejection", (e) => { if (isChunkError(e.reason)) reloadForNewBuild(); });
 
+installCalmScroll(); // 7-dic-2026: no animated scrolling for visitors whose system asks for less motion
 dropStaleAlternates(); // the app shell served for a path with no file of its own carries the front page's hreflang
 installEsUrls(); // Spanish URLs (/es/...): links, history and canonical keep the prefix
 

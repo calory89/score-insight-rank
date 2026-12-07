@@ -248,3 +248,15 @@ describe("parseQuery tolerates misspelt bedroom words (8-nov-2026)", () => {
   });
 });
 
+
+import { micAllowed } from "@/community/smartsearch";
+describe("voice search only where the microphone may be used (7-dic-2026)", () => {
+  it("follows the page's Permissions-Policy, and says yes where the browser cannot tell", () => {
+    expect(micAllowed({ permissionsPolicy: { allowsFeature: (f: string) => f !== "microphone" } })).toBe(false);
+    expect(micAllowed({ featurePolicy: { allowsFeature: () => false } })).toBe(false);
+    expect(micAllowed({ featurePolicy: { allowsFeature: (f: string) => f === "microphone" } })).toBe(true);
+    expect(micAllowed({})).toBe(true); // Safari, Firefox: no such API
+    expect(micAllowed(null)).toBe(true);
+    expect(micAllowed({ featurePolicy: { allowsFeature: () => { throw new Error("x"); } } })).toBe(true);
+  });
+});

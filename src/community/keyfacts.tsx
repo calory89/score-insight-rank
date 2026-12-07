@@ -1,6 +1,6 @@
 // Key facts under the price on a home page: size, price per m², bedrooms and the RealHunt score as big tiles in one
 // row (21-nov-2026). The score tile jumps to the score block, where each part explains what it measures.
-import { keyFacts } from "./keyfactsLogic";
+import { keyFacts, plotLabel, oneRoom } from "./keyfactsLogic";
 import { useScore } from "./scores";
 import { t } from "./i18n";
 import { isEs } from "@/lib/lang";
@@ -16,7 +16,7 @@ export function KeyFacts({ deal }: { deal: any }) {
   if (!list.length) return null;
   const toScore = () => { const el = document.getElementById("rh-score"); if (!el) return; el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); el.focus({ preventScroll: true }); };
   return (
-    <ul className={"rh-kf n" + list.length} aria-label={isEs() ? "Datos clave" : "Key facts"}>
+    <ul className={"rh-kf n" + list.length + (list.some((f) => f.k === "plot") ? " has-plot" : "")} aria-label={isEs() ? "Datos clave" : "Key facts"}>
       {list.map((f) => f.k === "score" ? (
         <li key={f.k} className="is-score">
           <button type="button" onClick={toScore}>{/* round 49: named by what it shows; "see why" is now read too */}
@@ -24,7 +24,7 @@ export function KeyFacts({ deal }: { deal: any }) {
           </button>
         </li>
       ) : (
-        <li key={f.k} className={"is-" + f.k}>{(() => { const I = ICON[f.k as keyof typeof ICON]; return I ? <I className="r4-ic" size={15} aria-hidden="true" /> : null; })()}<strong>{f.k === "plot" && isEs() ? f.value.replace(/,/g, ".") : f.value}</strong>{" "}{f.k === "plot" ? <><span>{isEs() ? "Parcela" : "Plot"}</span>{f.pitches ? <span>{isEs() ? `unos ${String(f.pitches).replace(".", ",")} campos de fútbol` : `about ${f.pitches} football pitches`}</span> : null}</> : f.k === "per" ? <><span className="r4-l">{t(f.label)}</span><span className="r4-s" aria-hidden="true">{isEs() ? "por m²" : "per m²"}</span></> : <span>{t(f.label)}</span>}{f.sqft ? <span>{f.sqft.toLocaleString(isEs() ? "es-ES" : "en")} {isEs() ? "pies²" : "sq ft"}</span> : null}</li>
+        <li key={f.k} className={"is-" + f.k}>{(() => { const I = ICON[f.k as keyof typeof ICON]; return I ? <I className="r4-ic" size={15} aria-hidden="true" /> : null; })()}<strong>{f.k === "plot" && isEs() ? f.value.replace(/,/g, ".") : f.value}</strong>{" "}{f.k === "plot" ? <span>{plotLabel(f.pitches, isEs())}</span> : f.k === "per" ? <><span className="r4-l">{t(f.label)}</span><span className="r4-s" aria-hidden="true">{isEs() ? "por m²" : "per m²"}</span></> : <span>{f.value === "1" && (f.k === "beds" || f.k === "baths") ? oneRoom(f.k, isEs()) : t(f.label)}</span>}{f.sqft ? <span>{f.sqft.toLocaleString(isEs() ? "es-ES" : "en")} {isEs() ? "pies²" : "sq ft"}</span> : null}</li>
       ))}
     </ul>
   );

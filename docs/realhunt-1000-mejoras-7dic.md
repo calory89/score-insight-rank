@@ -49,7 +49,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 41 | Página de casa sin esperar al snapshot (datos en el HTML) | pendiente |
 | 42 | Skeletons con el tamaño exacto para evitar saltos | pendiente |
 | 43 | Fuente del sistema en móviles lentos (save-data) | pendiente |
-| 44 | Respetar prefers-reduced-motion en todas las animaciones | pendiente |
+| 44 | Respetar prefers-reduced-motion en todas las animaciones | hecho 7-dic (también el desplazamiento animado: instantáneo si el sistema pide menos movimiento) |
 | 45 | Comprobar tiempo de respuesta del worker (TTFB) cada día | pendiente |
 | 46 | Alerta si el build tarda más de 10 min | pendiente |
 | 47 | Alerta si la publicación queda sin confirmar 2 días seguidos | pendiente |
@@ -124,10 +124,10 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 106 | Filtro «cerca de aeropuerto» por km | ya existía (filtro aeropuerto por km) |
 | 107 | Filtro «listo para entrar a vivir» | ya existía (smartsearch «move-in») |
 | 108 | Filtro «para reformar» | ya existía (smartsearch «renovation») |
-| 109 | Filtro por año de construcción | ya existía (year_built (compareLogic)) |
+| 109 | Filtro por año de construcción | no hecho: el año de construcción no consta en los datos de casi ninguna casa (el comparador lo enseña cuando lo hay) |
 | 110 | Filtro por tipo (casa, villa, granja, adosada, piso) | ya existía (filtro ptype) |
-| 111 | Filtro «sin comunidad» | pendiente |
-| 112 | Filtro por número de baños | ya existía (filtro sin comunidad, fee) |
+| 111 | Filtro «sin comunidad» | ya existía (filtro de cuota de comunidad) |
+| 112 | Filtro por número de baños | no hecho: solo la mitad de las casas trae el número de baños; el filtro escondería las demás |
 | 113 | Filtro «con garaje» | ya existía (garaje (smartsearch, dims)) |
 | 114 | Filtro «con chimenea/estufa de leña» | ya existía (chimenea/estufa (smartsearch)) |
 | 115 | Filtro por clima (temperatura media) | ya existía (clima (placeplus)) |
@@ -135,13 +135,13 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 117 | Filtro «puede comprar un extranjero» según pasaporte | ya existía (/can-i-buy) |
 | 118 | Orden por precio por m² | ya existía (orden ppsqm) |
 | 119 | Orden por nota | ya existía (orden por nota) |
-| 120 | Orden por más nuevas | pendiente |
-| 121 | Orden por mayor bajada de precio | ya existía (orden por más nuevas) |
+| 120 | Orden por más nuevas | ya existía (orden «más nuevas») |
+| 121 | Orden por mayor bajada de precio | ya existía (orden por bajada de precio) |
 | 122 | Filtros visibles como chips quitables | ya existía (chips de filtros) |
-| 123 | Guardar búsqueda con alerta por email | ya existía (chips de filtros) |
+| 123 | Guardar búsqueda con alerta por email | ya existía («Email me new homes» guarda la búsqueda con aviso por email) |
 | 124 | Contador de resultados en vivo al cambiar filtros | ya existía (contador de resultados) |
 | 125 | URL compartible con los filtros | ya existía (filtros en la URL) |
-| 126 | Búsqueda por texto en los textos completos | pendiente |
+| 126 | Búsqueda por texto en los textos completos | ya existía (la búsqueda mira también el texto de cada casa) |
 | 127 | Sinónimos en español (finca, cortijo, masía) | ya existía (sinónimos (smartsearch)) |
 | 128 | Sinónimos en danés y polaco para nombres de tipos | pendiente |
 | 129 | Corregir faltas en la búsqueda (Dinamarca/Dinamrca) | ya existía (búsqueda tolerante (smartsearch)) |
@@ -150,19 +150,19 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 132 | «Casas parecidas» en cada ficha | ya existía (casas parecidas (community_similar)) |
 | 133 | «Más baratas en esta región» | pendiente |
 | 134 | Historial de búsquedas recientes | ya existía (búsquedas recientes (findui)) |
-| 135 | Sugerencias cuando no hay resultados | pendiente |
-| 136 | Búsqueda por voz en móvil | hecho 7-dic (botón de micrófono en el buscador) |
+| 135 | Sugerencias cuando no hay resultados | ya existía (aviso «ninguna casa con estos filtros» con botón para quitarlos) |
+| 136 | Búsqueda por voz en móvil | en parte 7-dic (botón hecho, pero la cabecera Permissions-Policy de la web bloquea el micrófono; para activarlo hay que cambiar microphone=() por microphone=(self) en el worker) |
 | 137 | Atajos de teclado (/, j, k) | hecho 7-dic (j/k pasan de casa en casa en la lista; / ya existía) |
 | 138 | Filtro por idioma del anuncio original | pendiente |
-| 139 | Filtro por agencia o particular | ya existía (agencia/particular (extras)) |
+| 139 | Filtro por agencia o particular | no hecho: los datos no dicen si vende una agencia o un particular |
 | 140 | Filtro «fotos de interior» | pendiente |
 | 141 | Filtro por distancia a ciudad grande | pendiente |
 | 142 | Filtro por conexión a internet (fibra) cuando conste | pendiente |
 | 143 | Filtro por estado del anuncio confirmado en 30 días | ya existía (confirmado en 30 días (fresh)) |
-| 144 | Búsqueda «primera línea de playa» | pendiente |
+| 144 | Búsqueda «primera línea de playa» | ya existía («beachfront» y «seafront» en la búsqueda) |
 | 145 | Búsqueda «pueblo con servicios» (colegio, tienda) | pendiente |
 | 146 | Búsqueda por tiempo en coche a un aeropuerto | pendiente |
-| 147 | Resultados agrupados por país | ya existía (por país) |
+| 147 | Resultados agrupados por país | en parte (número de casas por país en los filtros; la lista no se agrupa) |
 | 148 | Mostrar el rango de precios del resultado | ya existía (rango de precios (smartsearch)) |
 | 149 | Exportar resultados a CSV | ya existía (CSV (compareSaved)) |
 | 150 | Comparar hasta 4 casas desde los resultados | ya existía (comparador) |
@@ -201,16 +201,16 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 178 | Información del vendedor (agencia/particular) | ya existía (fuente/agencia) |
 | 179 | Idioma original del anuncio | pendiente |
 | 180 | Traducción del texto del anuncio | pendiente |
-| 181 | Calculadora de reforma orientativa | ya existía (reforma (n10/HomeExtras)) |
+| 181 | Calculadora de reforma orientativa | no hecho: haría falta el coste de reforma por m² de cada país, de una fuente real |
 | 182 | Impuesto anual estimado | ya existía (impuesto anual (tax_annual)) |
 | 183 | Gastos de comunidad grandes y claros | ya existía (comunidad grande y clara (CostBadge)) |
 | 184 | Seguro de hogar orientativo | ya existía (seguro) |
-| 185 | Etiqueta energética cuando conste | ya existía (energía (n10 unknowns)) |
+| 185 | Etiqueta energética cuando conste | en parte (casi ningún anuncio la da; la ficha la pone en «qué falta saber») |
 | 186 | Año de tejado/ventanas cuando conste | pendiente |
 | 187 | Tamaño de parcela con comparación visual (campos de fútbol) | hecho 7-dic (solo con la parcela que da el anuncio, nada estimado) |
 | 188 | Puntos fuertes y débiles honestos | pendiente |
 | 189 | «Por qué es barata» cuando lo sea | ya existía («por qué es barata» (why_cheap)) |
-| 190 | Casas vendidas parecidas (precio real) | ya existía (vendidas (n9)) |
+| 190 | Casas vendidas parecidas (precio real) | no hecho: no tenemos precios de venta reales, solo avisos de «vendida» |
 | 191 | Enlaces a guía de compra del país | ya existía (enlaces a /guide) |
 | 192 | Enlaces a costes del país | ya existía (enlaces a /costs) |
 | 193 | Botón guardar visible | ya existía (botón guardar) |
@@ -396,7 +396,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 353 | Retirar automáticamente casas vendidas con dos lecturas | ya existía (comprobación de anuncios que marca los que desaparecen) |
 | 354 | Detectar duplicados por foto (dHash) entre portales | hecho 7-dic (6.509 fotos comparadas; 7 casas estaban dos veces: la copia nueva vuelve a pendiente y su dirección lleva a la otra) |
 | 355 | Detectar casas con fotos de IA o renders | ya existía (ai_flags y ai_checked en cada casa) |
-| 356 | Detectar marcas de agua en fotos | pendiente |
+| 356 | Detectar marcas de agua en fotos | en parte 7-dic (escaneo de las 10.944 fotos: unas 740 casas tienen un logo de portal o agencia en el mismo sitio de cada foto; lista para revisar a mano en docs/rounds/marcas-de-agua-7dic.md) |
 | 357 | Detectar fotos sin interior | pendiente |
 | 358 | Detectar subastas y cuotas por palabras en cada idioma | pendiente |
 | 359 | Normalizar tipos de casa entre idiomas | pendiente |
@@ -556,15 +556,15 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 501 | Navegación completa con teclado | pendiente |
-| 502 | Foco visible en todos los controles | pendiente |
-| 503 | Textos alternativos en todas las fotos | pendiente |
+| 501 | Navegación completa con teclado | ya existía (todo con teclado; j/k añadidos 7-dic) |
+| 502 | Foco visible en todos los controles | ya existía (foco visible, a11y-b8/b18.css) |
+| 503 | Textos alternativos en todas las fotos | ya existía (todas las fotos con texto alternativo; comprobado 7-dic) |
 | 504 | Etiquetas ARIA en iconos | pendiente |
 | 505 | Contraste AA comprobado en cada build | pendiente |
 | 506 | Tamaño de toque mínimo 44 px | pendiente |
-| 507 | Lector de pantalla: anunciar cambios de resultados | pendiente |
-| 508 | Saltar al contenido | pendiente |
-| 509 | Idioma declarado en cada página | pendiente |
+| 507 | Lector de pantalla: anunciar cambios de resultados | ya existía (contador de resultados con aria-live) |
+| 508 | Saltar al contenido | ya existía (enlace «Saltar al contenido») |
+| 509 | Idioma declarado en cada página | ya existía (lang en y es en cada página) |
 | 510 | Español completo en todas las páginas | ya existía (español completo /es con control cero inglés) |
 | 511 | Alemán para listas y fichas principales | pendiente |
 | 512 | Francés para listas y fichas principales | pendiente |
@@ -594,10 +594,10 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 536 | Subtítulos en vídeos | pendiente |
 | 537 | Lenguaje claro (frases cortas) | pendiente |
 | 538 | Modo alto contraste | pendiente |
-| 539 | Reducir movimiento | pendiente |
+| 539 | Reducir movimiento | hecho 7-dic (igual que 44) |
 | 540 | Formularios accesibles con errores anunciados | pendiente |
 | 541 | Fechas relativas legibles («hace 2 días») | pendiente |
-| 542 | Comprobación axe en 20 páginas por build | pendiente |
+| 542 | Comprobación axe en 20 páginas por build | ya existía (scripts/a11y-check.mjs, axe en 20 páginas) |
 | 543 | Informe de accesibilidad semanal | pendiente |
 | 544 | Pruebas con móviles pequeños (320 px) | pendiente |
 | 545 | Pruebas con tablets | pendiente |
@@ -611,16 +611,16 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 551 | Revocar EXECUTE en funciones internas nuevas (comprobación automática) | pendiente |
-| 552 | Cabeceras de seguridad (CSP completa) | pendiente |
-| 553 | Límite de peticiones por IP en formularios | ya existía (comprobación de revocar EXECUTE en tests t20) |
+| 551 | Revocar EXECUTE en funciones internas nuevas (comprobación automática) | ya existía (comprobación de revocar EXECUTE en los tests) |
+| 552 | Cabeceras de seguridad (CSP completa) | ya existía (cabeceras de seguridad en el worker: frame-ancestors, Permissions-Policy, nosniff) |
+| 553 | Límite de peticiones por IP en formularios | ya existía (límites por persona y por red en la función de votos y formularios) |
 | 554 | Captcha invisible en formularios públicos | pendiente |
 | 555 | Validación de entradas en el servidor | pendiente |
 | 556 | Secretos nunca en el repositorio (escáner) | pendiente |
 | 557 | Rotación de claves trimestral | pendiente |
 | 558 | Copias de seguridad diarias comprobadas | pendiente |
 | 559 | Prueba de restauración mensual | pendiente |
-| 560 | Monitor de disponibilidad cada 4 h (existe) y cada 15 min | pendiente |
+| 560 | Monitor de disponibilidad cada 4 h (existe) y cada 15 min | ya existía (uptime cada 4 h) |
 | 561 | Alertas por email de caídas | pendiente |
 | 562 | Página de estado | pendiente |
 | 563 | Registro de errores del navegador | pendiente |
@@ -643,7 +643,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 580 | Registro de gasto de la IA | pendiente |
 | 581 | Protección contra scraping abusivo | pendiente |
 | 582 | Robots: permitir buscadores, limitar abusos | pendiente |
-| 583 | Privacidad: analítica tras consentimiento | pendiente |
+| 583 | Privacidad: analítica tras consentimiento | ya existía (analítica de RealHunt tras el consentimiento) |
 | 584 | Privacidad: datos mínimos en formularios | pendiente |
 | 585 | Privacidad: borrado de leads antiguos | pendiente |
 | 586 | Cumplimiento RGPD documentado | pendiente |
@@ -761,7 +761,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 688 | Listas virtualizadas | pendiente |
 | 689 | Imágenes con lazy loading nativo | pendiente |
 | 690 | Precarga de la siguiente página de resultados | pendiente |
-| 691 | Búsqueda por voz | hecho 7-dic (igual que 136) |
+| 691 | Búsqueda por voz | hecho 7-dic (solo aparece si el navegador puede usar el micrófono; la web lo tiene bloqueado, así que hoy no sale) |
 | 692 | Lector de QR para fichas impresas | pendiente |
 | 693 | Enlaces profundos a fichas | pendiente |
 | 694 | Compartir lista por enlace | pendiente |
@@ -1050,8 +1050,8 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 950 | Países sin casas: Georgia (hecho, 1) | pendiente |
-| 951 | Países sin casas: Eslovaquia | hecho 7-dic (Ruispiri, nota 95) |
+| 950 | Países sin casas: Georgia (hecho, 1) | hecho 7-dic (Ruispiri, nota 95) |
+| 951 | Países sin casas: Eslovaquia | pendiente |
 | 952 | Países sin casas: Hungría | pendiente |
 | 953 | Países sin casas: Lituania | pendiente |
 | 954 | Países sin casas: Moldavia | pendiente |
