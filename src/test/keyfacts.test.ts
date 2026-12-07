@@ -52,3 +52,19 @@ describe("square feet for US and UK homes (list of 1,000, idea 45)", () => {
     expect(keyFacts({ price_eur: 200000, sqm: 150, country: "Spain" })[0].sqft).toBeUndefined();
   });
 });
+
+import { plotSqm } from "@/community/keyfactsLogic";
+describe("plot from the listing text (list of 1,000, item 187)", () => {
+  it("reads m² plots and hectares, and leaves sizes alone", () => {
+    expect(plotSqm("A villa on a 1,520 m² plot near Balle")).toBe(1520);
+    expect(plotSqm("It sits on a plot of 9,200 m² in green surroundings")).toBe(9200);
+    expect(plotSqm("202 m² over two floors on 5.7 hectares of land")).toBe(57000);
+    expect(plotSqm("A house of 155 m² with a garage")).toBeNull();
+  });
+  it("adds a plot tile only when the plot is bigger than the home", () => {
+    const f = keyFacts({ price_eur: 60000, sqm: 220, title: "Farmhouse", why_great: "220 m² on a 9,200 m² plot outside Fjerritslev." });
+    const p = f.find((x) => x.k === "plot");
+    expect(p?.value).toBe("9,200 m²");
+    expect(p?.pitches).toBe(1.3);
+  });
+});

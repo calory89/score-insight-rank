@@ -4,11 +4,11 @@ import { keyFacts } from "./keyfactsLogic";
 import { useScore } from "./scores";
 import { t } from "./i18n";
 import { isEs } from "@/lib/lang";
-import { Ruler, Tag, BedDouble, Bath, ChevronRight } from "lucide-react";
+import { Ruler, Tag, BedDouble, Bath, ChevronRight, Trees } from "lucide-react";
 
 // 29-nov-2026 (round 4): each tile has its icon, the score says it is out of 100 and that it opens the breakdown,
 // and on a phone the price per m² tile says "per m²" so no label wraps.
-const ICON = { sqm: Ruler, per: Tag, beds: BedDouble, baths: Bath } as const;
+const ICON = { sqm: Ruler, per: Tag, beds: BedDouble, baths: Bath, plot: Trees } as const;
 
 export function KeyFacts({ deal }: { deal: any }) {
   const s = useScore(deal);
@@ -24,7 +24,7 @@ export function KeyFacts({ deal }: { deal: any }) {
           </button>
         </li>
       ) : (
-        <li key={f.k} className={"is-" + f.k}>{(() => { const I = ICON[f.k as keyof typeof ICON]; return I ? <I className="r4-ic" size={15} aria-hidden="true" /> : null; })()}<strong>{f.value}</strong>{" "}{f.k === "per" ? <><span className="r4-l">{t(f.label)}</span><span className="r4-s" aria-hidden="true">{isEs() ? "por m²" : "per m²"}</span></> : <span>{t(f.label)}</span>}{f.sqft ? <span>{f.sqft.toLocaleString(isEs() ? "es-ES" : "en")} {isEs() ? "pies²" : "sq ft"}</span> : null}</li>
+        <li key={f.k} className={"is-" + f.k}>{(() => { const I = ICON[f.k as keyof typeof ICON]; return I ? <I className="r4-ic" size={15} aria-hidden="true" /> : null; })()}<strong>{f.k === "plot" && isEs() ? f.value.replace(/,/g, ".") : f.value}</strong>{" "}{f.k === "plot" ? <><span>{isEs() ? "Parcela" : "Plot"}</span>{f.pitches ? <span>{isEs() ? `unos ${String(f.pitches).replace(".", ",")} campos de fútbol` : `about ${f.pitches} football pitches`}</span> : null}</> : f.k === "per" ? <><span className="r4-l">{t(f.label)}</span><span className="r4-s" aria-hidden="true">{isEs() ? "por m²" : "per m²"}</span></> : <span>{t(f.label)}</span>}{f.sqft ? <span>{f.sqft.toLocaleString(isEs() ? "es-ES" : "en")} {isEs() ? "pies²" : "sq ft"}</span> : null}</li>
       ))}
     </ul>
   );

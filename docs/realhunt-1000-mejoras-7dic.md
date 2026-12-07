@@ -63,7 +63,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 |---|---|---|
 | 51 | Tarjeta de casa: precio por m² visible | ya existía (tarjeta: €/m²) |
 | 52 | Tarjeta: nota en círculo con color según tramo (90+, 80+, resto) | pendiente |
-| 53 | Tarjeta: país con bandera emoji | pendiente |
+| 53 | Tarjeta: país con bandera emoji | no hecho: las banderas emoji no se ven en Windows (salen dos letras); se queda el nombre del país |
 | 54 | Tarjeta: chips de 3 datos clave (m², dormitorios, parcela) | pendiente |
 | 55 | Tarjeta: marca «nueva» las primeras 72 h | ya existía («New today» 36 h) |
 | 56 | Tarjeta: marca «bajada de precio» con cantidad | ya existía («Price dropped») |
@@ -152,7 +152,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 134 | Historial de búsquedas recientes | ya existía (búsquedas recientes (findui)) |
 | 135 | Sugerencias cuando no hay resultados | pendiente |
 | 136 | Búsqueda por voz en móvil | hecho 7-dic (botón de micrófono en el buscador) |
-| 137 | Atajos de teclado (/, j, k) | pendiente |
+| 137 | Atajos de teclado (/, j, k) | hecho 7-dic (j/k pasan de casa en casa en la lista; / ya existía) |
 | 138 | Filtro por idioma del anuncio original | pendiente |
 | 139 | Filtro por agencia o particular | ya existía (agencia/particular (extras)) |
 | 140 | Filtro «fotos de interior» | pendiente |
@@ -171,7 +171,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 151 | Datos clave arriba: precio, m², parcela, dormitorios, baños, año | pendiente |
+| 151 | Datos clave arriba: precio, m², parcela, dormitorios, baños, año | en parte 7-dic (parcela añadida cuando el anuncio la da; año no, no lo tenemos en todas) |
 | 152 | Precio en la moneda del visitante (EUR, USD, DKK, GBP) | ya existía (monedas) |
 | 153 | Coste total estimado de compra por país | pendiente |
 | 154 | Cuota mensual de hipoteca orientativa | ya existía (hipoteca) |
@@ -207,7 +207,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 184 | Seguro de hogar orientativo | ya existía (seguro) |
 | 185 | Etiqueta energética cuando conste | ya existía (energía (n10 unknowns)) |
 | 186 | Año de tejado/ventanas cuando conste | pendiente |
-| 187 | Tamaño de parcela con comparación visual (campos de fútbol) | pendiente |
+| 187 | Tamaño de parcela con comparación visual (campos de fútbol) | hecho 7-dic (solo con la parcela que da el anuncio, nada estimado) |
 | 188 | Puntos fuertes y débiles honestos | pendiente |
 | 189 | «Por qué es barata» cuando lo sea | ya existía («por qué es barata» (why_cheap)) |
 | 190 | Casas vendidas parecidas (precio real) | ya existía (vendidas (n9)) |

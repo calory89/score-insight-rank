@@ -87,6 +87,22 @@ export function FindSearch({ value, inputRef }: { value: string; inputRef?: RefO
     window.addEventListener("keydown", on);
     return () => window.removeEventListener("keydown", on);
   }, [inputRef]);
+  // 7-dic-2026 (list of 1,000, item 137): j / k move to the next / previous home card, like a mail app; Enter opens it.
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      if ((e.key !== "j" && e.key !== "k") || e.metaKey || e.ctrlKey || e.altKey) return;
+      const el = e.target as HTMLElement | null;
+      if (el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return;
+      const cards = Array.from(document.querySelectorAll<HTMLElement>("a.hx-card"));
+      if (!cards.length) return;
+      const i = cards.indexOf(document.activeElement as HTMLElement);
+      const next = cards[e.key === "j" ? Math.min(cards.length - 1, i + 1) : Math.max(0, i < 0 ? 0 : i - 1)];
+      if (!next) return;
+      e.preventDefault(); next.focus(); next.scrollIntoView({ block: "center", behavior: "smooth" });
+    };
+    window.addEventListener("keydown", on);
+    return () => window.removeEventListener("keydown", on);
+  }, []);
 
   const places = data?.places || [];
   const q = text.trim();
