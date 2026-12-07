@@ -1,0 +1,1103 @@
+# RealHunt: 1.000 mejoras (7-dic-2026)
+
+Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc.». Lista por áreas; cada fila lleva su estado (pendiente, hecho con fecha y commit, o no hecho con motivo). Se implementa por tandas, de más a menos impacto.
+
+## A. Velocidad y peso (1-50)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 1 | Textos largos de las fichas en un archivo aparte que solo cargan las páginas de casa (snapshot -39%) | pendiente |
+| 2 | Comprobación tras publicar por muestreo (700 URL + casas nuevas) para no pasar de tiempo | hecho 7-dic (muestreo 700 URL + casas de 3 días) |
+| 3 | Margen de tiempo del job de publicación de 30 a 50 min | hecho 7-dic |
+| 4 | Fotos: muestreo de 600 en la comprobación tras publicar | hecho 7-dic |
+| 5 | Quitar el id (uuid) del snapshot público y usar el slug como clave | pendiente |
+| 6 | Lat/lng redondeadas a 5 decimales en el snapshot | pendiente |
+| 7 | Fechas del snapshot en formato corto (día) cuando no hace falta la hora | pendiente |
+| 8 | Riesgos (ruido, inundación) solo en el archivo de detalle | pendiente |
+| 9 | Lugares cercanos (nearby) solo en el archivo de detalle | pendiente |
+| 10 | Comprimir mejor la lista de fotos (prefijo común) | pendiente |
+| 11 | Mapa: archivo propio con solo slug, coordenadas, precio y nota | pendiente |
+| 12 | Mapa: pines agrupados (clusters) por debajo de cierto zoom | pendiente |
+| 13 | Mapa: cargar teselas solo cuando el mapa es visible | pendiente |
+| 14 | Portada: precargar solo la primera foto grande | pendiente |
+| 15 | Fichas: imágenes con srcset 480/800/1280 | pendiente |
+| 16 | Fichas: decoding=async y fetchpriority en la foto principal | pendiente |
+| 17 | Páginas de lista: paginar a 24 casas con «ver más» | pendiente |
+| 18 | Quitar fuentes web no usadas | pendiente |
+| 19 | CSS crítico por tipo de página | pendiente |
+| 20 | Diferir analítica hasta la primera interacción | pendiente |
+| 21 | Service worker: caché de fotos vistas | pendiente |
+| 22 | Service worker: modo sin conexión para casas guardadas | pendiente |
+| 23 | Prefetch de la ficha al pasar el dedo/ratón por la tarjeta | pendiente |
+| 24 | Medir LCP/CLS reales de visitantes (web-vitals) en el gtag existente | pendiente |
+| 25 | Presupuesto de peso por tipo de página en cada PR | pendiente |
+| 26 | Comprobar que ninguna foto pase de 300 KB | pendiente |
+| 27 | Convertir las fotos que quedan en JPG a WebP | pendiente |
+| 28 | AVIF para navegadores que lo aceptan | pendiente |
+| 29 | Reducir el JS de /map (mapLogic 117 KB gz) | pendiente |
+| 30 | Recharts solo en páginas con gráficos | pendiente |
+| 31 | Iconos: solo los usados (tree shaking real) | pendiente |
+| 32 | Revisar dependencias muertas en package.json | pendiente |
+| 33 | HTML de listas: menos de 100 KB sin comprimir | pendiente |
+| 34 | Bundles de idiomas: comprimir mejor | pendiente |
+| 35 | Cache-Control largo para fotos (nombres nunca cambian de contenido) | pendiente |
+| 36 | Early Hints para la foto principal de la ficha | pendiente |
+| 37 | Quitar renders dobles en la portada (React StrictMode fuera de producción) | pendiente |
+| 38 | Memoizar ordenaciones del feed por filtros | pendiente |
+| 39 | Web worker para filtrar 1.650 casas en móviles lentos | pendiente |
+| 40 | Snapshot incremental: solo cambios desde la última visita | pendiente |
+| 41 | Página de casa sin esperar al snapshot (datos en el HTML) | pendiente |
+| 42 | Skeletons con el tamaño exacto para evitar saltos | pendiente |
+| 43 | Fuente del sistema en móviles lentos (save-data) | pendiente |
+| 44 | Respetar prefers-reduced-motion en todas las animaciones | pendiente |
+| 45 | Comprobar tiempo de respuesta del worker (TTFB) cada día | pendiente |
+| 46 | Alerta si el build tarda más de 10 min | pendiente |
+| 47 | Alerta si la publicación queda sin confirmar 2 días seguidos | pendiente |
+| 48 | Medir peso de la página /es igual que la inglesa | pendiente |
+| 49 | Quitar CSS de componentes que ya no existen | pendiente |
+| 50 | Informe semanal de velocidad en /seo-report | pendiente |
+
+## B. Diseño visual (51-100)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 51 | Tarjeta de casa: precio por m² visible | pendiente |
+| 52 | Tarjeta: nota en círculo con color según tramo (90+, 80+, resto) | pendiente |
+| 53 | Tarjeta: país con bandera emoji | pendiente |
+| 54 | Tarjeta: chips de 3 datos clave (m², dormitorios, parcela) | pendiente |
+| 55 | Tarjeta: marca «nueva» las primeras 72 h | pendiente |
+| 56 | Tarjeta: marca «bajada de precio» con cantidad | pendiente |
+| 57 | Ficha: galería a pantalla completa con deslizar | pendiente |
+| 58 | Ficha: contador de fotos sobre la foto principal | pendiente |
+| 59 | Ficha: barra fija inferior en móvil con precio y «ver anuncio» | pendiente |
+| 60 | Ficha: bloque «por qué es buena» con viñetas cortas | pendiente |
+| 61 | Ficha: nota desglosada en barras por dimensión | pendiente |
+| 62 | Ficha: mapa pequeño estático en vez de interactivo al cargar | pendiente |
+| 63 | Ficha: costes de compra en una tabla clara | pendiente |
+| 64 | Portada: titular más directo («Casas buenas y baratas, revisadas a mano») | pendiente |
+| 65 | Portada: tres pasos de cómo funciona | pendiente |
+| 66 | Portada: fila de países con número de casas | pendiente |
+| 67 | Portada: casas de la semana en carrusel | pendiente |
+| 68 | Modo oscuro completo y revisado | pendiente |
+| 69 | Tipografía: escala única para títulos | pendiente |
+| 70 | Espaciado: rejilla de 8 px en todo el sitio | pendiente |
+| 71 | Botones: un solo estilo primario y uno secundario | pendiente |
+| 72 | Colores: contraste AA en todos los textos | pendiente |
+| 73 | Estados vacíos con ilustración y sugerencia | pendiente |
+| 74 | Página 404 con buscador y casas populares | pendiente |
+| 75 | Pie de página más corto en móvil | pendiente |
+| 76 | Cabecera: buscador siempre visible en escritorio | pendiente |
+| 77 | Iconos de categorías (pueblo, playa, campo, ciudad) | pendiente |
+| 78 | Fotos con proporción fija 4:3 en tarjetas | pendiente |
+| 79 | Esquinas y sombras coherentes en tarjetas y modales | pendiente |
+| 80 | Animación suave al guardar una casa | pendiente |
+| 81 | Página de país: cabecera con foto típica del país (propia) | pendiente |
+| 82 | Página de país: datos clave (precio medio, nº casas, coste compra) | pendiente |
+| 83 | Página de comparación: tabla con columnas fijas | pendiente |
+| 84 | Mapa: pin con precio corto (45k) | pendiente |
+| 85 | Mapa: tarjeta inferior al tocar un pin | pendiente |
+| 86 | Formularios con etiquetas visibles y ayuda | pendiente |
+| 87 | Mensajes de error en lenguaje claro | pendiente |
+| 88 | Avisos (toasts) que no tapan botones | pendiente |
+| 89 | Banner de cookies más pequeño | pendiente |
+| 90 | Indicador de idioma claro (EN/ES) | pendiente |
+| 91 | Logotipo en SVG optimizado | pendiente |
+| 92 | Favicon y icono de app para iPhone/Android | pendiente |
+| 93 | Imagen para compartir (OG) por página de país | pendiente |
+| 94 | Diseño de impresión para la ficha | pendiente |
+| 95 | Tablas responsivas en móvil (scroll horizontal con sombra) | pendiente |
+| 96 | Badges de verificación («fotos revisadas a mano») | pendiente |
+| 97 | Línea de tiempo de precio en la ficha | pendiente |
+| 98 | Microcopias revisadas para que no suenen a IA | pendiente |
+| 99 | Página «Sobre nosotros» con historia real del fundador (pendiente de datos de Carlos) | pendiente |
+| 100 | Guía de estilo interna en docs/brand | pendiente |
+
+## C. Búsqueda y filtros (101-150)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 101 | Buscador con autocompletado de países, regiones y pueblos | pendiente |
+| 102 | Filtro por precio por m² | pendiente |
+| 103 | Filtro por nota mínima (80, 85, 90) | pendiente |
+| 104 | Filtro por tamaño de parcela | pendiente |
+| 105 | Filtro «cerca del mar» por distancia real | pendiente |
+| 106 | Filtro «cerca de aeropuerto» por km | pendiente |
+| 107 | Filtro «listo para entrar a vivir» | pendiente |
+| 108 | Filtro «para reformar» | pendiente |
+| 109 | Filtro por año de construcción | pendiente |
+| 110 | Filtro por tipo (casa, villa, granja, adosada, piso) | pendiente |
+| 111 | Filtro «sin comunidad» | pendiente |
+| 112 | Filtro por número de baños | pendiente |
+| 113 | Filtro «con garaje» | pendiente |
+| 114 | Filtro «con chimenea/estufa de leña» | pendiente |
+| 115 | Filtro por clima (temperatura media) | pendiente |
+| 116 | Filtro por coste total de compra (precio + impuestos) | pendiente |
+| 117 | Filtro «puede comprar un extranjero» según pasaporte | pendiente |
+| 118 | Orden por precio por m² | pendiente |
+| 119 | Orden por nota | pendiente |
+| 120 | Orden por más nuevas | pendiente |
+| 121 | Orden por mayor bajada de precio | pendiente |
+| 122 | Filtros visibles como chips quitables | pendiente |
+| 123 | Guardar búsqueda con alerta por email | pendiente |
+| 124 | Contador de resultados en vivo al cambiar filtros | pendiente |
+| 125 | URL compartible con los filtros | pendiente |
+| 126 | Búsqueda por texto en los textos completos | pendiente |
+| 127 | Sinónimos en español (finca, cortijo, masía) | pendiente |
+| 128 | Sinónimos en danés y polaco para nombres de tipos | pendiente |
+| 129 | Corregir faltas en la búsqueda (Dinamarca/Dinamrca) | pendiente |
+| 130 | Búsqueda por presupuesto en otras monedas | pendiente |
+| 131 | Búsqueda por región en el mapa (dibujar zona) | pendiente |
+| 132 | «Casas parecidas» en cada ficha | pendiente |
+| 133 | «Más baratas en esta región» | pendiente |
+| 134 | Historial de búsquedas recientes | pendiente |
+| 135 | Sugerencias cuando no hay resultados | pendiente |
+| 136 | Búsqueda por voz en móvil | pendiente |
+| 137 | Atajos de teclado (/, j, k) | pendiente |
+| 138 | Filtro por idioma del anuncio original | pendiente |
+| 139 | Filtro por agencia o particular | pendiente |
+| 140 | Filtro «fotos de interior» | pendiente |
+| 141 | Filtro por distancia a ciudad grande | pendiente |
+| 142 | Filtro por conexión a internet (fibra) cuando conste | pendiente |
+| 143 | Filtro por estado del anuncio confirmado en 30 días | pendiente |
+| 144 | Búsqueda «primera línea de playa» | pendiente |
+| 145 | Búsqueda «pueblo con servicios» (colegio, tienda) | pendiente |
+| 146 | Búsqueda por tiempo en coche a un aeropuerto | pendiente |
+| 147 | Resultados agrupados por país | pendiente |
+| 148 | Mostrar el rango de precios del resultado | pendiente |
+| 149 | Exportar resultados a CSV | pendiente |
+| 150 | Comparar hasta 4 casas desde los resultados | pendiente |
+
+## D. Ficha de casa (151-200)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 151 | Datos clave arriba: precio, m², parcela, dormitorios, baños, año | pendiente |
+| 152 | Precio en la moneda del visitante (EUR, USD, DKK, GBP) | pendiente |
+| 153 | Coste total estimado de compra por país | pendiente |
+| 154 | Cuota mensual de hipoteca orientativa | pendiente |
+| 155 | Distancia al aeropuerto con nombre | pendiente |
+| 156 | Distancia a la playa/lago más cercano | pendiente |
+| 157 | Distancia a supermercado y colegio cuando conste | pendiente |
+| 158 | Riesgo de inundación y ruido explicado | pendiente |
+| 159 | Clima de la zona (medias) | pendiente |
+| 160 | «Qué falta saber» (datos no confirmados) | pendiente |
+| 161 | Fecha de la última comprobación del anuncio | pendiente |
+| 162 | Aviso claro si el anuncio puede haber desaparecido | pendiente |
+| 163 | Botón «sigue disponible?» que envía aviso | pendiente |
+| 164 | Historial de precio | pendiente |
+| 165 | Notas privadas del usuario | pendiente |
+| 166 | Compartir por WhatsApp/email con imagen | pendiente |
+| 167 | Descargar ficha en PDF | pendiente |
+| 168 | Preguntas frecuentes de la casa | pendiente |
+| 169 | Explicación de cada dimensión de la nota | pendiente |
+| 170 | Comparar con la media del país | pendiente |
+| 171 | Comparar con la media de la región | pendiente |
+| 172 | Fotos ordenadas: fachada primero | pendiente |
+| 173 | Pie de foto por estancia cuando se sepa | pendiente |
+| 174 | Plano si el anuncio lo trae | pendiente |
+| 175 | Vídeo o tour 360 si el anuncio lo trae | pendiente |
+| 176 | Mapa con la zona aproximada (privacidad) | pendiente |
+| 177 | Enlace al anuncio original solo para usuarios registrados | pendiente |
+| 178 | Información del vendedor (agencia/particular) | pendiente |
+| 179 | Idioma original del anuncio | pendiente |
+| 180 | Traducción del texto del anuncio | pendiente |
+| 181 | Calculadora de reforma orientativa | pendiente |
+| 182 | Impuesto anual estimado | pendiente |
+| 183 | Gastos de comunidad grandes y claros | pendiente |
+| 184 | Seguro de hogar orientativo | pendiente |
+| 185 | Etiqueta energética cuando conste | pendiente |
+| 186 | Año de tejado/ventanas cuando conste | pendiente |
+| 187 | Tamaño de parcela con comparación visual (campos de fútbol) | pendiente |
+| 188 | Puntos fuertes y débiles honestos | pendiente |
+| 189 | «Por qué es barata» cuando lo sea | pendiente |
+| 190 | Casas vendidas parecidas (precio real) | pendiente |
+| 191 | Enlaces a guía de compra del país | pendiente |
+| 192 | Enlaces a costes del país | pendiente |
+| 193 | Botón guardar visible | pendiente |
+| 194 | Botón alerta de bajada de precio | pendiente |
+| 195 | Contador de personas que la han guardado | pendiente |
+| 196 | Etiqueta «revisada a mano» con fecha | pendiente |
+| 197 | Bloque de confianza: cómo comprobamos | pendiente |
+| 198 | Datos estructurados completos (Offer, Place, Residence) | pendiente |
+| 199 | Versión .md para asistentes de IA | pendiente |
+| 200 | Enlace «informar de un error» | pendiente |
+
+## E. SEO técnico (201-250)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 201 | Sitemap por país e idioma con lastmod real | pendiente |
+| 202 | Sitemap de imágenes | pendiente |
+| 203 | hreflang completo en todas las páginas traducidas | pendiente |
+| 204 | Canonical correcto en filtros | pendiente |
+| 205 | noindex en páginas finas | pendiente |
+| 206 | Títulos únicos por página | pendiente |
+| 207 | Descripciones únicas por página | pendiente |
+| 208 | Datos estructurados ItemList en listas | pendiente |
+| 209 | BreadcrumbList en todas las páginas | pendiente |
+| 210 | FAQPage en guías y fichas | pendiente |
+| 211 | Organization y WebSite con SearchAction | pendiente |
+| 212 | Enlazado interno: país → región → pueblo → casa | pendiente |
+| 213 | Enlaces a casas parecidas en cada ficha | pendiente |
+| 214 | Páginas de pueblo cuando haya 3+ casas | pendiente |
+| 215 | Páginas de región con texto propio | pendiente |
+| 216 | Páginas «casas baratas en X» por país | pendiente |
+| 217 | Páginas «casas con terreno en X» | pendiente |
+| 218 | Páginas «casas junto al mar en X» | pendiente |
+| 219 | Páginas «casas para reformar en X» | pendiente |
+| 220 | Páginas por presupuesto (bajo 50k, 80k, 100k) | pendiente |
+| 221 | URLs limpias y estables | pendiente |
+| 222 | Redirecciones 301 de slugs cambiados | pendiente |
+| 223 | 410 para casas retiradas con enlace a parecidas | pendiente |
+| 224 | Páginas de casas vendidas con datos útiles | pendiente |
+| 225 | IndexNow en cada publicación | pendiente |
+| 226 | Ping de sitemap a Bing | pendiente |
+| 227 | Revisión mensual de Search Console | pendiente |
+| 228 | Corregir páginas «descubiertas no indexadas» | pendiente |
+| 229 | Reducir duplicados entre /can-i-buy | pendiente |
+| 230 | Contenido único en páginas de país (no plantilla) | pendiente |
+| 231 | Fecha visible de actualización en cada página | pendiente |
+| 232 | Autor/editor visible en guías | pendiente |
+| 233 | Política editorial enlazada | pendiente |
+| 234 | Página /method enlazada desde cada nota | pendiente |
+| 235 | Robots.txt revisado para bots de IA | pendiente |
+| 236 | llms.txt actualizado con cada publicación | pendiente |
+| 237 | llms-full.txt con las casas nuevas | pendiente |
+| 238 | Respuestas cortas en /answers para preguntas frecuentes | pendiente |
+| 239 | Datos abiertos en JSON/CSV por país | pendiente |
+| 240 | Feed RSS por país | pendiente |
+| 241 | Feed de casas nuevas en JSON Feed | pendiente |
+| 242 | Open Graph por casa con imagen propia | pendiente |
+| 243 | Twitter cards | pendiente |
+| 244 | Comprobar enlaces rotos internos cada semana | pendiente |
+| 245 | Comprobar enlaces externos (fuentes oficiales) cada mes | pendiente |
+| 246 | Velocidad móvil como criterio (Core Web Vitals) | pendiente |
+| 247 | Contenido en español completo bajo /es | pendiente |
+| 248 | Títulos en de/fr/nl/pl/ru para todas las casas | pendiente |
+| 249 | Revisión de calidad de traducciones por muestra | pendiente |
+| 250 | Informe SEO semanal en /seo-report | pendiente |
+
+## F. Contenido y confianza (251-300)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 251 | Guía de compra por país revisada con fuentes oficiales | pendiente |
+| 252 | Costes de compra por país con ejemplo | pendiente |
+| 253 | «¿Puedo comprar?» por pasaporte y país | pendiente |
+| 254 | Glosario de términos inmobiliarios | pendiente |
+| 255 | Artículos «cómo comprar una casa en Dinamarca siendo extranjero» | pendiente |
+| 256 | Artículos «casas por menos de 50.000 € en Europa» | pendiente |
+| 257 | Estudio de precios por m² por país (datos propios) | pendiente |
+| 258 | Estudio de casas con terreno más baratas | pendiente |
+| 259 | Ranking mensual de las 10 mejores casas | pendiente |
+| 260 | Newsletter semanal con 5 casas | pendiente |
+| 261 | Casos reales de compradores (cuando los haya) | pendiente |
+| 262 | Página de prensa con datos citables | pendiente |
+| 263 | Página «cómo comprobamos cada casa» | pendiente |
+| 264 | Página «qué rechazamos» | pendiente |
+| 265 | Página de correcciones | pendiente |
+| 266 | Fuentes visibles en cada dato de país | pendiente |
+| 267 | Avisos legales claros (no somos agentes) | pendiente |
+| 268 | Explicar cómo ganamos dinero | pendiente |
+| 269 | Política de privacidad clara | pendiente |
+| 270 | Términos de uso claros | pendiente |
+| 271 | Bio del fundador con foto real (pendiente) | pendiente |
+| 272 | Equipo y contacto real | pendiente |
+| 273 | Preguntas frecuentes generales | pendiente |
+| 274 | Vídeos cortos de casas (cuando haya) | pendiente |
+| 275 | Contenido para redes (imágenes de casas) | pendiente |
+| 276 | Blog en español | pendiente |
+| 277 | Blog en inglés | pendiente |
+| 278 | Guías de regiones (Jutlandia, Fionia, Kakheti) | pendiente |
+| 279 | Guías de pueblos con casas | pendiente |
+| 280 | Datos de clima por región | pendiente |
+| 281 | Datos de seguridad por país (fuentes oficiales) | pendiente |
+| 282 | Datos de impuestos anuales por país | pendiente |
+| 283 | Datos de internet por país | pendiente |
+| 284 | Datos de sanidad por país | pendiente |
+| 285 | Datos de visados por país | pendiente |
+| 286 | Comparativas de países revisadas | pendiente |
+| 287 | Calendario de subastas excluidas (explicar por qué) | pendiente |
+| 288 | Explicación de riesgos de casas muy baratas | pendiente |
+| 289 | Lista de comprobación antes de comprar | pendiente |
+| 290 | Plantilla de preguntas al vendedor | pendiente |
+| 291 | Directorio de abogados por país (cuando haya acuerdos) | pendiente |
+| 292 | Directorio de inspectores | pendiente |
+| 293 | Historias de pueblos | pendiente |
+| 294 | Mejor época para comprar | pendiente |
+| 295 | Precio por m² histórico por país | pendiente |
+| 296 | Mapa de precios por región | pendiente |
+| 297 | Página de cada fuente/portal con su fiabilidad | pendiente |
+| 298 | Página de cambios del sitio (changelog público) | pendiente |
+| 299 | Señales de confianza en la portada (casas revisadas, países) | pendiente |
+| 300 | Revisar todos los textos para quitar tono de IA | pendiente |
+
+## G. Cuentas y funciones de usuario (301-350)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 301 | Guardar casas sin cuenta (en el navegador) y pasarlas a la cuenta al registrarse | pendiente |
+| 302 | Listas con nombre (favoritas, visitar, descartadas) | pendiente |
+| 303 | Notas privadas por casa | pendiente |
+| 304 | Alertas por email de casas nuevas con filtros | pendiente |
+| 305 | Alerta de bajada de precio por casa | pendiente |
+| 306 | Resumen semanal personalizado | pendiente |
+| 307 | Comparador guardado | pendiente |
+| 308 | Compartir una lista con otra persona | pendiente |
+| 309 | Historial de casas vistas | pendiente |
+| 310 | Ocultar casas descartadas | pendiente |
+| 311 | Perfil de comprador (presupuesto, países, pasaporte) | pendiente |
+| 312 | Recomendaciones según el perfil | pendiente |
+| 313 | Inicio de sesión con enlace mágico | pendiente |
+| 314 | Inicio con Google | pendiente |
+| 315 | Borrar cuenta y datos en un clic | pendiente |
+| 316 | Exportar mis datos | pendiente |
+| 317 | Preferencias de idioma y moneda guardadas | pendiente |
+| 318 | Notificaciones web opcionales | pendiente |
+| 319 | Calculadora de presupuesto total guardada | pendiente |
+| 320 | Lista de tareas de compra por casa | pendiente |
+| 321 | Contactar con el anunciante desde la ficha (registrado) | pendiente |
+| 322 | Pedir más información (formulario a nuestro buzón) | pendiente |
+| 323 | Pedir visita virtual | pendiente |
+| 324 | Valorar una casa (útil/no útil) | pendiente |
+| 325 | Informar de anuncio vendido | pendiente |
+| 326 | Proponer una casa (formulario de envío) | pendiente |
+| 327 | Estado de mis envíos | pendiente |
+| 328 | Puntos por casas propuestas aprobadas | pendiente |
+| 329 | Página de perfil del cazador | pendiente |
+| 330 | Ranking de cazadores | pendiente |
+| 331 | Insignias por aportaciones | pendiente |
+| 332 | Comentarios moderados en casas | pendiente |
+| 333 | Preguntas a la comunidad | pendiente |
+| 334 | Seguir un país o región | pendiente |
+| 335 | Resumen de novedades del país seguido | pendiente |
+| 336 | Modo «solo 90+» | pendiente |
+| 337 | Ocultar países que no interesan | pendiente |
+| 338 | Recordatorio de casas guardadas que siguen disponibles | pendiente |
+| 339 | Avisar si una casa guardada desaparece | pendiente |
+| 340 | Dispositivo: sincronizar entre móvil y ordenador | pendiente |
+| 341 | Accesibilidad: tamaño de letra ajustable | pendiente |
+| 342 | Atajos para guardar desde la tarjeta | pendiente |
+| 343 | Deshacer al descartar | pendiente |
+| 344 | Vista de lista compacta | pendiente |
+| 345 | Vista de cuadrícula | pendiente |
+| 346 | Vista de mapa con lista lateral | pendiente |
+| 347 | Orden personalizado guardado | pendiente |
+| 348 | Búsqueda en lenguaje natural («casa con terreno cerca del mar bajo 60k») | pendiente |
+| 349 | Asistente de búsqueda por chat con límites de coste | pendiente |
+| 350 | Límite diario claro en la búsqueda con IA | pendiente |
+
+## H. Datos y calidad (351-400)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 351 | Comprobación nocturna de anuncios vivos en más portales | pendiente |
+| 352 | Marcar «sin confirmar» tras 30 días sin lectura | pendiente |
+| 353 | Retirar automáticamente casas vendidas con dos lecturas | pendiente |
+| 354 | Detectar duplicados por foto (dHash) entre portales | pendiente |
+| 355 | Detectar casas con fotos de IA o renders | pendiente |
+| 356 | Detectar marcas de agua en fotos | pendiente |
+| 357 | Detectar fotos sin interior | pendiente |
+| 358 | Detectar subastas y cuotas por palabras en cada idioma | pendiente |
+| 359 | Normalizar tipos de casa entre idiomas | pendiente |
+| 360 | Normalizar m² (vivienda vs parcela) | pendiente |
+| 361 | Avisar de m² imposibles (vivienda > parcela) | pendiente |
+| 362 | Avisar de precios imposibles | pendiente |
+| 363 | Tipo de cambio diario de fuentes oficiales | pendiente |
+| 364 | Guardar moneda original y precio original | pendiente |
+| 365 | Revisar coordenadas fuera del país | pendiente |
+| 366 | Geocodificar con nombre de pueblo y comprobar | pendiente |
+| 367 | Distancias reales a costa y aeropuerto | pendiente |
+| 368 | Datos de clima por coordenadas | pendiente |
+| 369 | Riesgos por coordenadas (ruido, inundación) | pendiente |
+| 370 | Fecha de construcción extraída del texto | pendiente |
+| 371 | Etiqueta energética extraída del texto | pendiente |
+| 372 | Detectar inquilinos en el texto | pendiente |
+| 373 | Detectar «no apto para vivienda» | pendiente |
+| 374 | Detectar terreno rústico/agrícola sin casa | pendiente |
+| 375 | Copia de seguridad diaria de la tabla de casas | pendiente |
+| 376 | Ensayo con ROLLBACK de cada cambio de datos | pendiente |
+| 377 | Informe diario de calidad por email | pendiente |
+| 378 | Panel de calidad en /hunt/admin | pendiente |
+| 379 | Cola de revisión de casas con dudas | pendiente |
+| 380 | Historial de cambios por casa | pendiente |
+| 381 | Registro de quién aprobó cada casa | pendiente |
+| 382 | Revisión de traducciones automáticas al español | pendiente |
+| 383 | Lista de frases mal traducidas y su arreglo | pendiente |
+| 384 | Arreglo automático de «Pidiendo DKK» | pendiente |
+| 385 | Títulos con el tipo de casa correcto (test) | pendiente |
+| 386 | Lugares traducibles en los 5 idiomas (test) | pendiente |
+| 387 | Países nuevos con nombre en todos los idiomas (test) | pendiente |
+| 388 | Reglas de compra por país completas | pendiente |
+| 389 | Fuentes con fecha de consulta | pendiente |
+| 390 | Límites de casas por país para no romper percentiles | pendiente |
+| 391 | Recalcular notas de forma controlada | pendiente |
+| 392 | Explicar cambios de nota | pendiente |
+| 393 | Detectar casas con precio cambiado | pendiente |
+| 394 | Guardar fotos en almacenamiento propio | pendiente |
+| 395 | Comprobar fotos rotas cada noche | pendiente |
+| 396 | Miniaturas para todas las casas | pendiente |
+| 397 | Copias medianas para fotos grandes | pendiente |
+| 398 | Datos de casas en JSONL abierto | pendiente |
+| 399 | API pública de solo lectura documentada | pendiente |
+| 400 | Límite de uso de la API | pendiente |
+
+## I. Captación de casas (401-450)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 401 | Más portales legibles por país (lista de 181 revisada) | pendiente |
+| 402 | Escáner de Boligsiden por regiones | pendiente |
+| 403 | Escáner de Green-Acres por país | pendiente |
+| 404 | Escáner de Coldwell Banker por ciudad | pendiente |
+| 405 | Escáner de myhome.ge (Georgia) | pendiente |
+| 406 | Escáner de olx.ba sin marcas de agua (fuente alternativa) | pendiente |
+| 407 | Escáner de Centris (Quebec) con su búsqueda propia | pendiente |
+| 408 | Escáner de finn.no (Noruega) | pendiente |
+| 409 | Escáner de infocasas (Perú, Paraguay, Bolivia) | pendiente |
+| 410 | Escáner de otodom con filtros de calidad | pendiente |
+| 411 | Estimador de nota antes de revisar (ahorra tiempo) | pendiente |
+| 412 | Estimador con percentiles actualizados del día | pendiente |
+| 413 | Hojas de contacto de fotos para revisión rápida | pendiente |
+| 414 | Plantilla de texto honesto por casa | pendiente |
+| 415 | Traducciones de títulos automáticas revisadas | pendiente |
+| 416 | Lugares nuevos añadidos solos a los paquetes de idioma | pendiente |
+| 417 | Países nuevos añadidos solos a lang.ts y paquetes | pendiente |
+| 418 | Detección de pueblos ya cubiertos | pendiente |
+| 419 | Prioridad a pueblos y países sin casas | pendiente |
+| 420 | Envíos de usuarios revisados en 48 h | pendiente |
+| 421 | Búsqueda en vivo que publica casas 80+ | pendiente |
+| 422 | Revisión humana de las casas de la búsqueda en vivo | pendiente |
+| 423 | Casas de particulares (más baratas) | pendiente |
+| 424 | Acuerdos con agencias para fotos sin marca de agua | pendiente |
+| 425 | Formulario para agencias | pendiente |
+| 426 | Panel de agencias con estadísticas | pendiente |
+| 427 | Feed XML para agencias | pendiente |
+| 428 | Importación por CSV para agencias | pendiente |
+| 429 | Verificación de agencias | pendiente |
+| 430 | Etiqueta «agencia verificada» | pendiente |
+| 431 | Casas exclusivas de RealHunt | pendiente |
+| 432 | Casas off-market (con permiso) | pendiente |
+| 433 | Reglas claras de qué publicamos | pendiente |
+| 434 | Rechazo explicado a quien envía | pendiente |
+| 435 | Cupo diario de revisión | pendiente |
+| 436 | Calendario de tandas por país | pendiente |
+| 437 | Objetivo semanal de casas nuevas | pendiente |
+| 438 | Panel de casas pendientes por país | pendiente |
+| 439 | Recordatorio de casas pendientes > 7 días | pendiente |
+| 440 | Pasar a pendiente casas que bajan de 90 | pendiente |
+| 441 | Volver a revisar casas pendientes cuando cambian los percentiles | pendiente |
+| 442 | Retirar casas con fotos rotas | pendiente |
+| 443 | Retirar casas sin confirmar 60 días | pendiente |
+| 444 | Sustituir casas vendidas por parecidas | pendiente |
+| 445 | Notificar a quien guardó una casa vendida | pendiente |
+| 446 | Estadística de casas por fuente | pendiente |
+| 447 | Estadística de casas por país y mes | pendiente |
+| 448 | Coste por casa publicada | pendiente |
+| 449 | Tiempo medio de revisión | pendiente |
+| 450 | Calidad media por fuente | pendiente |
+
+## J. Monetización y negocio (451-500)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 451 | Insider: Top 5 secreto semanal | pendiente |
+| 452 | Prueba gratuita de Insider | pendiente |
+| 453 | Precio claro de Insider | pendiente |
+| 454 | Pago con Stripe revisado | pendiente |
+| 455 | Páginas de planes con comparación | pendiente |
+| 456 | Afiliación con abogados (con aviso) | pendiente |
+| 457 | Afiliación con hipotecas para extranjeros | pendiente |
+| 458 | Afiliación con mudanzas internacionales | pendiente |
+| 459 | Afiliación con seguros de hogar | pendiente |
+| 460 | Afiliación con cambio de divisas | pendiente |
+| 461 | Afiliación con inspección de casas | pendiente |
+| 462 | Informes de compra de pago por casa | pendiente |
+| 463 | Videollamada con experto por país | pendiente |
+| 464 | Paquete «compra acompañada» | pendiente |
+| 465 | Anuncios destacados para agencias (marcados) | pendiente |
+| 466 | Nunca escasez falsa ni rentabilidad prometida | pendiente |
+| 467 | Métricas de conversión por página | pendiente |
+| 468 | Embudo de registro medido | pendiente |
+| 469 | Pruebas A/B de titulares | pendiente |
+| 470 | Pruebas A/B de tarjetas | pendiente |
+| 471 | Email de bienvenida | pendiente |
+| 472 | Email de casas guardadas sin ver | pendiente |
+| 473 | Email de reactivación | pendiente |
+| 474 | Programa de referidos | pendiente |
+| 475 | Código de descuento para referidos | pendiente |
+| 476 | Página de inversores | pendiente |
+| 477 | Datos para prensa | pendiente |
+| 478 | Kit de medios | pendiente |
+| 479 | Patrocinio de guías por país (marcado) | pendiente |
+| 480 | Informe anual de precios | pendiente |
+| 481 | Venta de datos agregados (sin datos personales) | pendiente |
+| 482 | API de pago para empresas | pendiente |
+| 483 | Widget embebible para blogs | pendiente |
+| 484 | Insignias para agencias | pendiente |
+| 485 | Panel de ingresos interno | pendiente |
+| 486 | Previsión de ingresos | pendiente |
+| 487 | Coste de infraestructura mensual | pendiente |
+| 488 | Alertas de gasto (no pasar de presupuesto) | pendiente |
+| 489 | Facturación automática | pendiente |
+| 490 | Impuestos de ventas digitales | pendiente |
+| 491 | Soporte por email con plantillas | pendiente |
+| 492 | Base de conocimiento | pendiente |
+| 493 | Chat de soporte | pendiente |
+| 494 | Encuestas de satisfacción | pendiente |
+| 495 | NPS trimestral | pendiente |
+| 496 | Testimonios reales | pendiente |
+| 497 | Casos de éxito | pendiente |
+| 498 | Programa de embajadores por país | pendiente |
+| 499 | Eventos/visitas organizadas a zonas | pendiente |
+| 500 | Tienda de guías en PDF | pendiente |
+
+## K. Accesibilidad e idiomas (501-550)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 501 | Navegación completa con teclado | pendiente |
+| 502 | Foco visible en todos los controles | pendiente |
+| 503 | Textos alternativos en todas las fotos | pendiente |
+| 504 | Etiquetas ARIA en iconos | pendiente |
+| 505 | Contraste AA comprobado en cada build | pendiente |
+| 506 | Tamaño de toque mínimo 44 px | pendiente |
+| 507 | Lector de pantalla: anunciar cambios de resultados | pendiente |
+| 508 | Saltar al contenido | pendiente |
+| 509 | Idioma declarado en cada página | pendiente |
+| 510 | Español completo en todas las páginas | pendiente |
+| 511 | Alemán para listas y fichas principales | pendiente |
+| 512 | Francés para listas y fichas principales | pendiente |
+| 513 | Neerlandés para listas y fichas principales | pendiente |
+| 514 | Polaco para listas y fichas principales | pendiente |
+| 515 | Ruso para listas y fichas principales | pendiente |
+| 516 | Italiano (nuevo) | pendiente |
+| 517 | Portugués (nuevo) | pendiente |
+| 518 | Danés (nuevo, por las casas de Dinamarca) | pendiente |
+| 519 | Sueco (nuevo) | pendiente |
+| 520 | Detección de idioma por país del visitante | pendiente |
+| 521 | Selector de idioma visible | pendiente |
+| 522 | Monedas por país del visitante | pendiente |
+| 523 | Formatos de fecha y número por idioma | pendiente |
+| 524 | Unidades (m² y pies²) según país | pendiente |
+| 525 | Revisión nativa de textos clave | pendiente |
+| 526 | Glosario por idioma | pendiente |
+| 527 | Traducción de reglas de compra | pendiente |
+| 528 | Traducción de guías | pendiente |
+| 529 | Traducción de FAQ | pendiente |
+| 530 | Traducción de emails | pendiente |
+| 531 | Traducción de alertas | pendiente |
+| 532 | Comprobación «cero inglés» en páginas /es | pendiente |
+| 533 | Comprobación de mezcla de idiomas en el resto | pendiente |
+| 534 | Accesibilidad de gráficos (tablas alternativas) | pendiente |
+| 535 | Accesibilidad del mapa (lista alternativa) | pendiente |
+| 536 | Subtítulos en vídeos | pendiente |
+| 537 | Lenguaje claro (frases cortas) | pendiente |
+| 538 | Modo alto contraste | pendiente |
+| 539 | Reducir movimiento | pendiente |
+| 540 | Formularios accesibles con errores anunciados | pendiente |
+| 541 | Fechas relativas legibles («hace 2 días») | pendiente |
+| 542 | Comprobación axe en 20 páginas por build | pendiente |
+| 543 | Informe de accesibilidad semanal | pendiente |
+| 544 | Pruebas con móviles pequeños (320 px) | pendiente |
+| 545 | Pruebas con tablets | pendiente |
+| 546 | Pruebas con navegadores antiguos | pendiente |
+| 547 | Pruebas con conexión lenta | pendiente |
+| 548 | Pruebas sin JavaScript (contenido básico) | pendiente |
+| 549 | Pruebas con zoom al 200% | pendiente |
+| 550 | Declaración de accesibilidad | pendiente |
+
+## L. Seguridad y fiabilidad (551-600)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 551 | Revocar EXECUTE en funciones internas nuevas (comprobación automática) | pendiente |
+| 552 | Cabeceras de seguridad (CSP completa) | pendiente |
+| 553 | Límite de peticiones por IP en formularios | pendiente |
+| 554 | Captcha invisible en formularios públicos | pendiente |
+| 555 | Validación de entradas en el servidor | pendiente |
+| 556 | Secretos nunca en el repositorio (escáner) | pendiente |
+| 557 | Rotación de claves trimestral | pendiente |
+| 558 | Copias de seguridad diarias comprobadas | pendiente |
+| 559 | Prueba de restauración mensual | pendiente |
+| 560 | Monitor de disponibilidad cada 4 h (existe) y cada 15 min | pendiente |
+| 561 | Alertas por email de caídas | pendiente |
+| 562 | Página de estado | pendiente |
+| 563 | Registro de errores del navegador | pendiente |
+| 564 | Registro de errores de las funciones | pendiente |
+| 565 | Reintentos con espera en llamadas externas | pendiente |
+| 566 | Tiempo máximo en todas las llamadas | pendiente |
+| 567 | Modo degradado si la base de datos está pausada | pendiente |
+| 568 | Snapshot de respaldo si falla el del día | pendiente |
+| 569 | Comprobación de límite de archivos de Cloudflare Pages | pendiente |
+| 570 | Guardia contra borrado de fotos | pendiente |
+| 571 | Revisión de permisos de buckets | pendiente |
+| 572 | Borrado solo del dueño en buckets | pendiente |
+| 573 | Política RLS revisada tabla por tabla | pendiente |
+| 574 | Auditoría de dependencias (npm audit) semanal | pendiente |
+| 575 | Actualizar dependencias con pruebas | pendiente |
+| 576 | Pruebas de extremo a extremo de flujos clave | pendiente |
+| 577 | Pruebas de las 5 páginas principales en cada PR | pendiente |
+| 578 | Pruebas de la búsqueda en vivo con costes | pendiente |
+| 579 | Límite de gasto de la IA por día | pendiente |
+| 580 | Registro de gasto de la IA | pendiente |
+| 581 | Protección contra scraping abusivo | pendiente |
+| 582 | Robots: permitir buscadores, limitar abusos | pendiente |
+| 583 | Privacidad: analítica tras consentimiento | pendiente |
+| 584 | Privacidad: datos mínimos en formularios | pendiente |
+| 585 | Privacidad: borrado de leads antiguos | pendiente |
+| 586 | Cumplimiento RGPD documentado | pendiente |
+| 587 | Registro de tratamientos | pendiente |
+| 588 | Contrato con encargados (Supabase, Cloudflare) | pendiente |
+| 589 | Cookies solo necesarias por defecto | pendiente |
+| 590 | Política de retención de datos | pendiente |
+| 591 | Plan de respuesta a incidentes | pendiente |
+| 592 | Contactos de emergencia | pendiente |
+| 593 | Documentación de operaciones | pendiente |
+| 594 | Manual de publicación actualizado | pendiente |
+| 595 | Runbook de caídas | pendiente |
+| 596 | Runbook de fotos perdidas | pendiente |
+| 597 | Runbook de snapshot roto | pendiente |
+| 598 | Runbook de límite de archivos | pendiente |
+| 599 | Revisión trimestral de seguridad | pendiente |
+| 600 | Informe de seguridad a Carlos | pendiente |
+
+## M. Analítica y aprendizaje (601-650)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 601 | Eventos: ver ficha, guardar, ver anuncio, alerta | pendiente |
+| 602 | Embudo de búsqueda a ficha a anuncio | pendiente |
+| 603 | Tasa de clic en tarjetas por posición | pendiente |
+| 604 | Casas más vistas por semana | pendiente |
+| 605 | Países más buscados | pendiente |
+| 606 | Búsquedas sin resultados (para captar casas) | pendiente |
+| 607 | Términos de búsqueda más usados | pendiente |
+| 608 | Tiempo en ficha | pendiente |
+| 609 | Rebote por tipo de página | pendiente |
+| 610 | Tráfico por fuente (Google, Bing, IA) | pendiente |
+| 611 | Tráfico desde asistentes de IA (referer) | pendiente |
+| 612 | Páginas de entrada principales | pendiente |
+| 613 | Páginas de salida | pendiente |
+| 614 | Mapa de calor (Clarity) revisado mensualmente | pendiente |
+| 615 | Grabaciones revisadas para fallos de uso | pendiente |
+| 616 | Panel en /seo-report con tráfico | pendiente |
+| 617 | Objetivos semanales y resultado | pendiente |
+| 618 | Informe semanal a Carlos por email | pendiente |
+| 619 | Cohortes de usuarios registrados | pendiente |
+| 620 | Retención de alertas | pendiente |
+| 621 | Bajas de newsletter y motivo | pendiente |
+| 622 | Conversiones a Insider | pendiente |
+| 623 | Ingresos por afiliados | pendiente |
+| 624 | Clics en enlaces de afiliados | pendiente |
+| 625 | Pruebas A/B con resultados documentados | pendiente |
+| 626 | Velocidad real por país del visitante | pendiente |
+| 627 | Errores por navegador | pendiente |
+| 628 | Errores por página | pendiente |
+| 629 | Uso del buscador con IA y coste por búsqueda | pendiente |
+| 630 | Calidad de las casas de la búsqueda en vivo | pendiente |
+| 631 | Casas guardadas por país | pendiente |
+| 632 | Relación nota/clics (¿la nota predice interés?) | pendiente |
+| 633 | Ajuste de pesos de la nota con datos (documentado) | pendiente |
+| 634 | Predicción de casas que se venden rápido | pendiente |
+| 635 | Precio medio de casas vendidas vs publicadas | pendiente |
+| 636 | Tiempo medio en venta por país | pendiente |
+| 637 | Alertas de cambios bruscos de tráfico | pendiente |
+| 638 | Comparar semanas | pendiente |
+| 639 | Datos de Search Console en el panel | pendiente |
+| 640 | Datos de Bing Webmaster en el panel | pendiente |
+| 641 | Posición media por palabra clave | pendiente |
+| 642 | Palabras clave con impresiones sin clics (mejorar títulos) | pendiente |
+| 643 | Páginas con CTR bajo | pendiente |
+| 644 | Páginas que pierden posiciones | pendiente |
+| 645 | Enlaces entrantes nuevos | pendiente |
+| 646 | Menciones en prensa | pendiente |
+| 647 | Menciones en asistentes de IA (pruebas mensuales) | pendiente |
+| 648 | Encuesta de salida corta | pendiente |
+| 649 | Feedback en cada ficha | pendiente |
+| 650 | Revisión mensual de aprendizajes | pendiente |
+
+## N. Móvil y app (651-700)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 651 | PWA instalable | pendiente |
+| 652 | Icono y pantalla de inicio | pendiente |
+| 653 | Funcionar sin conexión con casas guardadas | pendiente |
+| 654 | Notificaciones push opcionales | pendiente |
+| 655 | Barra de pestañas inferior revisada | pendiente |
+| 656 | Gestos de deslizar entre fotos | pendiente |
+| 657 | Gestos para guardar/descartar (modo descubrir) | pendiente |
+| 658 | Modo «descubrir» tipo tarjetas | pendiente |
+| 659 | Compartir nativo del móvil | pendiente |
+| 660 | Abrir mapas nativos para la ubicación | pendiente |
+| 661 | Botón llamar/WhatsApp al anunciante (registrado) | pendiente |
+| 662 | Teclado numérico en campos de precio | pendiente |
+| 663 | Filtros en hoja inferior | pendiente |
+| 664 | Volver atrás conserva la posición exacta | pendiente |
+| 665 | Carga progresiva de listas | pendiente |
+| 666 | Imágenes adaptadas a pantallas pequeñas | pendiente |
+| 667 | Texto legible sin zoom | pendiente |
+| 668 | Botones al alcance del pulgar | pendiente |
+| 669 | Menú simplificado | pendiente |
+| 670 | Modo ahorro de datos | pendiente |
+| 671 | Detección de conexión lenta | pendiente |
+| 672 | Pantallas de carga claras | pendiente |
+| 673 | Evitar ventanas emergentes en móvil | pendiente |
+| 674 | Banner de instalación discreto | pendiente |
+| 675 | Atajo a «mis casas» | pendiente |
+| 676 | Widget de casas nuevas (PWA) | pendiente |
+| 677 | Compatibilidad con Safari iOS antiguo | pendiente |
+| 678 | Compatibilidad con Android Go | pendiente |
+| 679 | Pruebas en iPhone SE | pendiente |
+| 680 | Pruebas en Android de gama baja | pendiente |
+| 681 | Orientación horizontal en galería | pendiente |
+| 682 | Zoom en fotos con pellizco | pendiente |
+| 683 | Mapa a pantalla completa en móvil | pendiente |
+| 684 | Ubicación del usuario para «casas cerca» | pendiente |
+| 685 | Modo noche automático | pendiente |
+| 686 | Vibración suave al guardar (si se permite) | pendiente |
+| 687 | Rendimiento en scroll largo | pendiente |
+| 688 | Listas virtualizadas | pendiente |
+| 689 | Imágenes con lazy loading nativo | pendiente |
+| 690 | Precarga de la siguiente página de resultados | pendiente |
+| 691 | Búsqueda por voz | pendiente |
+| 692 | Lector de QR para fichas impresas | pendiente |
+| 693 | Enlaces profundos a fichas | pendiente |
+| 694 | Compartir lista por enlace | pendiente |
+| 695 | Copiar enlace con un toque | pendiente |
+| 696 | Volver arriba con un toque | pendiente |
+| 697 | Avisos sin bloquear la pantalla | pendiente |
+| 698 | Reducción de JS en móvil | pendiente |
+| 699 | Medición separada de móvil y escritorio | pendiente |
+| 700 | App store (fase futura) | pendiente |
+
+## O. Mapa (701-750)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 701 | Pines con precio | pendiente |
+| 702 | Clusters por zoom | pendiente |
+| 703 | Filtros dentro del mapa | pendiente |
+| 704 | Buscar al mover el mapa | pendiente |
+| 705 | Lista sincronizada con el mapa | pendiente |
+| 706 | Tarjeta al tocar un pin | pendiente |
+| 707 | Capas: costa, aeropuertos, ciudades | pendiente |
+| 708 | Capa de precios medios por región | pendiente |
+| 709 | Capa de clima | pendiente |
+| 710 | Dibujar zona de búsqueda | pendiente |
+| 711 | Guardar zona | pendiente |
+| 712 | Alerta por zona | pendiente |
+| 713 | Distancia desde un punto elegido | pendiente |
+| 714 | Ruta al aeropuerto más cercano | pendiente |
+| 715 | Botones de región (Europa, Américas, Asia) | pendiente |
+| 716 | Recordar la última vista | pendiente |
+| 717 | Volver de una ficha a la misma vista (existe) | pendiente |
+| 718 | Pines sin solaparse (existe) | pendiente |
+| 719 | Teselas ligeras | pendiente |
+| 720 | Atribución correcta de mapas | pendiente |
+| 721 | Mapa estático en fichas (imagen) | pendiente |
+| 722 | Mapa de país en páginas de país | pendiente |
+| 723 | Mapa de región | pendiente |
+| 724 | Mapa de pueblo | pendiente |
+| 725 | Mapa en páginas de lista | pendiente |
+| 726 | Leyenda clara de colores por nota | pendiente |
+| 727 | Modo satélite opcional | pendiente |
+| 728 | Accesible con teclado | pendiente |
+| 729 | Lista alternativa para lectores de pantalla | pendiente |
+| 730 | Carga diferida del mapa | pendiente |
+| 731 | Menos JS en el mapa | pendiente |
+| 732 | Coordenadas aproximadas por privacidad | pendiente |
+| 733 | Marcar casas guardadas en el mapa | pendiente |
+| 734 | Marcar casas vistas | pendiente |
+| 735 | Ocultar descartadas | pendiente |
+| 736 | Contador de casas visibles | pendiente |
+| 737 | Zoom a resultados | pendiente |
+| 738 | Zoom a país desde la portada | pendiente |
+| 739 | Mapa en el comparador | pendiente |
+| 740 | Mapa en emails (imagen) | pendiente |
+| 741 | Mapa en la imagen OG del país | pendiente |
+| 742 | Pines de casas vendidas (gris) | pendiente |
+| 743 | Pines de casas nuevas (destacados) | pendiente |
+| 744 | Filtro por distancia al mar en el mapa | pendiente |
+| 745 | Filtro por distancia a aeropuerto en el mapa | pendiente |
+| 746 | Mapa de calor de casas por país | pendiente |
+| 747 | Mapa embebible | pendiente |
+| 748 | Exportar zona a GPX/KML | pendiente |
+| 749 | Medir distancia en el mapa | pendiente |
+| 750 | Velocidad del mapa en móvil | pendiente |
+
+## P. Comunicación y crecimiento (751-800)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 751 | Newsletter semanal automática con 5 casas | pendiente |
+| 752 | Plantilla de newsletter cuidada | pendiente |
+| 753 | Email de bienvenida con las mejores casas | pendiente |
+| 754 | Publicaciones en redes con fotos propias de casas (permitidas) | pendiente |
+| 755 | Calendario de contenido | pendiente |
+| 756 | Hilos de «casa de la semana» | pendiente |
+| 757 | Vídeos cortos generados con fotos (cuando se permita) | pendiente |
+| 758 | Pinterest de casas | pendiente |
+| 759 | Reddit: respuestas útiles (sin spam) | pendiente |
+| 760 | Foros de expatriados: guías útiles | pendiente |
+| 761 | Colaboraciones con blogs de expatriados | pendiente |
+| 762 | Notas de prensa con estudios propios | pendiente |
+| 763 | Datos para periodistas | pendiente |
+| 764 | Página de prensa con descargas | pendiente |
+| 765 | Insignia «casa elegida por RealHunt» para agencias | pendiente |
+| 766 | Widget para blogs | pendiente |
+| 767 | Enlaces desde otras webs de Carlos (con sentido) | pendiente |
+| 768 | Guest posts en webs de viajes | pendiente |
+| 769 | Podcast/entrevistas | pendiente |
+| 770 | Concursos (sin sorteos engañosos) | pendiente |
+| 771 | Programa de referidos | pendiente |
+| 772 | Comunidad de cazadores | pendiente |
+| 773 | Ranking público de cazadores | pendiente |
+| 774 | Agradecimientos públicos a quien propone casas | pendiente |
+| 775 | Encuestas a lectores | pendiente |
+| 776 | Contenido por temporada (verano, Navidad) | pendiente |
+| 777 | Contenido por país en su idioma | pendiente |
+| 778 | SEO para «cheap houses in Denmark» | pendiente |
+| 779 | SEO para «casas baratas en Dinamarca» | pendiente |
+| 780 | SEO para «billige huse» (danés) | pendiente |
+| 781 | SEO para «tanie domy» (polaco) | pendiente |
+| 782 | SEO para «günstige Häuser Dänemark» (alemán) | pendiente |
+| 783 | Respuestas en asistentes de IA (datos claros y citables) | pendiente |
+| 784 | Datos citables con fecha y fuente | pendiente |
+| 785 | Páginas «mejores casas por menos de X» actualizadas | pendiente |
+| 786 | Página «casas de la semana» | pendiente |
+| 787 | Página «bajadas de precio» | pendiente |
+| 788 | Página «recién añadidas» | pendiente |
+| 789 | Email de bajadas de precio | pendiente |
+| 790 | Email de nuevas casas por país | pendiente |
+| 791 | Alertas por Telegram | pendiente |
+| 792 | Alertas por WhatsApp (opt-in) | pendiente |
+| 793 | RSS por filtro | pendiente |
+| 794 | Integración con calendario para visitas | pendiente |
+| 795 | Compartir comparación | pendiente |
+| 796 | Imagen OG de comparación | pendiente |
+| 797 | Imagen OG de lista guardada | pendiente |
+| 798 | Enlaces cortos | pendiente |
+| 799 | Medir crecimiento semanal | pendiente |
+| 800 | Objetivo: 10.000 visitas/mes | pendiente |
+
+## Q. Panel interno /hunt/admin (801-850)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 801 | Vista de pendientes por país | pendiente |
+| 802 | Aprobar/rechazar con motivo | pendiente |
+| 803 | Vista previa de nota antes de aprobar | pendiente |
+| 804 | Hojas de fotos en el panel | pendiente |
+| 805 | Marcar fotos a excluir | pendiente |
+| 806 | Reordenar fotos | pendiente |
+| 807 | Editar textos con vista previa | pendiente |
+| 808 | Editar títulos y tipo de casa | pendiente |
+| 809 | Editar coordenadas en mapa | pendiente |
+| 810 | Traducciones pendientes | pendiente |
+| 811 | Reparar español con un clic | pendiente |
+| 812 | Ver historial de cambios | pendiente |
+| 813 | Ver quién hizo qué | pendiente |
+| 814 | Estadísticas de calidad | pendiente |
+| 815 | Casas sin confirmar | pendiente |
+| 816 | Casas con informes de vendida | pendiente |
+| 817 | Casas con fotos rotas | pendiente |
+| 818 | Casas duplicadas | pendiente |
+| 819 | Envíos de usuarios | pendiente |
+| 820 | Mensajes de contacto | pendiente |
+| 821 | Leads | pendiente |
+| 822 | Suscriptores | pendiente |
+| 823 | Alertas activas | pendiente |
+| 824 | Búsquedas en vivo y coste | pendiente |
+| 825 | Límites de IA | pendiente |
+| 826 | Estado de publicación | pendiente |
+| 827 | Último build en vivo | pendiente |
+| 828 | Botón publicar ahora | pendiente |
+| 829 | Botón reconstruir snapshot | pendiente |
+| 830 | Registro de trabajos de GitHub | pendiente |
+| 831 | Errores recientes | pendiente |
+| 832 | Peso de páginas | pendiente |
+| 833 | Velocidad real | pendiente |
+| 834 | Tráfico del día | pendiente |
+| 835 | Top búsquedas | pendiente |
+| 836 | Búsquedas sin resultado | pendiente |
+| 837 | Países con pocas casas | pendiente |
+| 838 | Pueblos cubiertos | pendiente |
+| 839 | Objetivos semanales | pendiente |
+| 840 | Notas internas | pendiente |
+| 841 | Exportar datos | pendiente |
+| 842 | Importar casas por JSON | pendiente |
+| 843 | Plantillas de texto | pendiente |
+| 844 | Lista de frases prohibidas (tono IA, rayas largas) | pendiente |
+| 845 | Comprobador de textos | pendiente |
+| 846 | Comprobador de traducciones | pendiente |
+| 847 | Comprobador de percentiles por país | pendiente |
+| 848 | Simulador de nota | pendiente |
+| 849 | Acceso solo admins (comprobado) | pendiente |
+
+## R. Pruebas y calidad de código (851-900)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 850 | Tests de la nota con casos reales | pendiente |
+| 851 | Tests de filtros | pendiente |
+| 852 | Tests de ordenación | pendiente |
+| 853 | Tests de traducción de lugares | pendiente |
+| 854 | Tests de títulos por idioma | pendiente |
+| 855 | Tests de tipo de casa | pendiente |
+| 856 | Tests de precios y monedas | pendiente |
+| 857 | Tests de costes por país | pendiente |
+| 858 | Tests de reglas de compra | pendiente |
+| 859 | Tests de páginas prerenderizadas | pendiente |
+| 860 | Tests de sitemap | pendiente |
+| 861 | Tests de hreflang | pendiente |
+| 862 | Tests de datos estructurados | pendiente |
+| 863 | Tests de accesibilidad | pendiente |
+| 864 | Tests de peso | pendiente |
+| 865 | Tests del worker | pendiente |
+| 866 | Tests de redirecciones | pendiente |
+| 867 | Tests de la búsqueda en vivo | pendiente |
+| 868 | Tests de alertas | pendiente |
+| 869 | Tests de emails | pendiente |
+| 870 | Tests de formularios | pendiente |
+| 871 | Tests de inicio de sesión | pendiente |
+| 872 | Tests de guardado offline | pendiente |
+| 873 | Tests de comparador | pendiente |
+| 874 | Tests de mapa | pendiente |
+| 875 | Tests visuales (capturas) de 10 páginas | pendiente |
+| 876 | Tests en móvil y escritorio | pendiente |
+| 877 | Tests de idiomas | pendiente |
+| 878 | Tests de rendimiento del filtro | pendiente |
+| 879 | Tests de seguridad SQL | pendiente |
+| 880 | TypeScript estricto en módulos nuevos | pendiente |
+| 881 | Lint sin avisos | pendiente |
+| 882 | Formato automático | pendiente |
+| 883 | Código muerto eliminado | pendiente |
+| 884 | Módulos grandes divididos | pendiente |
+| 885 | Comentarios útiles | pendiente |
+| 886 | Documentación de arquitectura | pendiente |
+| 887 | Documentación de datos | pendiente |
+| 888 | Documentación de despliegue | pendiente |
+| 889 | Guía para nuevas sesiones | pendiente |
+| 890 | Plantilla de PR | pendiente |
+| 891 | Revisión automática de PR | pendiente |
+| 892 | CI más rápido (caché) | pendiente |
+| 893 | CI en paralelo | pendiente |
+| 894 | Builds reproducibles | pendiente |
+| 895 | Versionado del snapshot | pendiente |
+| 896 | Migraciones aditivas con ensayo | pendiente |
+| 897 | Scripts con modo prueba | pendiente |
+| 898 | Registro de decisiones | pendiente |
+| 899 | Changelog | pendiente |
+
+## S. Experiencia de compra (901-950)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 900 | Paso a paso de compra por país | pendiente |
+| 901 | Lista de documentos necesarios por país | pendiente |
+| 902 | Plazos típicos de compra | pendiente |
+| 903 | Costes notariales y registro explicados | pendiente |
+| 904 | Impuestos de compra por país | pendiente |
+| 905 | Impuestos anuales por país | pendiente |
+| 906 | Cómo abrir cuenta bancaria | pendiente |
+| 907 | Cómo conseguir número fiscal | pendiente |
+| 908 | Hipotecas para no residentes | pendiente |
+| 909 | Seguro de hogar | pendiente |
+| 910 | Inspección técnica antes de comprar | pendiente |
+| 911 | Cómo negociar el precio | pendiente |
+| 912 | Cómo hacer una oferta | pendiente |
+| 913 | Señal y contrato de arras/equivalente | pendiente |
+| 914 | Riesgos legales comunes | pendiente |
+| 915 | Cargas y deudas de la casa | pendiente |
+| 916 | Comprobación de registro de la propiedad | pendiente |
+| 917 | Permisos de reforma | pendiente |
+| 918 | Licencias de alquiler turístico | pendiente |
+| 919 | Residencia y visados al comprar | pendiente |
+| 920 | Mudanza internacional | pendiente |
+| 921 | Conexiones (luz, agua, internet) | pendiente |
+| 922 | Primeros pasos tras comprar | pendiente |
+| 923 | Gestión a distancia | pendiente |
+| 924 | Alquilar mientras no se usa | pendiente |
+| 925 | Vender más adelante | pendiente |
+| 926 | Calculadora de rentabilidad (sin prometer) | pendiente |
+| 927 | Calculadora de costes de mantenimiento | pendiente |
+| 928 | Calculadora de reforma | pendiente |
+| 929 | Calculadora de cambio de divisa | pendiente |
+| 930 | Calculadora de hipoteca | pendiente |
+| 931 | Calculadora de impuestos de compra | pendiente |
+| 932 | Comparador de países para vivir | pendiente |
+| 933 | Comparador de costes de vida | pendiente |
+| 934 | Comparador de clima | pendiente |
+| 935 | Comparador de sanidad | pendiente |
+| 936 | Comparador de internet | pendiente |
+| 937 | Comparador de seguridad | pendiente |
+| 938 | Guía para jubilados | pendiente |
+| 939 | Guía para nómadas digitales | pendiente |
+| 940 | Guía para familias | pendiente |
+| 941 | Guía para inversores (sin promesas) | pendiente |
+| 942 | Guía para casas de vacaciones | pendiente |
+| 943 | Guía de reforma de casas antiguas | pendiente |
+| 944 | Guía de casas de madera | pendiente |
+| 945 | Guía de casas con tejado de paja | pendiente |
+| 946 | Guía de casas rurales | pendiente |
+| 947 | Preguntas a hacer al vendedor | pendiente |
+| 948 | Checklist de visita | pendiente |
+| 949 | Plantilla de email al vendedor | pendiente |
+
+## T. Expansión de catálogo (951-1000)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 950 | Países sin casas: Georgia (hecho, 1) | pendiente |
+| 951 | Países sin casas: Eslovaquia | hecho 7-dic (Ruispiri, nota 95) |
+| 952 | Países sin casas: Hungría | pendiente |
+| 953 | Países sin casas: Lituania | pendiente |
+| 954 | Países sin casas: Moldavia | pendiente |
+| 955 | Países sin casas: Armenia | pendiente |
+| 956 | Países sin casas: Ghana | pendiente |
+| 957 | Países sin casas: Camboya | pendiente |
+| 958 | Países sin casas: Puerto Rico (con m² comprobados) | pendiente |
+| 959 | Países sin casas: Islandia | pendiente |
+| 960 | Países sin casas: Malta | pendiente |
+| 961 | Países sin casas: Luxemburgo | pendiente |
+| 962 | Países sin casas: Australia | pendiente |
+| 963 | Países sin casas: Nueva Zelanda | pendiente |
+| 964 | Países sin casas: Filipinas | pendiente |
+| 965 | Países sin casas: Malasia | pendiente |
+| 966 | Países sin casas: Vietnam | pendiente |
+| 967 | Países sin casas: Costa Rica | pendiente |
+| 968 | Países sin casas: Honduras | pendiente |
+| 969 | Países sin casas: El Salvador | pendiente |
+| 970 | Países casi vacíos: Perú | pendiente |
+| 971 | Países casi vacíos: Argentina | pendiente |
+| 972 | Países casi vacíos: Marruecos | pendiente |
+| 973 | Países casi vacíos: Indonesia | pendiente |
+| 974 | Países casi vacíos: Montenegro | pendiente |
+| 975 | Países casi vacíos: Noruega | pendiente |
+| 976 | Quebec (Centris) con casas 90+ | pendiente |
+| 977 | Más pueblos de Dinamarca cuando bajen los percentiles | pendiente |
+| 978 | Suecia con fuentes nuevas | pendiente |
+| 979 | Finlandia (1 hueco) | pendiente |
+| 980 | Reino Unido (2 huecos) | pendiente |
+| 981 | Bosnia con fotos sin marca de agua | pendiente |
+| 982 | Serbia con fotos descargables | pendiente |
+| 983 | Letonia con mejores casas | pendiente |
+| 984 | Polonia con casas en buen estado | pendiente |
+| 985 | Estados Unidos: ciudades nuevas | pendiente |
+| 986 | Canadá: provincias nuevas | pendiente |
+| 987 | Japón: akiya revisadas | pendiente |
+| 988 | Italia: pueblos nuevos | pendiente |
+| 989 | España: pueblos nuevos | pendiente |
+| 990 | Francia: pueblos nuevos | pendiente |
+| 991 | Portugal: pueblos nuevos | pendiente |
+| 992 | Grecia: islas nuevas | pendiente |
+| 993 | Bulgaria: pueblos nuevos | pendiente |
+| 994 | Croacia: interior | pendiente |
+| 995 | Rumanía: pueblos nuevos | pendiente |
+| 996 | Chequia: pueblos nuevos | pendiente |
+| 997 | Eslovenia: pueblos nuevos | pendiente |
+| 998 | Uruguay y Paraguay: más casas | pendiente |
+| 999 | Página pública con el estado de esta lista | pendiente |
+| 1000 | Objetivo: 300 casas nuevas 90+ (146 hechas) | pendiente |
