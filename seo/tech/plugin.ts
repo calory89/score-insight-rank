@@ -21,7 +21,7 @@ export function techChecks() {
       const root = path.resolve(process.cwd(), outDir);
       if (!fs.existsSync(path.join(root, "index.html"))) return;
       let cleaned = 0;
-      for (const f of ["data/rh-static.json", "data/rh-static-es.json"]) {
+      for (const f of ["data/rh-static.json", "data/rh-static-es.json", "data/rh-static-lite.json", "data/rh-static-why.json"]) {
         const file = path.join(root, f);
         if (!fs.existsSync(file)) continue;
         const raw = fs.readFileSync(file, "utf8");

@@ -6,7 +6,7 @@
 // community_feed / community_quick_counts / community_near / community_nearby / community_scores.
 // Visitor tracking writes are skipped. Only explicit actions (sign in, vote, save, submit, admin)
 // still talk to the database, so the Cloud backend can stay paused and the site keeps working.
-import { snapshotRaw } from "@/lib/snapshotRaw";
+import { snapshotRaw, joinWhy, lightPage } from "@/lib/snapshotRaw";
 import { mediaDeep } from "./media";
 import { readExtra, extraMatch, extraSort } from "@/community/findFilters"; // list of 1,000, batch 12: fee, sea, airport, quiet, type
 import { wordMatches } from "./synonyms"; // FIND layer: "apartment" also finds flats and condos
@@ -37,8 +37,22 @@ async function joinSpanish(rows: Row[]): Promise<void> {
 
 let snapP: Promise<Snap> | null = null;
 export function snapshot(): Promise<Snap> {
-  return (snapP ||= snapshotRaw().then(mediaDeep).then(async (s: Snap) => { if ((s as any).es === "split" && getLang() === "es") await joinSpanish(s.rows); learnTexts(s.rows); return s; }).catch((e) => { snapP = null; throw e; }));
+  return (snapP ||= snapshotRaw().then(mediaDeep).then(async (s: Snap) => { if ((s as any).es === "split" && getLang() === "es") await joinSpanish(s.rows); learnTexts(s.rows); return s; }).catch((e) => { snapP = null; throw e; }))
+    .then((s) => (lightPage() ? s : fullSnap(s)));
 }
+// 7-dic-2026 (list of 1,000, item 1): this module's copy of the snapshot gets the full "why great" texts the first
+// time something needs them (see snapshotRaw.ts). learnTexts runs again so Spanish pages map the full texts too.
+function fullSnap(s: Snap): Promise<Snap> {
+  if ((s as any).why !== "split" || (s as any).whyFull) return Promise.resolve(s);
+  return joinWhy(s).then((x) => { if ((x as any).whyFull) learnTexts(x.rows); return x; });
+}
+// Feed parameters that never read the long texts: with only these, a list can be answered from the leads.
+const BASIC = new Set(["scope", "sort", "limit", "offset", "country", "category", "max_price", "min_price", "min_sqm", "min_beds", "ids", "min_score", "price_drop", "lang", "p_scope", "p_country", "p_category", "p_limit", "p_offset", "ref", "need", "dim_min", "costs", "fresh", "fee", "sea", "air", "quiet", "ptype"]);
+const needsTexts = (fn: string, a: Row): boolean => {
+  if (fn !== "community_feed" && fn !== "community_quick_counts" && fn !== "community_rankings" && fn !== "community_near") return fn === "community_similar";
+  const p = (a && (a.p || a)) || {};
+  return Object.entries(p).some(([k, v]) => !BASIC.has(k) && v !== null && v !== undefined && v !== "" && v !== false && !(Array.isArray(v) && !v.length) && !(typeof v === "object" && !Array.isArray(v) && !Object.keys(v as object).length));
+};
 
 const now = () => Date.now();
 // 2-dic-2026 (round 36, speed): each home's publish time is parsed once, not in every comparison of a sort (the feed
@@ -319,13 +333,13 @@ function dbDetail(fn: string, args: Row, opts?: any): Promise<any> {
   return real.then((tok) => origRpc(fn, { ...args, p_token: tok }, opts)).then((res: any) => (res?.data?.deal && learnTexts([res.data.deal]), res)).then((res: any) => (res?.data?.deal ? ok({ deal: { ...res.data.deal, has_source: true }, comments: res.data.comments || [] }) : ok({ error: "Deal not found" }))).catch(() => ok({ error: "Deal not found" }));
 }
 (supabase as any).rpc = (fn: string, args: Row = {}, opts?: any) => {
-  if (READS[fn]) return chain(snapshot().then((s) => ok(READS[fn](s, args))).catch(() => origRpc(fn, args, opts)));
+  if (READS[fn]) return chain(snapshot().then((s) => (needsTexts(fn, args) ? fullSnap(s) : s)).then((s) => ok(READS[fn](s, args))).catch(() => origRpc(fn, args, opts)));
   if (SKIP_RPC.has(fn)) return chain(ok(null));
   if (ASYNC_READS[fn]) return chain(ASYNC_READS[fn](args).then(ok).catch(() => origRpc(fn, args, opts)));
   if (fn === "community_api") {
     const action = args?.p_action;
     if (action === "detail") {
-      return chain(snapshot().then((s) => {
+      return chain(snapshot().then(fullSnap).then((s) => {
         const r = s.rows.find((x) => x.slug === args?.p_payload?.slug && visible(x));
         // 8-nov-2026: homes published after the snapshot was built (the live search publishes AI-checked homes at
         // once; the snapshot is rebuilt daily) are asked from the database, which answers for approved homes only.
