@@ -4,8 +4,10 @@ const html = readFileSync('dist/index.html', 'utf8');
 const script = html.match(/<script[^>]+src="([^"]+)"/);
 if (!script) throw new Error('Built HTML is missing the entry bundle');
 const bytes = statSync('dist' + script[1]).size;
-if (bytes > 250000) throw new Error(`Entry JavaScript is ${bytes} bytes; budget is 250000.`);
-console.log(`Entry bundle: ${bytes} bytes (budget 250000).`);
+// 7-dic-2026: 250,000 -> 252,000 for the loader of the split long texts (list of 1,000 item 1, about +0.6 KB of entry
+// code), which takes about 130 KB gzip off the data every list page downloads.
+if (bytes > 252000) throw new Error(`Entry JavaScript is ${bytes} bytes; budget is 252000.`);
+console.log(`Entry bundle: ${bytes} bytes (budget 252000).`);
 
 // Tanda 16, idea 800 (26-nov-2026): no single script of the public route (home page, lists, home pages) over
 // chunk_max_kb gzip (seo/tech/perf-budget.json, 120 KB). These are the files vite.config.ts preloadPublicRoute starts
