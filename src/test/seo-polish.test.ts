@@ -234,6 +234,16 @@ describe("the pass over a built site", () => {
     expect(red["/deal/it-f"]).toBe("/homes/italy");
     expect(red["/es/deal/it-f"]).toBe("/es/homes/italy");
   });
+  it("sends a home that is gone to its twin when the list kept in the repo says so (7-dic-2026)", () => {
+    const state: State = JSON.parse((run(null), fs.readFileSync(path.join(root, "seo-state.json"), "utf8")));
+    build(300, "it-f");
+    fs.mkdirSync(path.join(dir, "seo"), { recursive: true });
+    fs.writeFileSync(path.join(dir, "seo", "redirects-seed.json"), JSON.stringify({ redirects: [{ from: "/deal/it-f", to: "/deal/it-b", status: 301 }] }));
+    run(state, "2026-11-20");
+    const red = JSON.parse(fs.readFileSync(path.join(root, "redirects.json"), "utf8"));
+    expect(red["/deal/it-f"]).toBe("/deal/it-b"); // the twin, not the country
+    expect(red["/es/deal/it-f"]).toBe("/es/homes/italy"); // not in the list: the page above it, as before
+  });
   it("fails on a link to a page that does not exist, on two pages with one title and on hreflang to a noindex page", () => {
     put("about", html({ title: "About · RealHunt", path: "/about", body: `<main class="rh-static"><h1>About</h1><a href="/no-such-page">x</a></main>`, head: alt("/about") }));
     put("es/about", html({ title: "Sobre · RealHunt", path: "/es/about", lang: "es", noindex: true, body: `<main class="rh-static"><h1>Sobre</h1></main>`, head: alt("/about") }));

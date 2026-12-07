@@ -577,7 +577,10 @@ function buildRedirects({ pages, live, prev, cwd, slugCountry, rows }: { pages: 
   // 1. what earlier builds already redirected, and the list kept in the repo (router history, homes removed before this file existed)
   let seed: Redirect[] = [];
   try { seed = JSON.parse(fs.readFileSync(path.resolve(cwd, "seo/redirects-seed.json"), "utf8")).redirects || []; } catch { /* none */ }
-  for (const r of [...seed, ...(prev?.redirects || [])]) put(r.from, r.to);
+  // 7-dic-2026: the list kept in the repo is written by a person and wins over what an earlier build decided
+  // (a home listed twice goes to its twin, not to its country)
+  for (const r of [...(prev?.redirects || []), ...seed]) put(r.from, r.to);
+  const seeded = new Set(seed.filter((r) => out.get(r.from)?.to === r.to).map((r) => r.from));
   // 2. the old country address of the app: /country/<x> -> /homes/<x>
   for (const c of new Set(rows.map((r) => slugCountry(r.country)).filter(Boolean))) for (const pre of ["", "/es"]) if (exists(`${pre}/homes/${c}`)) put(`${pre}/country/${c}`, `${pre}/homes/${c}`);
   // 2b. a home whose address has capital letters (/deal/Dc2FknAIzJt): the all-lowercase spelling goes to it (idea 106)
@@ -586,7 +589,7 @@ function buildRedirects({ pages, live, prev, cwd, slugCountry, rows }: { pages: 
   // 3. a home listed twice: the second address goes to the first
   for (const pg of pages.values()) if (pg.dupOf) out.set(pg.path, { from: pg.path, to: pg.dupOf, status: 301 });
   // 4. pages of the last build that are gone now (a home that was sold: to its country)
-  for (const [p, v] of Object.entries(prev?.pages || {})) if (!pages.has(p)) put(p, v[2] ? (p.startsWith("/es/") && exists("/es" + v[2]) ? "/es" + v[2] : v[2]) : null);
+  for (const [p, v] of Object.entries(prev?.pages || {})) if (!pages.has(p) && !seeded.has(p)) put(p, v[2] ? (p.startsWith("/es/") && exists("/es" + v[2]) ? "/es" + v[2] : v[2]) : null);
   return [...out.values()].sort((a, b) => a.from.localeCompare(b.from));
 }
 
