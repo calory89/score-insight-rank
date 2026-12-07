@@ -87,3 +87,12 @@ describe("words under the key facts (7-dic-2026)", () => {
     expect(oneRoom("baths", true)).toBe("Baño");
   });
 });
+
+import { savedSlugs } from "@/community/mapLogic";
+describe("saved homes marked on the map (item 733)", () => {
+  it("reads the slugs saved in this browser and survives bad data", () => {
+    expect([...savedSlugs(JSON.stringify([{ id: "1", slug: "dk-a" }, { id: "2", slug: "es-b" }, { id: "3" }]))]).toEqual(["dk-a", "es-b"]);
+    expect(savedSlugs("not json").size).toBe(0);
+    expect(savedSlugs(null).size).toBe(0);
+  });
+});

@@ -776,13 +776,13 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 701 | Pines con precio | pendiente |
+| 701 | Pines con precio | ya existía (pines con precio) |
 | 702 | Clusters por zoom | en parte (los pines no se solapan; sin clusters) |
-| 703 | Filtros dentro del mapa | pendiente |
-| 704 | Buscar al mover el mapa | pendiente |
-| 705 | Lista sincronizada con el mapa | pendiente |
-| 706 | Tarjeta al tocar un pin | pendiente |
-| 707 | Capas: costa, aeropuertos, ciudades | pendiente |
+| 703 | Filtros dentro del mapa | ya existía (filtros en /map) |
+| 704 | Buscar al mover el mapa | ya existía (la lista sigue lo que se ve al mover el mapa) |
+| 705 | Lista sincronizada con el mapa | ya existía (lista sincronizada) |
+| 706 | Tarjeta al tocar un pin | ya existía (tarjeta al tocar un pin) |
+| 707 | Capas: costa, aeropuertos, ciudades | ya existía (capas) |
 | 708 | Capa de precios medios por región | pendiente |
 | 709 | Capa de clima | pendiente |
 | 710 | Dibujar zona de búsqueda | pendiente |
@@ -792,27 +792,27 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 714 | Ruta al aeropuerto más cercano | pendiente |
 | 715 | Botones de región (Europa, Américas, Asia) | ya existía (botones de región) |
 | 716 | Recordar la última vista | ya existía (volver a la misma vista) |
-| 717 | Volver de una ficha a la misma vista (existe) | pendiente |
-| 718 | Pines sin solaparse (existe) | pendiente |
+| 717 | Volver de una ficha a la misma vista (existe) | ya existía |
+| 718 | Pines sin solaparse (existe) | ya existía |
 | 719 | Teselas ligeras | pendiente |
-| 720 | Atribución correcta de mapas | pendiente |
+| 720 | Atribución correcta de mapas | ya existía (atribución de OpenStreetMap) |
 | 721 | Mapa estático en fichas (imagen) | pendiente |
 | 722 | Mapa de país en páginas de país | pendiente |
 | 723 | Mapa de región | pendiente |
 | 724 | Mapa de pueblo | pendiente |
 | 725 | Mapa en páginas de lista | pendiente |
-| 726 | Leyenda clara de colores por nota | pendiente |
-| 727 | Modo satélite opcional | pendiente |
-| 728 | Accesible con teclado | pendiente |
-| 729 | Lista alternativa para lectores de pantalla | pendiente |
-| 730 | Carga diferida del mapa | pendiente |
+| 726 | Leyenda clara de colores por nota | ya existía (leyenda de colores) |
+| 727 | Modo satélite opcional | ya existía (satélite) |
+| 728 | Accesible con teclado | ya existía (pines con teclado) |
+| 729 | Lista alternativa para lectores de pantalla | ya existía (lista de casas junto al mapa) |
+| 730 | Carga diferida del mapa | ya existía (mapa diferido en fichas) |
 | 731 | Menos JS en el mapa | pendiente |
-| 732 | Coordenadas aproximadas por privacidad | pendiente |
-| 733 | Marcar casas guardadas en el mapa | pendiente |
-| 734 | Marcar casas vistas | pendiente |
+| 732 | Coordenadas aproximadas por privacidad | ya existía (zona aproximada) |
+| 733 | Marcar casas guardadas en el mapa | hecho 7-dic (las casas guardadas en este navegador salen con borde y ◆ en su pin; en pines agrupados no) |
+| 734 | Marcar casas vistas | ya existía (✓ en casas vistas) |
 | 735 | Ocultar descartadas | pendiente |
-| 736 | Contador de casas visibles | pendiente |
-| 737 | Zoom a resultados | pendiente |
+| 736 | Contador de casas visibles | ya existía («4 de 998 casas en esta vista») |
+| 737 | Zoom a resultados | ya existía (zoom a resultados) |
 | 738 | Zoom a país desde la portada | pendiente |
 | 739 | Mapa en el comparador | pendiente |
 | 740 | Mapa en emails (imagen) | pendiente |
@@ -831,56 +831,56 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 751 | Newsletter semanal automática con 5 casas | pendiente |
+| 751 | Newsletter semanal automática con 5 casas | en parte (Top 10 semanal automático; el envío por email necesita permiso de Carlos) |
 | 752 | Plantilla de newsletter cuidada | pendiente |
-| 753 | Email de bienvenida con las mejores casas | pendiente |
-| 754 | Publicaciones en redes con fotos propias de casas (permitidas) | pendiente |
-| 755 | Calendario de contenido | pendiente |
-| 756 | Hilos de «casa de la semana» | pendiente |
-| 757 | Vídeos cortos generados con fotos (cuando se permita) | pendiente |
-| 758 | Pinterest de casas | pendiente |
-| 759 | Reddit: respuestas útiles (sin spam) | pendiente |
-| 760 | Foros de expatriados: guías útiles | pendiente |
-| 761 | Colaboraciones con blogs de expatriados | pendiente |
-| 762 | Notas de prensa con estudios propios | pendiente |
-| 763 | Datos para periodistas | pendiente |
-| 764 | Página de prensa con descargas | pendiente |
-| 765 | Insignia «casa elegida por RealHunt» para agencias | pendiente |
-| 766 | Widget para blogs | pendiente |
-| 767 | Enlaces desde otras webs de Carlos (con sentido) | pendiente |
-| 768 | Guest posts en webs de viajes | pendiente |
-| 769 | Podcast/entrevistas | pendiente |
-| 770 | Concursos (sin sorteos engañosos) | pendiente |
-| 771 | Programa de referidos | pendiente |
-| 772 | Comunidad de cazadores | pendiente |
-| 773 | Ranking público de cazadores | pendiente |
+| 753 | Email de bienvenida con las mejores casas | no hecho: necesita a Carlos |
+| 754 | Publicaciones en redes con fotos propias de casas (permitidas) | no hecho: necesita a Carlos (nada se publica en redes sin él) |
+| 755 | Calendario de contenido | no hecho: necesita a Carlos |
+| 756 | Hilos de «casa de la semana» | no hecho: necesita a Carlos |
+| 757 | Vídeos cortos generados con fotos (cuando se permita) | no hecho: necesita a Carlos |
+| 758 | Pinterest de casas | no hecho: necesita a Carlos |
+| 759 | Reddit: respuestas útiles (sin spam) | no hecho: necesita a Carlos |
+| 760 | Foros de expatriados: guías útiles | no hecho: necesita a Carlos |
+| 761 | Colaboraciones con blogs de expatriados | no hecho: necesita a Carlos |
+| 762 | Notas de prensa con estudios propios | no hecho: necesita a Carlos |
+| 763 | Datos para periodistas | ya existía (/press y /research con datos citables) |
+| 764 | Página de prensa con descargas | ya existía (/press) |
+| 765 | Insignia «casa elegida por RealHunt» para agencias | ya existía (/badge para agencias) |
+| 766 | Widget para blogs | ya existía (/embed) |
+| 767 | Enlaces desde otras webs de Carlos (con sentido) | no hecho: necesita a Carlos |
+| 768 | Guest posts en webs de viajes | no hecho: necesita a Carlos |
+| 769 | Podcast/entrevistas | no hecho: necesita a Carlos |
+| 770 | Concursos (sin sorteos engañosos) | no hecho: necesita a Carlos |
+| 771 | Programa de referidos | ya existía (código de invitación) |
+| 772 | Comunidad de cazadores | ya existía (cazadores, /hunter) |
+| 773 | Ranking público de cazadores | ya existía (/leaderboard) |
 | 774 | Agradecimientos públicos a quien propone casas | pendiente |
 | 775 | Encuestas a lectores | pendiente |
 | 776 | Contenido por temporada (verano, Navidad) | pendiente |
 | 777 | Contenido por país en su idioma | pendiente |
-| 778 | SEO para «cheap houses in Denmark» | pendiente |
-| 779 | SEO para «casas baratas en Dinamarca» | pendiente |
+| 778 | SEO para «cheap houses in Denmark» | ya existía (/homes/denmark/cheap) |
+| 779 | SEO para «casas baratas en Dinamarca» | ya existía (/es/homes/denmark) |
 | 780 | SEO para «billige huse» (danés) | pendiente |
-| 781 | SEO para «tanie domy» (polaco) | pendiente |
-| 782 | SEO para «günstige Häuser Dänemark» (alemán) | pendiente |
-| 783 | Respuestas en asistentes de IA (datos claros y citables) | pendiente |
-| 784 | Datos citables con fecha y fuente | pendiente |
-| 785 | Páginas «mejores casas por menos de X» actualizadas | pendiente |
+| 781 | SEO para «tanie domy» (polaco) | ya existía (páginas en polaco) |
+| 782 | SEO para «günstige Häuser Dänemark» (alemán) | ya existía (páginas en alemán) |
+| 783 | Respuestas en asistentes de IA (datos claros y citables) | ya existía (llms.txt, /answers, datos abiertos) |
+| 784 | Datos citables con fecha y fuente | ya existía (cifras con fecha y fuente) |
+| 785 | Páginas «mejores casas por menos de X» actualizadas | ya existía (tramos de precio por país) |
 | 786 | Página «casas de la semana» | pendiente |
-| 787 | Página «bajadas de precio» | pendiente |
-| 788 | Página «recién añadidas» | pendiente |
-| 789 | Email de bajadas de precio | pendiente |
-| 790 | Email de nuevas casas por país | pendiente |
-| 791 | Alertas por Telegram | pendiente |
-| 792 | Alertas por WhatsApp (opt-in) | pendiente |
-| 793 | RSS por filtro | pendiente |
+| 787 | Página «bajadas de precio» | ya existía (/price-drops) |
+| 788 | Página «recién añadidas» | ya existía (/new) |
+| 789 | Email de bajadas de precio | ya existía (bajadas en las alertas por email) |
+| 790 | Email de nuevas casas por país | ya existía (alertas por país) |
+| 791 | Alertas por Telegram | no hecho: necesita a Carlos |
+| 792 | Alertas por WhatsApp (opt-in) | no hecho: necesita a Carlos |
+| 793 | RSS por filtro | en parte 7-dic (RSS por país; no por cada filtro) |
 | 794 | Integración con calendario para visitas | pendiente |
-| 795 | Compartir comparación | pendiente |
+| 795 | Compartir comparación | ya existía (compartir comparación) |
 | 796 | Imagen OG de comparación | pendiente |
 | 797 | Imagen OG de lista guardada | pendiente |
-| 798 | Enlaces cortos | pendiente |
+| 798 | Enlaces cortos | ya existía (enlaces cortos /s/) |
 | 799 | Medir crecimiento semanal | pendiente |
-| 800 | Objetivo: 10.000 visitas/mes | pendiente |
+| 800 | Objetivo: 10.000 visitas/mes | no hecho: necesita a Carlos |
 
 ## Q. Panel interno /hunt/admin (801-850)
 

@@ -19,6 +19,13 @@ export function factsLine(d: MapHome, es = isEs()): string {
 }
 
 /** Homes the visitor already opened (the same record the cards use for "Seen"). */
+/** 7-dic-2026 (list of 1,000, item 733): homes saved in this browser (rh_guest_saves, src/community/guestSaves.ts),
+ * read here without importing that module so the map's script does not grow. */
+export function savedSlugs(raw?: string | null): Set<string> {
+  const s = new Set<string>();
+  try { const v = JSON.parse(raw !== undefined ? raw || "[]" : localStorage.getItem("rh_guest_saves") || "[]"); if (Array.isArray(v)) for (const x of v) if (x && typeof x.slug === "string") s.add(x.slug); } catch { /* storage blocked */ }
+  return s;
+}
 export function seenSlugs(): Set<string> {
   const s = new Set<string>();
   try { for (const x of JSON.parse(localStorage.getItem("rh_seen_cards") || "[]")) if (typeof x === "string") s.add(x); } catch { /* storage blocked */ }

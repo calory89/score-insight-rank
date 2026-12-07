@@ -23,6 +23,9 @@
 .hm-pin.is-top { box-shadow: 0 0 0 2.5px #F2B705, 0 2px 8px rgba(0,0,0,.35); }
 .hm-pin.is-seen { opacity: .78; }
 .hm-pin.is-seen::before { content: "\2713"; margin-right: 3px; font-weight: 800; }
+/* 7-dic-2026 (item 733): a home saved in this browser: full colour and a small bookmark before the price */
+.hm-pin.is-saved { opacity: 1; box-shadow: 0 0 0 2.5px #fff, 0 0 0 4.5px #111, 0 2px 8px rgba(0,0,0,.35); }
+.hm-pin.is-saved::before { content: "\25C6"; margin-right: 3px; font-size: .85em; }
 .hm-pin.is-open { background: #111214 !important; color: #fff !important; opacity: 1; transform: translate(-50%, -100%) scale(1.16); box-shadow: 0 4px 14px rgba(0,0,0,.4); }
 .hm-pin.is-open::after { border-top-color: #111214 !important; }
 .hm-pin.is-hot { opacity: 1; transform: translate(-50%, -100%) scale(1.18); outline: 3px solid #111214; outline-offset: 2px; }

@@ -14,7 +14,7 @@ import { isHighRisk } from "./risksLogic";
 import { isEs, tr } from "@/lib/lang";
 import { Maximize2, Minimize2, Globe, Layers, LocateFixed } from "lucide-react";
 import { MapList, MapEmpty } from "./round10";
-import { factsLine, seenSlugs, groupSize, groupSide, trimmedBox, tone, num, mergeBoxes } from "./mapLogic";
+import { factsLine, seenSlugs, savedSlugs, groupSize, groupSide, trimmedBox, tone, num, mergeBoxes } from "./mapLogic";
 import "./round10.css";
 
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
@@ -233,6 +233,7 @@ export default function HomesMap({ params, rows, focus, around, embedded = false
     // round 10: the card says what the list cards say (score, bedrooms, size, price per m², a price drop), and its
     // photo keeps its place while it loads, so the card no longer grows after it opens
     const seen = seenSlugs();
+    const saved = savedSlugs();
     const scoreOf = (d: Row) => Number((d as any).nota) || 0;
     const popHtml = (d: Row) => {
       const facts = factsLine(d as any, es), score = scoreOf(d), drop = Number((d as any).price_drop) > 0;
@@ -241,8 +242,8 @@ export default function HomesMap({ params, rows, focus, around, embedded = false
     const popOpts = () => ({ maxWidth: popW() + 20, minWidth: popW(), autoPan: false, closeButton: true, className: "hm-popup" } as L.PopupOptions);
     const pinFor = (d: Row) => {
       const isF = !!focus && d.slug === focus;
-      const icon = L.divIcon({ className: "hm-pin-wrap", html: `<span class="hm-pin${isF ? " is-focus" : ""}${seen.has(d.slug) ? " is-seen" : ""}${scoreOf(d) >= 90 ? " is-top" : ""}" style="--pc:${priceColor(d.price_eur).bg};--pf:${priceColor(d.price_eur).fg}">${esc(short(d.price_eur))}</span>`, iconSize: [0, 0], popupAnchor: [0, isF ? -38 : -32] });
-      const mk = L.marker([d.lat!, d.lng!], { icon, zIndexOffset: isF ? 1000 : 0, riseOnHover: true, keyboard: true, title: [money(d.price_eur), scoreOf(d) > 0 ? (es ? "nota " : "score ") + scoreOf(d) : "", factsLine(d as any, es), d.location_name || ""].filter(Boolean).join(" · ") + (seen.has(d.slug) ? (es ? " · ya la has visto" : " · you have seen it") : "") });
+      const icon = L.divIcon({ className: "hm-pin-wrap", html: `<span class="hm-pin${isF ? " is-focus" : ""}${seen.has(d.slug) ? " is-seen" : ""}${saved.has(d.slug) ? " is-saved" : ""}${scoreOf(d) >= 90 ? " is-top" : ""}" style="--pc:${priceColor(d.price_eur).bg};--pf:${priceColor(d.price_eur).fg}">${esc(short(d.price_eur))}</span>`, iconSize: [0, 0], popupAnchor: [0, isF ? -38 : -32] });
+      const mk = L.marker([d.lat!, d.lng!], { icon, zIndexOffset: isF ? 1000 : 0, riseOnHover: true, keyboard: true, title: [money(d.price_eur), scoreOf(d) > 0 ? (es ? "nota " : "score ") + scoreOf(d) : "", factsLine(d as any, es), d.location_name || ""].filter(Boolean).join(" · ") + (seen.has(d.slug) ? (es ? " · ya la has visto" : " · you have seen it") : "") + (saved.has(d.slug) ? (es ? " · guardada" : " · saved") : "") });
       (mk as any)._slug = d.slug;
       mk.bindPopup(popHtml(d), popOpts());
       // Tap a pin: fly in so you can see exactly where it is; the card is fitted once the flight ends.
@@ -295,7 +296,7 @@ export default function HomesMap({ params, rows, focus, around, embedded = false
         for (const d of rows) { const q = m.latLngToLayerPoint([d.lat!, d.lng!]); x += q.x; y += q.y; }
         return { rows, x: x / rows.length, y: y / rows.length };
       }), (rows) => {
-        if (rows.length === 1) return [22 + charW * (lab(rows[0].price_eur) + (seen.has(rows[0].slug) ? 1.6 : 0)), 30, -17];
+        if (rows.length === 1) return [22 + charW * (lab(rows[0].price_eur) + (seen.has(rows[0].slug) || saved.has(rows[0].slug) ? 1.6 : 0)), 30, -17];
         let from = Infinity; for (const d of rows) from = Math.min(from, d.price_eur || 0);
         const side = groupSide(rows.length);
         return [Math.max(side, 24 + 6.4 * (fromLen + lab(from))), side, 0];
