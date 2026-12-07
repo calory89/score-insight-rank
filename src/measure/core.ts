@@ -59,3 +59,19 @@ export function emptySearchKind(q: string, countries: string[]): string {
 
 /** Events of the app (src/lib/rh.ts track) that say a visit was worth something, and their name in the reports. */
 export const VALUE_EVENTS: Record<string, string> = { original_listing_opened: "listing_click", open_post: "listing_click", alert: "alert_created", newsletter: "newsletter_signup", community_save: "home_saved", favorite: "home_saved", want_this: "wants_home", share: "share", auth_confirmed: "account_created" };
+
+/** 7-dic-2026 (list of 1,000, items 627 and 628): a script error, as a short label without personal data. Keeps the
+ * error's kind and a short message with every address, number and quoted text taken out, plus the browser family.
+ * Returns null for errors that are not ours to fix (browser extensions, cross-origin "Script error."). */
+export function errorLabel(message: string, source: string, ua: string): { kind: string; msg: string; browser: string } | null {
+  const m = String(message || "").trim();
+  const src = String(source || "");
+  if (!m || /^Script error\.?$/i.test(m)) return null;
+  if (/^(chrome|moz|safari|safari-web)-extension:/i.test(src)) return null;
+  if (src && !/realhunt|^\/|^$/i.test(src.replace(/^https?:\/\/(www\.)?/i, "").split("/")[0] + "/") && !/^https?:\/\/(www\.)?realhunt\.co/i.test(src)) return null;
+  const kind = /^([A-Z][A-Za-z]*Error)\b/.exec(m)?.[1] || "Error";
+  const msg = m.replace(/^[A-Z][A-Za-z]*Error:\s*/, "").replace(/https?:\/\/\S+/g, "<url>").replace(/(["'`])[^"'`]*\1/g, "<text>").replace(/\d+/g, "#").slice(0, 90);
+  const u = String(ua || "");
+  const browser = /Edg\//.test(u) ? "edge" : /SamsungBrowser/.test(u) ? "samsung" : /Firefox\//.test(u) ? "firefox" : /CriOS|Chrome\//.test(u) ? "chrome" : /Safari\//.test(u) ? "safari" : "other";
+  return { kind, msg, browser };
+}

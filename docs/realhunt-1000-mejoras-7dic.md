@@ -666,34 +666,34 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 601 | Eventos: ver ficha, guardar, ver anuncio, alerta | pendiente |
+| 601 | Eventos: ver ficha, guardar, ver anuncio, alerta | ya existía (eventos rh_value: guardar, ver anuncio, alerta) |
 | 602 | Embudo de búsqueda a ficha a anuncio | pendiente |
 | 603 | Tasa de clic en tarjetas por posición | pendiente |
 | 604 | Casas más vistas por semana | pendiente |
 | 605 | Países más buscados | pendiente |
-| 606 | Búsquedas sin resultados (para captar casas) | pendiente |
+| 606 | Búsquedas sin resultados (para captar casas) | ya existía (evento rh_search_no_results) |
 | 607 | Términos de búsqueda más usados | pendiente |
 | 608 | Tiempo en ficha | pendiente |
 | 609 | Rebote por tipo de página | pendiente |
-| 610 | Tráfico por fuente (Google, Bing, IA) | pendiente |
-| 611 | Tráfico desde asistentes de IA (referer) | pendiente |
-| 612 | Páginas de entrada principales | pendiente |
+| 610 | Tráfico por fuente (Google, Bing, IA) | ya existía (rh_landing con source_kind: buscador, IA, redes, directo) |
+| 611 | Tráfico desde asistentes de IA (referer) | ya existía (rh_ai_referral) |
+| 612 | Páginas de entrada principales | ya existía (landing_family) |
 | 613 | Páginas de salida | pendiente |
-| 614 | Mapa de calor (Clarity) revisado mensualmente | pendiente |
-| 615 | Grabaciones revisadas para fallos de uso | pendiente |
-| 616 | Panel en /seo-report con tráfico | pendiente |
+| 614 | Mapa de calor (Clarity) revisado mensualmente | no hecho: necesita a Carlos (Clarity está, revisarlo es tarea de una persona) |
+| 615 | Grabaciones revisadas para fallos de uso | no hecho: necesita a Carlos |
+| 616 | Panel en /seo-report con tráfico | ya existía (/seo-report) |
 | 617 | Objetivos semanales y resultado | pendiente |
-| 618 | Informe semanal a Carlos por email | pendiente |
+| 618 | Informe semanal a Carlos por email | no hecho: necesita a Carlos (no se envía nada sin su permiso) |
 | 619 | Cohortes de usuarios registrados | pendiente |
 | 620 | Retención de alertas | pendiente |
 | 621 | Bajas de newsletter y motivo | pendiente |
-| 622 | Conversiones a Insider | pendiente |
-| 623 | Ingresos por afiliados | pendiente |
-| 624 | Clics en enlaces de afiliados | pendiente |
+| 622 | Conversiones a Insider | no hecho: necesita a Carlos |
+| 623 | Ingresos por afiliados | no hecho: necesita a Carlos |
+| 624 | Clics en enlaces de afiliados | no hecho: necesita a Carlos |
 | 625 | Pruebas A/B con resultados documentados | pendiente |
 | 626 | Velocidad real por país del visitante | pendiente |
-| 627 | Errores por navegador | pendiente |
-| 628 | Errores por página | pendiente |
+| 627 | Errores por navegador | hecho 7-dic (evento rh_js_error: tipo de error, página y navegador, sin datos personales, solo con consentimiento) |
+| 628 | Errores por página | hecho 7-dic (igual que 627) |
 | 629 | Uso del buscador con IA y coste por búsqueda | pendiente |
 | 630 | Calidad de las casas de la búsqueda en vivo | pendiente |
 | 631 | Casas guardadas por país | pendiente |
@@ -704,13 +704,13 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 636 | Tiempo medio en venta por país | pendiente |
 | 637 | Alertas de cambios bruscos de tráfico | pendiente |
 | 638 | Comparar semanas | pendiente |
-| 639 | Datos de Search Console en el panel | pendiente |
-| 640 | Datos de Bing Webmaster en el panel | pendiente |
-| 641 | Posición media por palabra clave | pendiente |
-| 642 | Palabras clave con impresiones sin clics (mejorar títulos) | pendiente |
-| 643 | Páginas con CTR bajo | pendiente |
-| 644 | Páginas que pierden posiciones | pendiente |
-| 645 | Enlaces entrantes nuevos | pendiente |
+| 639 | Datos de Search Console en el panel | no hecho: necesita a Carlos (acceso a Search Console) |
+| 640 | Datos de Bing Webmaster en el panel | no hecho: necesita a Carlos (acceso a Bing Webmaster) |
+| 641 | Posición media por palabra clave | no hecho: necesita a Carlos |
+| 642 | Palabras clave con impresiones sin clics (mejorar títulos) | no hecho: necesita a Carlos |
+| 643 | Páginas con CTR bajo | no hecho: necesita a Carlos |
+| 644 | Páginas que pierden posiciones | no hecho: necesita a Carlos |
+| 645 | Enlaces entrantes nuevos | no hecho: necesita a Carlos |
 | 646 | Menciones en prensa | pendiente |
 | 647 | Menciones en asistentes de IA (pruebas mensuales) | pendiente |
 | 648 | Encuesta de salida corta | pendiente |
@@ -721,56 +721,56 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 651 | PWA instalable | pendiente |
-| 652 | Icono y pantalla de inicio | pendiente |
-| 653 | Funcionar sin conexión con casas guardadas | pendiente |
-| 654 | Notificaciones push opcionales | pendiente |
-| 655 | Barra de pestañas inferior revisada | pendiente |
-| 656 | Gestos de deslizar entre fotos | pendiente |
-| 657 | Gestos para guardar/descartar (modo descubrir) | pendiente |
-| 658 | Modo «descubrir» tipo tarjetas | pendiente |
-| 659 | Compartir nativo del móvil | pendiente |
-| 660 | Abrir mapas nativos para la ubicación | pendiente |
-| 661 | Botón llamar/WhatsApp al anunciante (registrado) | pendiente |
-| 662 | Teclado numérico en campos de precio | pendiente |
-| 663 | Filtros en hoja inferior | pendiente |
-| 664 | Volver atrás conserva la posición exacta | pendiente |
-| 665 | Carga progresiva de listas | pendiente |
-| 666 | Imágenes adaptadas a pantallas pequeñas | pendiente |
-| 667 | Texto legible sin zoom | pendiente |
+| 651 | PWA instalable | ya existía (manifest standalone y aviso de instalar) |
+| 652 | Icono y pantalla de inicio | ya existía (iconos y manifest) |
+| 653 | Funcionar sin conexión con casas guardadas | en parte (service worker guarda fotos y archivos; las fichas necesitan conexión) |
+| 654 | Notificaciones push opcionales | no hecho: las notificaciones push necesitan un servidor que las envíe; las alertas van por email |
+| 655 | Barra de pestañas inferior revisada | ya existía (barra de pestañas inferior) |
+| 656 | Gestos de deslizar entre fotos | ya existía (deslizar entre fotos) |
+| 657 | Gestos para guardar/descartar (modo descubrir) | ya existía (/swipe) |
+| 658 | Modo «descubrir» tipo tarjetas | ya existía (/swipe) |
+| 659 | Compartir nativo del móvil | ya existía (compartir nativo) |
+| 660 | Abrir mapas nativos para la ubicación | ya existía (enlace a mapas) |
+| 661 | Botón llamar/WhatsApp al anunciante (registrado) | no hecho: necesita a Carlos (no publicamos teléfonos; acuerdos con anunciantes) |
+| 662 | Teclado numérico en campos de precio | ya existía (teclado numérico en precios) |
+| 663 | Filtros en hoja inferior | ya existía (filtros en hoja inferior) |
+| 664 | Volver atrás conserva la posición exacta | ya existía (ScrollKeeper) |
+| 665 | Carga progresiva de listas | ya existía («ver más») |
+| 666 | Imágenes adaptadas a pantallas pequeñas | ya existía (miniaturas y srcset) |
+| 667 | Texto legible sin zoom | ya existía (letra mínima 12 px) |
 | 668 | Botones al alcance del pulgar | pendiente |
 | 669 | Menú simplificado | pendiente |
-| 670 | Modo ahorro de datos | pendiente |
-| 671 | Detección de conexión lenta | pendiente |
-| 672 | Pantallas de carga claras | pendiente |
-| 673 | Evitar ventanas emergentes en móvil | pendiente |
+| 670 | Modo ahorro de datos | ya existía (save-data) |
+| 671 | Detección de conexión lenta | ya existía (conexión lenta) |
+| 672 | Pantallas de carga claras | ya existía (skeletons) |
+| 673 | Evitar ventanas emergentes en móvil | ya existía (sin ventana de email en /map) |
 | 674 | Banner de instalación discreto | pendiente |
-| 675 | Atajo a «mis casas» | pendiente |
+| 675 | Atajo a «mis casas» | ya existía (pestaña Guardadas) |
 | 676 | Widget de casas nuevas (PWA) | pendiente |
 | 677 | Compatibilidad con Safari iOS antiguo | pendiente |
 | 678 | Compatibilidad con Android Go | pendiente |
 | 679 | Pruebas en iPhone SE | pendiente |
 | 680 | Pruebas en Android de gama baja | pendiente |
 | 681 | Orientación horizontal en galería | pendiente |
-| 682 | Zoom en fotos con pellizco | pendiente |
+| 682 | Zoom en fotos con pellizco | ya existía (zoom en el mapa; la galería usa el zoom del navegador) |
 | 683 | Mapa a pantalla completa en móvil | pendiente |
-| 684 | Ubicación del usuario para «casas cerca» | pendiente |
-| 685 | Modo noche automático | pendiente |
-| 686 | Vibración suave al guardar (si se permite) | pendiente |
+| 684 | Ubicación del usuario para «casas cerca» | ya existía («cerca de mí» en el mapa) |
+| 685 | Modo noche automático | ya existía (modo oscuro automático) |
+| 686 | Vibración suave al guardar (si se permite) | ya existía (vibración al guardar) |
 | 687 | Rendimiento en scroll largo | pendiente |
 | 688 | Listas virtualizadas | pendiente |
-| 689 | Imágenes con lazy loading nativo | pendiente |
+| 689 | Imágenes con lazy loading nativo | ya existía (lazy loading nativo) |
 | 690 | Precarga de la siguiente página de resultados | pendiente |
 | 691 | Búsqueda por voz | hecho 7-dic (solo aparece si el navegador puede usar el micrófono; la web lo tiene bloqueado, así que hoy no sale) |
-| 692 | Lector de QR para fichas impresas | pendiente |
-| 693 | Enlaces profundos a fichas | pendiente |
-| 694 | Compartir lista por enlace | pendiente |
-| 695 | Copiar enlace con un toque | pendiente |
-| 696 | Volver arriba con un toque | pendiente |
-| 697 | Avisos sin bloquear la pantalla | pendiente |
+| 692 | Lector de QR para fichas impresas | ya existía (QR en la ficha impresa) |
+| 693 | Enlaces profundos a fichas | ya existía (/deal/<slug>) |
+| 694 | Compartir lista por enlace | ya existía (listas con enlace) |
+| 695 | Copiar enlace con un toque | ya existía (copiar enlace) |
+| 696 | Volver arriba con un toque | ya existía (volver arriba) |
+| 697 | Avisos sin bloquear la pantalla | ya existía (avisos pequeños abajo) |
 | 698 | Reducción de JS en móvil | pendiente |
 | 699 | Medición separada de móvil y escritorio | pendiente |
-| 700 | App store (fase futura) | pendiente |
+| 700 | App store (fase futura) | no hecho: necesita a Carlos |
 
 ## O. Mapa (701-750)
 

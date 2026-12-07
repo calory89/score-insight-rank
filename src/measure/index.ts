@@ -10,9 +10,10 @@
 //   rh_family_view        on every page: page_family, page_lang
 //   rh_value              a saved home, an alert, a click to the original listing...: action, landing_family, source_kind
 //   rh_search_no_results  a search of the site that found nothing: term_kind ("country:croatia" or "other")
+//   rh_js_error           a script error of ours (7-dic-2026): kind, a short message without addresses or text, page_family, browser; at most 5 per page view
 // To read them in GA4 the owner registers page_family, landing_family, source_kind and action as custom dimensions
 // (docs/seo/owner-steps.md).
-import { VALUE_EVENTS, classifySource, emptySearchKind, familyOf, langOf, type Source } from "./core";
+import { VALUE_EVENTS, classifySource, emptySearchKind, errorLabel, familyOf, langOf, type Source } from "./core";
 
 type Landing = Source & { family: string };
 const consent = () => { try { return localStorage.getItem("rh_consent") === "all"; } catch { return false; } };
@@ -83,5 +84,15 @@ export function start() {
     const land = landing();
     send("rh_value", { action, landing_family: land.family, source_kind: land.kind, source: land.source, page_family: familyOf(location.pathname) });
   });
+  // 7-dic-2026 (items 627, 628): script errors by page and browser, so a broken page shows up without a visitor writing in
+  let errs = 0, errPath = "";
+  const onErr = (message: string, source: string) => {
+    if (errPath !== location.pathname) { errPath = location.pathname; errs = 0; }
+    if (++errs > 5) return;
+    const l = errorLabel(message, source, navigator.userAgent);
+    if (l) send("rh_js_error", { kind: l.kind, msg: l.msg, browser: l.browser, page_family: familyOf(location.pathname), page_lang: langOf(location.pathname) });
+  };
+  window.addEventListener("error", (e) => onErr(e.message || String(e.error || ""), e.filename || ""));
+  window.addEventListener("unhandledrejection", (e) => { const r: any = e.reason; onErr(r instanceof Error ? `${r.name}: ${r.message}` : String(r ?? ""), ""); });
   view();
 }
