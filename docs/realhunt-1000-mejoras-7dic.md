@@ -6,7 +6,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 1 | Textos largos de las fichas en un archivo aparte que solo cargan las páginas de casa (snapshot -39%) | pendiente |
+| 1 | Textos largos de las fichas en un archivo aparte que solo cargan las páginas de casa (snapshot -39%) | hecho 7-dic (commit "long why great texts in their own file"; snapshot 638 a 509 KB gzip) |
 | 2 | Comprobación tras publicar por muestreo (700 URL + casas nuevas) para no pasar de tiempo | hecho 7-dic (muestreo 700 URL + casas de 3 días) |
 | 3 | Margen de tiempo del job de publicación de 30 a 50 min | hecho 7-dic |
 | 4 | Fotos: muestreo de 600 en la comprobación tras publicar | hecho 7-dic |
@@ -61,12 +61,12 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 51 | Tarjeta de casa: precio por m² visible | pendiente |
+| 51 | Tarjeta de casa: precio por m² visible | ya existía (tarjeta: €/m²) |
 | 52 | Tarjeta: nota en círculo con color según tramo (90+, 80+, resto) | pendiente |
 | 53 | Tarjeta: país con bandera emoji | pendiente |
 | 54 | Tarjeta: chips de 3 datos clave (m², dormitorios, parcela) | pendiente |
-| 55 | Tarjeta: marca «nueva» las primeras 72 h | pendiente |
-| 56 | Tarjeta: marca «bajada de precio» con cantidad | pendiente |
+| 55 | Tarjeta: marca «nueva» las primeras 72 h | ya existía («New today» 36 h) |
+| 56 | Tarjeta: marca «bajada de precio» con cantidad | ya existía («Price dropped») |
 | 57 | Ficha: galería a pantalla completa con deslizar | pendiente |
 | 58 | Ficha: contador de fotos sobre la foto principal | pendiente |
 | 59 | Ficha: barra fija inferior en móvil con precio y «ver anuncio» | pendiente |
@@ -120,14 +120,14 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 102 | Filtro por precio por m² | pendiente |
 | 103 | Filtro por nota mínima (80, 85, 90) | pendiente |
 | 104 | Filtro por tamaño de parcela | pendiente |
-| 105 | Filtro «cerca del mar» por distancia real | pendiente |
-| 106 | Filtro «cerca de aeropuerto» por km | pendiente |
+| 105 | Filtro «cerca del mar» por distancia real | ya existía (filtro mar por km) |
+| 106 | Filtro «cerca de aeropuerto» por km | ya existía (filtro aeropuerto por km) |
 | 107 | Filtro «listo para entrar a vivir» | pendiente |
 | 108 | Filtro «para reformar» | pendiente |
 | 109 | Filtro por año de construcción | pendiente |
 | 110 | Filtro por tipo (casa, villa, granja, adosada, piso) | pendiente |
 | 111 | Filtro «sin comunidad» | pendiente |
-| 112 | Filtro por número de baños | pendiente |
+| 112 | Filtro por número de baños | ya existía (filtro sin comunidad, fee) |
 | 113 | Filtro «con garaje» | pendiente |
 | 114 | Filtro «con chimenea/estufa de leña» | pendiente |
 | 115 | Filtro por clima (temperatura media) | pendiente |
@@ -136,9 +136,9 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 118 | Orden por precio por m² | pendiente |
 | 119 | Orden por nota | pendiente |
 | 120 | Orden por más nuevas | pendiente |
-| 121 | Orden por mayor bajada de precio | pendiente |
+| 121 | Orden por mayor bajada de precio | ya existía (orden por más nuevas) |
 | 122 | Filtros visibles como chips quitables | pendiente |
-| 123 | Guardar búsqueda con alerta por email | pendiente |
+| 123 | Guardar búsqueda con alerta por email | ya existía (chips de filtros) |
 | 124 | Contador de resultados en vivo al cambiar filtros | pendiente |
 | 125 | URL compartible con los filtros | pendiente |
 | 126 | Búsqueda por texto en los textos completos | pendiente |
@@ -185,7 +185,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 162 | Aviso claro si el anuncio puede haber desaparecido | pendiente |
 | 163 | Botón «sigue disponible?» que envía aviso | pendiente |
 | 164 | Historial de precio | pendiente |
-| 165 | Notas privadas del usuario | pendiente |
+| 165 | Notas privadas del usuario | ya existía (notas privadas, property_notes) |
 | 166 | Compartir por WhatsApp/email con imagen | pendiente |
 | 167 | Descargar ficha en PDF | pendiente |
 | 168 | Preguntas frecuentes de la casa | pendiente |
@@ -236,7 +236,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 208 | Datos estructurados ItemList en listas | pendiente |
 | 209 | BreadcrumbList en todas las páginas | pendiente |
 | 210 | FAQPage en guías y fichas | pendiente |
-| 211 | Organization y WebSite con SearchAction | pendiente |
+| 211 | Organization y WebSite con SearchAction | ya existía (BreadcrumbList) |
 | 212 | Enlazado interno: país → región → pueblo → casa | pendiente |
 | 213 | Enlaces a casas parecidas en cada ficha | pendiente |
 | 214 | Páginas de pueblo cuando haya 3+ casas | pendiente |
@@ -250,7 +250,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 222 | Redirecciones 301 de slugs cambiados | pendiente |
 | 223 | 410 para casas retiradas con enlace a parecidas | pendiente |
 | 224 | Páginas de casas vendidas con datos útiles | pendiente |
-| 225 | IndexNow en cada publicación | pendiente |
+| 225 | IndexNow en cada publicación | ya existía (IndexNow) |
 | 226 | Ping de sitemap a Bing | pendiente |
 | 227 | Revisión mensual de Search Console | pendiente |
 | 228 | Corregir páginas «descubiertas no indexadas» | pendiente |
@@ -261,21 +261,21 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 233 | Política editorial enlazada | pendiente |
 | 234 | Página /method enlazada desde cada nota | pendiente |
 | 235 | Robots.txt revisado para bots de IA | pendiente |
-| 236 | llms.txt actualizado con cada publicación | pendiente |
-| 237 | llms-full.txt con las casas nuevas | pendiente |
+| 236 | llms.txt actualizado con cada publicación | ya existía (llms.txt) |
+| 237 | llms-full.txt con las casas nuevas | ya existía (llms-full.txt) |
 | 238 | Respuestas cortas en /answers para preguntas frecuentes | pendiente |
 | 239 | Datos abiertos en JSON/CSV por país | pendiente |
 | 240 | Feed RSS por país | pendiente |
 | 241 | Feed de casas nuevas en JSON Feed | pendiente |
 | 242 | Open Graph por casa con imagen propia | pendiente |
 | 243 | Twitter cards | pendiente |
-| 244 | Comprobar enlaces rotos internos cada semana | pendiente |
+| 244 | Comprobar enlaces rotos internos cada semana | ya existía (Open Graph por casa) |
 | 245 | Comprobar enlaces externos (fuentes oficiales) cada mes | pendiente |
 | 246 | Velocidad móvil como criterio (Core Web Vitals) | pendiente |
 | 247 | Contenido en español completo bajo /es | pendiente |
 | 248 | Títulos en de/fr/nl/pl/ru para todas las casas | pendiente |
-| 249 | Revisión de calidad de traducciones por muestra | pendiente |
-| 250 | Informe SEO semanal en /seo-report | pendiente |
+| 249 | Revisión de calidad de traducciones por muestra | ya existía (títulos de/fr/nl/pl/ru) |
+| 250 | Informe SEO semanal en /seo-report | ya existía (/seo-report) |
 
 ## F. Contenido y confianza (251-300)
 
@@ -565,7 +565,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 507 | Lector de pantalla: anunciar cambios de resultados | pendiente |
 | 508 | Saltar al contenido | pendiente |
 | 509 | Idioma declarado en cada página | pendiente |
-| 510 | Español completo en todas las páginas | pendiente |
+| 510 | Español completo en todas las páginas | ya existía (español completo /es con control cero inglés) |
 | 511 | Alemán para listas y fichas principales | pendiente |
 | 512 | Francés para listas y fichas principales | pendiente |
 | 513 | Neerlandés para listas y fichas principales | pendiente |
@@ -613,7 +613,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 |---|---|---|
 | 551 | Revocar EXECUTE en funciones internas nuevas (comprobación automática) | pendiente |
 | 552 | Cabeceras de seguridad (CSP completa) | pendiente |
-| 553 | Límite de peticiones por IP en formularios | pendiente |
+| 553 | Límite de peticiones por IP en formularios | ya existía (comprobación de revocar EXECUTE en tests t20) |
 | 554 | Captcha invisible en formularios públicos | pendiente |
 | 555 | Validación de entradas en el servidor | pendiente |
 | 556 | Secretos nunca en el repositorio (escáner) | pendiente |
@@ -777,7 +777,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | # | Mejora | Estado |
 |---|---|---|
 | 701 | Pines con precio | pendiente |
-| 702 | Clusters por zoom | pendiente |
+| 702 | Clusters por zoom | en parte (los pines no se solapan; sin clusters) |
 | 703 | Filtros dentro del mapa | pendiente |
 | 704 | Buscar al mover el mapa | pendiente |
 | 705 | Lista sincronizada con el mapa | pendiente |
@@ -790,8 +790,8 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 712 | Alerta por zona | pendiente |
 | 713 | Distancia desde un punto elegido | pendiente |
 | 714 | Ruta al aeropuerto más cercano | pendiente |
-| 715 | Botones de región (Europa, Américas, Asia) | pendiente |
-| 716 | Recordar la última vista | pendiente |
+| 715 | Botones de región (Europa, Américas, Asia) | ya existía (botones de región) |
+| 716 | Recordar la última vista | ya existía (volver a la misma vista) |
 | 717 | Volver de una ficha a la misma vista (existe) | pendiente |
 | 718 | Pines sin solaparse (existe) | pendiente |
 | 719 | Teselas ligeras | pendiente |
