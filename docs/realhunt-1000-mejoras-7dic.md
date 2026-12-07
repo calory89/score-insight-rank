@@ -336,54 +336,54 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 301 | Guardar casas sin cuenta (en el navegador) y pasarlas a la cuenta al registrarse | pendiente |
+| 301 | Guardar casas sin cuenta (en el navegador) y pasarlas a la cuenta al registrarse | ya existía (se guardan hasta 200 casas sin cuenta, en el navegador) |
 | 302 | Listas con nombre (favoritas, visitar, descartadas) | pendiente |
 | 303 | Notas privadas por casa | pendiente |
-| 304 | Alertas por email de casas nuevas con filtros | pendiente |
-| 305 | Alerta de bajada de precio por casa | pendiente |
+| 304 | Alertas por email de casas nuevas con filtros | ya existía (/alerts y alertas por país y presupuesto en la cuenta) |
+| 305 | Alerta de bajada de precio por casa | en parte (/price-drops y filtro de bajadas; sin aviso por casa) |
 | 306 | Resumen semanal personalizado | pendiente |
-| 307 | Comparador guardado | pendiente |
-| 308 | Compartir una lista con otra persona | pendiente |
-| 309 | Historial de casas vistas | pendiente |
+| 307 | Comparador guardado | ya existía (/compare-homes) |
+| 308 | Compartir una lista con otra persona | ya existía (listas con enlace para compartir) |
+| 309 | Historial de casas vistas | ya existía (vistas hace poco, en la cuenta) |
 | 310 | Ocultar casas descartadas | pendiente |
-| 311 | Perfil de comprador (presupuesto, países, pasaporte) | pendiente |
+| 311 | Perfil de comprador (presupuesto, países, pasaporte) | en parte (país y presupuesto en el perfil; sin pasaporte) |
 | 312 | Recomendaciones según el perfil | pendiente |
-| 313 | Inicio de sesión con enlace mágico | pendiente |
-| 314 | Inicio con Google | pendiente |
-| 315 | Borrar cuenta y datos en un clic | pendiente |
-| 316 | Exportar mis datos | pendiente |
+| 313 | Inicio de sesión con enlace mágico | ya existía (enlace mágico al entrar) |
+| 314 | Inicio con Google | ya existía (entrar con Google) |
+| 315 | Borrar cuenta y datos en un clic | en parte (se pide por email desde la cuenta y se confirma por email) |
+| 316 | Exportar mis datos | ya existía (Descargar mis datos en la cuenta) |
 | 317 | Preferencias de idioma y moneda guardadas | pendiente |
 | 318 | Notificaciones web opcionales | pendiente |
 | 319 | Calculadora de presupuesto total guardada | pendiente |
 | 320 | Lista de tareas de compra por casa | pendiente |
-| 321 | Contactar con el anunciante desde la ficha (registrado) | pendiente |
+| 321 | Contactar con el anunciante desde la ficha (registrado) | no hecho: necesita a Carlos (acuerdos con los anunciantes) |
 | 322 | Pedir más información (formulario a nuestro buzón) | pendiente |
-| 323 | Pedir visita virtual | pendiente |
+| 323 | Pedir visita virtual | no hecho: necesita a Carlos (quién haría las visitas) |
 | 324 | Valorar una casa (útil/no útil) | pendiente |
 | 325 | Informar de anuncio vendido | pendiente |
-| 326 | Proponer una casa (formulario de envío) | pendiente |
+| 326 | Proponer una casa (formulario de envío) | ya existía (/submit) |
 | 327 | Estado de mis envíos | pendiente |
 | 328 | Puntos por casas propuestas aprobadas | pendiente |
-| 329 | Página de perfil del cazador | pendiente |
-| 330 | Ranking de cazadores | pendiente |
+| 329 | Página de perfil del cazador | ya existía (/hunter/<nombre>) |
+| 330 | Ranking de cazadores | ya existía (/leaderboard) |
 | 331 | Insignias por aportaciones | pendiente |
 | 332 | Comentarios moderados en casas | pendiente |
 | 333 | Preguntas a la comunidad | pendiente |
 | 334 | Seguir un país o región | pendiente |
 | 335 | Resumen de novedades del país seguido | pendiente |
-| 336 | Modo «solo 90+» | pendiente |
+| 336 | Modo «solo 90+» | ya existía (filtro rápido por nota mínima) |
 | 337 | Ocultar países que no interesan | pendiente |
 | 338 | Recordatorio de casas guardadas que siguen disponibles | pendiente |
 | 339 | Avisar si una casa guardada desaparece | pendiente |
 | 340 | Dispositivo: sincronizar entre móvil y ordenador | pendiente |
-| 341 | Accesibilidad: tamaño de letra ajustable | pendiente |
+| 341 | Accesibilidad: tamaño de letra ajustable | no hecho: el texto usa tamaños fijos en píxeles; el zoom del navegador (Ctrl +) lo hace mejor |
 | 342 | Atajos para guardar desde la tarjeta | pendiente |
 | 343 | Deshacer al descartar | pendiente |
-| 344 | Vista de lista compacta | pendiente |
+| 344 | Vista de lista compacta | ya existía (vista compacta) |
 | 345 | Vista de cuadrícula | pendiente |
-| 346 | Vista de mapa con lista lateral | pendiente |
+| 346 | Vista de mapa con lista lateral | ya existía (/map con lista) |
 | 347 | Orden personalizado guardado | pendiente |
-| 348 | Búsqueda en lenguaje natural («casa con terreno cerca del mar bajo 60k») | pendiente |
+| 348 | Búsqueda en lenguaje natural («casa con terreno cerca del mar bajo 60k») | ya existía (búsqueda escrita con tus palabras) |
 | 349 | Asistente de búsqueda por chat con límites de coste | pendiente |
 | 350 | Límite diario claro en la búsqueda con IA | pendiente |
 
@@ -393,19 +393,19 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 |---|---|---|
 | 351 | Comprobación nocturna de anuncios vivos en más portales | pendiente |
 | 352 | Marcar «sin confirmar» tras 30 días sin lectura | pendiente |
-| 353 | Retirar automáticamente casas vendidas con dos lecturas | pendiente |
-| 354 | Detectar duplicados por foto (dHash) entre portales | pendiente |
-| 355 | Detectar casas con fotos de IA o renders | pendiente |
+| 353 | Retirar automáticamente casas vendidas con dos lecturas | ya existía (comprobación de anuncios que marca los que desaparecen) |
+| 354 | Detectar duplicados por foto (dHash) entre portales | hecho 7-dic (6.509 fotos comparadas; 7 casas estaban dos veces: la copia nueva vuelve a pendiente y su dirección lleva a la otra) |
+| 355 | Detectar casas con fotos de IA o renders | ya existía (ai_flags y ai_checked en cada casa) |
 | 356 | Detectar marcas de agua en fotos | pendiente |
 | 357 | Detectar fotos sin interior | pendiente |
 | 358 | Detectar subastas y cuotas por palabras en cada idioma | pendiente |
 | 359 | Normalizar tipos de casa entre idiomas | pendiente |
 | 360 | Normalizar m² (vivienda vs parcela) | pendiente |
-| 361 | Avisar de m² imposibles (vivienda > parcela) | pendiente |
-| 362 | Avisar de precios imposibles | pendiente |
+| 361 | Avisar de m² imposibles (vivienda > parcela) | no hecho: revisado 7-dic, 9 casas tienen más m² que parcela y son de dos plantas; no es un error |
+| 362 | Avisar de precios imposibles | hecho 7-dic (revisión: ningún precio por debajo de 3.000 € ni por encima de 3 M€) |
 | 363 | Tipo de cambio diario de fuentes oficiales | pendiente |
 | 364 | Guardar moneda original y precio original | pendiente |
-| 365 | Revisar coordenadas fuera del país | pendiente |
+| 365 | Revisar coordenadas fuera del país | hecho 7-dic (revisión: 14 casas lejos del centro de su país, todas en Canarias y Azores, correctas) |
 | 366 | Geocodificar con nombre de pueblo y comprobar | pendiente |
 | 367 | Distancias reales a costa y aeropuerto | pendiente |
 | 368 | Datos de clima por coordenadas | pendiente |
@@ -416,7 +416,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 373 | Detectar «no apto para vivienda» | pendiente |
 | 374 | Detectar terreno rústico/agrícola sin casa | pendiente |
 | 375 | Copia de seguridad diaria de la tabla de casas | pendiente |
-| 376 | Ensayo con ROLLBACK de cada cambio de datos | pendiente |
+| 376 | Ensayo con ROLLBACK de cada cambio de datos | ya existía (regla fija: copia y ensayo con ROLLBACK antes de cada cambio de datos) |
 | 377 | Informe diario de calidad por email | pendiente |
 | 378 | Panel de calidad en /hunt/admin | pendiente |
 | 379 | Cola de revisión de casas con dudas | pendiente |
@@ -424,8 +424,8 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 381 | Registro de quién aprobó cada casa | pendiente |
 | 382 | Revisión de traducciones automáticas al español | pendiente |
 | 383 | Lista de frases mal traducidas y su arreglo | pendiente |
-| 384 | Arreglo automático de «Pidiendo DKK» | pendiente |
-| 385 | Títulos con el tipo de casa correcto (test) | pendiente |
+| 384 | Arreglo automático de «Pidiendo DKK» | hecho 7-dic (arreglo de «Pidiendo DKK» en las casas de Dinamarca) |
+| 385 | Títulos con el tipo de casa correcto (test) | ya existía (test home-kind) |
 | 386 | Lugares traducibles en los 5 idiomas (test) | pendiente |
 | 387 | Países nuevos con nombre en todos los idiomas (test) | pendiente |
 | 388 | Reglas de compra por país completas | pendiente |
@@ -434,12 +434,12 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 391 | Recalcular notas de forma controlada | pendiente |
 | 392 | Explicar cambios de nota | pendiente |
 | 393 | Detectar casas con precio cambiado | pendiente |
-| 394 | Guardar fotos en almacenamiento propio | pendiente |
+| 394 | Guardar fotos en almacenamiento propio | ya existía (copias propias en realhunt.co/finds) |
 | 395 | Comprobar fotos rotas cada noche | pendiente |
-| 396 | Miniaturas para todas las casas | pendiente |
+| 396 | Miniaturas para todas las casas | ya existía (miniaturas en cada publicación) |
 | 397 | Copias medianas para fotos grandes | pendiente |
-| 398 | Datos de casas en JSONL abierto | pendiente |
-| 399 | API pública de solo lectura documentada | pendiente |
+| 398 | Datos de casas en JSONL abierto | ya existía (/data/homes.jsonl) |
+| 399 | API pública de solo lectura documentada | ya existía (/openapi.json) |
 | 400 | Límite de uso de la API | pendiente |
 
 ## I. Captación de casas (401-450)

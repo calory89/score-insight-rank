@@ -16,6 +16,20 @@
     { "from": "/developers/api", "to": "/research/open-data", "status": 301 },
     { "from": "/find", "to": "/research/find-homes", "status": 301 },
     { "from": "/country-facts", "to": "/research/country-facts", "status": 301 },
-    { "from": "/changelog", "to": "/research/data-changelog", "status": 301 }
+    { "from": "/changelog", "to": "/research/data-changelog", "status": 301 },
+    { "from": "/deal/dk-lyngs-house-53k-0636", "to": "/deal/dk-jestrup-renovated-villa-garden-53k", "status": 301 },
+    { "from": "/es/deal/dk-lyngs-house-53k-0636", "to": "/es/deal/dk-jestrup-renovated-villa-garden-53k", "status": 301 },
+    { "from": "/deal/es-galera-renovated-house-rooftop-terrace-views-95k", "to": "/deal/galera-rooftop-patio-95000", "status": 301 },
+    { "from": "/es/deal/es-galera-renovated-house-rooftop-terrace-views-95k", "to": "/es/deal/galera-rooftop-patio-95000", "status": 301 },
+    { "from": "/deal/terque-stone-terrace-cave-79500", "to": "/deal/es-terque-79k-93348", "status": 301 },
+    { "from": "/es/deal/terque-stone-terrace-cave-79500", "to": "/es/deal/es-terque-79k-93348", "status": 301 },
+    { "from": "/deal/gr-katsidoni-renovated-house-mountain-views-85k", "to": "/deal/gr-katsidoni-renovated-mountain-house-roof-terrace-85k", "status": 301 },
+    { "from": "/es/deal/gr-katsidoni-renovated-house-mountain-views-85k", "to": "/es/deal/gr-katsidoni-renovated-mountain-house-roof-terrace-85k", "status": 301 },
+    { "from": "/deal/gr-mikropoli-renovated-house-garden-80k", "to": "/deal/gr-mikropoli-renovated-house-garden-fireplace-80k", "status": 301 },
+    { "from": "/es/deal/gr-mikropoli-renovated-house-garden-80k", "to": "/es/deal/gr-mikropoli-renovated-house-garden-fireplace-80k", "status": 301 },
+    { "from": "/deal/ro-masloc-family-house-garden-cellar-95k", "to": "/deal/ro-masloc-well-maintained-house-garden-cellar-89k", "status": 301 },
+    { "from": "/es/deal/ro-masloc-family-house-garden-cellar-95k", "to": "/es/deal/ro-masloc-well-maintained-house-garden-cellar-89k", "status": 301 },
+    { "from": "/deal/uy-cuchilla-alta-house-93k-3aym", "to": "/deal/uy-piedras-de-afilar-cabin-studio-beach-garden-93k", "status": 301 },
+    { "from": "/es/deal/uy-cuchilla-alta-house-93k-3aym", "to": "/es/deal/uy-piedras-de-afilar-cabin-studio-beach-garden-93k", "status": 301 }
   ]
 }
