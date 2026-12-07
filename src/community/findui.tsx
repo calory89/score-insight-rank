@@ -3,7 +3,7 @@
 // gets lifestyle chips and saved searches with "N new since last visit". Logic lives in smartsearch.ts.
 import { useEffect, useId, useMemo, useRef, useState, type RefObject } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Bell, BookmarkPlus, BookmarkCheck, Check, Globe, History, Link2, MapPin, Search, X, Sparkles } from "lucide-react";
+import { Bell, BookmarkPlus, BookmarkCheck, Check, Globe, History, Link2, MapPin, Search, X, Sparkles, Mic } from "lucide-react";
 import { isEs } from "@/lib/lang";
 import { recentSearches, pushRecent, dropRecent } from "./round07";
 import { liveHref } from "./livecta";
@@ -197,6 +197,7 @@ export function FindSearch({ value, inputRef }: { value: string; inputRef?: RefO
           placeholder={typeof window !== "undefined" && window.innerWidth < 480 ? (isEs() ? "Prueba: 2 hab. junto al mar" : "Try: 2 bed by the sea") /* block 10: the long hint was cut on phones */ : t("Try: 2 bed by the sea under €150k")} aria-label={t("Search homes")} aria-keyshortcuts="/" enterKeyHint="search" autoComplete="off" spellCheck={false} />
         {text && <button type="button" aria-label={t("Clear search")} onClick={() => { setText(""); inputRef?.current?.focus(); }}><X size={16} /></button>}
         {!text && <kbd className="rf-kbd" aria-hidden="true">/</kbd>}
+        {!text && <VoiceButton onText={(v) => { setText(v); submit(v); }} />}
         <button type="submit" className="rf-go"><Search size={18} aria-hidden="true" /><span>{t("Search")}</span></button>
       </form>
       {showList && (q.length < 2 ? (
@@ -250,6 +251,23 @@ export function FindSearch({ value, inputRef }: { value: string; inputRef?: RefO
 }
 
 // ---------------------------------------------------------------- 4: saved searches store (this device)
+// 7-dic-2026 (list of 1,000, items 136 and 691): say the search instead of typing it, where the browser can listen
+// (Chrome, Edge, Safari). The words go into the box and are searched like typed text; nothing is recorded or sent by us.
+function VoiceButton({ onText }: { onText: (v: string) => void }) {
+  const SR: any = typeof window !== "undefined" ? (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition : null;
+  const [on, setOn] = useState(false);
+  if (!SR) return null;
+  const listen = () => {
+    try {
+      const r = new SR(); r.lang = isEs() ? "es-ES" : "en-US"; r.interimResults = false; r.maxAlternatives = 1;
+      r.onresult = (e: any) => { const v = String(e?.results?.[0]?.[0]?.transcript || "").trim(); if (v) onText(v); };
+      r.onend = () => setOn(false); r.onerror = () => setOn(false);
+      setOn(true); r.start();
+    } catch { setOn(false); }
+  };
+  return <button type="button" className={"rf-voice" + (on ? " is-on" : "")} aria-pressed={on} aria-label={isEs() ? "Buscar con la voz" : "Search by voice"} title={isEs() ? "Buscar con la voz" : "Search by voice"} onClick={listen}><Mic size={16} aria-hidden="true" /></button>;
+}
+
 function useSaved(): [SavedSearch[], (f: (l: SavedSearch[]) => SavedSearch[]) => void] {
   const [list, setList] = useState<SavedSearch[]>(() => loadSaved());
   useEffect(() => { const on = () => setList(loadSaved()); window.addEventListener("rh-saved-searches", on); window.addEventListener("storage", on); return () => { window.removeEventListener("rh-saved-searches", on); window.removeEventListener("storage", on); }; }, []);
