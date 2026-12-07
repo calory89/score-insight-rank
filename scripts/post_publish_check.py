@@ -49,12 +49,34 @@ for k in KEY:
     if s != 200 or len(b) < 500: problems.append(f"{k}: HTTP {s}, {len(b)} bytes")
 
 # Gently (4 at a time): a burst from a GitHub runner gets rate-limited by Cloudflare and would look like an outage.
-res = list(ThreadPoolExecutor(4).map(lambda u: (u, get(u)[0]), urls))
+# 7-dic-2026: the sitemap passed 6,000 URLs and reading them all took 17 minutes, so the browser check after this one
+# ran out of time. Every URL of a home published in the last 3 days is read, plus 700 others chosen at random
+# (a different set each publish, so over a week every page is read). RH_CHECK_ALL=1 reads them all.
+import os as _os
+if not _os.environ.get("RH_CHECK_ALL") and len(urls) > 900:
+    st_, snap_ = get(f"{SITE}/data/rh-static.json")
+    fresh = set()
+    try:
+        cut = time.time() - 3 * 86400
+        for r in json.loads(snap_).get("rows", []):
+            t = r.get("publish_at") or r.get("approved_at") or ""
+            try:
+                import datetime as _dt
+                if _dt.datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp() >= cut: fresh.add(r.get("slug"))
+            except Exception: pass
+    except Exception: pass
+    must = [u for u in urls if any(f"/{s_}" in u for s_ in fresh if s_)]
+    rest = [u for u in urls if u not in set(must)]
+    urls_checked = must + random.sample(rest, min(700, len(rest)))
+    print(f"checking {len(urls_checked)} of {len(urls)} URLs ({len(must)} of homes from the last 3 days)")
+else:
+    urls_checked = urls
+res = list(ThreadPoolExecutor(6).map(lambda u: (u, get(u)[0]), urls_checked))
 codes = {}
 for _, s in res: codes[s] = codes.get(s, 0) + 1
 print("status codes:", codes)
 bad = [(u, s) for u, s in res if s != 200]
-if bad and all(s in (403, 429) for _, s in bad) and len(bad) > len(urls) / 2:
+if bad and all(s in (403, 429) for _, s in bad) and len(bad) > len(urls_checked) / 2:
     print("::warning::most URLs were refused with 403/429 from this runner (rate limit, not an outage); key pages decide")
     bad = []
 problems += [f"{u}: HTTP {s}" for u, s in bad[:30]]
@@ -81,7 +103,10 @@ photos = []
 for r in rows:
     first = next((x for x in (r.get("image_urls") or []) if str(x).startswith("/")), None)
     if first: photos += [first] + ([VARIANTS[first]] if first in VARIANTS else [])
-pres = list(ThreadPoolExecutor(3).map(img, photos))
+# 7-dic-2026: 1,650 homes = 3,300 photo requests; a random 600 (all of them with RH_CHECK_ALL=1) catch a vanished
+# folder just as well (24-oct the whole folder went), in a fraction of the time.
+if not _os.environ.get("RH_CHECK_ALL") and len(photos) > 600: photos = random.sample(photos, 600)
+pres = list(ThreadPoolExecutor(4).map(img, photos))
 small_set = set(VARIANTS.values())
 pbad = [(u, s, ct) for u, s, ct in pres if s != 200 or not ct.startswith("image")]
 small_missing = [u for u, s, ct in pbad if u in small_set]
