@@ -30,6 +30,8 @@
     { "from": "/deal/ro-masloc-family-house-garden-cellar-95k", "to": "/deal/ro-masloc-well-maintained-house-garden-cellar-89k", "status": 301 },
     { "from": "/es/deal/ro-masloc-family-house-garden-cellar-95k", "to": "/es/deal/ro-masloc-well-maintained-house-garden-cellar-89k", "status": 301 },
     { "from": "/deal/uy-cuchilla-alta-house-93k-3aym", "to": "/deal/uy-piedras-de-afilar-cabin-studio-beach-garden-93k", "status": 301 },
-    { "from": "/es/deal/uy-cuchilla-alta-house-93k-3aym", "to": "/es/deal/uy-piedras-de-afilar-cabin-studio-beach-garden-93k", "status": 301 }
+    { "from": "/es/deal/uy-cuchilla-alta-house-93k-3aym", "to": "/es/deal/uy-piedras-de-afilar-cabin-studio-beach-garden-93k", "status": 301 },
+    { "from": "/deal/es-cumbre-del-sol-190k-901839", "to": "/deal/es-cumbre-del-sol-190k-503985", "status": 301 },
+    { "from": "/es/deal/es-cumbre-del-sol-190k-901839", "to": "/es/deal/es-cumbre-del-sol-190k-503985", "status": 301 }
   ]
 }

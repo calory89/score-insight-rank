@@ -886,10 +886,10 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 801 | Vista de pendientes por país | pendiente |
+| 801 | Vista de pendientes por país | ya existía (pendientes en /hunt/admin) |
 | 802 | Aprobar/rechazar con motivo | pendiente |
-| 803 | Vista previa de nota antes de aprobar | pendiente |
-| 804 | Hojas de fotos en el panel | pendiente |
+| 803 | Vista previa de nota antes de aprobar | ya existía (vista previa con lo que falta antes de aprobar) |
+| 804 | Hojas de fotos en el panel | hecho 7-dic (scripts/contact_sheet.py; en el panel se ven todas las fotos en la vista previa) |
 | 805 | Marcar fotos a excluir | pendiente |
 | 806 | Reordenar fotos | pendiente |
 | 807 | Editar textos con vista previa | pendiente |
@@ -897,79 +897,79 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 809 | Editar coordenadas en mapa | pendiente |
 | 810 | Traducciones pendientes | pendiente |
 | 811 | Reparar español con un clic | pendiente |
-| 812 | Ver historial de cambios | pendiente |
+| 812 | Ver historial de cambios | ya existía (historial de cambios por casa) |
 | 813 | Ver quién hizo qué | pendiente |
 | 814 | Estadísticas de calidad | pendiente |
-| 815 | Casas sin confirmar | pendiente |
-| 816 | Casas con informes de vendida | pendiente |
+| 815 | Casas sin confirmar | ya existía (casas sin confirmar) |
+| 816 | Casas con informes de vendida | ya existía (informes de vendida) |
 | 817 | Casas con fotos rotas | pendiente |
-| 818 | Casas duplicadas | pendiente |
-| 819 | Envíos de usuarios | pendiente |
+| 818 | Casas duplicadas | hecho 7-dic (panel «Site state»: casas que parecen repetidas; encontró una en Cumbre del Sol y se pasó a pendiente) |
+| 819 | Envíos de usuarios | ya existía (envíos) |
 | 820 | Mensajes de contacto | pendiente |
-| 821 | Leads | pendiente |
-| 822 | Suscriptores | pendiente |
-| 823 | Alertas activas | pendiente |
-| 824 | Búsquedas en vivo y coste | pendiente |
+| 821 | Leads | ya existía (leads) |
+| 822 | Suscriptores | ya existía (suscriptores) |
+| 823 | Alertas activas | ya existía (alertas) |
+| 824 | Búsquedas en vivo y coste | ya existía (coste de la búsqueda en vivo) |
 | 825 | Límites de IA | pendiente |
-| 826 | Estado de publicación | pendiente |
-| 827 | Último build en vivo | pendiente |
+| 826 | Estado de publicación | hecho 7-dic (build en vivo en el panel) |
+| 827 | Último build en vivo | hecho 7-dic (igual que 826) |
 | 828 | Botón publicar ahora | pendiente |
 | 829 | Botón reconstruir snapshot | pendiente |
 | 830 | Registro de trabajos de GitHub | pendiente |
 | 831 | Errores recientes | pendiente |
 | 832 | Peso de páginas | pendiente |
 | 833 | Velocidad real | pendiente |
-| 834 | Tráfico del día | pendiente |
+| 834 | Tráfico del día | ya existía (visitas) |
 | 835 | Top búsquedas | pendiente |
 | 836 | Búsquedas sin resultado | pendiente |
-| 837 | Países con pocas casas | pendiente |
+| 837 | Países con pocas casas | hecho 7-dic (países con menos de 3 casas en el panel: hoy 15) |
 | 838 | Pueblos cubiertos | pendiente |
 | 839 | Objetivos semanales | pendiente |
 | 840 | Notas internas | pendiente |
-| 841 | Exportar datos | pendiente |
+| 841 | Exportar datos | ya existía (exportar) |
 | 842 | Importar casas por JSON | pendiente |
 | 843 | Plantillas de texto | pendiente |
-| 844 | Lista de frases prohibidas (tono IA, rayas largas) | pendiente |
+| 844 | Lista de frases prohibidas (tono IA, rayas largas) | ya existía (control de rayas largas y tono en cada build) |
 | 845 | Comprobador de textos | pendiente |
 | 846 | Comprobador de traducciones | pendiente |
 | 847 | Comprobador de percentiles por país | pendiente |
 | 848 | Simulador de nota | pendiente |
-| 849 | Acceso solo admins (comprobado) | pendiente |
+| 849 | Acceso solo admins (comprobado) | ya existía (acceso solo admins) |
 
 ## R. Pruebas y calidad de código (851-900)
 
 | # | Mejora | Estado |
 |---|---|---|
-| 850 | Tests de la nota con casos reales | pendiente |
-| 851 | Tests de filtros | pendiente |
+| 850 | Tests de la nota con casos reales | ya existía (nota-logic.test) |
+| 851 | Tests de filtros | ya existía (find-filters, filter-chips) |
 | 852 | Tests de ordenación | pendiente |
-| 853 | Tests de traducción de lugares | pendiente |
-| 854 | Tests de títulos por idioma | pendiente |
-| 855 | Tests de tipo de casa | pendiente |
-| 856 | Tests de precios y monedas | pendiente |
-| 857 | Tests de costes por país | pendiente |
-| 858 | Tests de reglas de compra | pendiente |
-| 859 | Tests de páginas prerenderizadas | pendiente |
-| 860 | Tests de sitemap | pendiente |
-| 861 | Tests de hreflang | pendiente |
-| 862 | Tests de datos estructurados | pendiente |
-| 863 | Tests de accesibilidad | pendiente |
-| 864 | Tests de peso | pendiente |
+| 853 | Tests de traducción de lugares | ya existía (lang-country-names) |
+| 854 | Tests de títulos por idioma | ya existía (lang-pack, lang-texts) |
+| 855 | Tests de tipo de casa | ya existía (home-kind) |
+| 856 | Tests de precios y monedas | ya existía (price-logic) |
+| 857 | Tests de costes por país | ya existía (tools-logic, check-logic) |
+| 858 | Tests de reglas de compra | ya existía (rules-langs) |
+| 859 | Tests de páginas prerenderizadas | ya existía (listings, deal-shell) |
+| 860 | Tests de sitemap | ya existía (seo-polish) |
+| 861 | Tests de hreflang | ya existía (seo-polish, es-urls) |
+| 862 | Tests de datos estructurados | ya existía (home-article) |
+| 863 | Tests de accesibilidad | ya existía (a11y-t17) |
+| 864 | Tests de peso | ya existía (perf-t16, round10-home-weight) |
 | 865 | Tests del worker | pendiente |
-| 866 | Tests de redirecciones | pendiente |
-| 867 | Tests de la búsqueda en vivo | pendiente |
+| 866 | Tests de redirecciones | ya existía (seo-polish, tech-rules) |
+| 867 | Tests de la búsqueda en vivo | ya existía (livesearch-core) |
 | 868 | Tests de alertas | pendiente |
 | 869 | Tests de emails | pendiente |
 | 870 | Tests de formularios | pendiente |
-| 871 | Tests de inicio de sesión | pendiente |
+| 871 | Tests de inicio de sesión | ya existía (auth-access) |
 | 872 | Tests de guardado offline | pendiente |
-| 873 | Tests de comparador | pendiente |
-| 874 | Tests de mapa | pendiente |
+| 873 | Tests de comparador | ya existía (compare-logic, compare-saved) |
+| 874 | Tests de mapa | ya existía (round10-map) |
 | 875 | Tests visuales (capturas) de 10 páginas | pendiente |
-| 876 | Tests en móvil y escritorio | pendiente |
-| 877 | Tests de idiomas | pendiente |
+| 876 | Tests en móvil y escritorio | ya existía (browserCheck tras cada publicación, móvil y escritorio) |
+| 877 | Tests de idiomas | ya existía (lang-*) |
 | 878 | Tests de rendimiento del filtro | pendiente |
-| 879 | Tests de seguridad SQL | pendiente |
+| 879 | Tests de seguridad SQL | ya existía (revocar EXECUTE en tests) |
 | 880 | TypeScript estricto en módulos nuevos | pendiente |
 | 881 | Lint sin avisos | pendiente |
 | 882 | Formato automático | pendiente |
@@ -982,14 +982,14 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 889 | Guía para nuevas sesiones | pendiente |
 | 890 | Plantilla de PR | pendiente |
 | 891 | Revisión automática de PR | pendiente |
-| 892 | CI más rápido (caché) | pendiente |
+| 892 | CI más rápido (caché) | ya existía (caché de npm en CI) |
 | 893 | CI en paralelo | pendiente |
 | 894 | Builds reproducibles | pendiente |
 | 895 | Versionado del snapshot | pendiente |
-| 896 | Migraciones aditivas con ensayo | pendiente |
-| 897 | Scripts con modo prueba | pendiente |
+| 896 | Migraciones aditivas con ensayo | ya existía (regla fija) |
+| 897 | Scripts con modo prueba | ya existía (jobs con ensayo ROLLBACK) |
 | 898 | Registro de decisiones | pendiente |
-| 899 | Changelog | pendiente |
+| 899 | Changelog | ya existía (/research/data-changelog y /corrections) |
 
 ## S. Experiencia de compra (901-950)
 

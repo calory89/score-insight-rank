@@ -280,3 +280,24 @@ export function probeAlarms(p: ProbeStat): ("price_stopped" | "now_blocked")[] {
   if (prevAll >= 5 && all >= 5 && p.prev_blocked / prevAll < 0.3 && p.blocked / all > 0.7) out.push("now_blocked");
   return out;
 }
+
+/** 7-dic-2026 (list of 1,000, items 837 and 818): countries with fewer than `min` live homes (their pages and rules
+ * tests need 3), fewest first; and homes that look listed twice: same country, same price within 1%, same size and, when both have coordinates,
+ * within 3 km of each other (portals place the same house a little apart). */
+export function thinCountries(rows: { country?: string | null }[], min = 3): { country: string; n: number }[] {
+  const c = new Map<string, number>();
+  for (const r of rows) { const k = String(r.country || "").trim(); if (k) c.set(k, (c.get(k) || 0) + 1); }
+  return [...c].filter(([, n]) => n < min).map(([country, n]) => ({ country, n })).sort((a, b) => a.n - b.n || a.country.localeCompare(b.country));
+}
+export function likelyTwins(rows: { slug: string; country?: string | null; price_eur?: number | null; sqm?: number | null; lat?: any; lng?: any }[]): [string, string][] {
+  const out: [string, string][] = [];
+  const by = new Map<string, typeof rows>();
+  for (const r of rows) { if (!r.price_eur || !r.sqm) continue; const k = `${r.country}|${Math.round(r.sqm)}`; by.set(k, [...(by.get(k) || []), r]); }
+  for (const list of by.values()) for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+    const a = list[i], b = list[j];
+    if (Math.abs(a.price_eur! - b.price_eur!) > 0.01 * Math.max(a.price_eur!, b.price_eur!)) continue;
+    const km = kmBetween(a, b);
+    if (km == null || km <= 3) out.push([a.slug, b.slug]);
+  }
+  return out;
+}

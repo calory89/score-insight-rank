@@ -13,7 +13,7 @@ import { money } from "../api";
 import { loadRows } from "../compareTools";
 import { dayLabel } from "../n9/status";
 import { changeLog } from "./HomeExtras";
-import { importIssues, logByHome, portalStats, probeAlarms, unconfirmedQueue, type AdminRow, type ProbeStat } from "./logic";
+import { importIssues, likelyTwins, logByHome, portalStats, probeAlarms, thinCountries, unconfirmedQueue, type AdminRow, type ProbeStat } from "./logic";
 import "./n10.css";
 
 const rpc = (fn: string, args: Record<string, unknown> = {}) => (supabase.rpc as any)(fn, args).then(({ data, error }: any) => {
@@ -168,12 +168,31 @@ function ChangeLog() {
   );
 }
 
+// ------------------------------------------------------------------------------------------ 826, 827, 818, 837 (7-dic-2026)
+/** What is live (build.json, with a query string because the edge keeps it), countries short of homes and homes
+ * that look listed twice. Read-only. */
+function SiteState({ rows }: { rows: AdminRow[] }) {
+  const [b, setB] = useState<any>(null);
+  useEffect(() => { fetch(`/build.json?x=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then(setB).catch(() => setB(null)); }, []);
+  const thin = useMemo(() => thinCountries(rows as any), [rows]);
+  const twins = useMemo(() => likelyTwins(rows as any), [rows]);
+  return (
+    <details className="n10-adm" open>
+      <summary><Globe2 size={16} aria-hidden="true" /> Site state</summary>
+      <p className="n10-fine">{b ? <>Live build <code>{b.commit}</code>, built {day(b.built_at)}, {b.homes} homes, {b.indexable_pages} indexable pages{b.home_checks?.problems?.length ? `, ${b.home_checks.problems.length} home page problems` : ", no home page problems"}.</> : "Could not read build.json."}</p>
+      <p className="n10-fine">{thin.length ? <>Countries with fewer than 3 homes ({thin.length}): {thin.map((t) => `${t.country} ${t.n}`).join(", ")}.</> : "Every country has 3 homes or more."}</p>
+      {twins.length > 0 ? <><p className="n10-fine">Possibly listed twice (same country and size, price within 1%, within 3 km):</p><ul>{twins.slice(0, 20).map(([a, c]) => <li key={a + c}><Link to={`/deal/${a}`}>{a}</Link> · <Link to={`/deal/${c}`}>{c}</Link></li>)}</ul></> : <p className="n10-fine">No homes look listed twice.</p>}
+    </details>
+  );
+}
+
 export default function AdminTools() {
   const rows = useRows();
   if (!rows) return <p className="n10-fine">Loading the homes…</p>;
   return (
     <section className="n10-adm-wrap" aria-label="Checks and data">
       <h2>Checks and data</h2>
+      <SiteState rows={rows} />
       <Unconfirmed rows={rows} />
       <Portals rows={rows} />
       <ChangeLog />

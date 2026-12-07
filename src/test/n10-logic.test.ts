@@ -193,3 +193,16 @@ describe("admin (76, 77, 80)", () => {
     expect(importIssues({ price_eur: 5000, sqm: 800, image_urls: ["a"], source_url: "https://instagram.com/p/1" })).toEqual(["No bedrooms", "No town", "No country", "Only 1 photo", "Advert link is a social post", "Price per m² under €150: check it is not land or a plot size"]);
   });
 });
+
+import { thinCountries, likelyTwins } from "@/community/n10/logic";
+describe("admin site state (7-dic-2026, items 818 and 837)", () => {
+  it("lists countries short of homes, fewest first", () => {
+    const rows = [{ country: "Peru" }, { country: "Spain" }, { country: "Spain" }, { country: "Spain" }, { country: "Georgia" }, { country: "Georgia" }];
+    expect(thinCountries(rows)).toEqual([{ country: "Peru", n: 1 }, { country: "Georgia", n: 2 }]);
+  });
+  it("finds homes with the same country, size and price within 1%", () => {
+    const rows = [{ slug: "a", country: "Spain", price_eur: 190000, sqm: 85 }, { slug: "b", country: "Spain", price_eur: 190000, sqm: 85 }, { slug: "c", country: "Spain", price_eur: 150000, sqm: 85 }, { slug: "d", country: "Italy", price_eur: 190000, sqm: 85 },
+      { slug: "e", country: "Denmark", price_eur: 93000, sqm: 120, lat: 57.0, lng: 9.0 }, { slug: "f", country: "Denmark", price_eur: 93000, sqm: 120, lat: 56.0, lng: 10.0 }];
+    expect(likelyTwins(rows)).toEqual([["a", "b"]]); // e and f: same price and size, 100+ km apart
+  });
+});
