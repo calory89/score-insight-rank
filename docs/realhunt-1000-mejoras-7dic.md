@@ -447,18 +447,18 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | # | Mejora | Estado |
 |---|---|---|
 | 401 | Más portales legibles por país (lista de 181 revisada) | pendiente |
-| 402 | Escáner de Boligsiden por regiones | pendiente |
-| 403 | Escáner de Green-Acres por país | pendiente |
+| 402 | Escáner de Boligsiden por regiones | ya existía (escáner de Boligsiden, claude-ops rh_dk_scan) |
+| 403 | Escáner de Green-Acres por país | ya existía (escáner de Green-Acres, rh_ga_scan) |
 | 404 | Escáner de Coldwell Banker por ciudad | pendiente |
-| 405 | Escáner de myhome.ge (Georgia) | pendiente |
-| 406 | Escáner de olx.ba sin marcas de agua (fuente alternativa) | pendiente |
+| 405 | Escáner de myhome.ge (Georgia) | ya existía (escáner de myhome.ge, rh_ge_scan) |
+| 406 | Escáner de olx.ba sin marcas de agua (fuente alternativa) | no hecho: probado 6-dic, las fotos de olx.ba llevan marca de agua |
 | 407 | Escáner de Centris (Quebec) con su búsqueda propia | pendiente |
 | 408 | Escáner de finn.no (Noruega) | pendiente |
-| 409 | Escáner de infocasas (Perú, Paraguay, Bolivia) | pendiente |
-| 410 | Escáner de otodom con filtros de calidad | pendiente |
-| 411 | Estimador de nota antes de revisar (ahorra tiempo) | pendiente |
+| 409 | Escáner de infocasas (Perú, Paraguay, Bolivia) | en parte (infocasas probado en Perú; pocas casas llegan a 90) |
+| 410 | Escáner de otodom con filtros de calidad | no hecho: probado 6-dic, las casas de Polonia salen por debajo de 90 |
+| 411 | Estimador de nota antes de revisar (ahorra tiempo) | ya existía (estimador de nota antes de revisar) |
 | 412 | Estimador con percentiles actualizados del día | pendiente |
-| 413 | Hojas de contacto de fotos para revisión rápida | pendiente |
+| 413 | Hojas de contacto de fotos para revisión rápida | hecho 7-dic (scripts/contact_sheet.py: una hoja con todas las fotos numeradas por casa) |
 | 414 | Plantilla de texto honesto por casa | pendiente |
 | 415 | Traducciones de títulos automáticas revisadas | pendiente |
 | 416 | Lugares nuevos añadidos solos a los paquetes de idioma | pendiente |
@@ -466,26 +466,26 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 418 | Detección de pueblos ya cubiertos | pendiente |
 | 419 | Prioridad a pueblos y países sin casas | pendiente |
 | 420 | Envíos de usuarios revisados en 48 h | pendiente |
-| 421 | Búsqueda en vivo que publica casas 80+ | pendiente |
+| 421 | Búsqueda en vivo que publica casas 80+ | ya existía (búsqueda en vivo, función realhunt-live-search) |
 | 422 | Revisión humana de las casas de la búsqueda en vivo | pendiente |
-| 423 | Casas de particulares (más baratas) | pendiente |
-| 424 | Acuerdos con agencias para fotos sin marca de agua | pendiente |
-| 425 | Formulario para agencias | pendiente |
-| 426 | Panel de agencias con estadísticas | pendiente |
-| 427 | Feed XML para agencias | pendiente |
-| 428 | Importación por CSV para agencias | pendiente |
-| 429 | Verificación de agencias | pendiente |
-| 430 | Etiqueta «agencia verificada» | pendiente |
-| 431 | Casas exclusivas de RealHunt | pendiente |
-| 432 | Casas off-market (con permiso) | pendiente |
-| 433 | Reglas claras de qué publicamos | pendiente |
+| 423 | Casas de particulares (más baratas) | no hecho: necesita a Carlos (fuentes y permiso de particulares) |
+| 424 | Acuerdos con agencias para fotos sin marca de agua | no hecho: necesita a Carlos (acuerdos con agencias) |
+| 425 | Formulario para agencias | ya existía (/for-agents) |
+| 426 | Panel de agencias con estadísticas | no hecho: necesita a Carlos |
+| 427 | Feed XML para agencias | no hecho: necesita a Carlos |
+| 428 | Importación por CSV para agencias | no hecho: necesita a Carlos |
+| 429 | Verificación de agencias | no hecho: necesita a Carlos |
+| 430 | Etiqueta «agencia verificada» | no hecho: necesita a Carlos |
+| 431 | Casas exclusivas de RealHunt | no hecho: necesita a Carlos |
+| 432 | Casas off-market (con permiso) | no hecho: necesita a Carlos |
+| 433 | Reglas claras de qué publicamos | ya existía (/what-we-reject y /how-we-check-homes) |
 | 434 | Rechazo explicado a quien envía | pendiente |
 | 435 | Cupo diario de revisión | pendiente |
 | 436 | Calendario de tandas por país | pendiente |
 | 437 | Objetivo semanal de casas nuevas | pendiente |
 | 438 | Panel de casas pendientes por país | pendiente |
 | 439 | Recordatorio de casas pendientes > 7 días | pendiente |
-| 440 | Pasar a pendiente casas que bajan de 90 | pendiente |
+| 440 | Pasar a pendiente casas que bajan de 90 | ya existía (regla fija; las de 89 se pasan a pendiente, nunca se borran) |
 | 441 | Volver a revisar casas pendientes cuando cambian los percentiles | pendiente |
 | 442 | Retirar casas con fotos rotas | pendiente |
 | 443 | Retirar casas sin confirmar 60 días | pendiente |
@@ -501,22 +501,22 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 451 | Insider: Top 5 secreto semanal | pendiente |
+| 451 | Insider: Top 5 secreto semanal | ya existía (/insider) |
 | 452 | Prueba gratuita de Insider | pendiente |
-| 453 | Precio claro de Insider | pendiente |
-| 454 | Pago con Stripe revisado | pendiente |
-| 455 | Páginas de planes con comparación | pendiente |
-| 456 | Afiliación con abogados (con aviso) | pendiente |
-| 457 | Afiliación con hipotecas para extranjeros | pendiente |
-| 458 | Afiliación con mudanzas internacionales | pendiente |
-| 459 | Afiliación con seguros de hogar | pendiente |
-| 460 | Afiliación con cambio de divisas | pendiente |
-| 461 | Afiliación con inspección de casas | pendiente |
-| 462 | Informes de compra de pago por casa | pendiente |
-| 463 | Videollamada con experto por país | pendiente |
-| 464 | Paquete «compra acompañada» | pendiente |
-| 465 | Anuncios destacados para agencias (marcados) | pendiente |
-| 466 | Nunca escasez falsa ni rentabilidad prometida | pendiente |
+| 453 | Precio claro de Insider | ya existía (/pricing) |
+| 454 | Pago con Stripe revisado | no hecho: necesita a Carlos (Stripe) |
+| 455 | Páginas de planes con comparación | ya existía (/pricing) |
+| 456 | Afiliación con abogados (con aviso) | no hecho: necesita a Carlos |
+| 457 | Afiliación con hipotecas para extranjeros | no hecho: necesita a Carlos |
+| 458 | Afiliación con mudanzas internacionales | no hecho: necesita a Carlos |
+| 459 | Afiliación con seguros de hogar | no hecho: necesita a Carlos |
+| 460 | Afiliación con cambio de divisas | no hecho: necesita a Carlos |
+| 461 | Afiliación con inspección de casas | no hecho: necesita a Carlos |
+| 462 | Informes de compra de pago por casa | no hecho: necesita a Carlos |
+| 463 | Videollamada con experto por país | no hecho: necesita a Carlos |
+| 464 | Paquete «compra acompañada» | no hecho: necesita a Carlos |
+| 465 | Anuncios destacados para agencias (marcados) | no hecho: necesita a Carlos |
+| 466 | Nunca escasez falsa ni rentabilidad prometida | ya existía (regla fija y /what-we-never-do) |
 | 467 | Métricas de conversión por página | pendiente |
 | 468 | Embudo de registro medido | pendiente |
 | 469 | Pruebas A/B de titulares | pendiente |
@@ -524,33 +524,33 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 471 | Email de bienvenida | pendiente |
 | 472 | Email de casas guardadas sin ver | pendiente |
 | 473 | Email de reactivación | pendiente |
-| 474 | Programa de referidos | pendiente |
+| 474 | Programa de referidos | ya existía (código de invitación en la cuenta) |
 | 475 | Código de descuento para referidos | pendiente |
-| 476 | Página de inversores | pendiente |
-| 477 | Datos para prensa | pendiente |
+| 476 | Página de inversores | no hecho: necesita a Carlos |
+| 477 | Datos para prensa | ya existía (/press) |
 | 478 | Kit de medios | pendiente |
-| 479 | Patrocinio de guías por país (marcado) | pendiente |
+| 479 | Patrocinio de guías por país (marcado) | no hecho: necesita a Carlos |
 | 480 | Informe anual de precios | pendiente |
-| 481 | Venta de datos agregados (sin datos personales) | pendiente |
-| 482 | API de pago para empresas | pendiente |
-| 483 | Widget embebible para blogs | pendiente |
+| 481 | Venta de datos agregados (sin datos personales) | no hecho: necesita a Carlos |
+| 482 | API de pago para empresas | no hecho: necesita a Carlos |
+| 483 | Widget embebible para blogs | ya existía (/embed) |
 | 484 | Insignias para agencias | pendiente |
-| 485 | Panel de ingresos interno | pendiente |
-| 486 | Previsión de ingresos | pendiente |
+| 485 | Panel de ingresos interno | no hecho: necesita a Carlos |
+| 486 | Previsión de ingresos | no hecho: necesita a Carlos |
 | 487 | Coste de infraestructura mensual | pendiente |
 | 488 | Alertas de gasto (no pasar de presupuesto) | pendiente |
-| 489 | Facturación automática | pendiente |
-| 490 | Impuestos de ventas digitales | pendiente |
+| 489 | Facturación automática | no hecho: necesita a Carlos (Stripe) |
+| 490 | Impuestos de ventas digitales | no hecho: necesita a Carlos |
 | 491 | Soporte por email con plantillas | pendiente |
 | 492 | Base de conocimiento | pendiente |
 | 493 | Chat de soporte | pendiente |
 | 494 | Encuestas de satisfacción | pendiente |
 | 495 | NPS trimestral | pendiente |
-| 496 | Testimonios reales | pendiente |
-| 497 | Casos de éxito | pendiente |
-| 498 | Programa de embajadores por país | pendiente |
-| 499 | Eventos/visitas organizadas a zonas | pendiente |
-| 500 | Tienda de guías en PDF | pendiente |
+| 496 | Testimonios reales | no hecho: necesita a Carlos (testimonios reales) |
+| 497 | Casos de éxito | no hecho: necesita a Carlos |
+| 498 | Programa de embajadores por país | no hecho: necesita a Carlos |
+| 499 | Eventos/visitas organizadas a zonas | no hecho: necesita a Carlos |
+| 500 | Tienda de guías en PDF | no hecho: necesita a Carlos |
 
 ## K. Accesibilidad e idiomas (501-550)
 
