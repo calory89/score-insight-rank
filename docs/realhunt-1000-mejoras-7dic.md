@@ -6,7 +6,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 1 | Textos largos de las fichas en un archivo aparte que solo cargan las páginas de casa (snapshot -39%) | hecho 7-dic (commit "long why great texts in their own file"; snapshot 638 a 509 KB gzip) |
+| 1 | Textos largos de las fichas en un archivo aparte que solo cargan las páginas de casa (snapshot -39%) | hecho 7-dic, en vivo (snapshot 664 a 540 KB Brotli; textos completos 218 KB aparte, solo cuando hacen falta) |
 | 2 | Comprobación tras publicar por muestreo (700 URL + casas nuevas) para no pasar de tiempo | hecho 7-dic (muestreo 700 URL + casas de 3 días) |
 | 3 | Margen de tiempo del job de publicación de 30 a 50 min | hecho 7-dic |
 | 4 | Fotos: muestreo de 600 en la comprobación tras publicar | hecho 7-dic |
@@ -151,7 +151,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 133 | «Más baratas en esta región» | pendiente |
 | 134 | Historial de búsquedas recientes | pendiente |
 | 135 | Sugerencias cuando no hay resultados | pendiente |
-| 136 | Búsqueda por voz en móvil | pendiente |
+| 136 | Búsqueda por voz en móvil | hecho 7-dic (botón de micrófono en el buscador) |
 | 137 | Atajos de teclado (/, j, k) | pendiente |
 | 138 | Filtro por idioma del anuncio original | pendiente |
 | 139 | Filtro por agencia o particular | pendiente |
@@ -761,7 +761,7 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 688 | Listas virtualizadas | pendiente |
 | 689 | Imágenes con lazy loading nativo | pendiente |
 | 690 | Precarga de la siguiente página de resultados | pendiente |
-| 691 | Búsqueda por voz | pendiente |
+| 691 | Búsqueda por voz | hecho 7-dic (igual que 136) |
 | 692 | Lector de QR para fichas impresas | pendiente |
 | 693 | Enlaces profundos a fichas | pendiente |
 | 694 | Compartir lista por enlace | pendiente |
