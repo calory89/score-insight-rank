@@ -1,11 +1,12 @@
 // 8-nov-2026 (live search v2): on a home's page, what the AI check said. Homes the live search published carry
 // ai_checked = true until a person approves them in /hunt/admin; why_cheap and ai_flags stay after that.
-import { Sparkles } from "lucide-react";
+import { Sparkles, Check } from "lucide-react";
+import { Link } from "react-router-dom";
 import { t, getLang } from "./i18n";
 import { FLAG_LABEL } from "../../supabase/functions/realhunt-live-search/flags";
 import "./aicheck.css";
 
-type AiRow = { ai_checked?: boolean | null; ai_checked_at?: string | null; why_cheap?: string | null; ai_flags?: string[] | null };
+type AiRow = { ai_checked?: boolean | null; ai_checked_at?: string | null; why_cheap?: string | null; ai_flags?: string[] | null; approved_at?: string | null; publish_at?: string | null };
 
 export const aiDate = (iso?: string | null) => {
   const d = iso ? new Date(iso) : null;
@@ -16,9 +17,14 @@ export const aiDate = (iso?: string | null) => {
 export function AiCheckNote({ d }: { d: AiRow }) {
   const flags = (d.ai_flags || []).filter((f) => FLAG_LABEL[f]);
   const cheap = String(d.why_cheap || "").trim();
-  if (!d.ai_checked && !cheap && !flags.length) return null;
+  // 7-dic-2026 (list of 1,000, items 96 and 196): homes a person approved say so, with the date (approved_at).
+  const personDay = !d.ai_checked ? aiDate(d.approved_at || d.publish_at) : "";
+  const es = getLang() === "es";
+  const person = personDay ? <p className="rh-person-note" role="note"><Check size={15} aria-hidden="true" /><span>{es ? `Revisada por una persona el ${personDay}: fotos, datos y anuncio.` : `Checked by a person on ${personDay}: photos, facts and listing.`} <Link to="/how-we-check-homes">{es ? "Cómo revisamos" : "How we check"}</Link></span></p> : null;
+  if (!d.ai_checked && !cheap && !flags.length) return person;
   return (
     <>
+      {person}
       {d.ai_checked && (
         <div className="rh-ai-note" role="note">
           <p className="rh-ai-head"><Sparkles size={16} aria-hidden="true" /><span>{aiDate(d.ai_checked_at) ? <>{t("Checked by AI on")} {aiDate(d.ai_checked_at)}{", "}{t("not yet by a person")}{"."}</> : t("Checked by AI, not yet by a person.")}</span></p>

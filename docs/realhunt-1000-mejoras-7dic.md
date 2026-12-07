@@ -67,47 +67,47 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 | 54 | Tarjeta: chips de 3 datos clave (m², dormitorios, parcela) | pendiente |
 | 55 | Tarjeta: marca «nueva» las primeras 72 h | ya existía («New today» 36 h) |
 | 56 | Tarjeta: marca «bajada de precio» con cantidad | ya existía («Price dropped») |
-| 57 | Ficha: galería a pantalla completa con deslizar | pendiente |
-| 58 | Ficha: contador de fotos sobre la foto principal | pendiente |
-| 59 | Ficha: barra fija inferior en móvil con precio y «ver anuncio» | pendiente |
+| 57 | Ficha: galería a pantalla completa con deslizar | ya existía (Lightbox (Community.tsx)) |
+| 58 | Ficha: contador de fotos sobre la foto principal | ya existía (contador de fotos (round05/06.css)) |
+| 59 | Ficha: barra fija inferior en móvil con precio y «ver anuncio» | ya existía (StickyMobileCTA) |
 | 60 | Ficha: bloque «por qué es buena» con viñetas cortas | pendiente |
-| 61 | Ficha: nota desglosada en barras por dimensión | pendiente |
-| 62 | Ficha: mapa pequeño estático en vez de interactivo al cargar | pendiente |
-| 63 | Ficha: costes de compra en una tabla clara | pendiente |
+| 61 | Ficha: nota desglosada en barras por dimensión | ya existía (ShareScoreCard / top.tsx) |
+| 62 | Ficha: mapa pequeño estático en vez de interactivo al cargar | ya existía (mapa diferido con whenVisible) |
+| 63 | Ficha: costes de compra en una tabla clara | ya existía (costes de compra (moresheet, /buying-costs)) |
 | 64 | Portada: titular más directo («Casas buenas y baratas, revisadas a mano») | pendiente |
-| 65 | Portada: tres pasos de cómo funciona | pendiente |
-| 66 | Portada: fila de países con número de casas | pendiente |
+| 65 | Portada: tres pasos de cómo funciona | ya existía (homesections.tsx) |
+| 66 | Portada: fila de países con número de casas | ya existía (homesections/round07) |
 | 67 | Portada: casas de la semana en carrusel | pendiente |
-| 68 | Modo oscuro completo y revisado | pendiente |
+| 68 | Modo oscuro completo y revisado | ya existía (modo oscuro (ds.css)) |
 | 69 | Tipografía: escala única para títulos | pendiente |
 | 70 | Espaciado: rejilla de 8 px en todo el sitio | pendiente |
 | 71 | Botones: un solo estilo primario y uno secundario | pendiente |
 | 72 | Colores: contraste AA en todos los textos | pendiente |
-| 73 | Estados vacíos con ilustración y sugerencia | pendiente |
-| 74 | Página 404 con buscador y casas populares | pendiente |
+| 73 | Estados vacíos con ilustración y sugerencia | ya existía (estados vacíos (round10.tsx, v6.tsx)) |
+| 74 | Página 404 con buscador y casas populares | ya existía (NotFound.tsx) |
 | 75 | Pie de página más corto en móvil | pendiente |
 | 76 | Cabecera: buscador siempre visible en escritorio | pendiente |
-| 77 | Iconos de categorías (pueblo, playa, campo, ciudad) | pendiente |
+| 77 | Iconos de categorías (pueblo, playa, campo, ciudad) | ya existía (iconos por categoría (v6.tsx)) |
 | 78 | Fotos con proporción fija 4:3 en tarjetas | pendiente |
 | 79 | Esquinas y sombras coherentes en tarjetas y modales | pendiente |
-| 80 | Animación suave al guardar una casa | pendiente |
+| 80 | Animación suave al guardar una casa | hecho 7-dic (animación del corazón al guardar, sin movimiento si se pide reducirlo) |
 | 81 | Página de país: cabecera con foto típica del país (propia) | pendiente |
-| 82 | Página de país: datos clave (precio medio, nº casas, coste compra) | pendiente |
-| 83 | Página de comparación: tabla con columnas fijas | pendiente |
-| 84 | Mapa: pin con precio corto (45k) | pendiente |
+| 82 | Página de país: datos clave (precio medio, nº casas, coste compra) | ya existía (countries.tsx (mediana)) |
+| 83 | Página de comparación: tabla con columnas fijas | ya existía (comparador con columnas fijas (ds.css)) |
+| 84 | Mapa: pin con precio corto (45k) | ya existía (pines con precio (homesmap.tsx)) |
 | 85 | Mapa: tarjeta inferior al tocar un pin | pendiente |
 | 86 | Formularios con etiquetas visibles y ayuda | pendiente |
 | 87 | Mensajes de error en lenguaje claro | pendiente |
 | 88 | Avisos (toasts) que no tapan botones | pendiente |
-| 89 | Banner de cookies más pequeño | pendiente |
-| 90 | Indicador de idioma claro (EN/ES) | pendiente |
+| 89 | Banner de cookies más pequeño | ya existía (banner de cookies) |
+| 90 | Indicador de idioma claro (EN/ES) | ya existía (selector de idioma (moresheet)) |
 | 91 | Logotipo en SVG optimizado | pendiente |
-| 92 | Favicon y icono de app para iPhone/Android | pendiente |
+| 92 | Favicon y icono de app para iPhone/Android | ya existía (apple-touch-icon y manifest) |
 | 93 | Imagen para compartir (OG) por página de país | pendiente |
-| 94 | Diseño de impresión para la ficha | pendiente |
-| 95 | Tablas responsivas en móvil (scroll horizontal con sombra) | pendiente |
-| 96 | Badges de verificación («fotos revisadas a mano») | pendiente |
-| 97 | Línea de tiempo de precio en la ficha | pendiente |
+| 94 | Diseño de impresión para la ficha | ya existía (@media print) |
+| 95 | Tablas responsivas en móvil (scroll horizontal con sombra) | ya existía (overflow-x en tablas) |
+| 96 | Badges de verificación («fotos revisadas a mano») | hecho 7-dic («Revisada por una persona el <fecha>» en la ficha) |
+| 97 | Línea de tiempo de precio en la ficha | ya existía (historial de precio (n10/HomeExtras)) |
 | 98 | Microcopias revisadas para que no suenen a IA | pendiente |
 | 99 | Página «Sobre nosotros» con historia real del fundador (pendiente de datos de Carlos) | pendiente |
 | 100 | Guía de estilo interna en docs/brand | pendiente |
@@ -116,111 +116,111 @@ Pedido de Carlos: «haz e implementa 1000 mejoras, diseño, funcionalidades, etc
 
 | # | Mejora | Estado |
 |---|---|---|
-| 101 | Buscador con autocompletado de países, regiones y pueblos | pendiente |
-| 102 | Filtro por precio por m² | pendiente |
-| 103 | Filtro por nota mínima (80, 85, 90) | pendiente |
+| 101 | Buscador con autocompletado de países, regiones y pueblos | ya existía (autocompletado (findui/smartsearch)) |
+| 102 | Filtro por precio por m² | ya existía (€/m² en búsqueda (smartsearch)) |
+| 103 | Filtro por nota mínima (80, 85, 90) | ya existía (min_score) |
 | 104 | Filtro por tamaño de parcela | pendiente |
 | 105 | Filtro «cerca del mar» por distancia real | ya existía (filtro mar por km) |
 | 106 | Filtro «cerca de aeropuerto» por km | ya existía (filtro aeropuerto por km) |
-| 107 | Filtro «listo para entrar a vivir» | pendiente |
-| 108 | Filtro «para reformar» | pendiente |
-| 109 | Filtro por año de construcción | pendiente |
-| 110 | Filtro por tipo (casa, villa, granja, adosada, piso) | pendiente |
+| 107 | Filtro «listo para entrar a vivir» | ya existía (smartsearch «move-in») |
+| 108 | Filtro «para reformar» | ya existía (smartsearch «renovation») |
+| 109 | Filtro por año de construcción | ya existía (year_built (compareLogic)) |
+| 110 | Filtro por tipo (casa, villa, granja, adosada, piso) | ya existía (filtro ptype) |
 | 111 | Filtro «sin comunidad» | pendiente |
 | 112 | Filtro por número de baños | ya existía (filtro sin comunidad, fee) |
-| 113 | Filtro «con garaje» | pendiente |
-| 114 | Filtro «con chimenea/estufa de leña» | pendiente |
-| 115 | Filtro por clima (temperatura media) | pendiente |
-| 116 | Filtro por coste total de compra (precio + impuestos) | pendiente |
-| 117 | Filtro «puede comprar un extranjero» según pasaporte | pendiente |
-| 118 | Orden por precio por m² | pendiente |
-| 119 | Orden por nota | pendiente |
+| 113 | Filtro «con garaje» | ya existía (garaje (smartsearch, dims)) |
+| 114 | Filtro «con chimenea/estufa de leña» | ya existía (chimenea/estufa (smartsearch)) |
+| 115 | Filtro por clima (temperatura media) | ya existía (clima (placeplus)) |
+| 116 | Filtro por coste total de compra (precio + impuestos) | ya existía (precio total (homecards, compareLogic)) |
+| 117 | Filtro «puede comprar un extranjero» según pasaporte | ya existía (/can-i-buy) |
+| 118 | Orden por precio por m² | ya existía (orden ppsqm) |
+| 119 | Orden por nota | ya existía (orden por nota) |
 | 120 | Orden por más nuevas | pendiente |
 | 121 | Orden por mayor bajada de precio | ya existía (orden por más nuevas) |
-| 122 | Filtros visibles como chips quitables | pendiente |
+| 122 | Filtros visibles como chips quitables | ya existía (chips de filtros) |
 | 123 | Guardar búsqueda con alerta por email | ya existía (chips de filtros) |
-| 124 | Contador de resultados en vivo al cambiar filtros | pendiente |
-| 125 | URL compartible con los filtros | pendiente |
+| 124 | Contador de resultados en vivo al cambiar filtros | ya existía (contador de resultados) |
+| 125 | URL compartible con los filtros | ya existía (filtros en la URL) |
 | 126 | Búsqueda por texto en los textos completos | pendiente |
-| 127 | Sinónimos en español (finca, cortijo, masía) | pendiente |
+| 127 | Sinónimos en español (finca, cortijo, masía) | ya existía (sinónimos (smartsearch)) |
 | 128 | Sinónimos en danés y polaco para nombres de tipos | pendiente |
-| 129 | Corregir faltas en la búsqueda (Dinamarca/Dinamrca) | pendiente |
-| 130 | Búsqueda por presupuesto en otras monedas | pendiente |
+| 129 | Corregir faltas en la búsqueda (Dinamarca/Dinamrca) | ya existía (búsqueda tolerante (smartsearch)) |
+| 130 | Búsqueda por presupuesto en otras monedas | ya existía (monedas (smartsearch)) |
 | 131 | Búsqueda por región en el mapa (dibujar zona) | pendiente |
-| 132 | «Casas parecidas» en cada ficha | pendiente |
+| 132 | «Casas parecidas» en cada ficha | ya existía (casas parecidas (community_similar)) |
 | 133 | «Más baratas en esta región» | pendiente |
-| 134 | Historial de búsquedas recientes | pendiente |
+| 134 | Historial de búsquedas recientes | ya existía (búsquedas recientes (findui)) |
 | 135 | Sugerencias cuando no hay resultados | pendiente |
 | 136 | Búsqueda por voz en móvil | hecho 7-dic (botón de micrófono en el buscador) |
 | 137 | Atajos de teclado (/, j, k) | pendiente |
 | 138 | Filtro por idioma del anuncio original | pendiente |
-| 139 | Filtro por agencia o particular | pendiente |
+| 139 | Filtro por agencia o particular | ya existía (agencia/particular (extras)) |
 | 140 | Filtro «fotos de interior» | pendiente |
 | 141 | Filtro por distancia a ciudad grande | pendiente |
 | 142 | Filtro por conexión a internet (fibra) cuando conste | pendiente |
-| 143 | Filtro por estado del anuncio confirmado en 30 días | pendiente |
+| 143 | Filtro por estado del anuncio confirmado en 30 días | ya existía (confirmado en 30 días (fresh)) |
 | 144 | Búsqueda «primera línea de playa» | pendiente |
 | 145 | Búsqueda «pueblo con servicios» (colegio, tienda) | pendiente |
 | 146 | Búsqueda por tiempo en coche a un aeropuerto | pendiente |
-| 147 | Resultados agrupados por país | pendiente |
-| 148 | Mostrar el rango de precios del resultado | pendiente |
-| 149 | Exportar resultados a CSV | pendiente |
-| 150 | Comparar hasta 4 casas desde los resultados | pendiente |
+| 147 | Resultados agrupados por país | ya existía (por país) |
+| 148 | Mostrar el rango de precios del resultado | ya existía (rango de precios (smartsearch)) |
+| 149 | Exportar resultados a CSV | ya existía (CSV (compareSaved)) |
+| 150 | Comparar hasta 4 casas desde los resultados | ya existía (comparador) |
 
 ## D. Ficha de casa (151-200)
 
 | # | Mejora | Estado |
 |---|---|---|
 | 151 | Datos clave arriba: precio, m², parcela, dormitorios, baños, año | pendiente |
-| 152 | Precio en la moneda del visitante (EUR, USD, DKK, GBP) | pendiente |
+| 152 | Precio en la moneda del visitante (EUR, USD, DKK, GBP) | ya existía (monedas) |
 | 153 | Coste total estimado de compra por país | pendiente |
-| 154 | Cuota mensual de hipoteca orientativa | pendiente |
-| 155 | Distancia al aeropuerto con nombre | pendiente |
-| 156 | Distancia a la playa/lago más cercano | pendiente |
+| 154 | Cuota mensual de hipoteca orientativa | ya existía (hipoteca) |
+| 155 | Distancia al aeropuerto con nombre | ya existía (aeropuerto) |
+| 156 | Distancia a la playa/lago más cercano | ya existía (mar/lago (sea_km)) |
 | 157 | Distancia a supermercado y colegio cuando conste | pendiente |
-| 158 | Riesgo de inundación y ruido explicado | pendiente |
-| 159 | Clima de la zona (medias) | pendiente |
-| 160 | «Qué falta saber» (datos no confirmados) | pendiente |
-| 161 | Fecha de la última comprobación del anuncio | pendiente |
-| 162 | Aviso claro si el anuncio puede haber desaparecido | pendiente |
-| 163 | Botón «sigue disponible?» que envía aviso | pendiente |
-| 164 | Historial de precio | pendiente |
+| 158 | Riesgo de inundación y ruido explicado | ya existía (riesgos (risks.tsx)) |
+| 159 | Clima de la zona (medias) | ya existía (clima (placeplus)) |
+| 160 | «Qué falta saber» (datos no confirmados) | ya existía («qué falta saber» (n10 unknowns)) |
+| 161 | Fecha de la última comprobación del anuncio | ya existía (fecha de comprobación (src_ok_at)) |
+| 162 | Aviso claro si el anuncio puede haber desaparecido | ya existía (aviso anuncio desaparecido (n9)) |
+| 163 | Botón «sigue disponible?» que envía aviso | ya existía («¿sigue disponible?») |
+| 164 | Historial de precio | ya existía (historial de precio) |
 | 165 | Notas privadas del usuario | ya existía (notas privadas, property_notes) |
-| 166 | Compartir por WhatsApp/email con imagen | pendiente |
-| 167 | Descargar ficha en PDF | pendiente |
-| 168 | Preguntas frecuentes de la casa | pendiente |
-| 169 | Explicación de cada dimensión de la nota | pendiente |
-| 170 | Comparar con la media del país | pendiente |
-| 171 | Comparar con la media de la región | pendiente |
+| 166 | Compartir por WhatsApp/email con imagen | ya existía (WhatsApp (shareRow)) |
+| 167 | Descargar ficha en PDF | ya existía (PDF/imprimir) |
+| 168 | Preguntas frecuentes de la casa | ya existía (FAQPage (homeArticle)) |
+| 169 | Explicación de cada dimensión de la nota | ya existía (explicación de dimensiones (dims.ts)) |
+| 170 | Comparar con la media del país | ya existía (vs país (sqmLogic, ficha-b16)) |
+| 171 | Comparar con la media de la región | ya existía (vs región (homeArticle)) |
 | 172 | Fotos ordenadas: fachada primero | pendiente |
 | 173 | Pie de foto por estancia cuando se sepa | pendiente |
 | 174 | Plano si el anuncio lo trae | pendiente |
-| 175 | Vídeo o tour 360 si el anuncio lo trae | pendiente |
-| 176 | Mapa con la zona aproximada (privacidad) | pendiente |
-| 177 | Enlace al anuncio original solo para usuarios registrados | pendiente |
-| 178 | Información del vendedor (agencia/particular) | pendiente |
+| 175 | Vídeo o tour 360 si el anuncio lo trae | ya existía (vídeo (api, Community)) |
+| 176 | Mapa con la zona aproximada (privacidad) | ya existía (zona aproximada) |
+| 177 | Enlace al anuncio original solo para usuarios registrados | ya existía (enlace al anuncio solo registrados) |
+| 178 | Información del vendedor (agencia/particular) | ya existía (fuente/agencia) |
 | 179 | Idioma original del anuncio | pendiente |
 | 180 | Traducción del texto del anuncio | pendiente |
-| 181 | Calculadora de reforma orientativa | pendiente |
-| 182 | Impuesto anual estimado | pendiente |
-| 183 | Gastos de comunidad grandes y claros | pendiente |
-| 184 | Seguro de hogar orientativo | pendiente |
-| 185 | Etiqueta energética cuando conste | pendiente |
+| 181 | Calculadora de reforma orientativa | ya existía (reforma (n10/HomeExtras)) |
+| 182 | Impuesto anual estimado | ya existía (impuesto anual (tax_annual)) |
+| 183 | Gastos de comunidad grandes y claros | ya existía (comunidad grande y clara (CostBadge)) |
+| 184 | Seguro de hogar orientativo | ya existía (seguro) |
+| 185 | Etiqueta energética cuando conste | ya existía (energía (n10 unknowns)) |
 | 186 | Año de tejado/ventanas cuando conste | pendiente |
 | 187 | Tamaño de parcela con comparación visual (campos de fútbol) | pendiente |
 | 188 | Puntos fuertes y débiles honestos | pendiente |
-| 189 | «Por qué es barata» cuando lo sea | pendiente |
-| 190 | Casas vendidas parecidas (precio real) | pendiente |
-| 191 | Enlaces a guía de compra del país | pendiente |
-| 192 | Enlaces a costes del país | pendiente |
-| 193 | Botón guardar visible | pendiente |
+| 189 | «Por qué es barata» cuando lo sea | ya existía («por qué es barata» (why_cheap)) |
+| 190 | Casas vendidas parecidas (precio real) | ya existía (vendidas (n9)) |
+| 191 | Enlaces a guía de compra del país | ya existía (enlaces a /guide) |
+| 192 | Enlaces a costes del país | ya existía (enlaces a /costs) |
+| 193 | Botón guardar visible | ya existía (botón guardar) |
 | 194 | Botón alerta de bajada de precio | pendiente |
-| 195 | Contador de personas que la han guardado | pendiente |
-| 196 | Etiqueta «revisada a mano» con fecha | pendiente |
-| 197 | Bloque de confianza: cómo comprobamos | pendiente |
-| 198 | Datos estructurados completos (Offer, Place, Residence) | pendiente |
-| 199 | Versión .md para asistentes de IA | pendiente |
-| 200 | Enlace «informar de un error» | pendiente |
+| 195 | Contador de personas que la han guardado | ya existía (guardados) |
+| 196 | Etiqueta «revisada a mano» con fecha | hecho 7-dic (igual que 96, con fecha de aprobación) |
+| 197 | Bloque de confianza: cómo comprobamos | ya existía (/how-we-check-homes) |
+| 198 | Datos estructurados completos (Offer, Place, Residence) | ya existía (datos estructurados) |
+| 199 | Versión .md para asistentes de IA | ya existía (/deal/<slug>.md) |
+| 200 | Enlace «informar de un error» | ya existía («Report a problem») |
 
 ## E. SEO técnico (201-250)
 

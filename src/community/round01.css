@@ -97,3 +97,6 @@
   .hunt .hv-home .hx-hero > .r1-stats li:has(a.r1-stat-link) { transition: border-color .15s, background-color .15s; }
   .hunt .hv-home .hx-hero > .r1-stats li:has(a.r1-stat-link:hover) { border-color: var(--c-ink-3); background: var(--c-surface); }
 }
+/* 7-dic-2026 (list of 1,000, item 80): the heart gives a short pop when a home is saved (not with reduced motion) */
+@keyframes rh-save-pop { 0% { transform: scale(1); } 40% { transform: scale(1.28); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: no-preference) { .hunt .hv-save.is-on svg { animation: rh-save-pop .32s ease-out; } }
