@@ -586,8 +586,12 @@ function build(root: string, es?: EsPass) {
     page(url, `${p.title} · RealHunt`, p.desc, abs(p.image),
       `<main class="rh-static"><article><nav><a href="/">RealHunt</a> › <a href="/blog">Research</a></nav><h1>${esc(p.title)}</h1><p>${esc(p.desc)}</p><p>${esc(p.author)} · <time datetime="${esc(p.date)}">${esc(p.date)}</time></p>${p.html}</article><h2>More</h2><ul>${posts.filter((x) => x.slug !== p.slug).map(card).join("")}</ul></main>`,
       [{ "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.desc, image: [abs(p.image)], datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: url,
+         keywords: (p.tags || []).join(", ") || undefined, wordCount: String(p.html || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length,
+         ...(Array.isArray(p.key_facts) && p.key_facts.length ? { abstract: p.key_facts.join(" ") } : {}),
          author: { "@type": "Organization", name: p.author, url: SITE + "/blog" }, publisher: { "@type": "Organization", "@id": SITE + "/#organization", name: "RealHunt", logo: { "@type": "ImageObject", url: SITE + "/favicon.png", width: 512, height: 512 } } },
-       crumbs([["RealHunt", SITE + "/"], ["Research", SITE + "/blog"], [p.title, url]])],
+       crumbs([["RealHunt", SITE + "/"], ["Research", SITE + "/blog"], [p.title, url]]),
+       // 10-dic-2026: posts with a faq field also get FAQPage data (the questions are visible in the post body)
+       ...(Array.isArray(p.faq) && p.faq.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faq.map(([q, a]: [string, string]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] : [])],
       { lastmod: day(p.updated || p.date), group: "content", head: blogRss });
   }
   // RSS of the latest 30 posts (/blog/rss.xml), linked from the head of every blog page.

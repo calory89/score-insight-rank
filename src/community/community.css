@@ -2516,6 +2516,12 @@ html.rh-dark, html.rh-dark body { background: #0C0D0E; }
 .rh-home img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; background: #DFE0E2; }
 .rh-home figcaption { display: grid; gap: 2px; margin-top: 8px; font-size: 15px; line-height: 1.35; }
 .rh-home figcaption span { font-size: 13px; color: #5E6269; }
+.rh-tldr { margin: 18px 0; padding: 14px 18px; border-radius: 16px; background: #F3F4F5; }
+.rh-tldr h2 { margin-top: 0 !important; font-size: 18px; }
+.rh-tldr ul { margin: 0; padding-left: 18px; }
+.rh-table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 14px; display: block; overflow-x: auto; }
+.rh-table th, .rh-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #E4E5E7; white-space: nowrap; }
+.rh-table th { font-weight: 600; color: #5E6269; }
 .rh-home figcaption em { font-size: 13px; }
 .rh-homes { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin: 18px 0; }
 .rh-homes .rh-home { margin: 0; }

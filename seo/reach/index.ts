@@ -29,6 +29,15 @@ import { TRUST_PAGES } from "../trustPages";
 
 export type ReachCtx = { root: string; page: PageFn; rows: Row[]; dest: Record<string, any>; guides: Record<string, any>; today: string; image: string };
 const readJson = (f: string, d: any = {}) => { const p = path.resolve(process.cwd(), f); try { return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : d; } catch { return d; } };
+/** 10-dic-2026: every research article, newest first, with its one-line summary, so an assistant can cite the study itself. */
+function researchSection(lang: "en" | "es", ok: (u: string) => boolean): string {
+  const posts = (readJson(lang === "es" ? "src/data/blog-es.json" : "src/data/blog.json", []) as any[])
+    .filter((p) => p?.slug && /^[a-z0-9-]+$/.test(p.slug)).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const base = lang === "es" ? `${SITE}/es/blog/` : `${SITE}/blog/`;
+  const lines = posts.filter((p) => ok(base + p.slug)).map((p) => `- [${String(p.title).replace(/[\[\]]/g, "")}](${base}${p.slug}) (${p.date}): ${String(p.desc || "").replace(/\s+/g, " ").trim()}`);
+  if (!lines.length) return "";
+  return (lang === "es" ? "## Estudios y artículos\n\nCada artículo usa solo casas y cifras de RealHunt, con la fecha de los datos.\n\n" : "## Research articles\n\nEach article uses only RealHunt homes and figures, dated.\n\n") + lines.join("\n") + "\n\n";
+}
 /** The company behind the site, as printed on its legal pages (src/lib/rh.ts COMPANY). */
 export const COMPANY = { legalName: "Equinox Investment Group LLC", street: "30 N Gould St Ste N", city: "Sheridan", region: "WY", postalCode: "82801", country: "US", countryName: "United States" };
 
@@ -211,6 +220,7 @@ export function writeLlms(root: string, idx: Indexed, rows: Row[], today: string
       const rest = at >= 0 ? (cs ? txt.slice(0, at) + block + cs : txt.slice(0, at) + block + txt.slice(at)) : txt.replace(/\n*$/, "\n\n") + block + cs;
       let full = fixLlmsHead(rest, rows, when);
       full = insertBefore(full, "## Data to quote", intentSections(root, (u) => idx.has(u), rows, "en"), "## The best pages for what you came for");
+      full = insertBefore(full, "## Data to quote", researchSection("en", (u) => idx.has(u)), "## Research articles");
       if (extra.byCountry?.length) full = insertBefore(full, "## Countries", `## One file per country\n\nEach file holds the country's listing page, its buying guide and costs, and every home: ${SITE}/llms/<country>.txt\n\n${extra.byCountry.map((c) => `- [${c.name}](${SITE}/llms/${c.key}.txt): ${c.homes} homes`).join("\n")}\n\n`, "## One file per country");
       fs.writeFileSync(llms, full);
       out.en = true;
@@ -228,6 +238,7 @@ export function writeLlms(root: string, idx: Indexed, rows: Row[], today: string
       + `Hoy: ${sc.homes} casas en ${sc.countries} países (un país cuenta a partir de 3 casas). Actualizado el ${when}. Índice en inglés, con todas las páginas: ${SITE}/llms.txt. Los textos y las cifras se pueden citar con un enlace a la página de origen (CC BY 4.0); las normas, los impuestos y los gastos son información general, no asesoramiento jurídico ni fiscal.\n\n`
       + `## Páginas principales\n\n${pages.map(([p, n, d]) => `- [${n}](${SITE}${p}): ${d}`).join("\n")}\n\n`
       + intentSections(root, (u) => idx.has(u), rows, "es")
+      + researchSection("es", (u) => idx.has(u))
       + `## Archivos para máquinas\n\n- [Descripción OpenAPI de todos los archivos](${SITE}/openapi.json)\n- [Países: cifras clave y dirección de cada archivo](${SITE}/data/countries/index.json)\n- Por país, en español: ${SITE}/data/countries/<país>.es.md (texto limpio) y ${SITE}/data/countries/<país>.es.pdf (hoja de datos de una página)\n`
       + (has("es/feed.xml") ? `- Casas nuevas en español: ${SITE}/es/feed.xml (RSS)\n` : "") + (has("es/blog/rss.xml") ? `- Estudios en español: ${SITE}/es/blog/rss.xml (RSS)\n` : "")
       + (has("es/method.md") ? `- Método en Markdown: ${SITE}/es/method.md\n` : "")
