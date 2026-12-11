@@ -1,5 +1,5 @@
 ## RealHunt AI score
-Scored now: 100 · total: 1883 · approx cost (Haiku): $0.60
+Scored now: 0 · total: 1883 · approx cost (Haiku): $0.00
 
 ### Homes to review (1285)
 | home | beauty | condition | cover ok | keep | flags |
