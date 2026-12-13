@@ -91,7 +91,10 @@ function addDict(d: Record<string, string>) {
 // € amounts and thousands in Spanish format: €100,000 -> 100.000 €, €30k -> 30.000 €
 function money(s: string): string {
   if (!/\d/.test(s)) return s;
-  let o = s.replace(/€\s?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(?:([kKmM])(?![a-zA-Z]))?(?![\w])/g, (_m, int: string, dec: string | undefined, suf: string | undefined) => {
+  // 14-dic-2026: a text already in Spanish writes thousands with dots ("€58.148"); three digits after a dot are
+  // thousands, never euro decimals, so it must not become "58,15 €".
+  let o = s.replace(/€\s?(\d{1,3}(?:\.\d{3})+)(?!\d|,\d)/g, (_m, n: string) => `${n} €`);
+  o = o.replace(/€\s?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(?:([kKmM])(?![a-zA-Z]))?(?![\w])/g, (_m, int: string, dec: string | undefined, suf: string | undefined) => {
     let n = Number(int.replace(/,/g, "") + (dec ? "." + dec : ""));
     if (suf && /k/i.test(suf)) n *= 1000;
     if (suf && /m/i.test(suf)) return `${String(Number(int.replace(/,/g, "") + (dec ? "." + dec : ""))).replace(".", ",")} M€`;
