@@ -8278,5 +8278,801 @@
 "live-supercasas-um525l": {
 "en": "Five-bedroom colonial house with manicured grounds in Casilda, Santiago",
 "t": "Koloniaal huis met vijf slaapkamers en verzorgde tuin in Casilda, Santiago"
+},
+"sn-saly-villa-245k-feu1": {
+"en": "Furnished 3-suite villa with a solar-powered pool in Saly",
+"t": "Gemeubileerde villa met 3 suites en zwembad op zonne-energie in Saly"
+},
+"ar-avellaneda-house-187k-cwqa": {
+"en": "4-bedroom house on two plots with a garden and barbecue in Avellaneda",
+"t": "Huis met 4 slaapkamers op twee percelen met tuin en barbecue in Avellaneda"
+},
+"cl-artificio-house-71k-gpl8": {
+"en": "Renovated 4-bedroom house in La Calera",
+"t": "Gerenoveerd huis met 4 slaapkamers in La Calera"
+},
+"bo-cotoca-road-km-9-house-61k-6751": {
+"en": "Two-storey 4-bedroom house with a covered terrace on the Cotoca road",
+"t": "Huis met twee verdiepingen, 4 slaapkamers en overdekt terras aan de weg naar Cotoca"
+},
+"cv-sal-rei-apartment-223k-vhv1": {
+"en": "Top-floor apartment with a private sea-view roof terrace in Sal Rei",
+"t": "Appartement op de bovenste verdieping met eigen dakterras en uitzicht op zee in Sal Rei"
+},
+"za-stilfontein-house-34k-o7tm": {
+"en": "3-bedroom home with a garden on a corner stand in Stilfontein",
+"t": "Huis met 3 slaapkamers en tuin op een hoekperceel in Stilfontein"
+},
+"za-springs-house-48k-45a6": {
+"en": "3-bedroom house with a veranda and extra room in Springs",
+"t": "Huis met 3 slaapkamers, veranda en extra kamer in Springs"
+},
+"za-uitenhage-house-52k-96ur": {
+"en": "3-bedroom home with a garage and braai area in Uitenhage",
+"t": "Huis met 3 slaapkamers, garage en barbecueplek in Uitenhage"
+},
+"za-vrede-house-69k-dsr3": {
+"en": "Beautifully renovated 1896 house with a fireplace and rose garden in Vrede",
+"t": "Mooi gerenoveerd huis uit 1896 met open haard en rozentuin in Vrede"
+},
+"tn-borj-louzir-villa-187k-z80b": {
+"en": "Villa with two independent floors and a garden in Borj Louzir",
+"t": "Villa met twee aparte verdiepingen en tuin in Borj Louzir"
+},
+"us-hornell-house-74k-wfqd": {
+"en": "3-bedroom house with a brick-wall kitchen near downtown Hornell",
+"t": "Huis met 3 slaapkamers en keuken met bakstenen muur bij het centrum van Hornell"
+},
+"pt-montes-da-senhora-house-41k-xljc": {
+"en": "Two-storey village house with extra land in Montes da Senhora",
+"t": "Dorpshuis met twee verdiepingen en extra grond in Montes da Senhora"
+},
+"gb-peterlee-townhouse-72k-40eb": {
+"en": "2-bedroom terraced house with a loft in Peterlee",
+"t": "Rijtjeshuis met 2 slaapkamers en zolder in Peterlee"
+},
+"ar-villa-carlos-paz-house-71k-fx00": {
+"en": "2-bedroom house plus apartment on 697 m² in Carlos Paz",
+"t": "Huis met 2 slaapkamers en appartement op 697 m² in Carlos Paz"
+},
+"cr-tamarindo-house-167k-gtxt": {
+"en": "Three rental houses on 1,340 m² near Tamarindo",
+"t": "Drie huurhuizen op 1.340 m² bij Tamarindo"
+},
+"pa-rio-hato-house-67k-1p1h": {
+"en": "2-bedroom house steps from the pool in Río Hato",
+"t": "Huis met 2 slaapkamers op een paar stappen van het zwembad in Río Hato"
+},
+"pl-lake-hony-house-36k-30eg": {
+"en": "Homestead a few steps from Lake Hołny, near Sejny",
+"t": "Boerenhoeve op een paar stappen van het Hołnymeer bij Sejny"
+},
+"sn-saly-portudal-villa-230k-m1td": {
+"en": "3-bedroom villa with a pool in a gated community in Saly",
+"t": "Villa met 3 slaapkamers en zwembad in een bewaakt domein in Saly"
+},
+"si-jagrsce-house-81k-p0zc": {
+"en": "Family house with a garden in Jagršče, near Cerkno",
+"t": "Gezinshuis met tuin in Jagršče bij Cerkno"
+},
+"za-klerksdorp-house-30k-vr5w": {
+"en": "3-bedroom house with an en-suite and a self-contained flatlet in Klerksdorp",
+"t": "Huis met 3 slaapkamers, eigen badkamer en aparte aanleunwoning in Klerksdorp"
+},
+"za-the-bult-townhouse-59k-wfve": {
+"en": "Pet-friendly 3-bedroom townhouse with a garden and double garage in Potchefstroom",
+"t": "Huisdiervriendelijk rijtjeshuis met 3 slaapkamers, tuin en dubbele garage in Potchefstroom"
+},
+"pa-via-el-carate-house-79k-q3x5": {
+"en": "3-bedroom house among trees on a 563 m² lot in El Carate, Las Tablas",
+"t": "Huis met 3 slaapkamers tussen de bomen op 563 m² in El Carate, Las Tablas"
+},
+"fr-montbard-house-49k-cmao": {
+"en": "5-bedroom stone village house 12 km from Montbard",
+"t": "Stenen dorpshuis met 5 slaapkamers op 12 km van Montbard"
+},
+"ec-salitre-house-68k-k7ji": {
+"en": "New 3-bedroom townhouse with 3.5 bathrooms in Salitre",
+"t": "Nieuw rijtjeshuis met 3 slaapkamers en 3,5 badkamers in Salitre"
+},
+"ec-sirahi-i-house-77k-flw1": {
+"en": "Two-storey 3-bedroom house in excellent condition in a gated community in Pomasqui, Quito",
+"t": "Huis met twee verdiepingen en 3 slaapkamers in uitstekende staat in een afgesloten wijk in Pomasqui, Quito"
+},
+"ee-tolluste-house-58k-jwrj": {
+"en": "Log house with a sunny terrace on 2,300 m² near Kuressaare",
+"t": "Blokhut met zonnig terras op 2.300 m² bij Kuressaare"
+},
+"me-sutomore-house-185k-9gr5": {
+"en": "House with two apartments and a fruit garden in Sutomore",
+"t": "Huis met twee appartementen en boomgaard in Sutomore"
+},
+"pa-marimar-house-80k-fudn": {
+"en": "2-bedroom house with gazebo, BBQ area and terrace in Marimar, Chitré",
+"t": "Huis met 2 slaapkamers, tuinpaviljoen, barbecueplek en terras in Marimar, Chitré"
+},
+"sn-ngaring-bambara-villa-238k-272k": {
+"en": "4-bedroom single-storey villa with a pool on 1,672 m² in Ngaring Bambara",
+"t": "Gelijkvloerse villa met 4 slaapkamers en zwembad op 1.672 m² in Ngaring Bambara"
+},
+"rs-vranje-house-68k-bvqb": {
+"en": "Insulated 3-bedroom house with a covered terrace in central Vranje",
+"t": "Geïsoleerd huis met 3 slaapkamers en overdekt terras in het centrum van Vranje"
+},
+"si-koritnica-apartment-105k-ymvo": {
+"en": "101 m² home with a covered courtyard in Koritnica, near Tolmin",
+"t": "Woning van 101 m² met overdekte binnenplaats in Koritnica bij Tolmin"
+},
+"za-klerksdorp-house-43k-b36u": {
+"en": "3-bedroom family house on a 981 m² plot in Collerville, Klerksdorp",
+"t": "Gezinshuis met 3 slaapkamers op een perceel van 981 m² in Collerville, Klerksdorp"
+},
+"za-parys-townhouse-47k-ya6b": {
+"en": "3-bedroom face-brick townhouse with a garden in Parys",
+"t": "Rijtjeshuis van schoon metselwerk met 3 slaapkamers en tuin in Parys"
+},
+"za-lichtenburg-house-52k-clis": {
+"en": "Modern 3-bedroom family home near schools in Lichtenburg",
+"t": "Modern gezinshuis met 3 slaapkamers bij de scholen in Lichtenburg"
+},
+"za-riverside-park-house-58k-puje": {
+"en": "Wooden dual-apartment home 500 m from the Sundays River",
+"t": "Houten huis met twee woningen op 500 m van de Sundays River"
+},
+"za-tlhabane-west-house-59k-w9dm": {
+"en": "4-bedroom house with two entrances in Tlhabane West",
+"t": "Huis met 4 slaapkamers en twee ingangen in Tlhabane West"
+},
+"pa-altos-de-cerro-azul-house-80k-2rh7": {
+"en": "2-bedroom house with terrace on 1,361 m² of green land in Altos de Cerro Azul",
+"t": "Huis met 2 slaapkamers en terras op 1.361 m² groen in Altos de Cerro Azul"
+},
+"ec-general-villamil-house-61k-37i7": {
+"en": "3-bedroom house on a big plot minutes from the beach in Playas",
+"t": "Huis met 3 slaapkamers op een groot perceel op een paar minuten van het strand in Playas"
+},
+"br-boa-perna-house-27k-crae": {
+"en": "2-bedroom house with swimming pool, veranda and garden in Araruama",
+"t": "Huis met 2 slaapkamers, zwembad, veranda en tuin in Araruama"
+},
+"de-waidhaus-house-219k-8s2k": {
+"en": "10-room house with solar panels in Waidhaus, Upper Palatinate",
+"t": "Huis met 10 kamers en zonnepanelen in Waidhaus, Opper-Palts"
+},
+"sn-saly-velingara-villa-244k-jjzm": {
+"en": "3-bedroom villa with a pool in Saly Vélingara",
+"t": "Villa met 3 slaapkamers en zwembad in Saly Vélingara"
+},
+"za-modimolle-house-43k-s0ya": {
+"en": "Modern 3-bedroom home with 200 m² under roof in Modimolle",
+"t": "Modern huis met 3 slaapkamers en 200 m² onder dak in Modimolle"
+},
+"za-motherwell-nu5-house-46k-5awt": {
+"en": "Two-storey 5-bedroom home with a double garage in Motherwell",
+"t": "Huis met twee verdiepingen, 5 slaapkamers en dubbele garage in Motherwell"
+},
+"za-paardekraal-house-37k-z92z": {
+"en": "Neat gated 3-bedroom house in Paardekraal, Rustenburg",
+"t": "Verzorgd huis met 3 slaapkamers in een afgesloten wijk in Paardekraal, Rustenburg"
+},
+"bo-av-montecristo-house-51k-7499": {
+"en": "3-bedroom house with en-suite and big back patio in Pampa de la Isla, Santa Cruz",
+"t": "Huis met 3 slaapkamers, eigen badkamer en grote achterplaats in Pampa de la Isla, Santa Cruz"
+},
+"br-cabral-house-149k-cwf6": {
+"en": "Stylish 4-bedroom house in a gated community in Contagem",
+"t": "Stijlvol huis met 4 slaapkamers in een afgesloten wijk in Contagem"
+},
+"ee-voru-house-86k-iz7c": {
+"en": "House on a 2,260 m² plot near Lake Tamula in Võru",
+"t": "Huis op een perceel van 2.260 m² bij het Tamulameer in Võru"
+},
+"de-mehmels-house-87k-q0si": {
+"en": "Half-timbered 1880 house with 190 m² in the Rhön",
+"t": "Vakwerkhuis uit 1880 van 190 m² in de Rhön"
+},
+"rs-centa-house-96k-ebrh": {
+"en": "Yellow single-storey house on a 600 m² plot in Belgrade",
+"t": "Geel gelijkvloers huis op een perceel van 600 m² in Belgrado"
+},
+"za-klerksdorp-house-22k-10bl": {
+"en": "2-bedroom house with a big lawn in Klerksdorp",
+"t": "Huis met 2 slaapkamers en groot gazon in Klerksdorp"
+},
+"cr-el-llano-house-203k-grza": {
+"en": "Container home with a pool on 2,075 m² of tropical land near Huacas",
+"t": "Containerwoning met zwembad op 2.075 m² tropische grond bij Huacas"
+},
+"za-volksrust-house-53k-15c3": {
+"en": "4-bedroom 270 m² family house with a fireplace in Volksrust",
+"t": "Gezinshuis met 4 slaapkamers van 270 m² met open haard in Volksrust"
+},
+"za-rustenburg-house-53k-6lq9": {
+"en": "Freestanding 3-bedroom home with a patio and garage in Rustenburg",
+"t": "Vrijstaand huis met 3 slaapkamers, terras en garage in Rustenburg"
+},
+"za-welkom-house-60k-9ae4": {
+"en": "3-bedroom home with three flatlets and a 4-car carport in Welkom",
+"t": "Huis met 3 slaapkamers, drie aanleunwoningen en carport voor 4 auto's in Welkom"
+},
+"se-bjasta-villa-78k-0124": {
+"en": "1939 villa with a sauna and a garage in Bjästa",
+"t": "Villa uit 1939 met sauna en garage in Bjästa"
+},
+"se-sodra-vi-villa-74k-3900": {
+"en": "4-bedroom villa with a sauna and a double garage in Södra Vi",
+"t": "Villa met sauna en dubbele garage in Södra Vi"
+},
+"se-edsbruk-villa-72k-6066": {
+"en": "1978 villa with a wood stove and a garage in Edsbruk",
+"t": "Villa uit 1978 met houtkachel en garage in Edsbruk"
+},
+"se-indal-villa-86k-9138": {
+"en": "1976 villa with a carport and ground-source heating in Indal",
+"t": "Villa uit 1976 met carport en bodemwarmtepomp in Indal"
+},
+"se-overum-villa-60k-2982": {
+"en": "1937 villa with a garage and a greenhouse in Överum",
+"t": "Villa uit 1937 met garage en kas in Överum"
+},
+"se-klavrestrom-villa-60k-8122": {
+"en": "1967 villa with a glazed veranda and a garage in Klavreström",
+"t": "Villa uit 1967 met serre en garage in Klavreström"
+},
+"se-degerfors-villa-56k-7672": {
+"en": "1972 villa with a garage and a balcony in Degerfors",
+"t": "Villa uit 1972 met garage en balkon in Degerfors"
+},
+"se-torsby-villa-52k-8112": {
+"en": "1957 villa with a garage and a balcony in Torsby",
+"t": "Villa uit 1957 met garage en balkon in Torsby"
+},
+"se-sikfors-villa-95k-5638": {
+"en": "1936 villa with a pool and a glazed veranda in Sikfors",
+"t": "Villa uit 1936 met zwembad en serre in Sikfors"
+},
+"se-alghult-villa-86k-4198": {
+"en": "1937 villa with an open fireplace and a garage in Älghult",
+"t": "Villa uit 1937 met open haard en garage in Älghult"
+},
+"se-garpenberg-villa-67k-6830": {
+"en": "1950 villa with a wood stove and a garage in Garpenberg",
+"t": "Villa uit 1950 met houtkachel en garage in Garpenberg"
+},
+"se-grangarde-townhouse-86k-0483": {
+"en": "1978 row house with a sauna and a garage in Grangärde",
+"t": "Rijtjeshuis uit 1978 met sauna en garage in Grangärde"
+},
+"se-los-villa-41k-5149": {
+"en": "1959 villa with a double garage and a guest cottage in Los",
+"t": "Villa uit 1959 met dubbele garage en gastenverblijf in Los"
+},
+"se-tarnaby-villa-74k-5453": {
+"en": "1935 villa with a garage and a carport in Tärnaby",
+"t": "Villa uit 1935 met garage en carport in Tärnaby"
+},
+"se-skinnskatteberg-villa-59k-3891": {
+"en": "1970 villa with a sauna and an open fireplace in Skinnskatteberg",
+"t": "Villa uit 1970 met sauna en open haard in Skinnskatteberg"
+},
+"se-svanskog-villa-43k-4003": {
+"en": "1954 villa with a basement in Svanskog",
+"t": "Villa uit 1954 met kelder in Svanskog"
+},
+"se-bengtsfors-villa-43k-8668": {
+"en": "1948 villa with a garage and a balcony in Bengtsfors",
+"t": "Villa uit 1948 met garage en balkon in Bengtsfors"
+},
+"se-gusum-townhouse-43k-3584": {
+"en": "1978 row house with a garage in Gusum",
+"t": "Rijtjeshuis uit 1978 met garage in Gusum"
+},
+"se-grimslov-villa-78k-4030": {
+"en": "1929 villa with a sauna and a garage in Grimslöv",
+"t": "Villa uit 1929 met sauna en garage in Grimslöv"
+},
+"se-hova-villa-74k-3330": {
+"en": "1950 villa with a garage and a carport in Hova",
+"t": "Villa uit 1950 met garage en carport in Hova"
+},
+"se-karlskoga-villa-65k-8558": {
+"en": "1980 villa with a garage and a balcony in Karlskoga",
+"t": "Villa uit 1980 met garage en balkon in Karlskoga"
+},
+"se-resele-villa-60k-1388": {
+"en": "1982 villa with a wood stove and a garage in Resele",
+"t": "Villa uit 1982 met houtkachel en garage in Resele"
+},
+"se-alstermo-villa-56k-0753": {
+"en": "1968 villa with a sauna and a garage in Alstermo",
+"t": "Villa uit 1968 met sauna en garage in Alstermo"
+},
+"se-burtrask-house-34k-2234": {
+"en": "1907 holiday house with a sauna and an open fireplace in Burträsk",
+"t": "Vakantiehuis uit 1907 met sauna en open haard in Burträsk"
+},
+"se-svanskog-townhouse-32k-1045": {
+"en": "1960 row house with a balcony in Svanskog",
+"t": "Rijtjeshuis uit 1960 met balkon in Svanskog"
+},
+"se-torsby-villa-26k-4866": {
+"en": "1960 villa with a balcony and a veranda in Torsby",
+"t": "Villa uit 1960 met balkon en veranda in Torsby"
+},
+"se-bengtsfors-villa-93k-7304": {
+"en": "1972 villa with a sauna and an open fireplace in Bengtsfors",
+"t": "Villa uit 1972 met sauna en open haard in Bengtsfors"
+},
+"se-stockamollan-villa-69k-0875": {
+"en": "1945 villa with an open fireplace and a garage in Stockamöllan",
+"t": "Villa uit 1945 met open haard en garage in Stockamöllan"
+},
+"se-malung-villa-48k-1350": {
+"en": "1938 villa with a balcony and ground-source heating in Malung",
+"t": "Villa uit 1938 met balkon en bodemwarmtepomp in Malung"
+},
+"se-glimakra-villa-60k-2897": {
+"en": "1937 villa with a basement in Glimåkra",
+"t": "Villa uit 1937 met kelder in Glimåkra"
+},
+"se-rydaholm-villa-60k-6158": {
+"en": "1932 villa with a garage and a greenhouse in Rydaholm",
+"t": "Villa uit 1932 met garage en kas in Rydaholm"
+},
+"se-voxnabruk-house-56k-4526": {
+"en": "1909 holiday house with a tiled stove and a wood-fired range in Voxnabruk",
+"t": "Vakantiehuis uit 1909 met tegelkachel en houtfornuis in Voxnabruk"
+},
+"se-virserum-villa-48k-8311": {
+"en": "1972 villa with a wood stove and a carport in Virserum",
+"t": "Villa uit 1972 met houtkachel en carport in Virserum"
+},
+"se-amal-villa-43k-6270": {
+"en": "1900 villa with a deck in Åmål",
+"t": "Villa uit 1900 met terras in Åmål"
+},
+"se-grangesberg-villa-26k-6005": {
+"en": "1927 villa with a garage and a guest cottage in Grängesberg",
+"t": "Villa uit 1927 met garage en gastenverblijf in Grängesberg"
+},
+"se-lenhovda-villa-65k-2134": {
+"en": "1975 villa with a glazed veranda and a garage in Lenhovda",
+"t": "Villa uit 1975 met serre en garage in Lenhovda"
+},
+"se-jarnforsen-villa-61k-5387": {
+"en": "1968 villa with a sauna and an open fireplace in Järnforsen",
+"t": "Villa uit 1968 met sauna en open haard in Järnforsen"
+},
+"se-soderbarke-villa-56k-3273": {
+"en": "1936 villa with a wood-fired range and a garage in Söderbärke",
+"t": "Villa uit 1936 met houtfornuis en garage in Söderbärke"
+},
+"se-gustavsfors-villa-104k-8330": {
+"en": "1930 villa with a wood-fired range and a balcony in Gustavsfors",
+"t": "Villa uit 1930 met houtfornuis en balkon in Gustavsfors"
+},
+"se-morlunda-villa-104k-3653": {
+"en": "1965 villa with an open fireplace and a double garage in Mörlunda",
+"t": "Villa uit 1965 met open haard en dubbele garage in Mörlunda"
+},
+"se-vimmerby-villa-91k-5945": {
+"en": "1800 villa with an open fireplace and a wood-fired range in Vimmerby",
+"t": "Villa uit 1800 met open haard en houtfornuis in Vimmerby"
+},
+"se-dalskog-villa-78k-0341": {
+"en": "1928 villa with a tiled stove and a wood-fired range in Dalskog",
+"t": "Villa uit 1928 met tegelkachel en houtfornuis in Dalskog"
+},
+"se-storfors-villa-78k-8013": {
+"en": "1974 villa with a sauna and a wood stove in Storfors",
+"t": "Villa uit 1974 met sauna en houtkachel in Storfors"
+},
+"se-skapafors-villa-51k-4718": {
+"en": "1954 villa with lake views and a wood-fired range in Skåpafors",
+"t": "Villa uit 1954 met uitzicht op het meer en houtfornuis in Skåpafors"
+},
+"se-orrefors-villa-69k-7464": {
+"en": "1939 villa with a garage and a balcony in Orrefors",
+"t": "Villa uit 1939 met garage en balkon in Orrefors"
+},
+"se-jarnforsen-villa-74k-0121": {
+"en": "1960 villa with a sauna and a glazed veranda in Järnforsen",
+"t": "Villa uit 1960 met sauna en serre in Järnforsen"
+},
+"se-vikmanshyttan-villa-65k-0523": {
+"en": "1966 villa with a garage and a carport in Vikmanshyttan",
+"t": "Villa uit 1966 met garage en carport in Vikmanshyttan"
+},
+"se-salen-house-25k-7849": {
+"en": "Holiday house of 100 m² in Sälen",
+"t": "Vakantiehuis van 100 m² in Sälen"
+},
+"se-dals-langed-villa-57k-1097": {
+"en": "1929 villa with a garage and a balcony in Dals Långed",
+"t": "Villa uit 1929 met garage en balkon in Dals Långed"
+},
+"se-amal-house-56k-8141": {
+"en": "1928 semi-detached house with a garage and a balcony in Åmål",
+"t": "Twee-onder-een-kapwoning uit 1928 met garage en balkon in Åmål"
+},
+"se-salen-house-30k-9399": {
+"en": "3-bedroom holiday house with a sauna in Sälen",
+"t": "Vakantiehuis met sauna in Sälen"
+},
+"se-gullspang-villa-73k-3686": {
+"en": "1970 villa with an open fireplace and a garage in Gullspång",
+"t": "Villa uit 1970 met open haard en garage in Gullspång"
+},
+"se-venjan-villa-56k-2112": {
+"en": "1909 villa with an outbuilding in Venjan",
+"t": "Villa uit 1909 met bijgebouw in Venjan"
+},
+"se-kallinge-villa-60k-6092": {
+"en": "1942 villa with a garage in Kallinge",
+"t": "Villa uit 1942 met garage in Kallinge"
+},
+"se-bjorbo-villa-82k-2729": {
+"en": "1909 villa with a wood-fired range and a carport in Björbo",
+"t": "Villa uit 1909 met houtfornuis en carport in Björbo"
+},
+"se-sandoverken-villa-60k-4005": {
+"en": "1938 villa with a sauna and a garage in Sandöverken",
+"t": "Villa uit 1938 met sauna en garage in Sandöverken"
+},
+"se-dals-rostock-villa-78k-7912": {
+"en": "1972 villa with a sauna and an open fireplace in Dals Rostock",
+"t": "Villa uit 1972 met sauna en open haard in Dals Rostock"
+},
+"se-aseda-villa-78k-8456": {
+"en": "1964 villa with a garage and a balcony in Åseda",
+"t": "Villa uit 1964 met garage en balkon in Åseda"
+},
+"se-ljungsarp-villa-78k-2160": {
+"en": "1970 villa with a sauna and a garage in Ljungsarp",
+"t": "Villa uit 1970 met sauna en garage in Ljungsarp"
+},
+"se-grangarde-villa-86k-0053": {
+"en": "1981 villa with a glazed veranda and a balcony in Grangärde",
+"t": "Villa uit 1981 met serre en balkon in Grangärde"
+},
+"se-burseryd-villa-74k-5888": {
+"en": "1971 villa with an open fireplace and a garage in Burseryd",
+"t": "Villa uit 1971 met open haard en garage in Burseryd"
+},
+"se-bjorbo-villa-74k-3627": {
+"en": "1976 villa with an open fireplace and a glazed veranda in Björbo",
+"t": "Villa uit 1976 met open haard en serre in Björbo"
+},
+"se-deje-villa-74k-7726": {
+"en": "1946 villa with a glazed veranda and a garage in Deje",
+"t": "Villa uit 1946 met serre en garage in Deje"
+},
+"se-boden-villa-52k-5317": {
+"en": "1942 villa with a garage and a barn in Boden",
+"t": "Villa uit 1942 met garage en schuur in Boden"
+},
+"se-arbra-villa-48k-9647": {
+"en": "1962 villa with an open fireplace and a garage in Arbrå",
+"t": "Villa uit 1962 met open haard en garage in Arbrå"
+},
+"se-rosenfors-villa-43k-4234": {
+"en": "1944 villa with a glazed veranda and a garage in Rosenfors",
+"t": "Villa uit 1944 met serre en garage in Rosenfors"
+},
+"se-forsheda-villa-69k-7470": {
+"en": "1962 villa with a garage and a veranda in Forsheda",
+"t": "Villa uit 1962 met garage en veranda in Forsheda"
+},
+"se-horndal-villa-35k-6396": {
+"en": "1970 villa with a wood stove in Horndal",
+"t": "Villa uit 1970 met houtkachel in Horndal"
+},
+"se-orbyhus-villa-121k-1391": {
+"en": "1909 villa with a wood stove and a tiled stove in Örbyhus",
+"t": "Villa uit 1909 met houtkachel en tegelkachel in Örbyhus"
+},
+"se-billinge-villa-78k-4603": {
+"en": "1880 villa with a basement in Billinge",
+"t": "Villa uit 1880 met kelder in Billinge"
+},
+"se-malung-villa-104k-0425": {
+"en": "1909 villa with an open fireplace and a garage in Malung",
+"t": "Villa uit 1909 met open haard en garage in Malung"
+},
+"se-bollnas-villa-69k-4239": {
+"en": "1932 villa with a wood-fired range and an outbuilding in Bollnäs",
+"t": "Villa uit 1932 met houtfornuis en bijgebouw in Bollnäs"
+},
+"se-skeppshult-villa-67k-3305": {
+"en": "1956 villa with an open fireplace and a garage in Skeppshult",
+"t": "Villa uit 1956 met open haard en garage in Skeppshult"
+},
+"se-amal-villa-103k-8279": {
+"en": "1956 villa with a garage and a balcony in Åmål",
+"t": "Villa uit 1956 met garage en balkon in Åmål"
+},
+"se-amal-villa-100k-7584": {
+"en": "1944 villa with an open fireplace and a double garage in Åmål",
+"t": "Villa uit 1944 met open haard en dubbele garage in Åmål"
+},
+"se-vittsjo-villa-100k-4389": {
+"en": "1934 villa with a balcony in Vittsjö",
+"t": "Villa uit 1934 met balkon in Vittsjö"
+},
+"se-jarnforsen-villa-91k-3891": {
+"en": "1962 villa with a pool and a sauna in Järnforsen",
+"t": "Villa uit 1962 met zwembad en sauna in Järnforsen"
+},
+"se-amal-villa-87k-8319": {
+"en": "1909 villa with a carport and a balcony in Åmål",
+"t": "Villa uit 1909 met carport en balkon in Åmål"
+},
+"se-fengersfors-villa-69k-0549": {
+"en": "1958 villa with a garage and a balcony in Fengersfors",
+"t": "Villa uit 1958 met garage en balkon in Fengersfors"
+},
+"se-bengtsfors-villa-60k-9246": {
+"en": "1974 villa with a garage and a balcony in Bengtsfors",
+"t": "Villa uit 1974 met garage en balkon in Bengtsfors"
+},
+"se-lessebo-villa-86k-7574": {
+"en": "1936 villa with a basement and fibre broadband in Lessebo",
+"t": "Villa uit 1936 met kelder en glasvezel in Lessebo"
+},
+"se-mariannelund-villa-86k-1957": {
+"en": "1963 villa with an open fireplace and a garage in Mariannelund",
+"t": "Villa uit 1963 met open haard en garage in Mariannelund"
+},
+"se-degerfors-villa-60k-3389": {
+"en": "1955 villa with a sauna and an open fireplace in Degerfors",
+"t": "Villa uit 1955 met sauna en open haard in Degerfors"
+},
+"se-billingsfors-villa-95k-1967": {
+"en": "1977 villa with a garage and a balcony in Billingsfors",
+"t": "Villa uit 1977 met garage en balkon in Billingsfors"
+},
+"se-blidsberg-townhouse-74k-8203": {
+"en": "1992 row house with a balcony in Blidsberg",
+"t": "Rijtjeshuis uit 1992 met balkon in Blidsberg"
+},
+"se-ange-villa-52k-5061": {
+"en": "1977 villa with an open fireplace and a glazed veranda in Ånge",
+"t": "Villa uit 1977 met open haard en serre in Ånge"
+},
+"se-hammarstrand-villa-41k-7080": {
+"en": "1940 villa with solar panels in Hammarstrand",
+"t": "Villa uit 1940 met zonnepanelen in Hammarstrand"
+},
+"se-jarnforsen-villa-52k-4837": {
+"en": "1930 villa with a wood-fired range and a garage in Järnforsen",
+"t": "Villa uit 1930 met houtfornuis en garage in Järnforsen"
+},
+"se-morlunda-villa-57k-7072": {
+"en": "1969 villa with an open fireplace and a garage in Mörlunda",
+"t": "Villa uit 1969 met open haard en garage in Mörlunda"
+},
+"se-vallsta-villa-121k-5773": {
+"en": "1950 villa with a double garage and a balcony in Vallsta",
+"t": "Villa uit 1950 met dubbele garage en balkon in Vallsta"
+},
+"se-ambjornarp-villa-82k-3453": {
+"en": "1945 villa with a garage and a balcony in Ambjörnarp",
+"t": "Villa uit 1945 met garage en balkon in Ambjörnarp"
+},
+"se-hammarstrand-villa-65k-8001": {
+"en": "1946 villa with a deck and fibre broadband in Hammarstrand",
+"t": "Villa uit 1946 met terras en glasvezel in Hammarstrand"
+},
+"se-gislaved-villa-69k-3295": {
+"en": "1976 villa with a sauna and a garage in Gislaved",
+"t": "Villa uit 1976 met sauna en garage in Gislaved"
+},
+"se-ambjorby-villa-48k-1770": {
+"en": "1950 villa with an open fireplace and a wood-fired range in Ambjörby",
+"t": "Villa uit 1950 met open haard en houtfornuis in Ambjörby"
+},
+"se-gnarp-villa-118k-4763": {
+"en": "1890 villa with a tiled stove and a wood-fired range in Gnarp",
+"t": "Villa uit 1890 met tegelkachel en houtfornuis in Gnarp"
+},
+"se-valla-townhouse-85k-4082": {
+"en": "1980 row house with a garage and a balcony in Valla",
+"t": "Rijtjeshuis uit 1980 met garage en balkon in Valla"
+},
+"se-boxholm-townhouse-112k-2469": {
+"en": "1978 row house with a sauna and a balcony in Boxholm",
+"t": "Rijtjeshuis uit 1978 met sauna en balkon in Boxholm"
+},
+"se-gusum-villa-86k-0274": {
+"en": "1936 villa with a garage and a balcony in Gusum",
+"t": "Villa uit 1936 met garage en balkon in Gusum"
+},
+"se-gotene-villa-82k-7348": {
+"en": "1934 villa with a garage and a balcony in Götene",
+"t": "Villa uit 1934 met garage en balkon in Götene"
+},
+"se-dala-floda-villa-108k-4539": {
+"en": "1947 villa with a garage and a carport in Dala-Floda",
+"t": "Villa uit 1947 met garage en carport in Dala-Floda"
+},
+"se-skelleftehamn-villa-104k-4052": {
+"en": "1937 villa with a balcony in Skelleftehamn",
+"t": "Villa uit 1937 met balkon in Skelleftehamn"
+},
+"se-bjorbo-villa-91k-9576": {
+"en": "1975 villa with a glazed veranda and a garage in Björbo",
+"t": "Villa uit 1975 met serre en garage in Björbo"
+},
+"se-grangesberg-villa-82k-9499": {
+"en": "1965 villa with an open fireplace and a garage in Grängesberg",
+"t": "Villa uit 1965 met open haard en garage in Grängesberg"
+},
+"se-billingsfors-house-52k-6447": {
+"en": "House of 114 m² in Billingsfors",
+"t": "Huis van 114 m² in Billingsfors"
+},
+"se-fagersanna-villa-52k-1573": {
+"en": "1909 villa with a veranda in Fagersanna",
+"t": "Villa uit 1909 met veranda in Fagersanna"
+},
+"se-463879-house-48k-3879": {
+"en": "1930 holiday house of 80 m² in 463879",
+"t": "Vakantiehuis uit 1930 van 80 m² in 463879"
+},
+"se-njutanger-townhouse-65k-2923": {
+"en": "1958 row house with a sauna and a garage in Njutånger",
+"t": "Rijtjeshuis uit 1958 met sauna en garage in Njutånger"
+},
+"se-silverdalen-villa-61k-5464": {
+"en": "1948 villa with a glazed veranda and a garage in Silverdalen",
+"t": "Villa uit 1948 met serre en garage in Silverdalen"
+},
+"se-hammarstrand-villa-43k-9415": {
+"en": "1850 villa with a sauna and an open fireplace in Hammarstrand",
+"t": "Villa uit 1850 met sauna en open haard in Hammarstrand"
+},
+"se-anderstorp-villa-95k-3547": {
+"en": "1939 villa with a garage and a balcony in Anderstorp",
+"t": "Villa uit 1939 met garage en balkon in Anderstorp"
+},
+"se-alfta-villa-86k-6464": {
+"en": "1956 villa with a double garage and an outbuilding in Alfta",
+"t": "Villa uit 1956 met dubbele garage en bijgebouw in Alfta"
+},
+"se-amal-villa-46k-5907": {
+"en": "1926 villa with a garage in Åmål",
+"t": "Villa uit 1926 met garage in Åmål"
+},
+"se-charlottenberg-villa-113k-4507": {
+"en": "1925 villa with a sauna and a carport in Charlottenberg",
+"t": "Villa uit 1925 met sauna en carport in Charlottenberg"
+},
+"se-hova-villa-104k-2792": {
+"en": "1972 villa with a sauna and an open fireplace in Hova",
+"t": "Villa uit 1972 met sauna en open haard in Hova"
+},
+"se-valdemarsvik-villa-104k-4188": {
+"en": "1977 villa with a garage in Valdemarsvik",
+"t": "Villa uit 1977 met garage in Valdemarsvik"
+},
+"se-smedjebacken-villa-78k-1131": {
+"en": "1936 villa with a garage and a balcony in Smedjebacken",
+"t": "Villa uit 1936 met garage en balkon in Smedjebacken"
+},
+"se-amal-villa-76k-7581": {
+"en": "1947 villa with a carport and a balcony in Åmål",
+"t": "Villa uit 1947 met carport en balkon in Åmål"
+},
+"se-palsboda-villa-104k-4473": {
+"en": "1974 villa with a garage in Pålsboda",
+"t": "Villa uit 1974 met garage in Pålsboda"
+},
+"se-norberg-house-102k-2257": {
+"en": "1909 holiday house with a garage and an outbuilding in Norberg",
+"t": "Vakantiehuis uit 1909 met garage en bijgebouw in Norberg"
+},
+"se-vanersborg-villa-100k-0722": {
+"en": "1929 villa with a basement and fibre broadband in Vänersborg",
+"t": "Villa uit 1929 met kelder en glasvezel in Vänersborg"
+},
+"se-byske-townhouse-86k-0872": {
+"en": "1971 row house with a wood stove and a glazed veranda in Byske",
+"t": "Rijtjeshuis uit 1971 met houtkachel en serre in Byske"
+},
+"se-flen-villa-108k-2666": {
+"en": "1931 villa with a pool and a garage in Flen",
+"t": "Villa uit 1931 met zwembad en garage in Flen"
+},
+"se-storuman-villa-56k-1119": {
+"en": "1945 villa with an outbuilding in Storuman",
+"t": "Villa uit 1945 met bijgebouw in Storuman"
+},
+"se-kopparberg-house-51k-2815": {
+"en": "1981 holiday house with a sauna in Kopparberg",
+"t": "Vakantiehuis uit 1981 met sauna in Kopparberg"
+},
+"se-morlunda-villa-126k-5576": {
+"en": "1974 villa with a sauna and an open fireplace in Mörlunda",
+"t": "Villa uit 1974 met sauna en open haard in Mörlunda"
+},
+"se-hudiksvall-villa-87k-5758": {
+"en": "1981 villa with an open fireplace and a garage in Hudiksvall",
+"t": "Villa uit 1981 met open haard en garage in Hudiksvall"
+},
+"se-malung-villa-82k-3393": {
+"en": "1936 villa with a garage and an outbuilding in Malung",
+"t": "Villa uit 1936 met garage en bijgebouw in Malung"
+},
+"se-amal-villa-72k-6676": {
+"en": "1909 villa with a carport and a guest cottage in Åmål",
+"t": "Villa uit 1909 met carport en gastenverblijf in Åmål"
+},
+"se-kristinehamn-villa-95k-6185": {
+"en": "1949 villa with a balcony in Kristinehamn",
+"t": "Villa uit 1949 met balkon in Kristinehamn"
+},
+"se-hova-villa-78k-6542": {
+"en": "1981 villa with a garage in Hova",
+"t": "Villa uit 1981 met garage in Hova"
+},
+"se-hoganas-house-78k-7453": {
+"en": "2024 house with a garage and a balcony in Höganäs",
+"t": "Huis uit 2024 met garage en balkon in Höganäs"
+},
+"se-karlskoga-villa-74k-6461": {
+"en": "1958 villa with a double garage and ground-source heating in Karlskoga",
+"t": "Villa uit 1958 met dubbele garage en bodemwarmtepomp in Karlskoga"
+},
+"se-kabdalis-villa-95k-4700": {
+"en": "1976 villa with a sauna and a double garage in Kåbdalis",
+"t": "Villa uit 1976 met sauna en dubbele garage in Kåbdalis"
+},
+"se-edsvalla-villa-82k-6115": {
+"en": "1960 villa with ground-source heating in Edsvalla",
+"t": "Villa uit 1960 met bodemwarmtepomp in Edsvalla"
+},
+"se-sparreholm-villa-112k-6890": {
+"en": "1910 villa with lake views and a balcony in Sparreholm",
+"t": "Villa uit 1910 met uitzicht op het meer en balkon in Sparreholm"
+},
+"se-smalandsstenar-villa-121k-2235": {
+"en": "1944 villa with a sauna and an outbuilding in Smålandsstenar",
+"t": "Villa uit 1944 met sauna en bijgebouw in Smålandsstenar"
+},
+"se-lessebo-villa-122k-2673": {
+"en": "1990 villa with a garage in Lessebo",
+"t": "Villa uit 1990 met garage in Lessebo"
+},
+"se-amal-villa-119k-1587": {
+"en": "1978 villa with lake views and a sauna in Åmål",
+"t": "Villa uit 1978 met uitzicht op het meer en sauna in Åmål"
+},
+"se-bralanda-villa-91k-1115": {
+"en": "1967 villa with an open fireplace and a garage in Brålanda",
+"t": "Villa uit 1967 met open haard en garage in Brålanda"
+},
+"se-storuman-villa-86k-0336": {
+"en": "1963 villa with an open fireplace and a garage in Storuman",
+"t": "Villa uit 1963 met open haard en garage in Storuman"
+},
+"se-hjo-villa-86k-5963": {
+"en": "1939 villa with a wood stove and a double garage in Hjo",
+"t": "Villa uit 1939 met houtkachel en dubbele garage in Hjo"
+},
+"se-grangesberg-villa-86k-5897": {
+"en": "1963 villa with an open fireplace and a garage in Grängesberg",
+"t": "Villa uit 1963 met open haard en garage in Grängesberg"
+},
+"se-ludvika-villa-86k-9149": {
+"en": "1938 villa with lake views and a garage in Ludvika",
+"t": "Villa uit 1938 met uitzicht op het meer en garage in Ludvika"
+},
+"se-hillerstorp-villa-122k-4682": {
+"en": "1961 villa with an open fireplace and a garage in Hillerstorp",
+"t": "Villa uit 1961 met open haard en garage in Hillerstorp"
+},
+"se-ydre-villa-65k-2015": {
+"en": "1952 villa with a balcony and ground-source heating in Ydre",
+"t": "Villa uit 1952 met balkon en bodemwarmtepomp in Ydre"
 }
 }
