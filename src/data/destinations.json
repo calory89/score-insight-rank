@@ -756,5 +756,44 @@
       "https://www.expatfocus.com/?p=25086"
     ],
     "as_of": 2026
+  },
+  "south-africa": {
+    "can_foreigners_buy": "Yes. Foreigners, including non-residents, can buy and own freehold homes in South Africa on the same terms as citizens. Owning a home gives no right to live there, and a non-resident usually borrows at most 50% of the price from a South African bank, so at least half has to come from money brought in from abroad.",
+    "purchase_costs_pct": "3-9",
+    "purchase_costs_breakdown": "Transfer duty paid to SARS by the buyer on a sliding scale: 0% up to R1,210,000, 3% of the value above R1,210,000 up to R1,663,800, then rising in steps to 13% of the value above R13,310,000; fees of the conveyancing attorney plus VAT; Deeds Office registration fees; bond registration costs if you borrow. Below R1,210,000 there is no transfer duty, so the cost is mostly legal fees.",
+    "annual_property_tax": "Municipal property rates, set every year by each municipality as a rate in the rand on the municipal valuation of the home. By law the first R15,000 of the market value of a home is not rated, and many municipalities exempt more.",
+    "rental_income_tax": "Rental profit is added to your other South African income and taxed at the normal income tax rates, 18% to 45%, also for non-residents, after the costs you can deduct. A non-resident who later sells for more than R2 million has 7.5% of the price withheld as an advance on capital gains tax.",
+    "holiday_rental_gross_yield_pct": null,
+    "holiday_rental_yield_note": null,
+    "long_term_gross_yield_pct": null,
+    "holiday_rental_rules": null,
+    "sources": [
+      "https://www.sars.gov.za/tax-rates/transfer-duty/",
+      "https://www.sars.gov.za/guide-to-amounts-to-be-withheld-when-a-non-resident-sells-immovable-property-in-south-africa-sa/",
+      "https://www.privateproperty.co.za/advice/property/articles/tips-for-agents-dealing-with-foreign-buyers-and-sellers/7961",
+      "https://iol.co.za/personal-finance/financial-planning/2026-01-19-understanding-the-50-borrowing-rule-for-foreign-buyers-in-south-africa/",
+      "https://www.expatfocus.com/south-africa/guide/south-africa-buying-property"
+    ],
+    "as_of": 2026
+  },
+  "estonia": {
+    "can_foreigners_buy": "Yes. Citizens of the EU, the EEA and OECD countries buy like Estonians. Buyers from other countries can buy flats and homes, but need permission to buy land with 10 hectares or more of farmland or forest, and land on small islands and in some areas along the eastern border is restricted.",
+    "purchase_costs_pct": "0.5-1.5",
+    "purchase_costs_breakdown": "There is no transfer tax or stamp duty. The buyer pays the notary fee for the sale contract, set by law on a sliding scale by price, plus VAT, and the state fee for registering ownership in the Land Register; legal help is optional, and the seller normally pays the agent.",
+    "annual_property_tax": "Land tax only, never on buildings. Each municipality sets the rate within limits: in 2026, 0.1% to 1.0% of the taxable value of residential land a year and 0.1% to 0.5% for farmland and forest, and the yearly rise is capped. A municipality can give a relief of up to €1,000 on the land under the owner's home.",
+    "rental_income_tax": "Rental income is taxed at the flat income tax rate of 22% in 2026, for residents and non-residents alike.",
+    "holiday_rental_gross_yield_pct": null,
+    "holiday_rental_yield_note": null,
+    "long_term_gross_yield_pct": null,
+    "holiday_rental_rules": null,
+    "sources": [
+      "https://www.emta.ee/en/private-client/taxes-and-payment/other-taxes/land-tax",
+      "https://www.emta.ee/en/news/2026-land-tax-forecast-available-e-services-environment",
+      "https://www.riigiteataja.ee/en/eli/ee/523102017002/consolide",
+      "https://www.globalpropertyguide.com/europe/estonia/taxes-and-costs",
+      "https://globaltaxnews.ey.com/news/2025-2446",
+      "https://www.elra.eu/?p=6697"
+    ],
+    "as_of": 2026
   }
 }

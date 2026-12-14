@@ -139,6 +139,7 @@
   "schengen": [
     "bulgaria",
     "denmark",
+    "estonia",
     "france",
     "germany",
     "greece",
@@ -155,6 +156,7 @@
     "bulgaria",
     "cyprus",
     "denmark",
+    "estonia",
     "france",
     "germany",
     "greece",
@@ -212,6 +214,17 @@
         "a": "Yes. {plural} have the same rights as Dominican citizens to buy land and homes, with no restrictions."
       },
       "residency_other": "Buying a home does not by itself give you residency in the Dominican Republic."
+    },
+    "estonia": {
+      "eu": {
+        "s": "yes",
+        "a": "Yes. EU and EEA citizens buy homes and land in Estonia like Estonians."
+      },
+      "other": {
+        "s": "yes",
+        "a": "Yes. Citizens of OECD countries, {plural} included, buy like Estonians; only buyers from outside the EU, the EEA and the OECD need permission for land with 10 hectares or more of farmland or forest."
+      },
+      "residency_other": "Buying a home gives no right to live in Estonia; citizens of countries outside the EU need a residence permit for longer stays."
     },
     "france": {
       "all": {
@@ -306,6 +319,13 @@
         "a": "Yes. {plural} buy in Portugal with the same rights as Portuguese citizens. You need a Portuguese tax number (NIF)."
       },
       "residency_other": "Since October 2023, buying a home no longer qualifies for Portugal's golden visa. The D7 visa for people with passive income is the usual route to live there."
+    },
+    "south-africa": {
+      "all": {
+        "s": "yes",
+        "a": "Yes. {plural} can buy freehold homes in South Africa on the same terms as South Africans. A non-resident usually borrows at most half the price from a South African bank."
+      },
+      "residency_other": "Buying a home gives no right to live in South Africa."
     },
     "spain": {
       "eu": {

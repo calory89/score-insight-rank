@@ -176,6 +176,15 @@
    },
    "residency_other": "Comprar una vivienda no te da por sí solo la residencia en la República Dominicana."
   },
+  "estonia": {
+   "eu": {
+    "a": "Sí. Los ciudadanos de la UE y del EEE compran casas y terrenos en Estonia como los estonios."
+   },
+   "other": {
+    "a": "Sí. Los ciudadanos de países de la OCDE, también {plural}, compran como los estonios; solo quien viene de fuera de la UE, el EEE y la OCDE necesita permiso para terrenos con 10 hectáreas o más de tierra agrícola o bosque."
+   },
+   "residency_other": "Comprar una vivienda no da derecho a vivir en Estonia; los ciudadanos de países de fuera de la UE necesitan un permiso de residencia para estancias largas."
+  },
   "france": {
    "all": {
     "a": "Sí. {plural} pueden comprar inmuebles en Francia sin restricciones y sin necesidad de permiso."
@@ -253,6 +262,12 @@
     "a": "Sí. {plural} compran en Portugal con los mismos derechos que los portugueses. Necesitas un número de identificación fiscal portugués (NIF)."
    },
    "residency_other": "Desde octubre de 2023, comprar una vivienda ya no da acceso a la golden visa de Portugal. El visado D7, para personas con ingresos pasivos, es la vía habitual para vivir allí."
+  },
+  "south-africa": {
+   "all": {
+    "a": "Sí. {plural} pueden comprar viviendas en plena propiedad en Sudáfrica en las mismas condiciones que los sudafricanos. Un no residente suele conseguir como mucho la mitad del precio en préstamo de un banco sudafricano."
+   },
+   "residency_other": "Comprar una vivienda no da derecho a vivir en Sudáfrica."
   },
   "spain": {
    "eu": {

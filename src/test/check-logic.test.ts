@@ -86,7 +86,7 @@ describe("can I buy here", () => {
         expect(r[g].note).not.toMatch(/—/);
         if (r[g].s !== "green") expect(r[g].badge).toBeTruthy();
       }
-      expect(r.updated).toBe("2026-11");
+      expect(["2026-11", "2026-12"]).toContain(r.updated);   // 14-dic-2026: South Africa and Estonia added in December
     }
   });
   it("knows the well-known restrictions", () => {

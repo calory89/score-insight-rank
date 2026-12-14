@@ -658,5 +658,46 @@
  "_meta": {
   "updated": "2026-11",
   "note": "General rules on whether foreigners can buy, by buyer group (eu = EU/EEA, uk, na = US/Canada, other). General information, not legal advice."
+ },
+ "south-africa": {
+  "name": "South Africa",
+  "updated": "2026-12",
+  "eu": {
+   "s": "green",
+   "note": "No restrictions on foreign buyers: you can buy in your own name like a local. A non-resident usually borrows at most half the price locally."
+  },
+  "uk": {
+   "s": "green",
+   "note": "No restrictions on foreign buyers: you can buy in your own name like a local. A non-resident usually borrows at most half the price locally."
+  },
+  "na": {
+   "s": "green",
+   "note": "No restrictions on foreign buyers: you can buy in your own name like a local. A non-resident usually borrows at most half the price locally."
+  },
+  "other": {
+   "s": "green",
+   "note": "No restrictions on foreign buyers: you can buy in your own name like a local. A non-resident usually borrows at most half the price locally."
+  }
+ },
+ "estonia": {
+  "name": "Estonia",
+  "updated": "2026-12",
+  "eu": {
+   "s": "green",
+   "note": "As an EU/EEA citizen you buy freely."
+  },
+  "uk": {
+   "s": "green",
+   "note": "As a citizen of an OECD country you buy like an Estonian."
+  },
+  "na": {
+   "s": "green",
+   "note": "As a citizen of an OECD country you buy like an Estonian."
+  },
+  "other": {
+   "s": "amber",
+   "note": "Homes and flats are fine; land with 10 ha or more of farmland or forest needs permission, and some border and island areas are restricted.",
+   "badge": "Land limits"
+  }
  }
 }

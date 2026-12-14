@@ -507,5 +507,36 @@
    "note": "Los extranjeros necesitan la aprobación del Consejo de Ministros, y los títulos anteriores a 1974 pueden estar en disputa: recurre a un abogado independiente.",
    "badge": "Permiso"
   }
+ },
+ "south-africa": {
+  "name": "Sudáfrica",
+  "eu": {
+   "note": "No hay restricciones para compradores extranjeros: puedes comprar a tu nombre como un residente más. Un no residente suele conseguir como mucho la mitad del precio en préstamo en el país."
+  },
+  "uk": {
+   "note": "No hay restricciones para compradores extranjeros: puedes comprar a tu nombre como un residente más. Un no residente suele conseguir como mucho la mitad del precio en préstamo en el país."
+  },
+  "na": {
+   "note": "No hay restricciones para compradores extranjeros: puedes comprar a tu nombre como un residente más. Un no residente suele conseguir como mucho la mitad del precio en préstamo en el país."
+  },
+  "other": {
+   "note": "No hay restricciones para compradores extranjeros: puedes comprar a tu nombre como un residente más. Un no residente suele conseguir como mucho la mitad del precio en préstamo en el país."
+  }
+ },
+ "estonia": {
+  "name": "Estonia",
+  "eu": {
+   "note": "Como ciudadano de la UE o del EEE compras libremente."
+  },
+  "uk": {
+   "note": "Como ciudadano de un país de la OCDE compras como un estonio."
+  },
+  "na": {
+   "note": "Como ciudadano de un país de la OCDE compras como un estonio."
+  },
+  "other": {
+   "note": "Casas y pisos sin problema; los terrenos con 10 ha o más de tierra agrícola o bosque necesitan permiso, y algunas zonas fronterizas e islas tienen restricciones.",
+   "badge": "Límites de suelo"
+  }
  }
 }

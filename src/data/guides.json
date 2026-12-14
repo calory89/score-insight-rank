@@ -586,5 +586,61 @@
    ]
   ],
   "yearly": "Yearly costs are low: municipal property tax is 0.01% to 0.45% of the tax assessment value, with a 5% discount if paid in full by April 30, plus a municipal waste collection fee. Owning through a company adds about EUR 500 to 1,500 a year in running costs."
+ },
+ "south-africa": {
+  "name": "South Africa",
+  "steps": [
+   [
+    "Plan your money and finance",
+    "A non-resident usually borrows at most 50% of the price from a South African bank, so bring the rest in from abroad through a bank, which keeps the record you need to take the money out again later."
+   ],
+   [
+    "Make a written offer",
+    "In South Africa the offer to purchase becomes the binding sale agreement once both sides sign it, so put conditions such as finance or an inspection in it before you sign."
+   ],
+   [
+    "Pay the deposit into trust",
+    "The deposit usually goes into the trust account of the conveyancing attorney who handles the transfer, normally chosen by the seller."
+   ],
+   [
+    "Pass the FICA checks",
+    "The attorney must check your identity, your address and where the money comes from before the transfer can go ahead."
+   ],
+   [
+    "Pay transfer duty and costs",
+    "The attorney collects transfer duty (none below R1,210,000), legal fees and Deeds Office costs from you before lodging the transfer."
+   ],
+   [
+    "Registration at the Deeds Office",
+    "You own the home once the transfer is registered at the Deeds Office, usually two to three months after signing; if you live abroad, ask for the title deed to be endorsed non-resident."
+   ]
+  ],
+  "yearly": "Owners pay municipal property rates and usually water, electricity and refuse charges to the municipality, plus levies if the home is in a complex or estate. Rental profit has to be declared to SARS."
+ },
+ "estonia": {
+  "name": "Estonia",
+  "steps": [
+   [
+    "Check that you can buy",
+    "EU, EEA and OECD citizens buy freely; buyers from other countries need permission for land with 10 hectares or more of farmland or forest."
+   ],
+   [
+    "Check the Land Register",
+    "The Land Register is online, so check the owner, mortgages and any restrictions on the property before you agree a price."
+   ],
+   [
+    "Book a notary",
+    "A property sale in Estonia is only valid when signed before a notary, who drafts the contract, checks the register and explains it; ask for an interpreter if you do not speak Estonian."
+   ],
+   [
+    "Sign and pay",
+    "Buyer and seller sign at the notary, and the money is often paid through the notary's deposit account so it is released once your ownership is secured."
+   ],
+   [
+    "Ownership is registered",
+    "The notary sends the contract to the Land Register, and you become the owner when the entry is made."
+   ]
+  ],
+  "yearly": "Owners pay land tax to the municipality in two instalments, by 1 April and 1 October, plus utilities and upkeep; a flat in a building also pays the monthly fees of the apartment association."
  }
 }

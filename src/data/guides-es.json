@@ -395,5 +395,43 @@
    "Firma la escritura notarial ante un notario en el distrito de la propiedad, con un traductor jurado si no hablas búlgaro. El notario la presenta ante la Agencia de Registro, normalmente en 1 a 3 días hábiles.",
    "Presenta una declaración de impuestos ante el municipio local en 2 meses desde la compra, y cambia las cuentas de servicios a tu nombre."
   ]
+ },
+ "south-africa": {
+  "name": "Sudáfrica",
+  "yearly": "Los propietarios pagan al municipio el impuesto sobre la propiedad (property rates) y normalmente el agua, la electricidad y la recogida de basuras, más las cuotas si la casa está en un complejo o urbanización. El beneficio del alquiler hay que declararlo a SARS.",
+  "steps": [
+   "Planifica el dinero y la financiación",
+   "Haz una oferta por escrito",
+   "Paga la señal en una cuenta fiduciaria",
+   "Pasa los controles FICA",
+   "Paga el impuesto de transmisión y los gastos",
+   "Inscripción en el Deeds Office"
+  ],
+  "step_texts": [
+   "Un no residente suele conseguir como mucho el 50% del precio en préstamo de un banco sudafricano, así que trae el resto del extranjero a través de un banco, que guarda el justificante que necesitarás para volver a sacar el dinero más adelante.",
+   "En Sudáfrica la oferta de compra (offer to purchase) se convierte en el contrato de compraventa vinculante en cuanto la firman las dos partes, así que pon condiciones como la financiación o una inspección antes de firmar.",
+   "La señal suele ir a la cuenta fiduciaria del abogado que tramita el traspaso, que normalmente elige el vendedor.",
+   "El abogado tiene que comprobar tu identidad, tu dirección y de dónde viene el dinero antes de que el traspaso pueda seguir adelante.",
+   "El abogado te cobra el impuesto de transmisión (nada por debajo de R1.210.000), sus honorarios y los gastos del Deeds Office antes de presentar el traspaso.",
+   "La casa es tuya cuando el traspaso queda inscrito en el Deeds Office, normalmente dos o tres meses después de firmar; si vives fuera, pide que la escritura lleve la anotación de no residente."
+  ]
+ },
+ "estonia": {
+  "name": "Estonia",
+  "yearly": "Los propietarios pagan al municipio el impuesto sobre el terreno en dos plazos, antes del 1 de abril y del 1 de octubre, más suministros y mantenimiento; un piso en un edificio paga además las cuotas mensuales de la asociación de vecinos.",
+  "steps": [
+   "Comprueba que puedes comprar",
+   "Revisa el Registro de la Propiedad",
+   "Reserva un notario",
+   "Firma y paga",
+   "Se inscribe la propiedad"
+  ],
+  "step_texts": [
+   "Los ciudadanos de la UE, del EEE y de la OCDE compran libremente; los compradores de otros países necesitan permiso para terrenos con 10 hectáreas o más de tierra agrícola o bosque.",
+   "El Registro de la Propiedad está en internet, así que comprueba el propietario, las hipotecas y cualquier restricción del inmueble antes de cerrar el precio.",
+   "En Estonia una compraventa solo es válida si se firma ante notario, que redacta el contrato, revisa el registro y te lo explica; pide un intérprete si no hablas estonio.",
+   "Comprador y vendedor firman ante el notario, y el dinero se paga a menudo a través de la cuenta de depósito del notario, que lo libera cuando tu propiedad está asegurada.",
+   "El notario envía el contrato al Registro de la Propiedad, y eres el propietario cuando se hace la inscripción."
+  ]
  }
 }
