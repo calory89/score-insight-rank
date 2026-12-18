@@ -6,6 +6,7 @@ import RHNav from "@/components/realhunt/RHNav";
 import RHFooter from "@/components/realhunt/RHFooter";
 import useDocumentMeta from "@/hooks/useDocumentMeta";
 import { toast } from "@/hooks/use-toast";
+import { safeReturnPath } from "@/lib/auth-return";
 import { Loader2 } from "lucide-react";
 
 const SignIn = () => {
@@ -18,7 +19,8 @@ const SignIn = () => {
   const [loading, setLoading] = useState(false);
 
   const [searchParams] = useSearchParams();
-  const redirectTo = searchParams.get("redirect") || (location.state as any)?.from || (() => { try { return sessionStorage.getItem("rh_redirect") || localStorage.getItem("rh_redirect") || "/"; } catch { return "/"; } })();
+  // Anyone can write ?redirect= into a link they share, so only our own pages are accepted as the place to go after signing in.
+  const redirectTo = safeReturnPath(searchParams.get("redirect") || (location.state as { from?: unknown } | null)?.from || (() => { try { return sessionStorage.getItem("rh_redirect") || localStorage.getItem("rh_redirect") || "/"; } catch { return "/"; } })());
 
   useEffect(() => {
     if (user) navigate(redirectTo, { replace: true });

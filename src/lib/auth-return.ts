@@ -3,7 +3,8 @@ export function safeReturnPath(value: unknown): string {
   if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.includes("\\") || [...value].some(char => char.charCodeAt(0) <= 32)) return "/";
   try {
     const url = new URL(value, "https://realhunt.co");
-    if (url.origin !== "https://realhunt.co" || url.pathname.startsWith("/auth/")) return "/";
+    // "/a/..//other.example" is local as written, but once the dots are resolved the path is "//other.example", which a browser reads as another site.
+    if (url.origin !== "https://realhunt.co" || url.pathname.startsWith("//") || url.pathname.startsWith("/auth/")) return "/";
     return url.pathname + url.search + url.hash;
   } catch { return "/"; }
 }
