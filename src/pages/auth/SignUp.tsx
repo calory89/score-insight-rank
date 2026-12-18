@@ -6,6 +6,7 @@ import RHNav from "@/components/realhunt/RHNav";
 import RHFooter from "@/components/realhunt/RHFooter";
 import useDocumentMeta from "@/hooks/useDocumentMeta";
 import { toast } from "@/hooks/use-toast";
+import { safeReturnPath } from "@/lib/auth-return";
 import { fbLead } from "@/lib/fbpixel";
 import { Loader2, Check } from "lucide-react";
 
@@ -14,7 +15,9 @@ const SignUp = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const redirectTo = searchParams.get("redirect") || "/app";
+  // Anyone can write ?redirect= into a link they share, so only our own pages are accepted as the place to go after signing up.
+  const asked = searchParams.get("redirect");
+  const redirectTo = asked ? safeReturnPath(asked) : "/app";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
