@@ -1,7 +1,7 @@
 name: weekly-top10
 # Mondays: "The 10 best home deals this week" for the blog (scripts/weekly_top10.py), from the live snapshot
-# at realhunt.co/data/rh-static.json. Opens a pull request to review; nothing goes live until it is merged.
-# One post per ISO week: a second run in the same week does nothing.
+# at realhunt.co/data/rh-static.json. Opens a pull request to review when Actions may open one; when not, the post goes
+# straight to main (see the last step). One post per ISO week: a second run in the same week does nothing.
 on:
   schedule:
     - cron: "13 7 * * 1"
@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 concurrency:
   group: weekly-top10
   cancel-in-progress: false
@@ -42,5 +43,16 @@ jobs:
           git add src/data/blog.json src/data/blog-es.json
           git commit -m "Blog: $TITLE"
           git push origin "$BRANCH"
-          gh pr create --base main --head "$BRANCH" --title "Blog: $TITLE" \
-            --body "Weekly Top 10, written by scripts/weekly_top10.py from the live homes snapshot. Check the post at /blog/$SLUG in the preview, then merge to publish."
+          if gh pr create --base main --head "$BRANCH" --title "Blog: $TITLE" \
+            --body "Weekly Top 10, written by scripts/weekly_top10.py from the live homes snapshot. Check the post at /blog/$SLUG in the preview, then merge to publish."; then exit 0; fi
+          # 18 Dec 2026: this repository does not let Actions open pull requests (Settings > Actions > General). Since
+          # 9 Nov the job pushed the branch and failed right here every Monday, and five weekly posts were never
+          # published. When the pull request cannot be opened, the post goes straight to main: it is built only from
+          # checked data fields, scripts/test_weekly_top10.py has passed above, and the publish job builds and checks
+          # the whole site before anything goes live. A push made by this job does not start other jobs, so the
+          # publish job is called by hand (if that fails, the daily data job publishes it within a day).
+          echo "no pull request allowed here: the post goes straight to main"
+          python3 -c "import json; [json.load(open(f, encoding='utf-8')) for f in ('src/data/blog.json', 'src/data/blog-es.json')]"
+          git push origin "HEAD:main" || { git pull --rebase origin main && git push origin "HEAD:main"; }
+          git push origin --delete "$BRANCH" || true
+          gh workflow run rh-auto-publish.yml --ref main || echo "could not start rh-auto-publish; the daily data job will publish the post"

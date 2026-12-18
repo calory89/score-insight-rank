@@ -35,6 +35,16 @@ realhunt-img, built from the same folder of webs-estaticas (_rhbuild/img.py ther
 out. Each project takes 20,000 files, so the room is now counted for realhunt-img alone: the files under finds/ and
 t/ of the site folder. The addresses do not change: the worker of realhunt-media asks realhunt-img for them.
 
+18-dic-2026: realhunt-img is full (19,444 of 20,000 files) and the homes added since 14 Dec had no room for their
+copies: none of the 85 could have its whole set (794 files), so none had any and their cards loaded the full
+photos (a price-band page went from 1.2 MB to 1.9 MB and the check after every publication failed). Now, when the
+new copies do not all fit, the FIRST photo of each of those homes gets its two copies first (the 480 px one cards
+show and the 800 px one of the home page: one or two files a home), and whole homes come after with the room that
+is left. mark_rows() adds t1 = 1 to a row whose first photo has its 480 px copy, and the app asks for that copy
+even when the home does not have the whole set (learnThumbs in src/lib/thumbs.ts). The guard goes from 19,600 to
+19,750 files (the build of realhunt-img stops at 19,900). This only buys time: about 250 files are left under the
+limit, so the photos still need a second image project or object storage.
+
 Keep thumb_key() in sync with thumb() and mid() in src/lib/thumbs.ts.
 """
 import io
@@ -54,9 +64,10 @@ MID_WIDTH, MID_MAX_H, MID_TARGET = 800, 1200, 90 * 1024
 EXTRA = ["/finds/DdOGB56ABXI-0.webp", "/finds/lake-como-peglio-85000-0.webp", "/finds/lake-como-plesio-89000-0.webp", "/finds/DcAr2EbIAqx-1.webp",
          "/finds/Dc56aI-icMP-1.webp", "/finds/DdPBLT2CLlb-1.webp", "/finds/acquappesa-sea-view-39000.webp", "/finds/grotte-santo-stefano-13000.webp"]
 UA = {"User-Agent": "realhunt-thumbs/1.0 (+https://realhunt.co)"}
-# Keep in sync with the realhunt-img check in .github/workflows/rh-auto-publish.yml (guard 19,600 files under finds/
-# and t/). RESERVE is left free for the photos added by hand between two runs.
-PAGES_GUARD, RESERVE = 19600, 150
+# Keep in sync with the realhunt-img check in .github/workflows/rh-auto-publish.yml (guard 19,750 files under finds/
+# and t/; _rhbuild/img.py in webs-estaticas stops the build of realhunt-img at 19,900). RESERVE is left free for the
+# photos added by hand between two runs.
+PAGES_GUARD, RESERVE = 19750, 100
 
 
 def thumb_key(url):
@@ -140,6 +151,20 @@ def fit_to_budget(rows, todo, budget):
     return kept
 
 
+def first_photos(rows, todo, budget):
+    """The copies cards need most, for when whole homes do not fit (18-dic-2026): the 480 px copy of the FIRST photo
+    of each home and its mid-size copy. One or two files a home, both or none, in the order of the snapshot."""
+    want = {k: u for u, k in todo}
+    kept = []
+    for r in rows:
+        first = next(iter(r.get("image_urls") or []), None)
+        keys = [k for k in dict.fromkeys((thumb_key(first), mid_key(first))) if k and k in want]
+        if not keys or len(kept) + len(keys) > budget:
+            continue
+        kept += [(want.pop(k), k) for k in keys]
+    return kept
+
+
 def main(rows_path, local_dir, site_root):
     with open(rows_path) as fh:
         snap = json.load(fh)
@@ -167,10 +192,13 @@ def main(rows_path, local_dir, site_root):
     room = room_for_new_files(rows_path, site_root)
     left_out = 0
     if room is not None and len(todo) > room:
-        fits = fit_to_budget(rows, todo, room)
-        left_out = len(todo) - len(fits)
-        print(f"thumbnails: {left_out} of {len(todo)} new copies not made, realhunt-img has room for {room} more files only (limit 20,000); those homes show their original photo")
-        todo = fits
+        firsts = first_photos(rows, todo, room)
+        taken = {k for _, k in firsts}
+        fits = fit_to_budget(rows, [t for t in todo if t[1] not in taken], room - len(firsts))
+        left_out = len(todo) - len(firsts) - len(fits)
+        print(f"thumbnails: {left_out} of {len(todo)} new copies not made, realhunt-img has room for {room} more files only (limit 20,000); "
+              f"{len(firsts)} copies of first photos and {len(fits)} of whole homes fit, the other photos of those homes show the original")
+        todo = firsts + fits
     stats = {"made": 0, "failed": 0, "bytes": 0, "mid": 0}
 
     def one(item):
@@ -226,13 +254,18 @@ def write_index(site_root):
 
 
 def mark_rows(rows, have):
-    """th / tm on each row (see src/lib/thumbs.ts learnThumbs): th = 1 when every photo with a copy rule has its
-    480 px copy, tm = 1 when the main photo has its 800 px copy. Used by scripts/build_static.py."""
+    """th / tm / t1 on each row (see src/lib/thumbs.ts learnThumbs): th = 1 when every photo with a copy rule has its
+    480 px copy, tm = 1 when the main photo has its 800 px copy, t1 = 1 when the main photo has its 480 px copy.
+    Used by scripts/build_static.py."""
     for r in rows:
         keys = [k for k in (thumb_key(u) for u in (r.get("image_urls") or [])) if k]
         r["th"] = 1 if keys and all(k in have for k in keys) else 0
-        mk = mid_key(next(iter(r.get("image_urls") or []), None))
+        first = next(iter(r.get("image_urls") or []), None)
+        mk = mid_key(first)
         r["tm"] = 1 if mk and mk in have else 0
+        # 18-dic-2026: the first photo has its 480 px copy even if the home does not have the whole set (see the top)
+        fk = thumb_key(first)
+        r["t1"] = 1 if fk and fk in have else 0
     return rows
 
 
@@ -246,6 +279,20 @@ def selftest():
     assert mid_key("/finds/a-0.webp") == "m/finds/a-0.webp"
     assert mid_key(MEDIA + "/finds/x-0.jpg") == "m/finds/x-0.webp"
     assert mid_key("https://cdn.example.com/x.jpg") is None
+    # 18-dic-2026: first photos before whole homes, and the t1 mark
+    rows_ = [{"image_urls": ["/finds/a-0.webp", "/finds/a-1.webp", "/finds/a-2.webp"]}, {"image_urls": ["/finds/b-0.webp", "/finds/b-1.webp"]},
+             {"image_urls": ["https://cdn.example.com/c-0.jpg"]}, {"image_urls": ["/finds/a-0.webp", "/finds/d-1.webp"]}]
+    todo_ = [(u, thumb_key(u)) for r in rows_ for u in r["image_urls"] if thumb_key(u)]
+    todo_ = list(dict.fromkeys(todo_)) + [("/finds/a-0.webp", "m/finds/a-0.webp"), ("/finds/b-0.webp", "m/finds/b-0.webp")]
+    f_ = first_photos(rows_, todo_, 3)
+    assert [k for _, k in f_] == ["finds/a-0.webp", "m/finds/a-0.webp"], f_          # b needs two files and only one is left: none of b
+    f_ = first_photos(rows_, todo_, 4)
+    assert [k for _, k in f_] == ["finds/a-0.webp", "m/finds/a-0.webp", "finds/b-0.webp", "m/finds/b-0.webp"], f_
+    rest_ = [t for t in todo_ if t[1] not in {k for _, k in f_}]
+    assert [k for _, k in fit_to_budget(rows_, rest_, 2)] == ["finds/a-1.webp", "finds/a-2.webp"]
+    assert [k for _, k in fit_to_budget(rows_, rest_, 1)] == ["finds/b-1.webp"]
+    m_ = mark_rows([dict(r) for r in rows_], {"finds/a-0.webp", "m/finds/a-0.webp", "finds/b-0.webp", "finds/b-1.webp"})
+    assert [(r["th"], r["tm"], r["t1"]) for r in m_] == [(0, 1, 1), (1, 0, 1), (0, 0, 0), (0, 1, 1)], m_
     try:
         from PIL import Image
     except ImportError:

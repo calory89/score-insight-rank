@@ -81,3 +81,33 @@ d3("only copies the snapshot names are asked for (21 Nov 2026)", () => {
     e3(b).not.toContain("onerror");
   });
 });
+
+import { learnThumbs as learn4, resetThumbs as reset4, thumb as thumb4, hasMid as hasMid4, cardSrcSet as cardSrcSet4 } from "@/lib/thumbs";
+import { afterEach as after4, describe as d4, expect as e4, it as i4 } from "vitest";
+d4("a home with only its first photo copied (t1, 18 Dec 2026: realhunt-img is full)", () => {
+  after4(() => reset4());
+  const rows = [
+    { slug: "whole", image_urls: ["/finds/w-0.webp", "/finds/w-1.webp"], th: 1, tm: 1, t1: 1 },
+    { slug: "first", image_urls: ["/finds/f-0.webp", "/finds/f-1.webp", "/finds/f-2.webp"], th: 0, tm: 1, t1: 1 },
+    { slug: "none", image_urls: ["/finds/n-0.webp", "/finds/n-1.webp"], th: 0, tm: 0, t1: 0 },
+  ];
+  i4("asks for the copy of the first photo and for the original of the others", () => {
+    learn4({ thumbs: 1, rows });
+    e4(thumb4("/finds/f-0.webp")).toBe(`${MEDIA}/t/finds/f-0.webp`);
+    e4(thumb4("/finds/f-1.webp")).toBe("/finds/f-1.webp");
+    e4(thumb4("/finds/f-2.webp")).toBe("/finds/f-2.webp");
+    e4(hasMid4("/finds/f-0.webp")).toBe(true);
+    e4(cardSrcSet4("/finds/f-0.webp")).toBe(`${MEDIA}/t/finds/f-0.webp 480w, ${MEDIA}/t/m/finds/f-0.webp 800w`);
+  });
+  i4("changes nothing for a home with the whole set or with none", () => {
+    learn4({ thumbs: 1, rows });
+    e4(thumb4("/finds/w-1.webp")).toBe(`${MEDIA}/t/finds/w-1.webp`);
+    e4(thumb4("/finds/n-0.webp")).toBe("/finds/n-0.webp");
+    e4(cardSrcSet4("/finds/n-0.webp")).toBeUndefined();
+  });
+  i4("old snapshots without t1 behave as before", () => {
+    learn4({ thumbs: 1, rows: rows.map(({ t1, ...r }) => r) });
+    e4(thumb4("/finds/f-0.webp")).toBe("/finds/f-0.webp");
+    e4(thumb4("/finds/w-0.webp")).toBe(`${MEDIA}/t/finds/w-0.webp`);
+  });
+});
