@@ -2,7 +2,7 @@ import { byCar } from "./n10/logic";
 import { isEs } from "@/lib/lang";
 import { TourPlay } from "./round06";
 import {feed} from "./extras";
-import { thumb, midSrcSet, MID_SIZES, slidePhoto } from "@/lib/thumbs";
+import { thumb, midSrcSet, MID_SIZES, slidePhoto, photosAhead, phoneGallery } from "@/lib/thumbs";
 import {PropertyImage} from "./BuyerTools";
 import {storage, safeFacts, userRent} from "./buyer-state";
 import {t} from "./i18n";
@@ -189,7 +189,7 @@ export function DetailGallery({ deal }: { deal: Deal }) {
   // round 39: only when a later photo was open, and on the next frame (reading clientWidth while React commits forced a ~250 ms layout of the home page on phones)
   const firstPhoto = useRef(true);
   useEffect(() => { const first = firstPhoto.current; firstPhoto.current = false; if (first && !i) return; const f = requestAnimationFrame(() => { if (track.current) track.current.scrollLeft = track.current.clientWidth * i; }); return () => cancelAnimationFrame(f); }, [deal.id]);
-  useEffect(() => { preloadImages(imgs.slice(i+1,i+2)); }, [deal.id,i]);
+  useEffect(() => { preloadImages(photosAhead(imgs, i, phoneGallery())); }, [deal.id,i]);
   if (!imgs.length) return null;
   const open = (n: number) => { setLb(n); bumpIx(); };
   // 2-dec-2026 (block 6): closing the full-screen photos leaves the gallery on the photo you were looking at, and the

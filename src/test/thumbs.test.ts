@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { thumb, isThumb, onThumbError, THUMB_PREFIX, slidePhoto } from "@/lib/thumbs";
+import { thumb, isThumb, onThumbError, THUMB_PREFIX, slidePhoto, photosAhead } from "@/lib/thumbs";
 import { MEDIA } from "@/lib/media";
 
 const SB = "https://oykcsmextclpdnugixqz.supabase.co/storage/v1/object/public/realhunt-finds/us-hollywood-140-501-290k-0.webp";
@@ -132,5 +132,22 @@ describe("photos of the phone carousel of a home", () => {
     learnThumbs({ thumbs: 1 }, [{ image_urls: [SB, A, B], th: 1 }]);
     expect(slidePhoto(A, 1, 0)).toBe(`${MEDIA}/t/sb/us-hollywood-140-501-290k-1.webp`);
     resetThumbs();
+  });
+});
+
+describe("photos a home page fetches ahead", () => {
+  const P = [0, 1, 2].map((n) => SB.replace("-0.webp", `-${n}.jpg`));
+  it("on a phone: the small copy of the next photo until the first swipe, then the next full photo", () => {
+    resetThumbs();
+    expect(photosAhead(P, 0, true)).toEqual([`${MEDIA}/t/sb/us-hollywood-140-501-290k-1.webp`]);
+    expect(photosAhead(P, 1, true)).toEqual([P[2]]);
+    expect(photosAhead(P, 2, true)).toEqual([]);
+  });
+  it("on a large screen: the next full photo, as before; and nothing for a home with one photo", () => {
+    resetThumbs();
+    expect(photosAhead(P, 0, false)).toEqual([P[1]]);
+    expect(photosAhead(P, 1, false)).toEqual([P[2]]);
+    expect(photosAhead(P.slice(0, 1), 0, true)).toEqual([]);
+    expect(photosAhead([], 0, false)).toEqual([]);
   });
 });

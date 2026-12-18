@@ -25,7 +25,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { EBC } from "@/lib/rh";
 import OriginalListingLink from "@/components/realhunt/OriginalListingLink";
-import { thumb, onThumbError } from "@/lib/thumbs";
+import { thumb, onThumbError, phoneGallery } from "@/lib/thumbs";
 import { FeedFilters, FooterLinks, DealSkeleton } from "./mobile-ux";
 import { RemoteWorkCard, RemoteWorkStrip } from "@/components/realhunt/RemoteWorkBridge";
 import AuthModal from "@/components/realhunt/AuthModal";
@@ -1094,7 +1094,9 @@ function Detail() {
   useEffect(()=>{if(user && data?.deal?.slug)(supabase as any).rpc("rh_seen",{p_slug:data.deal.slug}).then(()=>{},()=>{});},[data?.deal?.slug,user?.id]);
   // bloque 15: la casa entra en "Seguir viendo" (solo en este navegador)
   useEffect(()=>{if(data?.deal?.slug)rememberHome(data.deal,cleanTitle(data.deal as any));},[data?.deal?.slug]);
-  useEffect(() => { if (d?.image_urls) preloadImages(d.image_urls.slice(0, 8)); }, [d?.id]);
+  // 18-dic-2026: not on a phone. There the top of the page shows the 800 px copy of the first photo, so its full photo
+  // was downloaded for nothing, and the gallery itself fetches what comes next (photosAhead in src/lib/thumbs.ts).
+  useEffect(() => { if (d?.image_urls && !phoneGallery()) preloadImages(d.image_urls.slice(0, 8)); }, [d?.id]);
   useEffect(() => {
     if (!d) return;
     // 26-nov-2026 (list of 1,000, idea 3): the same title as the prerendered page (src/community/homeLead.ts); the page
