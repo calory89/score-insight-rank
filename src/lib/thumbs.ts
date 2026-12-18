@@ -71,6 +71,17 @@ export function thumb(url?: string | null): string {
 export function slidePhoto(url: string, n: number, reached: number): string {
   return n === 0 || n <= reached ? url : thumb(url);
 }
+/** True on the screens where a home page shows the carousel instead of the mosaic (same limit as community.css). */
+export const phoneGallery = (): boolean => typeof window !== "undefined" && !!window.matchMedia?.("(max-width: 700px)").matches;
+/** The photo a home page fetches ahead of the visitor (18-dic-2026, measured on a phone: the page fetched the full
+ *  first photo although it shows its 800 px copy, and the full second photo, 250 KB each on the newest homes, for
+ *  visitors who mostly never swipe). On a phone, until the visitor starts swiping, only the small copy of the next
+ *  photo; after the first swipe the next full photo, as before. On a large screen nothing changes. */
+export function photosAhead(urls: string[], i: number, phone: boolean): string[] {
+  const next = urls[i + 1];
+  if (!next) return [];
+  return [phone && i === 0 ? thumb(next) : next];
+}
 // ---- mid-size copy of a home's MAIN photo (15-nov-2026): 800 px wide, made by scripts/make_thumbs.py next to the
 // thumbnails (MEDIA/t/m/finds/<name>.webp). A full photo is up to 1,440 px wide and 335 KB; a phone shows it about
 // 390 px wide, and the 800 px copy weighs a quarter (55 to 90 KB). The top of a home page offers both and the
