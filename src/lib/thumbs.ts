@@ -63,6 +63,14 @@ export function thumb(url?: string | null): string {
   const u = String(url || "");
   return hasThumb(u) ? THUMB_PREFIX + thumbKey(u) : u;
 }
+/** The photo a slide of the phone carousel of a home shows (18-dic-2026). The browser downloads the "lazy" photos of a
+ *  carousel long before they are on screen, so every photo of the home came down at full size as soon as the page
+ *  opened (about 250 KB each on the newest homes: 2.6 MB for one home page, over the limit of the check after each
+ *  publication). A slide the visitor has not reached yet shows its small card copy, when that copy exists; the first
+ *  photo and the ones already reached show the full photo. */
+export function slidePhoto(url: string, n: number, reached: number): string {
+  return n === 0 || n <= reached ? url : thumb(url);
+}
 // ---- mid-size copy of a home's MAIN photo (15-nov-2026): 800 px wide, made by scripts/make_thumbs.py next to the
 // thumbnails (MEDIA/t/m/finds/<name>.webp). A full photo is up to 1,440 px wide and 335 KB; a phone shows it about
 // 390 px wide, and the 800 px copy weighs a quarter (55 to 90 KB). The top of a home page offers both and the

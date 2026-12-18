@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { thumb, isThumb, onThumbError, THUMB_PREFIX } from "@/lib/thumbs";
+import { thumb, isThumb, onThumbError, THUMB_PREFIX, slidePhoto } from "@/lib/thumbs";
 import { MEDIA } from "@/lib/media";
 
 const SB = "https://oykcsmextclpdnugixqz.supabase.co/storage/v1/object/public/realhunt-finds/us-hollywood-140-501-290k-0.webp";
@@ -109,5 +109,28 @@ d4("a home with only its first photo copied (t1, 18 Dec 2026: realhunt-img is fu
     learn4({ thumbs: 1, rows: rows.map(({ t1, ...r }) => r) });
     e4(thumb4("/finds/f-0.webp")).toBe("/finds/f-0.webp");
     e4(thumb4("/finds/w-0.webp")).toBe(`${MEDIA}/t/finds/w-0.webp`);
+  });
+});
+
+describe("photos of the phone carousel of a home", () => {
+  const A = SB.replace("-0.webp", "-1.jpg"), B = SB.replace("-0.webp", "-2.jpg");
+  it("shows the small copy of a photo that has not been reached yet, and the full photo once it has", () => {
+    resetThumbs();
+    expect(slidePhoto(A, 1, 0)).toBe(`${MEDIA}/t/sb/us-hollywood-140-501-290k-1.webp`);
+    expect(slidePhoto(B, 2, 0)).toBe(`${MEDIA}/t/sb/us-hollywood-140-501-290k-2.webp`);
+    expect(slidePhoto(A, 1, 1)).toBe(A);
+    expect(slidePhoto(B, 2, 1)).toBe(`${MEDIA}/t/sb/us-hollywood-140-501-290k-2.webp`);
+    expect(slidePhoto(B, 2, 3)).toBe(B);
+  });
+  it("always shows the first photo full size and never asks for a copy that does not exist", () => {
+    resetThumbs();
+    expect(slidePhoto(SB, 0, 0)).toBe(SB);
+    expect(slidePhoto("https://cdn.thinkwebcontent.com/property/1/x.jpg", 3, 0)).toBe("https://cdn.thinkwebcontent.com/property/1/x.jpg");
+    // a home whose copies are not all there (no th): its other photos stay as they are
+    learnThumbs({ thumbs: 1 }, [{ image_urls: [SB, A, B], th: 0, t1: 1 }]);
+    expect(slidePhoto(A, 1, 0)).toBe(A);
+    learnThumbs({ thumbs: 1 }, [{ image_urls: [SB, A, B], th: 1 }]);
+    expect(slidePhoto(A, 1, 0)).toBe(`${MEDIA}/t/sb/us-hollywood-140-501-290k-1.webp`);
+    resetThumbs();
   });
 });

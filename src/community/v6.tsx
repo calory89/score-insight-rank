@@ -2,7 +2,7 @@ import { byCar } from "./n10/logic";
 import { isEs } from "@/lib/lang";
 import { TourPlay } from "./round06";
 import {feed} from "./extras";
-import { thumb, midSrcSet, MID_SIZES } from "@/lib/thumbs";
+import { thumb, midSrcSet, MID_SIZES, slidePhoto } from "@/lib/thumbs";
 import {PropertyImage} from "./BuyerTools";
 import {storage, safeFacts, userRent} from "./buyer-state";
 import {t} from "./i18n";
@@ -182,6 +182,10 @@ export function DetailGallery({ deal }: { deal: Deal }) {
   const [i, setI] = useState(()=>Math.min(storage.get<number>("rh.photo."+deal.slug,0),Math.max(0,imgs.length-1)));
   useEffect(()=>storage.set("rh.photo."+deal.slug,i),[deal.slug,i]);
   const track = useRef<HTMLDivElement>(null);
+  // 18-dic-2026: the furthest photo the visitor has got to in the phone carousel; the slides after it show their small
+  // copy until they are reached (slidePhoto in src/lib/thumbs.ts). The next photo is still fetched ahead (preloadImages
+  // below), so it is already there, full size, when you swipe to it.
+  const reached = useRef(i); reached.current = Math.max(reached.current, i);
   // round 39: only when a later photo was open, and on the next frame (reading clientWidth while React commits forced a ~250 ms layout of the home page on phones)
   const firstPhoto = useRef(true);
   useEffect(() => { const first = firstPhoto.current; firstPhoto.current = false; if (first && !i) return; const f = requestAnimationFrame(() => { if (track.current) track.current.scrollLeft = track.current.clientWidth * i; }); return () => cancelAnimationFrame(f); }, [deal.id]);
@@ -210,7 +214,7 @@ export function DetailGallery({ deal }: { deal: Deal }) {
         {imgs.length > 1 && <button className="hv-mosaic-all" onClick={() => open(i)}><Grid2x2 size={16} /> <span translate="no">{isEs() ? `Ver las ${imgs.length} fotos` : `Show all ${imgs.length} photos`}</span></button>}
       </div>
       <div className="hv-carousel" ref={track} tabIndex={0} role="region" aria-roledescription={es ? "carrusel" : "carousel"} aria-label={es ? `Fotos, ${imgs.length}` : `Photos, ${imgs.length}`} onKeyDown={keys} onScroll={(e) => setI(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
-        {imgs.map((u, n) => <button key={u + n} style={lq(u, n)} onClick={() => open(n)} aria-label={es ? `Abrir la foto ${n + 1} de ${imgs.length}` : `Open photo ${n + 1} of ${imgs.length}`}><PropertyImage {...offer(u, n)} src={u} fallback={imgs.find(x=>x!==u)} alt={alt(n)} loading={n===0?"eager":"lazy"} /></button>)}
+        {imgs.map((u, n) => { const shown = slidePhoto(u, n, reached.current); return <button key={u + n} style={lq(u, n)} onClick={() => open(n)} aria-label={es ? `Abrir la foto ${n + 1} de ${imgs.length}` : `Open photo ${n + 1} of ${imgs.length}`}><PropertyImage {...offer(u, n)} src={shown} fallback={shown === u ? imgs.find(x=>x!==u) : u} alt={alt(n)} loading={n===0?"eager":"lazy"} /></button>; })}
       </div>
       {/* 29-nov-2026 (round 4): the counter is a button that opens every photo, and a thin bar shows how far along you are */}
       {imgs.length > 1 && <button type="button" className="hv-carousel-count r4-count" onClick={() => open(i)}><Camera size={13} aria-hidden="true" /> {i + 1} / {imgs.length}<span className="sr-only">{es ? ". Ver todas las fotos" : ". See all the photos"}</span></button>}
