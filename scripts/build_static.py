@@ -125,6 +125,7 @@ except Exception as _e:
             p = _prev.get(r["slug"])
             same = p is not None and p.get("image_urls") == r.get("image_urls")
             r["th"], r["tm"] = (p.get("th", 0), p.get("tm", 0)) if same else (0, 0)
+            r["t1"] = p.get("t1", 0) if same else 0
         thumbs_mark = True
 live = (rpc("rh_live_stats", {}) or [{"live": 0, "today": 0}])[0]
 flags = {"referral_bonus": True, "ai_suggestions": True, "price_alerts": False, "weekly_digest": False, "onboarding_tour": False}

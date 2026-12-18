@@ -46,6 +46,8 @@ export function learnThumbs(snap: SnapLike, rows?: unknown[]): void {
   for (const r of list) {
     if (!r || !Array.isArray(r.image_urls)) continue;
     if (r.th) for (const u of r.image_urls) { const k = thumbKey(u); if (k) known.add(k); }
+    // 18-dic-2026: t1 = the first photo has its copy although the home does not have the whole set (realhunt-img is full)
+    else if (r.t1) { const k = thumbKey(r.image_urls[0]); if (k) known.add(k); }
     if (r.tm) { const k = thumbKey(r.image_urls[0]); if (k) knownMid.add(k); }
   }
 }
