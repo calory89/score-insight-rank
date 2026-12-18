@@ -131,12 +131,16 @@ jobs:
             # 28 Nov 2026: the photos (finds/) and thumbnails (t/) are published by their own Pages project, realhunt-img
             # (webs-estaticas _s/realhunt.co/_rhbuild/img.py), and realhunt-media leaves them out (_rhbuild/assets.py), so
             # each project is counted on its own. 20,000 files each.
-            ph=$(git ls-tree -r --name-only HEAD -- _s/realhunt.co/finds _s/realhunt.co/t | wc -l)
+            # 18 Dec 2026 (later): realhunt-img is full, so the copies listed in _rhbuild/here.txt stay in realhunt-media
+            # (scripts/make_thumbs.py writes the list; _rhbuild/img.py skips them and _rhbuild/assets.py keeps them).
+            # They count for realhunt-media below, not for realhunt-img.
+            kh=0; if [ -f _s/realhunt.co/_rhbuild/here.txt ]; then kh=$(grep -c '^t/.*\.webp$' _s/realhunt.co/_rhbuild/here.txt || true); fi
+            ph=$(( $(git ls-tree -r --name-only HEAD -- _s/realhunt.co/finds _s/realhunt.co/t | wc -l) - kh ))
             # 18 Dec 2026: guard 19,600 -> 19,750 (scripts/make_thumbs.py PAGES_GUARD; the build of realhunt-img stops at 19,900).
-            echo "realhunt-img deploy: $ph photos and thumbnails (limit 20,000, guard 19,750)"
+            echo "realhunt-img deploy: $ph photos and thumbnails (limit 20,000, guard 19,750); $kh more copies stay in realhunt-media"
             [ "$ph" -le 19750 ] || { echo "realhunt-img would go over the 20,000-file limit of Cloudflare Pages: the photos need a second image project or object storage (R2)"; return 1; }
             rh=$(( $(git ls-tree -r --name-only HEAD -- _s/realhunt.co | wc -l) - ph )); ra=$(find "$GITHUB_WORKSPACE/dist/assets" -type f | wc -l); [ "$ra" -ge 1300 ] || ra=1300 # the Pages build (_rhbuild/assets.py) copies about 1,267 shared files, more than dist/assets holds
-            echo "realhunt-media deploy: $rh files + about $ra shared assets = $((rh + ra)) (limit 20,000, guard 19,600)"
+            echo "realhunt-media deploy: $rh files ($kh of them copies of photos) + about $ra shared assets = $((rh + ra)) (limit 20,000, guard 19,600)"
             [ $((rh + ra)) -le 19600 ] || { echo "realhunt-media would go over the 20,000-file limit of Cloudflare Pages: bundle more pages (seo/pack.ts) before publishing"; return 1; }
             for t in "" "_s/"; do
               before=$(git ls-tree --name-only "HEAD~1:$t" | sort); after=$(git ls-tree --name-only "HEAD:$t" | sort)

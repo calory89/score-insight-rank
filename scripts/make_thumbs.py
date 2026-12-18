@@ -45,6 +45,14 @@ even when the home does not have the whole set (learnThumbs in src/lib/thumbs.ts
 19,750 files (the build of realhunt-img stops at 19,900). This only buys time: about 250 files are left under the
 limit, so the photos still need a second image project or object storage.
 
+18-dic-2026 (later the same day): the copies that do not fit in realhunt-img now stay in realhunt-media, which has
+room for thousands of files (about 10,100 of 20,000) and whose worker looks in its own files first for /t/...
+Their paths are listed in <site>/_rhbuild/here.txt: the build of realhunt-img skips them and the build of
+realhunt-media keeps them (_rhbuild/img.py and _rhbuild/assets.py in webs-estaticas). Nothing else changes: same
+addresses, same t/index.txt. That list takes HERE_MAX copies at most, and the last FIRSTS_FLOOR of them are kept for
+first photos (the copy cards show), so whole sets stop first and cards keep their small photo for months longer.
+Still not for ever: at about 20 new homes a day the photos will need object storage in the end.
+
 Keep thumb_key() in sync with thumb() and mid() in src/lib/thumbs.ts.
 """
 import io
@@ -68,6 +76,11 @@ UA = {"User-Agent": "realhunt-thumbs/1.0 (+https://realhunt.co)"}
 # and t/; _rhbuild/img.py in webs-estaticas stops the build of realhunt-img at 19,900). RESERVE is left free for the
 # photos added by hand between two runs.
 PAGES_GUARD, RESERVE = 19750, 100
+# Copies kept in realhunt-media (see the note of 18-dic-2026 above). MEDIA_GUARD is the guard of that project in the
+# workflow; MEDIA_RESERVE is left for the pages of new homes; MEDIA_ASSETS is what its build adds (shared assets).
+HERE_FILE = "_rhbuild/here.txt"
+HERE_MAX, FIRSTS_FLOOR = 6500, 3000
+MEDIA_GUARD, MEDIA_RESERVE, MEDIA_ASSETS = 19600, 1500, 1300
 
 
 def thumb_key(url):
@@ -122,15 +135,39 @@ def source_bytes(url, local_dir, site_root):
         return r.read()
 
 
+def read_here(site_root):
+    """The copies kept in realhunt-media: paths like t/sb/name-0.webp from <site>/_rhbuild/here.txt that exist."""
+    try:
+        with open(os.path.join(site_root, HERE_FILE), encoding="utf-8") as fh:
+            lines = {l.strip() for l in fh}
+    except OSError:
+        return set()
+    return {l for l in lines if l.startswith("t/") and l.endswith(".webp") and os.path.isfile(os.path.join(site_root, l))}
+
+
+def write_here(site_root, here):
+    path = os.path.join(site_root, HERE_FILE)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+        fh.write("".join(l + "\n" for l in sorted(here)))
+    os.replace(path + ".tmp", path)
+
+
 def room_for_new_files(rows_path, site_root):
-    """How many more files the realhunt-img deploy (finds/ and t/ of the site folder) can take, None when this is
-    not the publish layout (<dist>/data/<snapshot> next to <dist>/assets, and the site folder present): then
-    nothing is limited."""
+    """(room in realhunt-img, room in realhunt-media) for new copies, None when this is not the publish layout
+    (<dist>/data/<snapshot> next to <dist>/assets, and the site folder present): then nothing is limited.
+    realhunt-img publishes finds/ and t/ of the site folder except the copies listed in _rhbuild/here.txt;
+    realhunt-media publishes the rest of the folder, those copies and the shared assets its build adds."""
     dist_assets = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(rows_path))), "assets")
     if not os.path.isdir(site_root) or not os.path.isdir(dist_assets):
         return None
-    have = sum(len(files) for d in ("finds", "t") for _, _, files in os.walk(os.path.join(site_root, d)))
-    return max(0, PAGES_GUARD - have - RESERVE)
+    here = len(read_here(site_root))
+    photos = sum(len(files) for d in ("finds", "t") for _, _, files in os.walk(os.path.join(site_root, d)))
+    everything = sum(len(files) for _, _, files in os.walk(site_root))
+    img_room = max(0, PAGES_GUARD - (photos - here) - RESERVE)
+    media_files = everything - photos + here + max(MEDIA_ASSETS, len(os.listdir(dist_assets)))
+    media_room = max(0, min(HERE_MAX - here, MEDIA_GUARD - MEDIA_RESERVE - media_files))
+    return img_room, media_room
 
 
 def fit_to_budget(rows, todo, budget):
@@ -189,16 +226,22 @@ def main(rows_path, local_dir, site_root):
         if not os.path.exists(os.path.join(site_root, "t", k)):
             mids.append((first, k))
     todo += mids
-    room = room_for_new_files(rows_path, site_root)
+    rooms = room_for_new_files(rows_path, site_root)
     left_out = 0
-    if room is not None and len(todo) > room:
-        firsts = first_photos(rows, todo, room)
-        taken = {k for _, k in firsts}
-        fits = fit_to_budget(rows, [t for t in todo if t[1] not in taken], room - len(firsts))
-        left_out = len(todo) - len(firsts) - len(fits)
-        print(f"thumbnails: {left_out} of {len(todo)} new copies not made, realhunt-img has room for {room} more files only (limit 20,000); "
-              f"{len(firsts)} copies of first photos and {len(fits)} of whole homes fit, the other photos of those homes show the original")
-        todo = firsts + fits
+    img_room = None
+    if rooms is not None:
+        img_room, media_room = rooms
+        room = img_room + media_room                                 # first photos may use all of it
+        room_sets = img_room + max(0, media_room - FIRSTS_FLOOR)     # whole sets leave the floor for first photos
+        if len(todo) > room_sets:
+            firsts = first_photos(rows, todo, room)
+            taken = {k for _, k in firsts}
+            fits = fit_to_budget(rows, [t for t in todo if t[1] not in taken], max(0, room_sets - len(firsts)))
+            left_out = len(todo) - len(firsts) - len(fits)
+            print(f"thumbnails: {left_out} of {len(todo)} new copies not made: room for {img_room} more files in realhunt-img and {media_room} in realhunt-media "
+                  f"(20,000 files each; the last {FIRSTS_FLOOR} are kept for first photos); "
+                  f"{len(firsts)} copies of first photos and {len(fits)} of whole homes fit, the other photos of those homes show the original")
+            todo = firsts + fits
     stats = {"made": 0, "failed": 0, "bytes": 0, "mid": 0}
 
     def one(item):
@@ -217,13 +260,20 @@ def main(rows_path, local_dir, site_root):
             print(f"thumb failed {u}: {e}", file=sys.stderr)
             return -1
 
+    made_keys = []
     with ThreadPoolExecutor(max_workers=max(2, (os.cpu_count() or 2) * 2)) as ex:
-        for n in ex.map(one, todo):
+        for (_, k), n in zip(todo, ex.map(one, todo)):
             if n < 0:
                 stats["failed"] += 1
             elif n > 0:
                 stats["made"] += 1
                 stats["bytes"] += n
+                made_keys.append(k)
+    # the copies made beyond the room of realhunt-img stay in realhunt-media (listed in _rhbuild/here.txt)
+    if img_room is not None and len(made_keys) > img_room:
+        here = read_here(site_root) | {"t/" + k for k in made_keys[img_room:]}
+        write_here(site_root, here)
+        print(f"thumbnails: {len(made_keys) - img_room} of the new copies stay in realhunt-media ({len(here)} listed in {HERE_FILE}, at most {HERE_MAX})")
     avg = stats["bytes"] / stats["made"] / 1024 if stats["made"] else 0
     have = write_index(site_root)
     missing = sorted(k for k in seen if k not in have)
@@ -322,12 +372,53 @@ def selftest():
         os.makedirs(os.path.join(d, "dist", "assets")); os.makedirs(os.path.dirname(snap))
         for f in (os.path.join("finds", "a.webp"), os.path.join("t", "finds", "a.webp"), os.path.join("t", "index.txt"), os.path.join("homes", "x.html")):
             open(os.path.join(site, f), "wb").write(b"x")
-        assert room_for_new_files(snap, site) == PAGES_GUARD - RESERVE - 3
+        # realhunt-img: 3 files; realhunt-media: 1 page + the shared assets its build adds
+        assert room_for_new_files(snap, site) == (PAGES_GUARD - RESERVE - 3, min(HERE_MAX, MEDIA_GUARD - MEDIA_RESERVE - 1 - MEDIA_ASSETS))
+        # a copy listed in _rhbuild/here.txt counts for realhunt-media, not for realhunt-img; lines that are not an
+        # existing copy under t/ (a missing file, the list of copies, a photo) are ignored
+        write_here(site, {"t/finds/a.webp", "t/finds/gone.webp", "t/index.txt", "finds/a.webp"})
+        assert read_here(site) == {"t/finds/a.webp"}
+        assert room_for_new_files(snap, site) == (PAGES_GUARD - RESERVE - 2, min(HERE_MAX - 1, MEDIA_GUARD - MEDIA_RESERVE - 1 - 1 - MEDIA_ASSETS - 1))
     with tempfile.TemporaryDirectory() as d:
         os.makedirs(os.path.join(d, "t", "m", "sb"))
         open(os.path.join(d, "t", "m", "sb", "c-0.webp"), "wb").write(b"x")
         assert write_index(d) == {"m/sb/c-0.webp"}
         assert open(os.path.join(d, "t", "index.txt")).read() == "m/sb/c-0.webp\n"
+    # a whole publish in a folder: realhunt-img has room for 3 more files, the rest of the copies stay in realhunt-media
+    # (listed in _rhbuild/here.txt); whole sets stop FIRSTS_FLOOR files before the list is full, first photos do not
+    g = globals(); saved = {k: g[k] for k in ("EXTRA", "PAGES_GUARD", "RESERVE", "HERE_MAX", "FIRSTS_FLOOR")}
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            site = os.path.join(d, "site"); local = os.path.join(d, "public", "finds"); snap = os.path.join(d, "dist", "data", "x.json")
+            for sub in (os.path.join(site, "finds"), os.path.join(site, "t"), local, os.path.join(d, "dist", "assets"), os.path.dirname(snap)):
+                os.makedirs(sub)
+            homes = [{"image_urls": [f"/finds/{h}-{i}.jpg" for i in range(3)]} for h in "abc"]
+            for r in homes:
+                for u in r["image_urls"]:
+                    open(os.path.join(local, u.rsplit("/", 1)[1]), "wb").write(photo(1440, 960))
+            json.dump({"rows": homes}, open(snap, "w"))
+            # 12 copies wanted (9 small + 3 mid-size). Room: 3 in realhunt-img, 6 in the list, the last 4 of them for first photos
+            g.update(EXTRA=[], PAGES_GUARD=3, RESERVE=0, HERE_MAX=6, FIRSTS_FLOOR=4)
+            assert room_for_new_files(snap, site) == (3, 6)
+            main(snap, local, site)
+            made = write_index(site)
+            # first photos of the three homes (6 files) fit in 3 + 6; whole sets have 3 + (6 - 4) = 5 files, 6 are taken: none
+            assert made == {f"finds/{h}-0.webp" for h in "abc"} | {f"m/finds/{h}-0.webp" for h in "abc"}, sorted(made)
+            here = read_here(site)
+            assert len(here) == 3 and all(os.path.isfile(os.path.join(site, k)) for k in here), here
+            assert room_for_new_files(snap, site) == (0, 3)
+            assert [(r["th"], r["tm"], r["t1"]) for r in mark_rows([dict(r) for r in homes], made)] == [(0, 1, 1)] * 3
+            # a second run with more room finishes the homes and keeps the list
+            g.update(PAGES_GUARD=3, HERE_MAX=20, FIRSTS_FLOOR=0)
+            main(snap, local, site)
+            assert len(write_index(site)) == 12 and len(read_here(site)) == 9 and room_for_new_files(snap, site) == (0, 11)
+            # and when everything fits in realhunt-img the list is not written at all
+            site2 = os.path.join(d, "site2"); os.makedirs(os.path.join(site2, "t"))
+            g.update(PAGES_GUARD=saved["PAGES_GUARD"], RESERVE=saved["RESERVE"], HERE_MAX=saved["HERE_MAX"], FIRSTS_FLOOR=saved["FIRSTS_FLOOR"])
+            main(snap, local, site2)
+            assert len(write_index(site2)) == 12 and not os.path.exists(os.path.join(site2, HERE_FILE))
+    finally:
+        g.update(saved)
     print("selftest ok")
 
 
