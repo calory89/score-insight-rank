@@ -45,6 +45,33 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Partial clone: only _s/realhunt.co and assets/ are written to disk; every other file stays in the
+      # index (skip-worktree), so the commit keeps all other sites untouched.
+      - name: Check out the deploy branch (partial)
+        uses: actions/checkout@v4
+        with:
+          repository: calory89/webs-estaticas
+          ref: pub/_lovable
+          ssh-key: ${{ secrets.WEBS_DEPLOY_KEY }}
+          sparse-checkout: |
+            _s/realhunt.co
+            assets
+          path: webs
+          fetch-depth: 1
+      # 19-dic-2026: the small copies of the photos of NEW homes are made here, BEFORE the build, and the data files are
+      # marked with them, so the pages of this same publication already use them. Until now the pages were built first
+      # (the step "Card thumbnails" further down made the copies afterwards), so after each import the new homes showed
+      # their full photos until the following publication, and this one failed its weight check: on 18-dic at 21:40 a
+      # home page weighed 2,825 KB (limit 2,500), a country page 2,163 KB (1,750) and a price page 2,318 KB (1,650).
+      # RH_PUBLISH=1 keeps the two file limits of scripts/make_thumbs.py on (there is no dist/ yet). If this step fails
+      # the publication goes on as before: the step further down still makes the copies and the next publication uses them.
+      - name: Card thumbnails of new homes, before the build
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          python3 -c "import PIL" 2>/dev/null || python3 -m pip install --quiet --user pillow 2>/dev/null || python3 -m pip install --quiet --break-system-packages pillow
+          RH_PUBLISH=1 python3 scripts/make_thumbs.py public/data/rh-static.json public/finds webs/_s/realhunt.co || echo "::warning::some copies could not be made before the build"
+          python3 scripts/make_thumbs.py --mark webs/_s/realhunt.co public/data/rh-static.json public/data/rh-static-lite.json
       - name: Build
         env:
           RH_COMMIT: ${{ steps.head.outputs.sha }}
@@ -59,19 +86,6 @@ jobs:
           grep -rl 'nylmhdtlshhtjkuvfbms.supabase.co' dist --include=*.html | xargs -r sed -i 's#https://nylmhdtlshhtjkuvfbms.supabase.co#https://realhunt.co/__sb/realhunt#g'
           if grep -rq 'nylmhdtlshhtjkuvfbms' dist/assets; then echo 'old supabase url still in bundle'; exit 1; fi
           test -f dist/index.html && test -f dist/sitemap.xml
-      # Partial clone: only _s/realhunt.co and assets/ are written to disk; every other file stays in the
-      # index (skip-worktree), so the commit keeps all other sites untouched.
-      - name: Check out the deploy branch (partial)
-        uses: actions/checkout@v4
-        with:
-          repository: calory89/webs-estaticas
-          ref: pub/_lovable
-          ssh-key: ${{ secrets.WEBS_DEPLOY_KEY }}
-          sparse-checkout: |
-            _s/realhunt.co
-            assets
-          path: webs
-          fetch-depth: 1
       - name: Merge the build into the deploy tree
         run: |
           python3 - <<'PY'

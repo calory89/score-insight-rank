@@ -159,13 +159,16 @@ def room_for_new_files(rows_path, site_root):
     realhunt-img publishes finds/ and t/ of the site folder except the copies listed in _rhbuild/here.txt;
     realhunt-media publishes the rest of the folder, those copies and the shared assets its build adds."""
     dist_assets = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(rows_path))), "assets")
-    if not os.path.isdir(site_root) or not os.path.isdir(dist_assets):
+    # 19-dic-2026: the publish workflow now makes the copies BEFORE the build, when there is no <dist> yet; it says so
+    # with RH_PUBLISH=1 and the limits apply all the same.
+    built = os.path.isdir(dist_assets)
+    if not os.path.isdir(site_root) or not (built or os.environ.get("RH_PUBLISH") == "1"):
         return None
     here = len(read_here(site_root))
     photos = sum(len(files) for d in ("finds", "t") for _, _, files in os.walk(os.path.join(site_root, d)))
     everything = sum(len(files) for _, _, files in os.walk(site_root))
     img_room = max(0, PAGES_GUARD - (photos - here) - RESERVE)
-    media_files = everything - photos + here + max(MEDIA_ASSETS, len(os.listdir(dist_assets)))
+    media_files = everything - photos + here + max(MEDIA_ASSETS, len(os.listdir(dist_assets)) if built else 0)
     media_room = max(0, min(HERE_MAX - here, MEDIA_GUARD - MEDIA_RESERVE - media_files))
     return img_room, media_room
 
@@ -319,6 +322,51 @@ def mark_rows(rows, have):
     return rows
 
 
+def mark_files(site_root, paths):
+    """Marks th / tm / t1 again, from the copies that exist in the site folder (the lines of its t/index.txt), on every
+    home of the given data files that already carries those marks, and writes the files back.
+    19-dic-2026: the publish workflow runs this BEFORE the build, right after making the copies of the new homes, so
+    the pages of that same publication already use them. Before, pages were built first: after each import of homes
+    the new ones showed full photos until the next publication, and that publication failed its weight check
+    (18-dic 21:40: a home page 2,825 KB, a country page 2,163 KB, a price page 2,318 KB)."""
+    with open(os.path.join(site_root, "t", "index.txt"), encoding="utf-8") as fh:
+        have = set(fh.read().split())
+    if len(have) < 100:
+        print(f"mark: only {len(have)} copies listed in {site_root}/t/index.txt, data files left as they are")
+        return 1
+
+    def homes(node, out):
+        if isinstance(node, dict):
+            if isinstance(node.get("image_urls"), list) and "th" in node:
+                out.append(node)
+            for v in node.values():
+                homes(v, out)
+        elif isinstance(node, list):
+            for v in node:
+                homes(v, out)
+        return out
+
+    for path in paths:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                data = json.load(fh)
+        except (OSError, ValueError) as e:
+            print(f"mark: {path} skipped ({e})")
+            continue
+        rows = homes(data, [])
+        if not rows:
+            continue
+        was = [(r.get("th", 0), r.get("tm", 0), r.get("t1", 0)) for r in rows]
+        mark_rows(rows, have)
+        changed = sum(1 for r, w in zip(rows, was) if (r["th"], r["tm"], r["t1"]) != w)
+        if changed:
+            with open(path + ".tmp", "w", encoding="utf-8") as fh:
+                json.dump(data, fh, separators=(",", ":"), ensure_ascii=False)
+            os.replace(path + ".tmp", path)
+        print(f"mark: {path}: {len(rows)} homes, {changed} changed; every small copy {sum(w[0] for w in was)} -> {sum(r['th'] for r in rows)}, first one {sum(w[2] for w in was)} -> {sum(r['t1'] for r in rows)}")
+    return 0
+
+
 def selftest():
     assert thumb_key("/finds/a-b_c.1.webp") == "finds/a-b_c.1.webp"
     assert thumb_key(MEDIA + "/finds/x-0.jpg") == "finds/x-0.webp"
@@ -419,12 +467,48 @@ def selftest():
             assert len(write_index(site2)) == 12 and not os.path.exists(os.path.join(site2, HERE_FILE))
     finally:
         g.update(saved)
+    # marking the data files again from the copies of the site folder (what the publish workflow does before the build)
+    with tempfile.TemporaryDirectory() as d:
+        site = os.path.join(d, "site"); os.makedirs(os.path.join(site, "t"))
+        u = [f"{MEDIA}/finds/h-{i}.jpg" for i in range(3)]
+        keys = [thumb_key(x) for x in u]
+        snap = os.path.join(d, "rh-static.json"); lists = os.path.join(d, "top-lists.json"); other = os.path.join(d, "other.json")
+        json.dump({"v": 1, "thumbs": 1, "rows": [{"slug": "a", "image_urls": u, "th": 0, "tm": 0, "t1": 0}, {"slug": "b", "image_urls": [], "th": 0, "tm": 0, "t1": 0}]}, open(snap, "w"))
+        json.dump({"cheap": {"rows": [{"slug": "a", "image_urls": u, "th": 0, "tm": 0, "t1": 0}]}, "n": 3}, open(lists, "w"))
+        json.dump({"rows": [{"slug": "a", "image_urls": u}]}, open(other, "w"))        # no marks: not a file to mark
+        before_other = open(other).read()
+        # too few copies listed: nothing is touched
+        open(os.path.join(site, "t", "index.txt"), "w").write(keys[0] + "\n")
+        assert mark_files(site, [snap]) == 1 and json.load(open(snap))["rows"][0]["t1"] == 0
+        filler = [f"finds/x-{i}.webp" for i in range(120)]
+        open(os.path.join(site, "t", "index.txt"), "w").write("\n".join(filler + [keys[0], mid_key(u[0])]) + "\n")
+        assert mark_files(site, [snap, lists, other, os.path.join(d, "missing.json")]) == 0
+        a = json.load(open(snap))["rows"][0]
+        assert (a["th"], a["tm"], a["t1"]) == (0, 1, 1), a
+        assert json.load(open(snap))["rows"][1]["t1"] == 0 and json.load(open(snap))["thumbs"] == 1
+        assert json.load(open(lists))["cheap"]["rows"][0]["t1"] == 1 and json.load(open(lists))["n"] == 3
+        assert open(other).read() == before_other
+        open(os.path.join(site, "t", "index.txt"), "w").write("\n".join(filler + keys + [mid_key(u[0])]) + "\n")
+        assert mark_files(site, [snap]) == 0 and json.load(open(snap))["rows"][0]["th"] == 1
+        # RH_PUBLISH=1: the limits apply before the build too (no <dist>/assets yet)
+        os.makedirs(os.path.join(site, "finds")); rows_path = os.path.join(d, "public", "data", "x.json"); os.makedirs(os.path.dirname(rows_path))
+        old_env = os.environ.pop("RH_PUBLISH", None)
+        try:
+            assert room_for_new_files(rows_path, site) is None
+            os.environ["RH_PUBLISH"] = "1"
+            assert room_for_new_files(rows_path, site) == (PAGES_GUARD - RESERVE - 1, min(HERE_MAX, MEDIA_GUARD - MEDIA_RESERVE - MEDIA_ASSETS))
+        finally:
+            os.environ.pop("RH_PUBLISH", None)
+            if old_env is not None:
+                os.environ["RH_PUBLISH"] = old_env
     print("selftest ok")
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--selftest"]:
         selftest()
+    elif len(sys.argv) >= 4 and sys.argv[1] == "--mark":
+        sys.exit(mark_files(sys.argv[2], sys.argv[3:]))
     elif len(sys.argv) == 4:
         sys.exit(main(*sys.argv[1:]))
     else:
