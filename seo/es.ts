@@ -45,8 +45,8 @@ const EN_WORDS = new Set(("the and of for with from in on at by to is are was we
 // English names of countries and regions that Spanish writes differently: always English, wherever they appear.
 const EN_PLACES = new Set("spain italy france germany sweden denmark japan greece poland netherlands switzerland kingdom states cyprus norway finland ireland turkey hungary croatia romania belgium morocco brazil thailand philippines latvia lithuania slovakia slovenia czechia tuscany sicily sardinia lombardy piedmont brittany normandy andalusia catalonia scandinavia dominican republic".split(" "));
 // Foreign terms that Spanish texts keep as they are.
-const KEPT = /\b(tiny houses?|club ?house|town ?house|council tax|walk-in|chill-out|check-in|sq ft|off-grid|open house|bed and breakfast|new york|new jersey|new hampshire|new brunswick|new england|the 606)\b/gi;
-const WORD = /[A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’][A-Za-z]+)?/g;
+const KEPT = /\b(tiny houses?|club ?house|town ?house|council tax|walk-in|chill-out|check-in|sq ft|off-grid|open house|bed and breakfast|new york|new jersey|new hampshire|new brunswick|new england|the 606|square wah|denmark road|rue du piedmont|en price|price, quebec|bang pa-in)\b/gi; // 20-dic: a Thai land unit and two street names
+const WORD = /\p{L}+(?:['’]\p{L}+)?/gu; // 20-dic: every letter, so "Someșeni" is one word, not "Some"
 /** Counts the words of a text and how many of them are still English. Names are left alone: a marker word next to
  * a capitalised name ("New York", "Lake Como", "Isle of Man", "Montecatini in Val di Cecina") does not count, and
  * neither do web addresses and e-mail addresses. */

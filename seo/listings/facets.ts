@@ -268,13 +268,17 @@ export function buildFacets(all: Home[], opts: Opts = {}): Plan {
 
   // Pages for all countries
   const G = scope();
+  // 20-dic-2026: the ranked lists first, so "the 20 cheapest" keeps its page when nearly all of it is under €20,000
+  // (that budget then points to it); before, the ranking was the one sent away.
+  const globalTrait = (t: (typeof TRAITS)[number]) => {
+    const list = rows.filter((h) => t.test(h, { today }));
+    G.addCross({ path: `/cheap-houses/${t.key}`, kind: "gfeature", key: t.key, homes: t.rank ? ranked(list, t.rank, t.n) : list, parent: "/cheap-houses", ...(t.rank ? { ranked: true } : {}) }, t.min ?? MIN);
+  };
+  for (const t of TRAITS) if (t.global !== false && t.rank) globalTrait(t);
   for (const p of GLOBAL_BANDS) G.add({ path: `/cheap-houses/under-${p}`, kind: "gband", cap: p, homes: rows.filter((h) => h.price_eur <= p), parent: "/cheap-houses" }, MIN);
   for (const [key, test] of [...SETTINGS.filter(([k]) => k !== "in-town"), ...FEATURES.map(([k, t]) => [k, t] as [string, (r: Home) => boolean])])
     G.add({ path: `/cheap-houses/${key}`, kind: "gfeature", key, homes: rows.filter(test), parent: "/cheap-houses" }, MIN);
-  for (const t of TRAITS) if (t.global !== false) {
-    const list = rows.filter((h) => t.test(h, { today }));
-    G.addCross({ path: `/cheap-houses/${t.key}`, kind: "gfeature", key: t.key, homes: t.rank ? ranked(list, t.rank, t.n) : list, parent: "/cheap-houses", ...(t.rank ? { ranked: true } : {}) }, t.min ?? MIN);
-  }
+  for (const t of TRAITS) if (t.global !== false && !t.rank) globalTrait(t);
   for (const [ccy, word, caps] of CCY_BANDS) { const rate = fx.rates[ccy]; if (!(rate > 0)) continue;
     for (const cap of caps) { const capEur = cap / rate;
       G.add({ path: `/cheap-houses/under-${cap}-${word}`, kind: "ccyBand", cap, ccy, capEur, rate, homes: rows.filter((h) => h.price_eur <= capEur), parent: "/cheap-houses" }, MIN_NEW);

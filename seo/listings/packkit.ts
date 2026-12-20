@@ -87,7 +87,7 @@ const SAME: Record<NewLang, string> = {
 };
 const sets = new Map<NewLang, Set<string>>();
 const enSet = (lang: NewLang) => { if (!sets.has(lang)) { const same = new Set(SAME[lang].split(" ")); sets.set(lang, new Set(EN.filter((w) => !same.has(w)))); } return sets.get(lang)!; };
-const WORD = /[A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’][A-Za-z]+)?/g;
+const WORD = /\p{L}+(?:['’]\p{L}+)?/gu; // 20-dic: every letter, so "Someșeni" is one word, not "Some"
 /** English words left in a text of `lang`. A word inside a name ("Sunny Beach", "Kavarna Hills", "Lake Superior") does
  * not count: capitalised, away from the start of the sentence, or followed or preceded by another capitalised word. */
 export function englishIn(lang: NewLang, text: string): string[] {

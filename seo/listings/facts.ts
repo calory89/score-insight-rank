@@ -113,7 +113,7 @@ function extras(f: Facet, hs: Home[], parentHomes: Home[], ctx: Ctx): Extra {
   const with_ = <T,>(get: (h: Home) => T | null) => hs.map((h) => [h, get(h)] as const).filter((p): p is readonly [Home, T] => p[1] != null);
   if (is("near-an-airport")) {
     const l = with_(airportKm).sort((a, b) => a[1] - b[1]);
-    if (l.length >= 3) x.airport = { med: Math.round(median(l.map((p) => p[1] || 0.1))), near: ref(l[0][0]), km: Math.round(l[0][1]), name: String(l[0][0].nearby?.airport?.name || ""), code: String(l[0][0].nearby?.airport?.code || ""), list: count(l.map((p) => String(p[0].nearby?.airport?.name || ""))).slice(0, 4), codes: count(l.map((p) => String(p[0].nearby?.airport?.code || ""))).slice(0, 4) };
+    if (l.length >= 3) x.airport = { med: Math.round(median(l.map((p) => p[1] || 0.1))), near: ref(l[0][0]), km: Math.round(l[0][1]), name: String(l[0][0].nearby?.airport?.name || "").replace(/\s+/g, " ").trim(), code: String(l[0][0].nearby?.airport?.code || ""), list: count(l.map((p) => String(p[0].nearby?.airport?.name || "").replace(/\s+/g, " ").trim())).slice(0, 4), codes: count(l.map((p) => String(p[0].nearby?.airport?.code || ""))).slice(0, 4) };
   }
   if (is("near-the-beach", "with-sea-view", "by-the-sea") || f.area && areaBySlug(f.cc || "", f.area)?.sea) {
     const l = with_(seaM).sort((a, b) => a[1] - b[1]);
