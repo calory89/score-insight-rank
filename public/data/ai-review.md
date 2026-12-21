@@ -1,13 +1,16 @@
 ## RealHunt AI score
-Scored now: 1 · total: 2371 · approx cost (Haiku): $0.01
+Scored now: 511 · total: 2882 · approx cost (Haiku): $3.10
 
-### Homes to review (1706)
+### Homes to review (2152)
 | home | beauty | condition | cover ok | keep | flags |
 |---|---|---|---|---|---|
 | [pl-wilkow-house-27k-asfc](https://realhunt.co/deal/pl-wilkow-house-27k-asfc) | 25 | 15 | False | False | needs complete renovation, dilapidated brick facade, boarded windows and doors,  |
 | [pl-lezajsk-house-41k-ej8k](https://realhunt.co/deal/pl-lezajsk-house-41k-ej8k) | 25 | 15 | False | False | severely abandoned and deteriorated, broken windows throughout, boarded up doors |
 | [lv-nakotnes-iela-house-74k-a009](https://realhunt.co/deal/lv-nakotnes-iela-house-74k-a009) | 25 | 15 | False | False | needs full renovation, severely damaged ceilings, water damage throughout, peeli |
 | [pl-bzowo-house-56k-7m38](https://realhunt.co/deal/pl-bzowo-house-56k-7m38) | 25 | 20 | False | False | severely dilapidated facade, crumbling exterior walls, boarded up windows, exten |
+| [pl-sycow-house-74k-sve3](https://realhunt.co/deal/pl-sycow-house-74k-sve3) | 25 | 20 | False | False | needs full renovation, abandoned appearance, asbestos cement roof, overgrown gro |
+| [fr-bruere-allichamps-house-46k-dgnf](https://realhunt.co/deal/fr-bruere-allichamps-house-46k-dgnf) | 25 | 15 | False | False | needs full renovation, overgrown garden and neglected grounds, damaged ceiling w |
+| [fr-andelot-blancheville-house-41k-45r2](https://realhunt.co/deal/fr-andelot-blancheville-house-41k-45r2) | 25 | 20 | False | False | needs significant renovation, dated wallpaper and fixtures, bare concrete floors |
 | [pl-czeremcha-house-34k-ogta](https://realhunt.co/deal/pl-czeremcha-house-34k-ogta) | 28 | 25 | False | False | severely run-down and dilapidated, needs complete renovation, crumbling exterior |
 | [es-tolox-townhouse-bar-roof-solarium-patio-76k](https://realhunt.co/deal/es-tolox-townhouse-bar-roof-solarium-patio-76k) | 35 | 25 | False | False | extensive water damage and staining, crumbling facade and deteriorating walls, d |
 | [es-freila-furnished-cave-house-mountain-views-140k](https://realhunt.co/deal/es-freila-furnished-cave-house-mountain-views-140k) | 35 | 25 | False | False | major structural damage to ceiling and walls, large holes in plaster and render, |
@@ -73,6 +76,54 @@ Scored now: 1 · total: 2371 · approx cost (Haiku): $0.01
 | [ca-laforce-house-71k-1flf](https://realhunt.co/deal/ca-laforce-house-71k-1flf) | 35 | 40 | False | False | roof needs replacement, convectors need replacement, water heater needs replacem |
 | [es-seison-de-la-vega-house-75k-prhl](https://realhunt.co/deal/es-seison-de-la-vega-house-75k-prhl) | 35 | 40 | False | False | Dilapidated exterior facade, Needs significant renovation, Dated interior, worn  |
 | [se-gunnarskog-house-40k-4766](https://realhunt.co/deal/se-gunnarskog-house-40k-4766) | 35 | 25 | False | False | needs significant renovation, water damage on walls, outdated 1960s kitchen, wor |
+| [fr-duravel-house-50k-itn1](https://realhunt.co/deal/fr-duravel-house-50k-itn1) | 35 | 25 | False | False | severely dilapidated exterior, extensive structural damage visible, major damp a |
+| [bg-slanotran-house-42k-v716](https://realhunt.co/deal/bg-slanotran-house-42k-v716) | 35 | 25 | False | False | needs extensive repairs, overgrown, neglected grounds, incomplete concrete shell |
+| [es-colmenar-house-125k-lr4h](https://realhunt.co/deal/es-colmenar-house-125k-lr4h) | 35 | 25 | False | False | extensive renovation needed, damaged wooden beams, deteriorating plaster walls,  |
+| [ca-dolbeau-mistassini-house-155k-por0](https://realhunt.co/deal/ca-dolbeau-mistassini-house-155k-por0) | 35 | 25 | False | False | needs updating, overgrown unkempt yard, boarded up windows, deteriorating exteri |
+| [gr-houmeriako-house-45k-vl4j](https://realhunt.co/deal/gr-houmeriako-house-45k-vl4j) | 35 | 25 | False | False | needs extensive renovation, crumbling stone walls, deteriorating facade, structu |
+| [ro-tarnaveni-house-80k-jwue](https://realhunt.co/deal/ro-tarnaveni-house-80k-jwue) | 35 | 25 | False | False | needs extensive renovation, run-down exterior appearance, deteriorated roof and  |
+| [fr-courcite-house-86k-qwce](https://realhunt.co/deal/fr-courcite-house-86k-qwce) | 35 | 40 | False | False | needs extensive renovation, damp walls and water damage, dated interior througho |
+| [fr-la-machine-house-55k-3lpo](https://realhunt.co/deal/fr-la-machine-house-55k-3lpo) | 35 | 25 | False | False | extensive renovation needed throughout, dark brown dated tile work, bare concret |
+| [pl-lezajsk-house-79k-diyf](https://realhunt.co/deal/pl-lezajsk-house-79k-diyf) | 35 | 25 | False | False | needs modernising, run-down exterior, deteriorating roof tiles, dated constructi |
+| [pl-warmatowice-house-68k-x1f3](https://realhunt.co/deal/pl-warmatowice-house-68k-x1f3) | 35 | 25 | False | False | needs extensive modernization, no heating system, deteriorated bathroom, dated i |
+| [gr-achladia-house-68k-zhae](https://realhunt.co/deal/gr-achladia-house-68k-zhae) | 35 | 25 | False | False | needs modernising, deteriorated metal roof, rusty structural elements, cracked c |
+| [gr-agios-georgios-house-55k-vpx4](https://realhunt.co/deal/gr-agios-georgios-house-55k-vpx4) | 35 | 25 | False | False | needs modernising, cluttered exterior with debris, damaged walls and crumbling s |
+| [pl-poreba-house-78k-v0nb](https://realhunt.co/deal/pl-poreba-house-78k-v0nb) | 35 | 25 | False | False | needs renovation, overgrown exterior, dilapidated brick facade, run-down appeara |
+| [fr-montbard-townhouse-28k-i9hp](https://realhunt.co/deal/fr-montbard-townhouse-28k-i9hp) | 35 | 25 | False | False | needs complete renovation, damaged facade with exposed guttering, dated wallpape |
+| [gr-aigio-house-73k-y9yi](https://realhunt.co/deal/gr-aigio-house-73k-y9yi) | 35 | 25 | False | False | needs extensive renovation, dated interior condition, worn flooring throughout,  |
+| [gr-pervolakia-house-100k-5jpc](https://realhunt.co/deal/gr-pervolakia-house-100k-5jpc) | 35 | 25 | False | False | needs renovation, crumbling interior walls, damaged plaster, sparse furniture, b |
+| [th-bang-phli-house-82k-g7zw](https://realhunt.co/deal/th-bang-phli-house-82k-g7zw) | 35 | 25 | False | False | severely run-down exterior facade, rusty metal gate with peeling paint, extensiv |
+| [fr-lignieres-house-39k-bisd](https://realhunt.co/deal/fr-lignieres-house-39k-bisd) | 35 | 40 | False | False | Crumbling facade with visible decay, Boarded-up windows on upper floor, Dated, w |
+| [pt-macedo-de-cavaleiros-house-47k-dpfx](https://realhunt.co/deal/pt-macedo-de-cavaleiros-house-47k-dpfx) | 35 | 25 | False | False | needs extensive renovation, crumbling facade and walls, deteriorating roof, over |
+| [bg-bebrovo-house-28k-re4k](https://realhunt.co/deal/bg-bebrovo-house-28k-re4k) | 35 | 25 | False | False | severely damaged facade and roof, extensive water damage and stains, dilapidated |
+| [gr-agiasos-house-110k-5q1q](https://realhunt.co/deal/gr-agiasos-house-110k-5q1q) | 35 | 25 | False | False | needs significant renovation, damp and mold visible on walls, deteriorating plas |
+| [fr-thouars-house-56k-w66l](https://realhunt.co/deal/fr-thouars-house-56k-w66l) | 35 | 25 | False | False | severely dilapidated exterior, crumbling plaster and brick, rusted metal roof, o |
+| [es-pinoso-townhouse-125k-gh63](https://realhunt.co/deal/es-pinoso-townhouse-125k-gh63) | 35 | 25 | False | False | needs full renovation, utilities disconnected, water damage on walls, damaged pl |
+| [es-macisvenda-house-131k-vv86](https://realhunt.co/deal/es-macisvenda-house-131k-vv86) | 35 | 25 | False | False | severely deteriorated facade, extensive water damage and staining, cracked and p |
+| [pl-brudzew-house-36k-scxa](https://realhunt.co/deal/pl-brudzew-house-36k-scxa) | 35 | 40 | False | False | severely dilapidated exterior facade, damaged and partially collapsed roof, run- |
+| [fr-palluaud-house-78k-97mt](https://realhunt.co/deal/fr-palluaud-house-78k-97mt) | 35 | 25 | False | False | needs renovating, deteriorated facade, empty, unfinished interiors, damaged fire |
+| [gr-limnes-house-78k-wb9g](https://realhunt.co/deal/gr-limnes-house-78k-wb9g) | 35 | 25 | False | False | needs extensive renovation, overgrown vegetation covering structures, deteriorat |
+| [pt-vale-de-cambra-house-85k-msqf](https://realhunt.co/deal/pt-vale-de-cambra-house-85k-msqf) | 35 | 25 | False | False | needs extensive renovation, damaged walls and ceiling, dark and depressing inter |
+| [fr-lescure-house-82k-kkg2](https://realhunt.co/deal/fr-lescure-house-82k-kkg2) | 35 | 40 | False | False | needs significant refreshing/renovation, run-down exterior appearance, boarded u |
+| [gr-glossa-house-78k-hwhp](https://realhunt.co/deal/gr-glossa-house-78k-hwhp) | 35 | 25 | False | False | needs extensive renovation, crumbling facade and walls, overgrown with weeds and |
+| [fr-etrochey-house-40k-bcd9](https://realhunt.co/deal/fr-etrochey-house-40k-bcd9) | 35 | 40 | False | False | needs renovation and refreshing, dated interior with 1980s decor, run-down exter |
+| [us-charlotte-house-131k-loc1](https://realhunt.co/deal/us-charlotte-house-131k-loc1) | 35 | 40 | False | False | overgrown yard and landscaping, neglected exterior appearance, cracked and damag |
+| [th-pak-kret-townhouse-68k-ytcv](https://realhunt.co/deal/th-pak-kret-townhouse-68k-ytcv) | 35 | 25 | False | False | needs significant renovation, water damage and stains on walls, moldy ceiling, d |
+| [fr-le-teilleul-house-59k-9fn0](https://realhunt.co/deal/fr-le-teilleul-house-59k-9fn0) | 35 | 25 | False | False | needs extensive renovation, deteriorated stone facade, dated interior throughout |
+| [pl-dobra-house-68k-62rl](https://realhunt.co/deal/pl-dobra-house-68k-62rl) | 35 | 40 | False | False | Facade needs repainting and repair, Dated interior aesthetics, Empty commercial- |
+| [us-butler-house-47k-qpdo](https://realhunt.co/deal/us-butler-house-47k-qpdo) | 35 | 40 | False | False | Dated exterior appearance, needs facade work, Dark, dim interior spaces througho |
+| [gr-skopi-house-50k-77p8](https://realhunt.co/deal/gr-skopi-house-50k-77p8) | 35 | 25 | False | False | needs full renovation, deteriorating facade, damaged bathroom, moldy walls, brok |
+| [fr-villeneuve-sur-lot-house-99k-apzs](https://realhunt.co/deal/fr-villeneuve-sur-lot-house-99k-apzs) | 35 | 25 | False | False | extensive renovation needed, crumbling stone facade, damaged roof and gutters, o |
+| [fr-saint-antheme-house-40k-l20e](https://realhunt.co/deal/fr-saint-antheme-house-40k-l20e) | 35 | 25 | False | False | needs full renovation, crumbling facade, deteriorated plaster, broken windows, d |
+| [us-malone-house-89k-w249](https://realhunt.co/deal/us-malone-house-89k-w249) | 35 | 25 | False | False | severely cluttered garage with junk car, storage room packed with boxes and item |
+| [us-sharon-house-33k-k9ic](https://realhunt.co/deal/us-sharon-house-33k-k9ic) | 35 | 25 | False | False | needs renovation, dated exterior, worn vinyl siding, deteriorated porch, empty r |
+| [bg-kamenovo-house-30k-jdde](https://realhunt.co/deal/bg-kamenovo-house-30k-jdde) | 35 | 25 | False | False | severely dilapidated exterior structures, rusted metal roofing, crumbling walls  |
+| [pl-sawin-house-34k-wlcm](https://realhunt.co/deal/pl-sawin-house-34k-wlcm) | 35 | 25 | False | False | severely run-down exterior, crumbling facade and deteriorating walls, overgrown  |
+| [fr-brieulles-sur-meuse-house-65k-x9v3](https://realhunt.co/deal/fr-brieulles-sur-meuse-house-65k-x9v3) | 35 | 25 | False | False | needs major renovation throughout, damaged facade and weathered exterior, expose |
+| [it-alanno-house-49k-a7tw](https://realhunt.co/deal/it-alanno-house-49k-a7tw) | 35 | 25 | False | False | needs significant renovation, roof damage, unfinished kitchen, bare walls and ex |
+| [bg-pisarevo-house-26k-og5w](https://realhunt.co/deal/bg-pisarevo-house-26k-og5w) | 35 | 40 | False | False | Dilapidated exterior facade, Overgrown garden and yard, Dated, worn interior fur |
+| [fr-saint-sulpice-les-champs-house-88k-s9a9](https://realhunt.co/deal/fr-saint-sulpice-les-champs-house-88k-s9a9) | 35 | 25 | False | False | needs extensive renovation, dilapidated outbuildings, overgrown grounds, deterio |
+| [gr-mesa-apidi-house-45k-geul](https://realhunt.co/deal/gr-mesa-apidi-house-45k-geul) | 35 | 25 | False | False | overgrown courtyard with weeds and ivy, crumbling whitewashed walls with stains, |
 | [fr-chabanais-riverside-townhouse-river-views-fireplace-64k](https://realhunt.co/deal/fr-chabanais-riverside-townhouse-river-views-fireplace-64k) | 42 | 35 | False | False | Crumbling exterior facade, Boarded/empty windows, Severe water damage visible, D |
 | [za-tsakane-ext-5-house-43k-cgbr](https://realhunt.co/deal/za-tsakane-ext-5-house-43k-cgbr) | 42 | 45 | False | False | unfinished/raw concrete walls, cracked and stained flooring, deteriorating kitch |
 | [us-jackson-house-46k-13hg](https://realhunt.co/deal/us-jackson-house-46k-13hg) | 42 | 45 | False | False | needs significant renovation, dark wood floors throughout, outdated kitchen cabi |
@@ -83,6 +134,9 @@ Scored now: 1 · total: 2371 · approx cost (Haiku): $0.01
 | [si-jagrsce-house-81k-p0zc](https://realhunt.co/deal/si-jagrsce-house-81k-p0zc) | 42 | 35 | False | False | needs renovation, dated interior design, worn-out finishes, run-down exterior ap |
 | [hr-novi-marof-house-110k-6sys](https://realhunt.co/deal/hr-novi-marof-house-110k-6sys) | 42 | 35 | False | False | extensive renovation needed, crumbling brick facade, structural deterioration vi |
 | [fr-val-d-oire-et-gartempe-house-82k-sqvw](https://realhunt.co/deal/fr-val-d-oire-et-gartempe-house-82k-sqvw) | 42 | 35 | False | False | extensive exterior decay and weathering, boarded up windows, crumbling facade, r |
+| [us-covington-house-47k-bcxf](https://realhunt.co/deal/us-covington-house-47k-bcxf) | 42 | 45 | False | False | exterior needs painting and repair, stained, weathered stucco facade, cluttered  |
+| [ro-breaza-house-76k-vqmh](https://realhunt.co/deal/ro-breaza-house-76k-vqmh) | 42 | 45 | False | False | overgrown garden and yard, neglected exterior appearance, dated pink and beige f |
+| [us-dothan-house-79k-xrcz](https://realhunt.co/deal/us-dothan-house-79k-xrcz) | 42 | 45 | False | False | dated 1965 mobile home appearance, worn siding and exterior, needs significant r |
 | [fr-esperaza-86k-sxd5p3](https://realhunt.co/deal/fr-esperaza-86k-sxd5p3) | 45 | 50 | False | False | dated kitchen cabinets and appliances, worn tile flooring throughout, cluttered, |
 | [it-san-venanzo-48k-knitz9](https://realhunt.co/deal/it-san-venanzo-48k-knitz9) | 45 | 50 | False | False | sparse, minimal furnishings suggest abandonment, dated 1980s-90s aesthetic throu |
 | [dk-sjaellands-odde-87k-f42724](https://realhunt.co/deal/dk-sjaellands-odde-87k-f42724) | 45 | 40 | False | False | severely overgrown, unkempt grounds, dilapidated exterior condition, deteriorati |
@@ -444,6 +498,161 @@ Scored now: 1 · total: 2371 · approx cost (Haiku): $0.01
 | [jp-niigata-house-69k-0jpe](https://realhunt.co/deal/jp-niigata-house-69k-0jpe) | 45 | 55 | False | False | exterior looks weathered and aged, dark wood facade appears run-down, interior s |
 | [bg-kula-house-32k-s9ax](https://realhunt.co/deal/bg-kula-house-32k-s9ax) | 45 | 55 | False | False | overgrown garden and vegetation, dated decor and wallpaper, dark, gloomy rooms,  |
 | [jp-niigata-house-125k-zgy1](https://realhunt.co/deal/jp-niigata-house-125k-zgy1) | 45 | 55 | False | False | exterior looks weathered and aged, photo 0 appears run-down and depressing, inte |
+| [us-lake-charles-house-79k-tpcp](https://realhunt.co/deal/us-lake-charles-house-79k-tpcp) | 45 | 50 | False | False | dated 1950s aesthetic needs modernization, kitchen wainscoting and color scheme  |
+| [pl-myszkow-house-74k-xbcd](https://realhunt.co/deal/pl-myszkow-house-74k-xbcd) | 45 | 40 | False | False | 1960s coal stove heating, septic tank sewage, water/power/gas need replacing, ro |
+| [fr-montaigu-de-quercy-house-70k-2ek5](https://realhunt.co/deal/fr-montaigu-de-quercy-house-70k-2ek5) | 45 | 50 | False | False | Dated exterior with peeling paint and weathered appearance, Roof needs attention |
+| [ro-ghizdaru-house-80k-ee17](https://realhunt.co/deal/ro-ghizdaru-house-80k-ee17) | 45 | 50 | False | False | faded pink exterior paint peeling, worn concrete foundation, overgrown yard and  |
+| [th-bangkok-townhouse-48k-6eqi](https://realhunt.co/deal/th-bangkok-townhouse-48k-6eqi) | 45 | 50 | False | False | incomplete renovation visible, unfinished flooring and surfaces, exposed constru |
+| [de-ruhla-house-89k-wi1a](https://realhunt.co/deal/de-ruhla-house-89k-wi1a) | 45 | 40 | False | False | needs renovation, low ceilings 1.90-2.20m, dark, cramped rooms, dated interior f |
+| [pa-la-chorrera-house-102k-rs05](https://realhunt.co/deal/pa-la-chorrera-house-102k-rs05) | 45 | 50 | False | False | unfinished/raw concrete floors, incomplete kitchen installation, basic ceiling t |
+| [es-benamaurel-house-130k-na9t](https://realhunt.co/deal/es-benamaurel-house-130k-na9t) | 45 | 35 | False | False | needs renovation, dated interior, run-down exterior, sparse furnishings, poor co |
+| [us-danville-house-79k-a6qm](https://realhunt.co/deal/us-danville-house-79k-a6qm) | 45 | 50 | False | False | dated exterior siding and trim, overgrown landscaping and unkempt yard, worn gra |
+| [us-latrobe-house-37k-ydcc](https://realhunt.co/deal/us-latrobe-house-37k-ydcc) | 45 | 50 | False | False | needs renovation, dated and tired appearance, overgrown vegetation, elevated on  |
+| [gr-magoula-house-90k-vbzx](https://realhunt.co/deal/gr-magoula-house-90k-vbzx) | 45 | 35 | False | False | Overgrown ivy covering facade, Crumbling stone walls, Extensive water damage vis |
+| [th-laplae-house-22k-6dr3](https://realhunt.co/deal/th-laplae-house-22k-6dr3) | 45 | 50 | False | False | weathered concrete walls, oxidized metal roof, overgrown garden, dated appearanc |
+| [it-rigomagno-house-100k-scb5](https://realhunt.co/deal/it-rigomagno-house-100k-scb5) | 45 | 55 | False | False | dated kitchen needs complete modernization, worn tile backsplash and fixtures, c |
+| [es-fortuna-house-119k-idwr](https://realhunt.co/deal/es-fortuna-house-119k-idwr) | 45 | 35 | False | False | needs renovation, run-down exterior, deteriorating walls, abandoned well structu |
+| [fr-conde-les-autry-house-50k-bgeg](https://realhunt.co/deal/fr-conde-les-autry-house-50k-bgeg) | 45 | 50 | False | False | needs renovation and updating, dated 1980s-1990s kitchen and bathroom, worn wall |
+| [es-la-romana-house-144k-l7pt](https://realhunt.co/deal/es-la-romana-house-144k-l7pt) | 45 | 50 | False | False | derelict farmland setting, dilapidated exterior appearance, incomplete/abandoned |
+| [fr-chantelle-house-97k-2pgp](https://realhunt.co/deal/fr-chantelle-house-97k-2pgp) | 45 | 35 | False | False | extensive renovation needed, crumbling facade and walls, deteriorated roof condi |
+| [us-battle-creek-house-126k-hijn](https://realhunt.co/deal/us-battle-creek-house-126k-hijn) | 45 | 50 | False | False | exterior needs painting and repairs, boarded up windows visible, deteriorating p |
+| [us-ogdensburg-house-92k-i3yh](https://realhunt.co/deal/us-ogdensburg-house-92k-i3yh) | 45 | 50 | False | False | needs extensive renovation, deteriorating exterior, deferred maintenance evident |
+| [pl-lubkow-house-80k-151u](https://realhunt.co/deal/pl-lubkow-house-80k-151u) | 45 | 50 | False | False | Fox House sign is absurd and unprofessional, Dated exterior aesthetics from 1980 |
+| [gr-dimitsana-house-120k-0rew](https://realhunt.co/deal/gr-dimitsana-house-120k-0rew) | 45 | 55 | False | False | dark, cramped kitchen, outdated appliances and fixtures, worn wooden ceiling, cl |
+| [fr-saint-denis-des-murs-house-115k-1wx5](https://realhunt.co/deal/fr-saint-denis-des-murs-house-115k-1wx5) | 45 | 50 | False | False | needs updating and renovation, overgrown neglected grounds, dated interior decor |
+| [us-bluefield-house-121k-x1w2](https://realhunt.co/deal/us-bluefield-house-121k-x1w2) | 45 | 50 | False | False | cracked and deteriorating driveway, stained and weathered exterior, posted notic |
+| [be-herstal-house-199k-3vmd](https://realhunt.co/deal/be-herstal-house-199k-3vmd) | 45 | 35 | False | False | needs renovation, energy rating F, wiring needs updating, dated interior, peelin |
+| [us-beaumont-house-58k-xfep](https://realhunt.co/deal/us-beaumont-house-58k-xfep) | 45 | 40 | False | False | needs cosmetic work, dated interior wood paneling, worn exterior siding, empty a |
+| [gr-kritsa-house-119k-z4p3](https://realhunt.co/deal/gr-kritsa-house-119k-z4p3) | 45 | 50 | False | False | needs extensive renovation, outdated interior design, worn terrazzo floors throu |
+| [fr-outremecourt-house-53k-nmcy](https://realhunt.co/deal/fr-outremecourt-house-53k-nmcy) | 45 | 40 | False | False | needs extensive renovation throughout, deteriorating exterior facade, dated wall |
+| [us-malone-house-56k-jcbx](https://realhunt.co/deal/us-malone-house-56k-jcbx) | 45 | 55 | False | False | 1880s house showing age and wear, exterior needs fresh paint and updates, clutte |
+| [bg-peshakovo-house-27k-vqdp](https://realhunt.co/deal/bg-peshakovo-house-27k-vqdp) | 45 | 35 | False | False | needs updating, overgrown vegetation, deteriorating facade, rusty roof, abandone |
+| [fr-la-selve-house-77k-b7l0](https://realhunt.co/deal/fr-la-selve-house-77k-b7l0) | 45 | 50 | False | False | single-glazed windows need replacement, dated wallpaper and furnishings, dark, c |
+| [gr-karvelas-house-93k-rnem](https://realhunt.co/deal/gr-karvelas-house-93k-rnem) | 45 | 35 | False | False | needs extensive renovation, crumbling facade and walls, overgrown grounds, deter |
+| [fr-polaincourt-et-clairefontaine-house-160k-uz7z](https://realhunt.co/deal/fr-polaincourt-et-clairefontaine-house-160k-uz7z) | 45 | 35 | False | False | severely neglected exterior facade, crumbling stone walls, deteriorated roof con |
+| [es-rodriguillo-house-125k-i4n3](https://realhunt.co/deal/es-rodriguillo-house-125k-i4n3) | 45 | 50 | False | False | Crumbling facade, weathered exterior, Lower floor needs renovation, Worn, aged a |
+| [es-calig-townhouse-150k-pnuc](https://realhunt.co/deal/es-calig-townhouse-150k-pnuc) | 45 | 50 | False | False | dated interior design, worn furnishings and decor, outdated kitchen appliances,  |
+| [br-pirapora-do-bom-jesus-house-49k-0t6t](https://realhunt.co/deal/br-pirapora-do-bom-jesus-house-49k-0t6t) | 45 | 50 | False | False | shabby party room with peeling paint, outdated kitchen appliances, worn flooring |
+| [tn-menzel-temime-house-76k-qbcq](https://realhunt.co/deal/tn-menzel-temime-house-76k-qbcq) | 45 | 40 | False | False | overgrown vegetation and neglect, crumbling walls and deterioration, needs signi |
+| [us-red-wing-house-93k-aesl](https://realhunt.co/deal/us-red-wing-house-93k-aesl) | 45 | 50 | False | False | exterior needs painting and maintenance, worn siding and weathered appearance, s |
+| [us-hoopeston-house-67k-x6jw](https://realhunt.co/deal/us-hoopeston-house-67k-x6jw) | 45 | 50 | False | False | dated interior design, worn wood floors, outdated kitchen appliances, needs cosm |
+| [us-bellefontaine-house-75k-crb1](https://realhunt.co/deal/us-bellefontaine-house-75k-crb1) | 45 | 50 | False | False | needs renovation, dark stained floors, overgrown yard and driveway, dated interi |
+| [gr-episkopi-house-55k-d3ca](https://realhunt.co/deal/gr-episkopi-house-55k-d3ca) | 45 | 35 | False | False | needs renovation, overgrown vegetation and neglect, crumbling facades, unfinishe |
+| [br-santana-de-parnaiba-house-63k-axve](https://realhunt.co/deal/br-santana-de-parnaiba-house-63k-axve) | 45 | 50 | False | False | empty, bare rooms with minimal furnishing, worn, stained flooring throughout, da |
+| [ec-guayaquil-flat-56k-hqq6](https://realhunt.co/deal/ec-guayaquil-flat-56k-hqq6) | 45 | 55 | False | False | Bare, institutional appearance, Minimal furnishings and décor, Worn tile floorin |
+| [fr-chalvraines-house-59k-6om4](https://realhunt.co/deal/fr-chalvraines-house-59k-6om4) | 45 | 35 | False | False | needs significant renovation, dated interior design, worn kitchen facilities, ba |
+| [us-waynesburg-house-112k-axx4](https://realhunt.co/deal/us-waynesburg-house-112k-axx4) | 45 | 50 | False | False | foundation settling causing visible slope, dated 1990s kitchen needs modernizati |
+| [fr-mareuil-sur-lay-dissais-house-107k-dasp](https://realhunt.co/deal/fr-mareuil-sur-lay-dissais-house-107k-dasp) | 45 | 50 | False | False | needs updating and renovation, dated interior with worn wallpaper, stained ceili |
+| [fr-mezieres-sur-issoire-house-70k-46rp](https://realhunt.co/deal/fr-mezieres-sur-issoire-house-70k-46rp) | 45 | 35 | False | False | needs extensive renovation, overgrown garden and grounds, no heating system, det |
+| [bg-kula-house-26k-8q7l](https://realhunt.co/deal/bg-kula-house-26k-8q7l) | 45 | 35 | False | False | needs renovation and finishing work, deteriorated facade and plaster, run-down a |
+| [us-hutchinson-house-121k-aekb](https://realhunt.co/deal/us-hutchinson-house-121k-aekb) | 45 | 50 | False | False | 1934 house needing updates, dated exterior appearance, overgrown landscaping, ru |
+| [fr-brillac-house-54k-3fjl](https://realhunt.co/deal/fr-brillac-house-54k-3fjl) | 45 | 35 | False | False | needs significant renovation, overgrown garden and unkempt grounds, dated interi |
+| [us-oil-city-house-127k-uwig](https://realhunt.co/deal/us-oil-city-house-127k-uwig) | 45 | 50 | False | False | dated interior design and wallpaper, worn kitchen cabinets and appliances, needs |
+| [pa-arraijan-house-59k-bnqz](https://realhunt.co/deal/pa-arraijan-house-59k-bnqz) | 45 | 55 | False | False | exterior looks tired and weathered, needs facade renovation and repainting, inco |
+| [us-ogdensburg-house-77k-ppuo](https://realhunt.co/deal/us-ogdensburg-house-77k-ppuo) | 45 | 50 | False | False | needs renovation and cosmetic updates, dated interior finishes throughout, rente |
+| [fr-le-chatelet-house-49k-0dnn](https://realhunt.co/deal/fr-le-chatelet-house-49k-0dnn) | 45 | 50 | False | False | Dated exterior, needs facade work, Worn shutters and stained walls, Bare, uninvi |
+| [fr-amelie-les-bains-palalda-house-150k-i5wk](https://realhunt.co/deal/fr-amelie-les-bains-palalda-house-150k-i5wk) | 45 | 35 | False | False | needs significant renovation, dated interior design, worn terrazzo flooring, clu |
+| [gr-agia-anna-house-150k-s8g7](https://realhunt.co/deal/gr-agia-anna-house-150k-s8g7) | 45 | 35 | False | False | needs extensive renovation, crumbling facade, overgrown garden, deteriorated str |
+| [us-corning-house-93k-avpk](https://realhunt.co/deal/us-corning-house-93k-avpk) | 45 | 50 | False | False | exterior needs significant maintenance, wood paneling throughout dated, fireplac |
+| [fr-le-chatelet-house-117k-r7c5](https://realhunt.co/deal/fr-le-chatelet-house-117k-r7c5) | 45 | 50 | False | False | Dated exterior appearance, needs cosmetic updates, Weathered facade with visible |
+| [us-joplin-house-131k-eimm](https://realhunt.co/deal/us-joplin-house-131k-eimm) | 45 | 35 | False | False | extensive exterior deterioration and peeling paint, overgrown yard with dead pat |
+| [us-massena-house-131k-dfl1](https://realhunt.co/deal/us-massena-house-131k-dfl1) | 45 | 50 | False | False | 1954 house needs significant renovation, bare concrete garage floor, outdated in |
+| [pl-milanow-house-79k-r5rv](https://realhunt.co/deal/pl-milanow-house-79k-r5rv) | 45 | 35 | False | False | needs modernising, run-down exterior, deteriorating wooden structures, dark weat |
+| [th-samut-prakan-townhouse-25k-lwn3](https://realhunt.co/deal/th-samut-prakan-townhouse-25k-lwn3) | 45 | 55 | False | False | cluttered exterior with laundry and clutter, worn and dated appearance, small cr |
+| [gr-platanos-house-50k-qgos](https://realhunt.co/deal/gr-platanos-house-50k-qgos) | 45 | 50 | False | False | needs renovation, cracked foundation visible, weathered exterior, deteriorating  |
+| [ro-someseni-house-32k-i2pz](https://realhunt.co/deal/ro-someseni-house-32k-i2pz) | 45 | 50 | False | False | exterior looks run-down and neglected, metal fence in poor condition, facade nee |
+| [us-princeton-house-117k-cua1](https://realhunt.co/deal/us-princeton-house-117k-cua1) | 45 | 50 | False | False | dated 1960s ranch style, worn exterior brick and siding, visible foundation sett |
+| [us-potsdam-house-117k-jr3n](https://realhunt.co/deal/us-potsdam-house-117k-jr3n) | 45 | 50 | False | False | Dated interior design from 1910, Worn kitchen cabinets need updating, Stained co |
+| [gr-lithines-house-85k-2v54](https://realhunt.co/deal/gr-lithines-house-85k-2v54) | 45 | 35 | False | False | needs renovation, crumbling exterior walls, deteriorated plaster and paint, damp |
+| [us-muskogee-house-61k-khmh](https://realhunt.co/deal/us-muskogee-house-61k-khmh) | 45 | 50 | False | False | overgrown yard and unkempt landscaping, dated exterior appearance, worn wooden p |
+| [it-montepulciano-house-120k-0dl8](https://realhunt.co/deal/it-montepulciano-house-120k-0dl8) | 45 | 50 | False | False | needs renovation and updating, dated kitchen fixtures and finishes, sparse, empt |
+| [us-sidney-house-65k-h61q](https://realhunt.co/deal/us-sidney-house-65k-h61q) | 45 | 35 | False | False | needs extensive renovation, boarded up windows, damaged interior flooring, deter |
+| [us-danville-house-61k-ub3k](https://realhunt.co/deal/us-danville-house-61k-ub3k) | 45 | 50 | False | False | exterior needs significant renovation, deteriorated porch and steps, worn siding |
+| [fr-chalais-house-59k-o8zd](https://realhunt.co/deal/fr-chalais-house-59k-o8zd) | 45 | 35 | False | False | needs renovation, overgrown courtyard, no heating system, exposed beams but date |
+| [pa-gorgona-house-124k-shj0](https://realhunt.co/deal/pa-gorgona-house-124k-shj0) | 45 | 50 | False | False | Exterior needs painting and maintenance, Bathrooms unfinished, bare concrete wal |
+| [gr-sitia-house-150k-pwxk](https://realhunt.co/deal/gr-sitia-house-150k-pwxk) | 45 | 35 | False | False | needs modernising, deteriorating walls and stains, rusty metal railings, exposed |
+| [gr-sykia-house-112k-0nwq](https://realhunt.co/deal/gr-sykia-house-112k-0nwq) | 45 | 35 | False | False | extensive renovation needed, cluttered with trash bags, unfinished interior spac |
+| [us-bath-house-84k-zou9](https://realhunt.co/deal/us-bath-house-84k-zou9) | 45 | 50 | False | False | exterior needs significant renovation, overgrown yard with fallen leaves, deteri |
+| [es-huercal-overa-house-145k-n2ms](https://realhunt.co/deal/es-huercal-overa-house-145k-n2ms) | 45 | 50 | False | False | dated exterior paint and finishes, worn blue base paint peeling, basic security  |
+| [th-bangkok-townhouse-59k-4wco](https://realhunt.co/deal/th-bangkok-townhouse-59k-4wco) | 45 | 50 | False | False | cluttered street facade, needs renovation and updating, exposed industrial ceili |
+| [us-oil-city-house-92k-g7ci](https://realhunt.co/deal/us-oil-city-house-92k-g7ci) | 45 | 35 | False | False | extensive water damage on stairs, deteriorated exterior siding, worn and faded d |
+| [fr-montceaux-l-etoile-house-52k-jzu9](https://realhunt.co/deal/fr-montceaux-l-etoile-house-52k-jzu9) | 45 | 50 | False | False | needs renovation, dated interior, deteriorated exterior, incomplete upstairs con |
+| [us-roanoke-house-120k-g06n](https://realhunt.co/deal/us-roanoke-house-120k-g06n) | 45 | 50 | False | False | Cracked, peeling blue paint on exterior, Worn foundation and crumbling concrete, |
+| [es-casas-del-senor-house-135k-v3sx](https://realhunt.co/deal/es-casas-del-senor-house-135k-v3sx) | 45 | 35 | False | False | needs renovation, crumbling facade, dated interior, sparse furnishings, run-down |
+| [pl-siewierz-house-86k-hday](https://realhunt.co/deal/pl-siewierz-house-86k-hday) | 45 | 35 | False | False | needs renovation, dated interior with worn wallpaper, tiled stove heating system |
+| [us-pittsburg-house-121k-qv4q](https://realhunt.co/deal/us-pittsburg-house-121k-qv4q) | 45 | 50 | False | False | dated exterior appearance, worn brick foundation, needs cosmetic updates, incons |
+| [fr-couiza-house-77k-jw2n](https://realhunt.co/deal/fr-couiza-house-77k-jw2n) | 45 | 50 | False | False | Dated exterior with deteriorating render, Worn wooden shutters and weathered fac |
+| [fr-turgon-house-120k-78qe](https://realhunt.co/deal/fr-turgon-house-120k-78qe) | 45 | 50 | False | False | needs significant renovation, overgrown exterior with neglected grounds, clutter |
+| [es-arbuniel-townhouse-105k-6jqn](https://realhunt.co/deal/es-arbuniel-townhouse-105k-6jqn) | 45 | 55 | False | False | dark, dated interior design, poor lighting throughout, worn-looking wooden floor |
+| [us-hornell-house-51k-btua](https://realhunt.co/deal/us-hornell-house-51k-btua) | 45 | 50 | False | False | Exterior needs renovation and fresh paint, Dark, gloomy basement-level interior  |
+| [fr-oradour-sur-vayres-house-36k-jg2u](https://realhunt.co/deal/fr-oradour-sur-vayres-house-36k-jg2u) | 45 | 50 | False | False | needs renovating, dilapidated exterior facade, damp-looking stone walls, incompl |
+| [it-lucignano-house-85k-0dhd](https://realhunt.co/deal/it-lucignano-house-85k-0dhd) | 45 | 35 | False | False | needs extensive renovation, cracked walls and deteriorating plaster, dated inter |
+| [fr-massignac-house-50k-a9ge](https://realhunt.co/deal/fr-massignac-house-50k-a9ge) | 45 | 50 | False | False | exterior needs significant renovation, weathered facade and shutters, mismatched |
+| [us-frankfort-house-108k-jtwn](https://realhunt.co/deal/us-frankfort-house-108k-jtwn) | 45 | 55 | False | False | overgrown yard needs maintenance, dated interior aesthetics, kitchen needs moder |
+| [us-sturgis-house-103k-acp6](https://realhunt.co/deal/us-sturgis-house-103k-acp6) | 45 | 50 | False | False | dated 1950s exterior needs updating, worn white siding and old appearance, carpo |
+| [us-bedford-house-117k-xnry](https://realhunt.co/deal/us-bedford-house-117k-xnry) | 45 | 50 | False | False | exterior needs renovation and paint, run-down appearance from street, overgrown  |
+| [gr-lapithos-house-38k-f2rt](https://realhunt.co/deal/gr-lapithos-house-38k-f2rt) | 45 | 35 | False | False | needs modernising, run-down exterior, dated interior, old appliances, worn floor |
+| [es-cabrillanes-house-115k-brnr](https://realhunt.co/deal/es-cabrillanes-house-115k-brnr) | 45 | 50 | False | False | exterior facade looks weathered and aged, run-down stone building appearance, in |
+| [fr-gausson-house-74k-q7x1](https://realhunt.co/deal/fr-gausson-house-74k-q7x1) | 45 | 35 | False | False | extensive renovation needed, dated interior finishes, worn flooring throughout,  |
+| [fr-laroque-d-olmes-house-115k-yjoo](https://realhunt.co/deal/fr-laroque-d-olmes-house-115k-yjoo) | 45 | 50 | False | False | overgrown garden with dead grass, rundown exterior appearance, needs significant |
+| [us-mexico-house-121k-fv4n](https://realhunt.co/deal/us-mexico-house-121k-fv4n) | 45 | 50 | False | False | overgrown yard with dead patches, dark wood paneling throughout, 1920s house nee |
+| [th-bangkok-townhouse-64k-zwa2](https://realhunt.co/deal/th-bangkok-townhouse-64k-zwa2) | 45 | 55 | False | False | Exterior looks aged and neglected, Facade needs repainting and repair, Cluttered |
+| [pa-puerto-pilon-house-84k-aexh](https://realhunt.co/deal/pa-puerto-pilon-house-84k-aexh) | 45 | 50 | False | False | facade needs painting and repair, visible mold and water damage, worn exterior w |
+| [pl-przelaj-house-90k-v476](https://realhunt.co/deal/pl-przelaj-house-90k-v476) | 45 | 50 | False | False | needs significant renovation, unfinished attic, dated exterior condition, overgr |
+| [bg-veselinovo-house-48k-x4l0](https://realhunt.co/deal/bg-veselinovo-house-48k-x4l0) | 45 | 55 | False | False | cluttered interiors with excessive personal items, dated 1990s-2000s furnishings |
+| [us-corning-house-103k-mogv](https://realhunt.co/deal/us-corning-house-103k-mogv) | 45 | 50 | False | False | Exterior looks tired and aged, Needs significant renovation and updates, Yellow  |
+| [ec-guayaquil-house-55k-41ev](https://realhunt.co/deal/ec-guayaquil-house-55k-41ev) | 45 | 50 | False | False | facade looks worn and weathered, exterior paint peeling and faded, needs signifi |
+| [fr-treignac-house-113k-z0fq](https://realhunt.co/deal/fr-treignac-house-113k-z0fq) | 45 | 35 | False | False | needs significant renovation, dated facade and windows, overgrown garden and gro |
+| [br-sao-paulo-house-49k-zoh6](https://realhunt.co/deal/br-sao-paulo-house-49k-zoh6) | 45 | 50 | False | False | needs painting throughout, unfinished exterior in photo 0, construction material |
+| [us-butler-house-93k-11mw](https://realhunt.co/deal/us-butler-house-93k-11mw) | 45 | 55 | False | False | exterior looks tired and neglected, settling foundation visible, run-down brick  |
+| [fr-betaucourt-house-108k-2k6n](https://realhunt.co/deal/fr-betaucourt-house-108k-2k6n) | 45 | 35 | False | False | extensive renovation needed, crumbling facades and weathered walls, deterioratin |
+| [th-samut-prakan-townhouse-65k-8d3b](https://realhunt.co/deal/th-samut-prakan-townhouse-65k-8d3b) | 45 | 50 | False | False | Dated exterior with pink/beige peeling paint, Worn facade, needs repainting, Spa |
+| [us-paducah-house-90k-2k2g](https://realhunt.co/deal/us-paducah-house-90k-2k2g) | 45 | 50 | False | False | 1953 house needs extensive renovation, visible foundation decay and staining, we |
+| [gr-tegea-house-46k-kjsj](https://realhunt.co/deal/gr-tegea-house-46k-kjsj) | 45 | 35 | False | False | needs partial renovation, energy rating H (poorest), run-down exterior, deterior |
+| [fr-quillan-house-49k-i5ws](https://realhunt.co/deal/fr-quillan-house-49k-i5ws) | 45 | 40 | False | False | needs renovation, run-down exterior facade, dated and weathered building, clutte |
+| [us-new-castle-house-42k-beo2](https://realhunt.co/deal/us-new-castle-house-42k-beo2) | 45 | 55 | False | False | exterior needs serious cosmetic work, dated siding and foundation, empty rooms n |
+| [it-sinalunga-townhouse-85k-77od](https://realhunt.co/deal/it-sinalunga-townhouse-85k-77od) | 45 | 55 | False | False | depressing, dark interior lighting, sparse, uninviting furnishings, dated decor  |
+| [gr-armeni-house-74k-irb6](https://realhunt.co/deal/gr-armeni-house-74k-irb6) | 45 | 50 | False | False | unfinished exterior with exposed concrete, deteriorating stone walls, sparse, sp |
+| [us-north-platte-house-112k-3qqt](https://realhunt.co/deal/us-north-platte-house-112k-3qqt) | 45 | 50 | False | False | 1975 mobile home appearance, dated exterior siding, sparse, patchy lawn, worn ca |
+| [gr-adravasti-house-75k-og27](https://realhunt.co/deal/gr-adravasti-house-75k-og27) | 45 | 35 | False | False | needs modernising, crumbling exterior walls, deteriorating facade, rustic/dated  |
+| [bg-kovachitsa-house-57k-cc18](https://realhunt.co/deal/bg-kovachitsa-house-57k-cc18) | 45 | 50 | False | False | Dated exterior appearance, Worn roof tiles and weathered surfaces, Needs signifi |
+| [fr-saramon-house-84k-pk4o](https://realhunt.co/deal/fr-saramon-house-84k-pk4o) | 45 | 35 | False | False | needs extensive renovation, poor condition exterior, crumbling plaster and paint |
+| [fr-axat-house-60k-ubiv](https://realhunt.co/deal/fr-axat-house-60k-ubiv) | 45 | 35 | False | False | needs kitchen renovation, dated wallpaper throughout, worn flooring, needs bathr |
+| [fr-brehand-house-106k-54dg](https://realhunt.co/deal/fr-brehand-house-106k-54dg) | 45 | 50 | False | False | Dated interior design throughout, Worn kitchen cabinets and appliances, Old wall |
+| [bg-kula-house-47k-eoq0](https://realhunt.co/deal/bg-kula-house-47k-eoq0) | 45 | 50 | False | False | needs finishing touches, weathered facade, incomplete exterior work, patchy wall |
+| [us-davenport-house-61k-awmb](https://realhunt.co/deal/us-davenport-house-61k-awmb) | 45 | 50 | False | False | dated interior needs modernization, sparse furnishings, empty rooms, worn floori |
+| [us-bradford-house-89k-omfi](https://realhunt.co/deal/us-bradford-house-89k-omfi) | 45 | 50 | False | False | 1947 house showing age, exterior needs paint and maintenance, dated kitchen with |
+| [us-hornell-house-75k-jwml](https://realhunt.co/deal/us-hornell-house-75k-jwml) | 45 | 50 | False | False | overgrown yard and landscaping, deteriorating exterior siding, run-down appearan |
+| [us-lake-charles-house-109k-daqt](https://realhunt.co/deal/us-lake-charles-house-109k-daqt) | 45 | 55 | False | False | dated exterior brick facade, worn carport structure, unfinished/textured ceiling |
+| [es-pinoso-townhouse-135k-vp24](https://realhunt.co/deal/es-pinoso-townhouse-135k-vp24) | 45 | 35 | False | False | needs renovation, crumbling interior walls, damp and water damage, deteriorated  |
+| [fr-saint-denis-des-murs-house-110k-oxy7](https://realhunt.co/deal/fr-saint-denis-des-murs-house-110k-oxy7) | 45 | 35 | False | False | needs insulation work, dated interior design, worn wallpaper and paint, outdated |
+| [br-pindamonhangaba-house-41k-a9sc](https://realhunt.co/deal/br-pindamonhangaba-house-41k-a9sc) | 45 | 50 | False | False | kitchen looks dated and worn, poor lighting in main spaces, dirty/stained walls  |
+| [us-connersville-house-83k-e3dd](https://realhunt.co/deal/us-connersville-house-83k-e3dd) | 45 | 50 | False | False | exterior needs significant updating, dated facade and landscaping, yellow walls  |
+| [it-bonifati-house-33k-unhv](https://realhunt.co/deal/it-bonifati-house-33k-unhv) | 45 | 50 | False | False | exterior looks weathered and neglected, unfinished concrete structures visible,  |
+| [gr-stavrochori-house-130k-1ebk](https://realhunt.co/deal/gr-stavrochori-house-130k-1ebk) | 45 | 35 | False | False | needs refreshing, overgrown garden and vegetation, cracked and deteriorating fac |
+| [us-superior-house-112k-62mw](https://realhunt.co/deal/us-superior-house-112k-62mw) | 45 | 50 | False | False | 1895 Victorian needs significant renovation, dated interior with wood paneling,  |
+| [us-corpus-christi-house-93k-yhvt](https://realhunt.co/deal/us-corpus-christi-house-93k-yhvt) | 45 | 35 | False | False | needs extensive renovation, boarded up garage door, cracked driveway, deteriorat |
+| [th-thoeng-house-33k-00dp](https://realhunt.co/deal/th-thoeng-house-33k-00dp) | 45 | 50 | False | False | cluttered carport with stored items, visible wear and weathering, basic utilitar |
+| [us-beaumont-house-107k-nei6](https://realhunt.co/deal/us-beaumont-house-107k-nei6) | 45 | 55 | False | False | dated 1950s-60s aesthetic throughout, avocado/harvest gold appliances need repla |
+| [us-lawton-house-116k-2hog](https://realhunt.co/deal/us-lawton-house-116k-2hog) | 45 | 50 | False | False | bare dirt yard, sparse landscaping, dated exterior, worn appearance, empty concr |
+| [us-charlotte-house-128k-gm22](https://realhunt.co/deal/us-charlotte-house-128k-gm22) | 45 | 35 | False | False | extensive clutter and disorganization inside, dated drop ceiling tiles, worn car |
+| [fr-corpe-house-80k-fws1](https://realhunt.co/deal/fr-corpe-house-80k-fws1) | 45 | 40 | False | False | needs updating, dated interior aesthetics, overgrown garden, rundown outbuilding |
+| [pe-yura-house-79k-yneo](https://realhunt.co/deal/pe-yura-house-79k-yneo) | 45 | 55 | False | False | unfinished construction appearance, bare dirt yards, incomplete landscaping, spa |
+| [us-pittsburgh-house-65k-3aay](https://realhunt.co/deal/us-pittsburgh-house-65k-3aay) | 45 | 50 | False | False | exterior looks tired and weathered, neighboring house in disrepair with red shut |
+| [th-plaeng-yao-townhouse-21k-gwoq](https://realhunt.co/deal/th-plaeng-yao-townhouse-21k-gwoq) | 45 | 50 | False | False | Dated exterior appearance, Visible wear on facade, Cluttered carport areas, Need |
+| [fr-saint-sulpice-d-excideuil-house-88k-1ohz](https://realhunt.co/deal/fr-saint-sulpice-d-excideuil-house-88k-1ohz) | 45 | 35 | False | False | needs extensive renovation, single glazing windows, 1970s outdated wiring, oil h |
+| [si-lendava-house-51k-3awh](https://realhunt.co/deal/si-lendava-house-51k-3awh) | 45 | 35 | False | False | extensive renovation needed, deteriorating walls and plaster, water damage visib |
+| [es-sax-house-75k-guti](https://realhunt.co/deal/es-sax-house-75k-guti) | 45 | 50 | False | False | unfinished interior renovation, bare concrete floors, incomplete plumbing fixtur |
+| [gr-kamares-house-100k-rkoi](https://realhunt.co/deal/gr-kamares-house-100k-rkoi) | 45 | 50 | False | False | cluttered exterior with scattered items, worn facade needs cleaning and maintena |
+| [us-clearfield-house-70k-oq3o](https://realhunt.co/deal/us-clearfield-house-70k-oq3o) | 45 | 50 | False | False | 1890 house needs significant renovation, Wood paneling throughout looks dated an |
+| [us-enid-house-57k-s26b](https://realhunt.co/deal/us-enid-house-57k-s26b) | 45 | 35 | False | False | needs reviving, large kitchen needs renovation, patchy lawn and bare spots, date |
+| [us-elmira-house-61k-it6m](https://realhunt.co/deal/us-elmira-house-61k-it6m) | 45 | 50 | False | False | needs significant renovation, cluttered interior spaces, dated black kitchen cab |
+| [es-santa-fe-de-mondujar-house-145k-5y3b](https://realhunt.co/deal/es-santa-fe-de-mondujar-house-145k-5y3b) | 45 | 35 | False | False | extensive water damage and staining, crumbling facade and deteriorating plaster, |
+| [gr-katsidoni-house-48k-4vzw](https://realhunt.co/deal/gr-katsidoni-house-48k-4vzw) | 45 | 35 | False | False | needs modernising, deteriorating facade, sparse furnishings, dated interior, inc |
+| [fr-castelnau-magnoac-house-69k-w988](https://realhunt.co/deal/fr-castelnau-magnoac-house-69k-w988) | 45 | 50 | False | False | needs significant renovation, dated wallpaper throughout, single glazing, oil he |
+| [fr-fours-house-110k-vf8z](https://realhunt.co/deal/fr-fours-house-110k-vf8z) | 45 | 35 | False | False | needs extensive renovation, deteriorated roof, weathered exterior, rusty shutter |
+| [gr-vrachasi-house-80k-udx4](https://realhunt.co/deal/gr-vrachasi-house-80k-udx4) | 45 | 35 | False | False | needs renovation, crumbling whitewash, deteriorated interior, dated furniture, d |
+| [fr-villeneuve-house-65k-8ax5](https://realhunt.co/deal/fr-villeneuve-house-65k-8ax5) | 45 | 35 | False | False | needs significant interior renovation, unfinished flooring and insulation, exter |
 | [ro-masloc-well-maintained-house-garden-cellar-89k](https://realhunt.co/deal/ro-masloc-well-maintained-house-garden-cellar-89k) | 48 | 55 | False | False | needs exterior renovation and repainting, dated appearance and weathered facade, |
 | [br-cabo-frio-spacious-house-garage-balcony-63k](https://realhunt.co/deal/br-cabo-frio-spacious-house-garage-balcony-63k) | 48 | 55 | False | False | dated interior design and furnishings, worn tile flooring throughout, small cram |
 | [fr-huelgoat-house-cellar-enclosed-plot-hangar-148k](https://realhunt.co/deal/fr-huelgoat-house-cellar-enclosed-plot-hangar-148k) | 48 | 55 | False | False | Exterior looks dated and neglected, Worn roof and chimney, Outdated interior dec |
@@ -458,6 +667,15 @@ Scored now: 1 · total: 2371 · approx cost (Haiku): $0.01
 | [fi-karunki-house-59k-daos](https://realhunt.co/deal/fi-karunki-house-59k-daos) | 48 | 55 | False | False | 1951 house, needs modernization, unfinished attic floor, dated exterior appearan |
 | [gb-shildon-house-61k-5beg](https://realhunt.co/deal/gb-shildon-house-61k-5beg) | 48 | 45 | False | False | moss and algae on roof, needs complete renovation, dated fixtures and finishes,  |
 | [gb-spennymoor-house-72k-fsb6](https://realhunt.co/deal/gb-spennymoor-house-72k-fsb6) | 48 | 55 | False | False | Dated pebbledash facade exterior, Worn, tired appearance overall, Dated interior |
+| [us-hornell-house-93k-6mgr](https://realhunt.co/deal/us-hornell-house-93k-6mgr) | 48 | 55 | False | False | 1875 house needs significant updating, exterior looks worn and dated, carpet thr |
+| [fr-cransac-house-70k-zwbp](https://realhunt.co/deal/fr-cransac-house-70k-zwbp) | 48 | 55 | False | False | exterior looks weathered and neglected, facade needs repainting and repairs, kit |
+| [us-jamestown-house-75k-gusf](https://realhunt.co/deal/us-jamestown-house-75k-gusf) | 48 | 55 | False | False | dated exterior siding and paint, visible foundation settling issues, old windows |
+| [fr-semur-en-brionnais-house-95k-0oci](https://realhunt.co/deal/fr-semur-en-brionnais-house-95k-0oci) | 48 | 45 | False | False | needs renovation, dated interior, peeling wallpaper, run-down appearance, poor c |
+| [us-malone-house-93k-ddab](https://realhunt.co/deal/us-malone-house-93k-ddab) | 48 | 55 | False | False | exterior looks tired and aged, foundation concerns visible, interior needs updat |
+| [ca-price-house-167k-sls5](https://realhunt.co/deal/ca-price-house-167k-sls5) | 48 | 45 | False | False | overgrown yard and unkempt landscaping, elevated on concrete blocks, poor founda |
+| [gr-schinokapsala-house-120k-q619](https://realhunt.co/deal/gr-schinokapsala-house-120k-q619) | 48 | 45 | False | False | Part needs renovation, Dated interior design, Worn tile flooring, Basic bathroom |
+| [us-austin-house-112k-dxjq](https://realhunt.co/deal/us-austin-house-112k-dxjq) | 48 | 55 | False | False | 1931 vintage home shows age and wear, Exterior needs updating and maintenance, D |
+| [es-el-pinell-de-brai-house-65k-2ym1](https://realhunt.co/deal/es-el-pinell-de-brai-house-65k-2ym1) | 48 | 55 | False | False | dark, cramped spaces, exposed beams look aged and weathered, concrete floors sta |
 | [dk-lyderslev-93k-15b047](https://realhunt.co/deal/dk-lyderslev-93k-15b047) | 52 | 65 | False | False | dated yellow exterior paint, small cramped rooms, basic kitchen finishes, worn b |
 | [fr-bourmont-60k-q27mnf](https://realhunt.co/deal/fr-bourmont-60k-q27mnf) | 52 | 45 | False | False | cluttered living spaces with boxes and personal items, dated interior design and |
 | [Dc32k2tDKLf](https://realhunt.co/deal/Dc32k2tDKLf) | 52 | 55 | False | False | dated furnishings and decor, worn bedding and fabrics, sparse, empty-feeling roo |
@@ -472,6 +690,9 @@ Scored now: 1 · total: 2371 · approx cost (Haiku): $0.01
 | [ro-capleni-renovated-house-outbuilding-48k](https://realhunt.co/deal/ro-capleni-renovated-house-outbuilding-48k) | 52 | 55 | False | False | Exterior looks dated and neglected, Overgrown yard and unkempt grounds, Visible  |
 | [dk-gaarde-house-44k-0c20](https://realhunt.co/deal/dk-gaarde-house-44k-0c20) | 52 | 55 | False | False | dated 1950s architecture and aesthetics, orange/wood kitchen needs modernization |
 | [se-valdemarsvik-villa-104k-4188](https://realhunt.co/deal/se-valdemarsvik-villa-104k-4188) | 52 | 55 | False | False | 1977 villa showing age and wear, Overgrown garden and landscaping, Exterior need |
+| [us-hoopeston-house-77k-t1fx](https://realhunt.co/deal/us-hoopeston-house-77k-t1fx) | 52 | 58 | False | False | dated exterior appearance, red paint trim looks worn, needs cosmetic updates, ol |
+| [us-alpena-house-117k-kncl](https://realhunt.co/deal/us-alpena-house-117k-kncl) | 52 | 58 | False | False | exterior needs updating, dated siding appearance, overgrown yard and unkempt lan |
+| [us-malone-house-126k-p78o](https://realhunt.co/deal/us-malone-house-126k-p78o) | 52 | 55 | False | False | dated 1951 construction needs updates, worn exterior siding and roof, kitchen ca |
 | [DclJGYkDf8l](https://realhunt.co/deal/DclJGYkDf8l) | 55 | 50 | True | False | needs significant renovation, deteriorated stone facade, crumbling walls and pla |
 | [es-lliria-180k-695737](https://realhunt.co/deal/es-lliria-180k-695737) | 55 | 50 | False | False | worn artificial turf covering entire terrace, pool needs maintenance and cleanin |
 | [es-corpa-173k-599473](https://realhunt.co/deal/es-corpa-173k-599473) | 55 | 50 | False | False | dated decor and furnishings, worn tile flooring with visible stains, cluttered r |
@@ -672,6 +893,89 @@ Scored now: 1 · total: 2371 · approx cost (Haiku): $0.01
 | [fi-mantyharju-house-39k-l2hh](https://realhunt.co/deal/fi-mantyharju-house-39k-l2hh) | 55 | 58 | False | False | basement needs repair, dated 1960s construction, partly renovated only, shows ag |
 | [jp-niigata-house-80k-seuc](https://realhunt.co/deal/jp-niigata-house-80k-seuc) | 55 | 58 | False | False | exterior looks weathered and aged, bare garden with dead plants, worn wooden fix |
 | [jp-yahiko-house-81k-52vv](https://realhunt.co/deal/jp-yahiko-house-81k-52vv) | 55 | 65 | False | False | exterior looks tired and weathered, photo 0 appears dark and depressing, traditi |
+| [pa-san-carlos-house-98k-wtjj](https://realhunt.co/deal/pa-san-carlos-house-98k-wtjj) | 55 | 58 | False | False | overgrown yard needs maintenance, dated interior aesthetics, worn terracotta flo |
+| [br-bady-bassitt-house-76k-twyd](https://realhunt.co/deal/br-bady-bassitt-house-76k-twyd) | 55 | 65 | False | False | exterior looks dated and worn, street conditions poor with visible damage, bland |
+| [us-titusville-house-130k-vhme](https://realhunt.co/deal/us-titusville-house-130k-vhme) | 55 | 58 | False | False | needs renovation, dated exterior, cracked driveway, worn siding, poor landscapin |
+| [es-cortes-de-la-frontera-house-125k-y6a4](https://realhunt.co/deal/es-cortes-de-la-frontera-house-125k-y6a4) | 55 | 50 | False | False | terracotta floors stained and weathered, white walls need repainting, exposed ut |
+| [ca-weedon-house-129k-xr0y](https://realhunt.co/deal/ca-weedon-house-129k-xr0y) | 55 | 58 | False | False | exterior shows age and wear, dated siding and fixtures, needs cosmetic updates t |
+| [th-laplae-house-15k-pnrp](https://realhunt.co/deal/th-laplae-house-15k-pnrp) | 55 | 58 | False | False | needs renovation and updating, dated aesthetic and finishes, worn exterior eleme |
+| [us-decatur-house-130k-n4vy](https://realhunt.co/deal/us-decatur-house-130k-n4vy) | 55 | 58 | False | False | extensive fall leaves suggest neglected landscaping, dated 1960s architecture lo |
+| [gb-peterlee-house-54k-zpnx](https://realhunt.co/deal/gb-peterlee-house-54k-zpnx) | 55 | 50 | False | False | needs improving per listing, services not tested, dated exterior appearance, wor |
+| [gr-latsida-house-150k-8512](https://realhunt.co/deal/gr-latsida-house-150k-8512) | 55 | 65 | False | False | cluttered living spaces with excessive furniture, dated zebra-print upholstery d |
+| [fr-lauzerte-house-49k-dhvr](https://realhunt.co/deal/fr-lauzerte-house-49k-dhvr) | 55 | 50 | False | False | needs interior renovation, unfinished inside, deteriorating facade, rustic/dated |
+| [fr-castelnau-magnoac-house-139k-zm66](https://realhunt.co/deal/fr-castelnau-magnoac-house-139k-zm66) | 55 | 45 | False | False | needs extensive renovation, only one heated room, overgrown, neglected grounds,  |
+| [us-wellsville-house-98k-0zyj](https://realhunt.co/deal/us-wellsville-house-98k-0zyj) | 55 | 58 | False | False | overgrown front yard and landscaping, exterior needs maintenance and cleaning, d |
+| [gr-stavrochori-house-40k-gpd8](https://realhunt.co/deal/gr-stavrochori-house-40k-gpd8) | 55 | 45 | False | False | needs partial renovation, weathered whitewashed facade, unfinished pergola struc |
+| [fr-mirepoix-house-107k-53wp](https://realhunt.co/deal/fr-mirepoix-house-107k-53wp) | 55 | 58 | False | False | exterior needs renovation and repainting, dated interior finishes, worn wall sur |
+| [us-hornell-house-65k-gyxa](https://realhunt.co/deal/us-hornell-house-65k-gyxa) | 55 | 50 | False | False | exterior looks tired and aged, upstairs needs significant work, textured ceiling |
+| [gr-emprosneros-house-140k-02x7](https://realhunt.co/deal/gr-emprosneros-house-140k-02x7) | 55 | 45 | False | False | needs significant renovation, only guest cottage restored, main house unfinished |
+| [us-freeport-house-117k-gx2a](https://realhunt.co/deal/us-freeport-house-117k-gx2a) | 55 | 58 | False | False | dated exterior siding needs updating, visible wear on facade and trim, old-looki |
+| [ro-mircea-voda-house-75k-6vpe](https://realhunt.co/deal/ro-mircea-voda-house-75k-6vpe) | 55 | 65 | False | False | dated interior design, mismatched aesthetic, cluttered living spaces, 1920s stru |
+| [ca-saint-bruno-de-kamouraska-house-142k-vmjy](https://realhunt.co/deal/ca-saint-bruno-de-kamouraska-house-142k-vmjy) | 55 | 50 | False | False | weathered exterior siding, aged roof needing maintenance, visible wear and deter |
+| [us-massena-house-116k-ch8x](https://realhunt.co/deal/us-massena-house-116k-ch8x) | 55 | 58 | False | False | cracked and weedy driveway, dated exterior siding and shutters, worn front porch |
+| [fr-belan-sur-ource-house-145k-seft](https://realhunt.co/deal/fr-belan-sur-ource-house-145k-seft) | 55 | 58 | False | False | moss-covered roof needs cleaning, weathered, aging facade, incomplete renovation |
+| [uy-rivera-house-107k-575o](https://realhunt.co/deal/uy-rivera-house-107k-575o) | 55 | 58 | False | False | exterior facade aging and weathered, overgrown yard needs maintenance, dated int |
+| [ro-ardeoani-house-95k-nit6](https://realhunt.co/deal/ro-ardeoani-house-95k-nit6) | 55 | 50 | True | False | needs renovation, dated interior design, dark tiled bathroom, basic finishes thr |
+| [es-pinoso-townhouse-142k-udnz](https://realhunt.co/deal/es-pinoso-townhouse-142k-udnz) | 55 | 50 | False | False | dated interior requiring modernization, worn exterior facade, tired appearance t |
+| [fr-beaulieu-sur-sonnette-house-142k-wtmb](https://realhunt.co/deal/fr-beaulieu-sur-sonnette-house-142k-wtmb) | 55 | 58 | False | False | cluttered exterior courtyards, visible signs of age and weathering, needs exteri |
+| [us-ashland-house-121k-swno](https://realhunt.co/deal/us-ashland-house-121k-swno) | 55 | 65 | False | False | exterior looks dated and worn, front porch needs maintenance, 1935 vintage aesth |
+| [th-bang-bua-thong-townhouse-35k-xgvr](https://realhunt.co/deal/th-bang-bua-thong-townhouse-35k-xgvr) | 55 | 65 | False | False | cluttered front entrance with storage items, dated exterior appearance in photo  |
+| [gr-agiasos-house-110k-fjhs](https://realhunt.co/deal/gr-agiasos-house-110k-fjhs) | 55 | 58 | False | False | dated interior design, needs modernization, dark wood ceilings feel heavy, worn  |
+| [th-bangkok-townhouse-48k-2igb](https://realhunt.co/deal/th-bangkok-townhouse-48k-2igb) | 55 | 65 | False | False | exterior looks tired and dated, narrow cramped spaces, basic plastic kitchen fix |
+| [gr-vlachokerasia-house-150k-vsr7](https://realhunt.co/deal/gr-vlachokerasia-house-150k-vsr7) | 55 | 65 | False | False | facade weathered and stained, exterior needs cleaning and maintenance, dated app |
+| [fr-ceilhes-et-rocozels-house-73k-v3hk](https://realhunt.co/deal/fr-ceilhes-et-rocozels-house-73k-v3hk) | 55 | 45 | False | False | needs renovation, dated wallpaper and furnishings, worn wooden floors, outdated  |
+| [th-nong-khai-house-51k-43pa](https://realhunt.co/deal/th-nong-khai-house-51k-43pa) | 55 | 65 | False | False | garish color scheme - bright green and red, cheap, plastic appearance, poor aest |
+| [us-roanoke-house-120k-iesf](https://realhunt.co/deal/us-roanoke-house-120k-iesf) | 55 | 58 | False | False | dated exterior appearance, bare, unkempt yard, small lot on slope, modest, unins |
+| [us-longview-house-126k-c7ip](https://realhunt.co/deal/us-longview-house-126k-c7ip) | 55 | 58 | False | False | exterior needs fresh paint and updates, fireplace boarded up, requires work, har |
+| [us-alpena-house-84k-hbva](https://realhunt.co/deal/us-alpena-house-84k-hbva) | 55 | 50 | False | False | needs care and renovation, exterior looks worn and dated, patchy lawn and overgr |
+| [fr-vierzon-house-92k-bi68](https://realhunt.co/deal/fr-vierzon-house-92k-bi68) | 55 | 58 | False | False | Exterior looks dated and neglected, Roof shows wear and moss/algae growth, Facad |
+| [th-si-racha-townhouse-69k-8va5](https://realhunt.co/deal/th-si-racha-townhouse-69k-8va5) | 55 | 65 | False | False | exterior looks dated and institutional, parking lot appears run-down, safety con |
+| [us-bloomington-house-121k-egvp](https://realhunt.co/deal/us-bloomington-house-121k-egvp) | 55 | 50 | False | False | exposed foundation with visible deterioration, needs exterior maintenance and up |
+| [gr-ligereas-house-97k-pry2](https://realhunt.co/deal/gr-ligereas-house-97k-pry2) | 55 | 45 | False | False | needs renovating, unfinished interior spaces, exposed utilities and wiring, dete |
+| [fr-arrenes-house-60k-bq4v](https://realhunt.co/deal/fr-arrenes-house-60k-bq4v) | 55 | 50 | False | False | exterior looks run-down and neglected, boarded up windows and weathered facade,  |
+| [fr-bazelat-house-55k-t7lb](https://realhunt.co/deal/fr-bazelat-house-55k-t7lb) | 55 | 50 | False | False | needs drainage work, outdated electrical wiring, dated interior design, worn kit |
+| [fr-montcombroux-les-mines-house-86k-q287](https://realhunt.co/deal/fr-montcombroux-les-mines-house-86k-q287) | 55 | 45 | False | False | needs insulation and refurbishment work, energy ratings E and F, dated exterior  |
+| [us-albany-house-121k-73in](https://realhunt.co/deal/us-albany-house-121k-73in) | 55 | 58 | False | False | dated 1960s construction, roof shows age and wear, patchy lawn with bare spots,  |
+| [bg-sevlievo-house-42k-1ssb](https://realhunt.co/deal/bg-sevlievo-house-42k-1ssb) | 55 | 58 | False | False | cluttered courtyard with scattered items, deteriorating outbuildings visible, ov |
+| [fr-sainte-severe-sur-indre-townhouse-134k-0xcy](https://realhunt.co/deal/fr-sainte-severe-sur-indre-townhouse-134k-0xcy) | 55 | 65 | False | False | historic facade shows age and weathering, exterior needs cleaning and maintenanc |
+| [us-hibbing-house-110k-jnl3](https://realhunt.co/deal/us-hibbing-house-110k-jnl3) | 55 | 58 | False | False | 1922 house needs significant updates, Dated exterior siding and roofing, Worn wo |
+| [fr-chateaumeillant-house-65k-f6sf](https://realhunt.co/deal/fr-chateaumeillant-house-65k-f6sf) | 55 | 60 | False | False | Exterior facade looks worn and dated, Attic needs conversion work, Dated interio |
+| [th-bang-bua-thong-townhouse-49k-4htz](https://realhunt.co/deal/th-bang-bua-thong-townhouse-49k-4htz) | 55 | 65 | False | False | Dated exterior with mismatched materials, Chain-link fence aesthetics uninviting |
+| [ec-duran-house-87k-bv23](https://realhunt.co/deal/ec-duran-house-87k-bv23) | 55 | 58 | False | False | unfinished exterior work visible, exposed wiring and construction materials, clu |
+| [us-johnstown-house-63k-gux4](https://realhunt.co/deal/us-johnstown-house-63k-gux4) | 55 | 65 | False | False | exterior looks tired and aged, overgrown yard and unkempt grounds, foundation ne |
+| [us-hastings-house-112k-leuw](https://realhunt.co/deal/us-hastings-house-112k-leuw) | 55 | 58 | False | False | weathered wooden deck needs replacement, textured popcorn ceilings dated, worn f |
+| [bg-granitovo-house-55k-rtev](https://realhunt.co/deal/bg-granitovo-house-55k-rtev) | 55 | 50 | False | False | partly renovated, not move-in ready, weathered roof tiles and aging appearance,  |
+| [us-potsdam-house-117k-d4za](https://realhunt.co/deal/us-potsdam-house-117k-d4za) | 55 | 50 | False | False | needs significant renovation, overgrown yard and unkempt landscaping, deteriorat |
+| [us-uniontown-house-117k-o3wg](https://realhunt.co/deal/us-uniontown-house-117k-o3wg) | 55 | 58 | False | False | 1920s house needs updating, dated exterior appearance, worn landscaping and yard |
+| [pa-san-miguelito-house-121k-6zn4](https://realhunt.co/deal/pa-san-miguelito-house-121k-6zn4) | 55 | 65 | False | False | dark and dim interior lighting, dated furniture and decor, cluttered living spac |
+| [us-paris-house-117k-ufxz](https://realhunt.co/deal/us-paris-house-117k-ufxz) | 55 | 58 | False | False | overgrown front lawn with bare patches, cracked/deteriorating front walkway, wor |
+| [fr-maubourguet-house-147k-e5um](https://realhunt.co/deal/fr-maubourguet-house-147k-e5um) | 55 | 58 | False | False | Dated exterior facade with mismatched stonework, Bathroom needs modernization wi |
+| [es-oria-house-140k-hrrf](https://realhunt.co/deal/es-oria-house-140k-hrrf) | 55 | 50 | False | False | needs renovation and modernization, rustic/dated aesthetics throughout, ancient  |
+| [us-medina-house-127k-cbyn](https://realhunt.co/deal/us-medina-house-127k-cbyn) | 55 | 58 | False | False | exterior looks aged and worn, needs modernization throughout, dated kitchen with |
+| [us-champaign-house-107k-z34u](https://realhunt.co/deal/us-champaign-house-107k-z34u) | 55 | 45 | False | False | overgrown yard and landscaping, cracked and deteriorating sidewalk, needs signif |
+| [us-owosso-house-130k-m6k1](https://realhunt.co/deal/us-owosso-house-130k-m6k1) | 55 | 58 | False | False | 1920s house needs updating, driveway shows significant cracks, exterior shows ag |
+| [th-bangkok-house-71k-thym](https://realhunt.co/deal/th-bangkok-house-71k-thym) | 55 | 65 | False | False | photo 0 is small, narrow, and uninviting, minimal furnishing makes rooms feel em |
+| [us-decatur-house-109k-jei0](https://realhunt.co/deal/us-decatur-house-109k-jei0) | 55 | 65 | False | False | dated 1960s bi-level architecture, overgrown front lawn with fallen leaves, smal |
+| [us-columbus-house-75k-vczc](https://realhunt.co/deal/us-columbus-house-75k-vczc) | 55 | 65 | False | False | dated exterior appearance, 1960s ranch style looks tired, overgrown landscaping  |
+| [br-sao-leopoldo-house-57k-7fye](https://realhunt.co/deal/br-sao-leopoldo-house-57k-7fye) | 55 | 58 | False | False | exterior looks tired and weathered, dated design and finishes throughout, bathro |
+| [us-virginia-house-86k-fhzk](https://realhunt.co/deal/us-virginia-house-86k-fhzk) | 55 | 58 | False | False | exterior needs significant work, weathered facade and trim, dated garage structu |
+| [us-lawton-house-117k-j9gs](https://realhunt.co/deal/us-lawton-house-117k-j9gs) | 55 | 65 | False | False | patchy, sparse lawn needs work, dated exterior styling, worn concrete driveway,  |
+| [us-la-crosse-house-117k-t7tq](https://realhunt.co/deal/us-la-crosse-house-117k-t7tq) | 55 | 50 | False | False | 1870 Victorian needs significant renovation, Worn vinyl siding and weathered app |
+| [us-connellsville-house-93k-hm9q](https://realhunt.co/deal/us-connellsville-house-93k-hm9q) | 55 | 58 | False | False | dated exterior siding, overgrown retaining wall with mold, bare trees suggest ne |
+| [th-khlong-luang-house-44k-co3d](https://realhunt.co/deal/th-khlong-luang-house-44k-co3d) | 55 | 60 | False | False | cluttered frontage with shipping containers, dated yellow exterior paint, modest |
+| [br-bady-bassitt-house-52k-ynfv](https://realhunt.co/deal/br-bady-bassitt-house-52k-ynfv) | 55 | 58 | False | False | cluttered kitchen with exposed appliances, mismatched bar stools, worn and dated |
+| [br-santana-do-paraiso-house-73k-jbvq](https://realhunt.co/deal/br-santana-do-paraiso-house-73k-jbvq) | 55 | 65 | False | False | garage design looks industrial and uninviting, dark exterior color scheme feels  |
+| [ec-guayaquil-house-56k-y7jf](https://realhunt.co/deal/ec-guayaquil-house-56k-y7jf) | 55 | 60 | False | False | dated facade with mismatched colors, worn exterior appearance, basic minimal fin |
+| [fr-livinhac-le-haut-house-80k-xx35](https://realhunt.co/deal/fr-livinhac-le-haut-house-80k-xx35) | 55 | 50 | False | False | needs significant renovation, dated interior finishes, worn kitchen cabinets, da |
+| [us-lawton-house-93k-ucyg](https://realhunt.co/deal/us-lawton-house-93k-ucyg) | 55 | 65 | False | False | exterior looks dated and worn, cover photo shows faded siding, unfinished lower  |
+| [ca-metis-sur-mer-house-162k-j5n7](https://realhunt.co/deal/ca-metis-sur-mer-house-162k-j5n7) | 55 | 60 | False | False | dated interior design, wood cabinets look tired, linoleum flooring, rusty founda |
+| [th-samut-prakan-townhouse-43k-1lez](https://realhunt.co/deal/th-samut-prakan-townhouse-43k-1lez) | 55 | 60 | False | False | dated exterior facade, worn metal gates and fencing, cluttered garage spaces, ba |
+| [us-decatur-house-56k-cmjh](https://realhunt.co/deal/us-decatur-house-56k-cmjh) | 55 | 65 | False | False | exterior looks tired and dated, overgrown landscaping and foundation plantings,  |
+| [fr-cieux-house-129k-wrc9](https://realhunt.co/deal/fr-cieux-house-129k-wrc9) | 55 | 50 | False | False | needs modernising, single-glazed windows, overgrown garden, dated kitchen, empty |
+| [th-ratchaburi-house-37k-4q23](https://realhunt.co/deal/th-ratchaburi-house-37k-4q23) | 55 | 58 | False | False | exterior shows wear and aging, overgrown vegetation and neglect, dated architect |
+| [us-new-castle-house-131k-vpl8](https://realhunt.co/deal/us-new-castle-house-131k-vpl8) | 55 | 58 | False | False | Dated exterior appearance, needs cosmetic updates, Sunroom has water damage and  |
+| [bg-sevlievo-house-26k-wvot](https://realhunt.co/deal/bg-sevlievo-house-26k-wvot) | 55 | 58 | False | False | exterior needs paint and repairs, run-down appearance in main photos, overgrown  |
+| [th-bang-bua-thong-townhouse-30k-cflg](https://realhunt.co/deal/th-bang-bua-thong-townhouse-30k-cflg) | 55 | 60 | False | False | dated facade with mismatched colors, worn exterior appearance, basic minimalist  |
 | [chapmanville-82875](https://realhunt.co/deal/chapmanville-82875) | 58 | 62 | False | False | exterior looks dated and worn, metal roof appears aged, modest curb appeal, smal |
 | [DcsW6VPIMJO](https://realhunt.co/deal/DcsW6VPIMJO) | 58 | 62 | False | False | hallway looks dated and institutional, retro kitchens need modernization, 1950s  |
 | [es-roquetas-de-mar-82k-66798](https://realhunt.co/deal/es-roquetas-de-mar-82k-66798) | 58 | 62 | False | False | kitchen dated and cramped, mismatched furniture styles, worn flooring, cluttered |
@@ -826,6 +1130,45 @@ Scored now: 1 · total: 2371 · approx cost (Haiku): $0.01
 | [gb-bishop-auckland-house-90k-pf54](https://realhunt.co/deal/gb-bishop-auckland-house-90k-pf54) | 62 | 65 | False | False | dated exterior facade needs updating, worn roof and guttering, basic interior fi |
 | [ca-paspebiac-house-109k-d1vj](https://realhunt.co/deal/ca-paspebiac-house-109k-d1vj) | 62 | 55 | False | False | needs renovations per listing, dated siding and roofing, old appliances included |
 | [fi-meltosjarvi-house-29k-ezgd](https://realhunt.co/deal/fi-meltosjarvi-house-29k-ezgd) | 62 | 55 | False | False | summer-only use since 1993, needs updating for year-round living, aging exterior |
+| [pa-panama-norte-house-93k-li9r](https://realhunt.co/deal/pa-panama-norte-house-93k-li9r) | 62 | 65 | False | False | exterior shows wear and aging, front gate looks dated and heavy, driveway needs  |
+| [us-crookston-house-112k-axeq](https://realhunt.co/deal/us-crookston-house-112k-axeq) | 62 | 58 | False | False | 1893 vintage home showing age, exterior needs paint/refresh, uneven ground settl |
+| [us-mount-vernon-house-129k-tvgn](https://realhunt.co/deal/us-mount-vernon-house-129k-tvgn) | 62 | 65 | False | False | dated 1954 construction aesthetics, patchy lawn with bare spots, plain, uninspir |
+| [us-butler-house-111k-h6e7](https://realhunt.co/deal/us-butler-house-111k-h6e7) | 62 | 72 | False | False | photo 0 looks dark and overgrown, exterior needs landscaping attention, dated ae |
+| [us-alpena-house-131k-zlgj](https://realhunt.co/deal/us-alpena-house-131k-zlgj) | 62 | 58 | False | False | exterior needs paint and maintenance, dated siding showing wear, sunporch appear |
+| [fr-montmorillon-house-86k-85gc](https://realhunt.co/deal/fr-montmorillon-house-86k-85gc) | 62 | 55 | False | False | overgrown ivy covering facade, weathered exterior needs cleaning, dated wallpape |
+| [us-hoopeston-house-111k-dxhv](https://realhunt.co/deal/us-hoopeston-house-111k-dxhv) | 62 | 70 | False | False | exterior looks dated and tired, brick foundation showing wear, neighborhood appe |
+| [us-richmond-house-121k-ah7u](https://realhunt.co/deal/us-richmond-house-121k-ah7u) | 62 | 65 | False | False | overgrown front yard with dead leaves, dated aesthetic, needs landscaping, small |
+| [us-kittanning-house-112k-6e5o](https://realhunt.co/deal/us-kittanning-house-112k-6e5o) | 62 | 65 | False | False | 1906 house shows age and wear, exterior siding needs attention, dated appearance |
+| [us-dixon-house-131k-est6](https://realhunt.co/deal/us-dixon-house-131k-est6) | 62 | 65 | False | False | needs renovation and updates, overgrown landscaping obscures house, dated exteri |
+| [es-velez-rubio-house-129k-m66f](https://realhunt.co/deal/es-velez-rubio-house-129k-m66f) | 62 | 65 | False | False | needs renovation and modernization, dated aesthetics throughout, rustic rather t |
+| [us-hoopeston-house-75k-ec50](https://realhunt.co/deal/us-hoopeston-house-75k-ec50) | 62 | 65 | False | False | exterior shows age and wear, front porch needs maintenance, overgrown landscapin |
+| [us-great-bend-house-129k-m34c](https://realhunt.co/deal/us-great-bend-house-129k-m34c) | 62 | 65 | True | False | roof shingles need replacement, dated kitchen with yellow walls, wood floors sho |
+| [us-great-bend-house-121k-lzef](https://realhunt.co/deal/us-great-bend-house-121k-lzef) | 62 | 65 | False | False | 1940s home shows age on exterior, overgrown landscaping needs attention, dated b |
+| [us-carbondale-house-130k-ba80](https://realhunt.co/deal/us-carbondale-house-130k-ba80) | 62 | 65 | False | False | exterior looks dated and weathered, overgrown landscaping needs maintenance, bas |
+| [ca-clermont-house-142k-369f](https://realhunt.co/deal/ca-clermont-house-142k-369f) | 62 | 65 | False | False | sparse, patchy front yard landscaping, dated exterior appearance, small lot with |
+| [us-watertown-house-77k-fajn](https://realhunt.co/deal/us-watertown-house-77k-fajn) | 62 | 58 | False | False | needs fresh paint, needs deep cleaning, older furnace, overgrown lawn and weeds, |
+| [fr-saint-pierre-le-vieux-house-145k-t8u5](https://realhunt.co/deal/fr-saint-pierre-le-vieux-house-145k-t8u5) | 62 | 65 | False | False | Kitchen dated and worn, mismatched cabinetry, Cluttered spaces, personal items v |
+| [us-richmond-house-107k-hhnq](https://realhunt.co/deal/us-richmond-house-107k-hhnq) | 62 | 65 | False | False | boxy, unattractive exterior design, photo 0 looks institutional, not inviting, c |
+| [us-oil-city-house-112k-zqna](https://realhunt.co/deal/us-oil-city-house-112k-zqna) | 62 | 58 | False | False | overgrown yard needs maintenance, dated exterior siding, worn front porch and ra |
+| [us-ashland-house-117k-ngjc](https://realhunt.co/deal/us-ashland-house-117k-ngjc) | 62 | 65 | False | False | tree shadows obscure facade in cover photo, dated corrugated metal porch ceiling |
+| [ca-stratford-house-129k-qmee](https://realhunt.co/deal/ca-stratford-house-129k-qmee) | 62 | 65 | False | False | dated mid-century interior, cracked driveway, needs landscaping, sold without wa |
+| [us-amarillo-house-121k-pvyw](https://realhunt.co/deal/us-amarillo-house-121k-pvyw) | 62 | 65 | False | False | dated yellow exterior paint, dry, yellowed lawn, aging appearance despite mainte |
+| [us-freeport-house-89k-aa3v](https://realhunt.co/deal/us-freeport-house-89k-aa3v) | 62 | 65 | False | False | 1951 ranch, dated appearance, roof shows age and wear, modest curb appeal, simpl |
+| [us-covington-house-107k-1xvg](https://realhunt.co/deal/us-covington-house-107k-1xvg) | 62 | 65 | False | False | 1920 vintage home shows age, exterior paint patchy and worn, foundation settling |
+| [th-samut-prakan-townhouse-52k-7xgp](https://realhunt.co/deal/th-samut-prakan-townhouse-52k-7xgp) | 62 | 65 | False | False | cluttered exterior with power lines, worn facade and weathered appearance, cramp |
+| [us-centralia-house-82k-ymqm](https://realhunt.co/deal/us-centralia-house-82k-ymqm) | 62 | 65 | False | False | exterior looks tired and dated, porch needs maintenance, bare yard with dead lea |
+| [us-clinton-house-130k-shfg](https://realhunt.co/deal/us-clinton-house-130k-shfg) | 62 | 65 | False | False | 1964 house showing age, Cracked driveway in photo 0, Dated exterior styling, Wat |
+| [us-danville-house-126k-49ic](https://realhunt.co/deal/us-danville-house-126k-49ic) | 62 | 65 | False | False | 1965 construction shows age, photo 0 has dark, moody lighting, exterior siding n |
+| [us-pittsburg-house-83k-p3xm](https://realhunt.co/deal/us-pittsburg-house-83k-p3xm) | 62 | 65 | False | False | exterior needs updating and cosmetic work, dated facade and worn porch pillars,  |
+| [us-decatur-house-107k-ch95](https://realhunt.co/deal/us-decatur-house-107k-ch95) | 62 | 65 | False | False | 1962 vintage home shows age, bare trees in cover photo look depressing, patchy l |
+| [es-arenas-townhouse-116k-0k3w](https://realhunt.co/deal/es-arenas-townhouse-116k-0k3w) | 62 | 65 | False | False | cluttered patio with exposed utilities, dated interior furnishings, worn floorin |
+| [fr-saint-aubin-la-plaine-house-140k-3vz1](https://realhunt.co/deal/fr-saint-aubin-la-plaine-house-140k-3vz1) | 62 | 65 | False | False | exterior needs fresh paint and updating, overgrown garden with weeds, cluttered  |
+| [es-taberno-farmhouse-130k-2hyr](https://realhunt.co/deal/es-taberno-farmhouse-130k-2hyr) | 62 | 65 | False | False | bare dirt courtyard needs landscaping, visible structural repairs needed, rustic |
+| [us-massena-house-92k-ji85](https://realhunt.co/deal/us-massena-house-92k-ji85) | 62 | 65 | False | False | dated interior aesthetics, needs cosmetic updates, worn ceiling materials, tired |
+| [us-danville-house-131k-egkm](https://realhunt.co/deal/us-danville-house-131k-egkm) | 62 | 65 | False | False | exterior looks dated and tired, overgrown lawn needs maintenance, small front po |
+| [us-hoopeston-house-103k-droe](https://realhunt.co/deal/us-hoopeston-house-103k-droe) | 62 | 65 | False | False | dated exterior aesthetic, worn wooden fence, rustic rather than modern, small-to |
+| [th-bangkok-townhouse-35k-l9dn](https://realhunt.co/deal/th-bangkok-townhouse-35k-l9dn) | 62 | 65 | False | False | cheap exterior facade looks dated, colorful townhome row appears worn, dark entr |
+| [pa-las-cumbres-house-121k-zoeu](https://realhunt.co/deal/pa-las-cumbres-house-121k-zoeu) | 62 | 65 | False | False | photo 0 shows sad, run-down appearance, uneven, patchy front yard, weathered con |
 | [es-villar-del-arzobispo-125k-092921](https://realhunt.co/deal/es-villar-del-arzobispo-125k-092921) | 65 | 55 | False | False | unfinished construction site appearance, bare dirt grounds need landscaping, inc |
 | [DcTSbXtj9qu](https://realhunt.co/deal/DcTSbXtj9qu) | 65 | 72 | False | False | cover photo depressing with empty parking lot, coastal industrial aesthetic not  |
 | [es-reinosa-85k-84223](https://realhunt.co/deal/es-reinosa-85k-84223) | 65 | 70 | False | False | Dated interior design aesthetic, Mismatched furniture and decor, Wooden beam cei |
@@ -842,6 +1185,8 @@ Scored now: 1 · total: 2371 · approx cost (Haiku): $0.01
 | [pt-estremoz-historic-centre-townhouse-land-115k](https://realhunt.co/deal/pt-estremoz-historic-centre-townhouse-land-115k) | 65 | 55 | False | False | needs renovation and updating, dated fixtures and finishes, worn flooring and su |
 | [es-morla-de-la-valderia-renovated-house-garden-terrace-garage-80k](https://realhunt.co/deal/es-morla-de-la-valderia-renovated-house-garden-terrace-garage-80k) | 65 | 70 | False | False | exterior looks cluttered and unkempt, garden needs landscaping, cover photo unin |
 | [ee-ridakula-farmhouse-75k-dpfe](https://realhunt.co/deal/ee-ridakula-farmhouse-75k-dpfe) | 65 | 55 | True | False | needs renovation for year-round living, worn wooden floors, dated interior desig |
+| [th-nakhon-sawan-townhouse-34k-1xv3](https://realhunt.co/deal/th-nakhon-sawan-townhouse-34k-1xv3) | 65 | 70 | False | False | exterior looks dated and institutional, blue metal security gate appears worn, s |
+| [gr-lithines-house-42k-lpce](https://realhunt.co/deal/gr-lithines-house-42k-lpce) | 65 | 45 | True | False | needs renovation, rough whitewash finish, basic finishes throughout, unfinished  |
 | [Dc-oopNDU4y](https://realhunt.co/deal/Dc-oopNDU4y) | 68 | 62 | False | False | Exterior looks weathered and aged, Dated wooden door needs replacement, Stained  |
 | [bg-kavarna-66k-89682](https://realhunt.co/deal/bg-kavarna-66k-89682) | 68 | 72 | False | False | Photo 0 looks cluttered and institutional, Mismatched furniture and sparse decor |
 | [es-idiazabal-95k-27409](https://realhunt.co/deal/es-idiazabal-95k-27409) | 68 | 72 | False | False | kitchen is dated and cramped, uneven style mix throughout, yellow walls feel dat |
@@ -878,6 +1223,13 @@ Scored now: 1 · total: 2371 · approx cost (Haiku): $0.01
 | [za-paardekraal-house-37k-z92z](https://realhunt.co/deal/za-paardekraal-house-37k-z92z) | 68 | 65 | False | False | weathered gate in cover photo, some window frames need attention, dated aestheti |
 | [dk-dannemare-house-40k-dde9](https://realhunt.co/deal/dk-dannemare-house-40k-dde9) | 68 | 72 | False | False | exterior needs maintenance and landscaping, overgrown garden and unkempt surroun |
 | [dk-olby-house-73k-7ea2](https://realhunt.co/deal/dk-olby-house-73k-7ea2) | 68 | 65 | False | False | exterior looks dated and weathered, garage needs organization and cleanup, basem |
+| [us-bradford-house-126k-hfew](https://realhunt.co/deal/us-bradford-house-126k-hfew) | 68 | 72 | False | False | overgrown front lawn looks neglected, exterior paint aging and weathered, sad, t |
+| [us-elmira-house-131k-dzff](https://realhunt.co/deal/us-elmira-house-131k-dzff) | 68 | 62 | False | False | water stain on ceiling, cluttered interior in main photo, dated appearance needs |
+| [us-connellsville-house-121k-kktr](https://realhunt.co/deal/us-connellsville-house-121k-kktr) | 68 | 65 | False | False | needs significant interior updates and furnishing, sparse, empty rooms lack appe |
+| [pa-las-tablas-house-117k-uajg](https://realhunt.co/deal/pa-las-tablas-house-117k-uajg) | 68 | 72 | False | True | photo 0 shows bare gravel yard, uninviting, sparse landscaping lacks curb appeal |
+| [ca-alma-house-135k-4dw6](https://realhunt.co/deal/ca-alma-house-135k-4dw6) | 68 | 65 | False | False | unfinished landscaping and overgrown grass, needs finishing touches, driveway sh |
+| [fr-sainte-foy-la-grande-house-115k-q61g](https://realhunt.co/deal/fr-sainte-foy-la-grande-house-115k-q61g) | 68 | 65 | False | False | Facade looks aged and weathered, Needs exterior renovation and repainting, Garag |
+| [ca-port-cartier-house-175k-b24n](https://realhunt.co/deal/ca-port-cartier-house-175k-b24n) | 68 | 72 | False | False | exterior looks dated and weathered, white vinyl fence appears worn, bare trees g |
 | [acquappesa-sea-view-39000](https://realhunt.co/deal/acquappesa-sea-view-39000) | 72 | 70 | True | False | outdated furniture and decor, worn terracotta tiles, basic kitchen needs updatin |
 | [Dc6Y4UKDLyc](https://realhunt.co/deal/Dc6Y4UKDLyc) | 72 | 65 | False | False | needs renovation and restoration work, deteriorating stone facade and mortar, al |
 | [dk-ranum-79k-6d9fbd](https://realhunt.co/deal/dk-ranum-79k-6d9fbd) | 72 | 65 | True | False | 1973 villa shows age and wear, dated kitchen with old cabinetry, kitchen applian |
@@ -1617,6 +1969,97 @@ Scored now: 1 · total: 2371 · approx cost (Haiku): $0.01
 | [se-gullringen-house-84k-0940](https://realhunt.co/deal/se-gullringen-house-84k-0940) | 72 | 68 | True | False | 1975 construction, needs modernization, Oil heating system outdated, Dated inter |
 | [sn-somone-villa-115k-c315](https://realhunt.co/deal/sn-somone-villa-115k-c315) | 72 | 65 | True | False | renovation work expected, empty rooms need furnishing, basic kitchen facilities, |
 | [us-alexandria-cottage-126k-s9iz](https://realhunt.co/deal/us-alexandria-cottage-126k-s9iz) | 72 | 75 | False | False | patchy lawn needs work, sparse landscaping, dated aesthetic, small footprint |
+| [us-paris-house-110k-apsh](https://realhunt.co/deal/us-paris-house-110k-apsh) | 72 | 75 | False | False | sparse front yard landscaping, dated exterior styling, bare foundation plantings |
+| [pa-guarare-house-131k-svki](https://realhunt.co/deal/pa-guarare-house-131k-svki) | 72 | 65 | False | False | front facade aged and weathered, flooring stained and needs cleaning, driveway c |
+| [us-parsons-house-115k-hpok](https://realhunt.co/deal/us-parsons-house-115k-hpok) | 72 | 68 | True | False | 1900 vintage home needs modernization, dated interior finishes throughout, carpe |
+| [us-battle-creek-house-105k-xhvs](https://realhunt.co/deal/us-battle-creek-house-105k-xhvs) | 72 | 65 | False | False | exterior needs paint and repair, overgrown backyard with debris, dated facade an |
+| [us-charleston-house-61k-k8tr](https://realhunt.co/deal/us-charleston-house-61k-k8tr) | 72 | 55 | True | False | needs kitchen updating, needs house restoration, incomplete flooring in some roo |
+| [us-kewanee-house-82k-t1cj](https://realhunt.co/deal/us-kewanee-house-82k-t1cj) | 72 | 65 | False | False | exterior needs updating and refreshing, concrete front steps showing age and wea |
+| [ca-grosses-roches-house-126k-m51q](https://realhunt.co/deal/ca-grosses-roches-house-126k-m51q) | 72 | 68 | True | False | dated kitchen with worn cabinetry, needs interior updates and modernization, cos |
+| [ca-cap-chat-house-181k-jqnj](https://realhunt.co/deal/ca-cap-chat-house-181k-jqnj) | 72 | 65 | False | False | overgrown yard and landscaping, weathered deck boards, needs exterior maintenanc |
+| [us-elmira-house-112k-do4p](https://realhunt.co/deal/us-elmira-house-112k-do4p) | 72 | 78 | False | False | exterior needs landscaping and curb appeal, overgrown yard and unkempt grounds,  |
+| [us-oil-city-house-84k-g6jp](https://realhunt.co/deal/us-oil-city-house-84k-g6jp) | 72 | 65 | True | False | needs exterior updates and modernization, roof shows age and wear, original wind |
+| [us-elkins-house-131k-jma5](https://realhunt.co/deal/us-elkins-house-131k-jma5) | 72 | 65 | True | False | needs personal touches and finishing work, not move-in ready, overgrown landscap |
+| [us-kewanee-house-93k-juvp](https://realhunt.co/deal/us-kewanee-house-93k-juvp) | 72 | 68 | True | False | needs exterior updates and modernization, driveway needs repair or replacement,  |
+| [us-duncan-house-121k-dxf9](https://realhunt.co/deal/us-duncan-house-121k-dxf9) | 72 | 75 | False | False | overgrown front lawn needs attention, exterior shows age and wear, dated brick f |
+| [us-erie-house-112k-wacd](https://realhunt.co/deal/us-erie-house-112k-wacd) | 72 | 75 | False | False | exterior facade needs attention, photo 0 shows aged brick and worn trim, some co |
+| [fr-montpezat-house-158k-j0rf](https://realhunt.co/deal/fr-montpezat-house-158k-j0rf) | 72 | 65 | False | False | facade needs cleaning and repointing, algae and moss growth on stone, weathered  |
+| [us-clinton-house-130k-ilfe](https://realhunt.co/deal/us-clinton-house-130k-ilfe) | 72 | 75 | False | False | exterior shows age and wear, mural on foundation looks dated, roof appears weath |
+| [ec-guayaquil-house-76k-iwjq](https://realhunt.co/deal/ec-guayaquil-house-76k-iwjq) | 72 | 75 | False | True | exterior looks unfinished and institutional, cheap metal garage door, bare concr |
+| [us-malone-house-92k-zfqh](https://realhunt.co/deal/us-malone-house-92k-zfqh) | 72 | 65 | True | False | needs kitchen modernization, dated appliances and countertops, mint green wall p |
+| [us-richmond-house-126k-2yqd](https://realhunt.co/deal/us-richmond-house-126k-2yqd) | 72 | 68 | True | False | needs exterior work and updates, inconsistent renovation quality, original 1900s |
+| [us-binghamton-house-130k-6zbi](https://realhunt.co/deal/us-binghamton-house-130k-6zbi) | 72 | 75 | False | False | exterior shows age and wear, brick foundation needs attention, dated siding and  |
+| [pa-sora-house-148k-8zre](https://realhunt.co/deal/pa-sora-house-148k-8zre) | 72 | 75 | False | True | photo 0 shows dated roof and industrial appearance, metal carport looks utilitar |
+| [th-samut-prakan-townhouse-73k-fyy0](https://realhunt.co/deal/th-samut-prakan-townhouse-73k-fyy0) | 72 | 75 | False | False | exterior facade looks dated and weathered, cover photo shows cluttered street-fa |
+| [ca-cap-chat-house-129k-lv7c](https://realhunt.co/deal/ca-cap-chat-house-129k-lv7c) | 72 | 75 | False | False | weathered detached garage, aging exterior siding, dated window shutters, photo 0 |
+| [th-bang-pa-in-house-68k-lu03](https://realhunt.co/deal/th-bang-pa-in-house-68k-lu03) | 72 | 75 | False | True | Photo 0 exterior looks industrial and uninviting, Dated color scheme in garage a |
+| [fr-arlanc-house-59k-i5st](https://realhunt.co/deal/fr-arlanc-house-59k-i5st) | 72 | 68 | False | False | Exterior facade needs restoration, Shower room needs renovation, One bedroom acc |
+| [us-butler-house-86k-s2hp](https://realhunt.co/deal/us-butler-house-86k-s2hp) | 72 | 75 | False | False | overgrown ivy obscures facade in photos 0-1, weathered railings and fixtures, da |
+| [us-oil-city-house-92k-rpog](https://realhunt.co/deal/us-oil-city-house-92k-rpog) | 72 | 68 | False | False | exterior needs updating and paint, worn white porch railings, dated facade aesth |
+| [th-khon-kaen-house-52k-izsv](https://realhunt.co/deal/th-khon-kaen-house-52k-izsv) | 72 | 75 | False | True | photo 0 has overgrown garden and poor lighting, carport roof shows wear and rust |
+| [us-centralia-house-131k-qfnp](https://realhunt.co/deal/us-centralia-house-131k-qfnp) | 72 | 75 | False | False | exterior looks dated and weathered, bare yard with sparse landscaping, photo 0 a |
+| [us-covington-house-131k-mjqj](https://realhunt.co/deal/us-covington-house-131k-mjqj) | 72 | 75 | False | False | exterior shows age despite updates, sparse landscaping, driveway needs attention |
+| [us-hornell-house-112k-myxy](https://realhunt.co/deal/us-hornell-house-112k-myxy) | 72 | 65 | True | False | needs interior renovation, 1875 Victorian requires significant updates, dated ae |
+| [fr-commentry-house-130k-drgg](https://realhunt.co/deal/fr-commentry-house-130k-drgg) | 72 | 75 | False | False | Dated interior design from 2000s-2010s era, Worn leather furniture needs updatin |
+| [ca-la-peche-house-142k-cl77](https://realhunt.co/deal/ca-la-peche-house-142k-cl77) | 72 | 75 | False | True | exterior needs landscaping and curb appeal, sparse, patchy lawn with bare patche |
+| [us-lawton-house-121k-hk5a](https://realhunt.co/deal/us-lawton-house-121k-hk5a) | 72 | 75 | False | False | exterior needs landscaping and finishing touches, unprofessional mailbox setup,  |
+| [us-freeport-house-102k-xw5e](https://realhunt.co/deal/us-freeport-house-102k-xw5e) | 72 | 68 | False | False | needs renovation and updating, dated exterior appearance, foundation settling vi |
+| [us-dubois-house-103k-7vlx](https://realhunt.co/deal/us-dubois-house-103k-7vlx) | 72 | 75 | False | False | exterior looks tired and dated, dark trim and weathered appearance, front porch  |
+| [gr-stavrochori-house-105k-esa9](https://realhunt.co/deal/gr-stavrochori-house-105k-esa9) | 72 | 68 | False | False | exterior needs painting and refreshing, unfinished roof terrace with exposed sca |
+| [ca-isle-aux-coudres-house-155k-dwbv](https://realhunt.co/deal/ca-isle-aux-coudres-house-155k-dwbv) | 72 | 75 | False | False | photo 0: overgrown yard, dead landscaping, uninviting approach, basement windows |
+| [pa-los-santos-house-149k-qte0](https://realhunt.co/deal/pa-los-santos-house-149k-qte0) | 72 | 65 | True | False | needs renovation, unfinished interiors, rusty corrugated roofs, incomplete const |
+| [us-harrisburg-house-84k-maeo](https://realhunt.co/deal/us-harrisburg-house-84k-maeo) | 72 | 65 | True | False | needs exterior maintenance and updates, foundation issues visible in photo 2, ag |
+| [th-nonthaburi-townhouse-53k-2sub](https://realhunt.co/deal/th-nonthaburi-townhouse-53k-2sub) | 72 | 65 | True | False | garage floor needs finishing, sparse furnishing incomplete, construction materia |
+| [th-bang-bua-thong-townhouse-46k-xk36](https://realhunt.co/deal/th-bang-bua-thong-townhouse-46k-xk36) | 72 | 75 | False | True | Photo 0 facade appears dated and uninviting, Exterior styling needs modernizatio |
+| [ca-pontiac-house-171k-4y7u](https://realhunt.co/deal/ca-pontiac-house-171k-4y7u) | 72 | 75 | False | False | exterior looks dated and worn, gravel lot needs landscaping, small commercial-st |
+| [th-thanyaburi-house-59k-p82x](https://realhunt.co/deal/th-thanyaburi-house-59k-p82x) | 72 | 65 | True | False | sold empty, needs decoration and furnishing, overgrown rear lawn needs landscapi |
+| [fr-ancerville-house-120k-bl5d](https://realhunt.co/deal/fr-ancerville-house-120k-bl5d) | 72 | 65 | False | False | dated interior décor with floral wallpaper, yellow tile backsplash looks worn, g |
+| [us-titusville-house-131k-vuzj](https://realhunt.co/deal/us-titusville-house-131k-vuzj) | 72 | 65 | False | False | overgrown driveway needs clearing, exterior shows age and weathering, needs upda |
+| [ca-nouvelle-house-165k-ossc](https://realhunt.co/deal/ca-nouvelle-house-165k-ossc) | 72 | 65 | False | False | overgrown hedges obscure home appeal, asphalt cracking and deterioration, needs  |
+| [ar-almirante-brown-house-131k-dnxx](https://realhunt.co/deal/ar-almirante-brown-house-131k-dnxx) | 72 | 75 | False | True | cover photo lacks curb appeal, sparse front patio appearance, overgrown vegetati |
+| [fr-juvigny-val-d-andaine-house-108k-p9xg](https://realhunt.co/deal/fr-juvigny-val-d-andaine-house-108k-p9xg) | 72 | 65 | False | False | exterior needs cosmetic work, high heating costs €1,280-€1,760 yearly, rustic co |
+| [th-bangkok-townhouse-50k-no2a](https://realhunt.co/deal/th-bangkok-townhouse-50k-no2a) | 72 | 75 | False | True | exterior facade aging and weathered, power lines and satellite dish detract, fro |
+| [us-battle-creek-house-126k-x7rl](https://realhunt.co/deal/us-battle-creek-house-126k-x7rl) | 72 | 75 | False | True | dead shrubs in front yard, chain-link fence looks worn, dated exterior aesthetic |
+| [ca-la-durantaye-house-142k-m7in](https://realhunt.co/deal/ca-la-durantaye-house-142k-m7in) | 72 | 75 | False | False | exterior looks dated and weathered, photo 0 shows wet patio and covered furnitur |
+| [us-erie-house-103k-qfxz](https://realhunt.co/deal/us-erie-house-103k-qfxz) | 72 | 75 | False | False | exterior needs paint refresh, 1912 vintage aesthetics may feel dated, small lot  |
+| [ec-quito-house-68k-7ysx](https://realhunt.co/deal/ec-quito-house-68k-7ysx) | 72 | 75 | False | False | photo 0 is dark and uninviting with black mat, sparse furnishings make spaces fe |
+| [us-malone-house-93k-xud8](https://realhunt.co/deal/us-malone-house-93k-xud8) | 72 | 75 | False | False | photo 0 shows sad, run-down appearance, unpaved driveway with puddles, mismatche |
+| [us-malone-house-129k-zytv](https://realhunt.co/deal/us-malone-house-129k-zytv) | 72 | 75 | True | False | roof needs replacement on main section, deck and patio cluttered with items, ext |
+| [th-pathum-thani-townhouse-54k-ux7e](https://realhunt.co/deal/th-pathum-thani-townhouse-54k-ux7e) | 72 | 78 | False | True | exterior signage looks dated and institutional, cover photo lacks curb appeal, s |
+| [ca-saint-casimir-house-128k-mrlj](https://realhunt.co/deal/ca-saint-casimir-house-128k-mrlj) | 72 | 65 | False | False | exterior needs paint and maintenance, worn wooden porch railings, dated interior |
+| [us-kewanee-house-126k-ckq5](https://realhunt.co/deal/us-kewanee-house-126k-ckq5) | 72 | 65 | True | False | needs significant interior updates, dark wall paint throughout, dated fixtures a |
+| [pa-las-guias-house-117k-v7ai](https://realhunt.co/deal/pa-las-guias-house-117k-v7ai) | 72 | 75 | False | True | photo 0 has cracked driveway, looks worn, interior needs updating and staging, m |
+| [us-uniontown-house-107k-ewbp](https://realhunt.co/deal/us-uniontown-house-107k-ewbp) | 72 | 75 | False | True | photo 0 has dark, moody lighting at dusk, gravel driveway looks utilitarian, dar |
+| [fr-orsennes-townhouse-115k-3cj5](https://realhunt.co/deal/fr-orsennes-townhouse-115k-3cj5) | 72 | 68 | True | False | attic needs finishing work, garden needs landscaping, dated interior styling, mi |
+| [us-malone-house-92k-1czg](https://realhunt.co/deal/us-malone-house-92k-1czg) | 72 | 75 | False | True | front yard needs landscaping, temporary-looking wooden stairs, construction debr |
+| [gr-farida-house-100k-99mi](https://realhunt.co/deal/gr-farida-house-100k-99mi) | 72 | 65 | False | False | photo 0 looks weathered and run-down, needs interior renovation and updates, mis |
+| [fr-ustou-house-109k-0com](https://realhunt.co/deal/fr-ustou-house-109k-0com) | 72 | 65 | False | False | exterior facade needs cleaning and repair, run-down appearance in cover photo, d |
+| [ca-gore-house-178k-bsht](https://realhunt.co/deal/ca-gore-house-178k-bsht) | 72 | 75 | False | False | exterior needs updating and landscaping, photo 0 appears dated and uninviting, w |
+| [us-uniontown-house-131k-ebbf](https://realhunt.co/deal/us-uniontown-house-131k-ebbf) | 72 | 78 | False | True | photo 0 has overcast sky and depressing tone, 1920s house may need future mainte |
+| [us-danville-house-131k-li3a](https://realhunt.co/deal/us-danville-house-131k-li3a) | 72 | 75 | False | False | 1896 vintage house looks dated, sparse landscaping appears depressing, bare tree |
+| [gr-arna-house-100k-6i3f](https://realhunt.co/deal/gr-arna-house-100k-6i3f) | 72 | 65 | False | False | overgrown vegetation obscures property, semi-finished lower floor incomplete, da |
+| [us-albert-lea-house-112k-yo2c](https://realhunt.co/deal/us-albert-lea-house-112k-yo2c) | 72 | 75 | False | False | exterior needs paint and curb appeal, overgrown lawn and patchy grass, dated awn |
+| [us-shreveport-house-112k-phoi](https://realhunt.co/deal/us-shreveport-house-112k-phoi) | 72 | 75 | False | True | patchy lawn needs work, exterior shows age despite updates, photo 0 is uninvitin |
+| [us-moline-house-103k-db1g](https://realhunt.co/deal/us-moline-house-103k-db1g) | 72 | 65 | True | False | patchy lawn needs work, 1897 house likely needs updates, sun porch appears dated |
+| [fr-champagne-et-fontaine-house-95k-9awy](https://realhunt.co/deal/fr-champagne-et-fontaine-house-95k-9awy) | 72 | 55 | False | False | needs renovation and modernising, weathered exterior facade, run-down appearance |
+| [pa-los-santos-house-111k-oqu5](https://realhunt.co/deal/pa-los-santos-house-111k-oqu5) | 72 | 75 | False | True | Photo 0: aerial view lacks charm, shows wear on roofing, Multiple properties vis |
+| [us-crookston-house-126k-a8jm](https://realhunt.co/deal/us-crookston-house-126k-a8jm) | 72 | 75 | False | True | exterior needs maintenance and landscaping, dated exterior styling, overgrown ya |
+| [us-waynesburg-house-131k-q4st](https://realhunt.co/deal/us-waynesburg-house-131k-q4st) | 72 | 65 | False | False | exterior looks weathered and dated, unfinished wood siding aging poorly, needs e |
+| [ca-l-islet-house-161k-4u4g](https://realhunt.co/deal/ca-l-islet-house-161k-4u4g) | 72 | 70 | False | False | flood zone risk (20-100 years), exterior needs updating, bare landscaping, dated |
+| [us-pine-bluff-house-125k-kijd](https://realhunt.co/deal/us-pine-bluff-house-125k-kijd) | 72 | 78 | False | False | exterior photo shows bare dirt yard, needs landscaping, dated brick facade appea |
+| [gr-grigoria-house-110k-7a3g](https://realhunt.co/deal/gr-grigoria-house-110k-7a3g) | 72 | 65 | False | True | rustic stone exterior looks weathered, patchy grass courtyard needs landscaping, |
+| [fr-saint-girons-house-97k-u6kx](https://realhunt.co/deal/fr-saint-girons-house-97k-u6kx) | 72 | 65 | True | False | needs significant renovation and updates, dated interior finishes, old heating s |
+| [us-paris-house-103k-urbu](https://realhunt.co/deal/us-paris-house-103k-urbu) | 72 | 68 | False | False | exterior looks run-down and dated, overgrown yard and bare trees, shower renovat |
+| [it-castelli-house-98k-355d](https://realhunt.co/deal/it-castelli-house-98k-355d) | 72 | 55 | False | False | overgrown front yard and garden, yellowing exterior walls need repainting, visib |
+| [th-salaya-townhouse-72k-fmf5](https://realhunt.co/deal/th-salaya-townhouse-72k-fmf5) | 72 | 65 | False | False | unfinished interior flooring, incomplete construction details, bare walls and fi |
+| [us-kewanee-house-93k-dlde](https://realhunt.co/deal/us-kewanee-house-93k-dlde) | 72 | 75 | False | False | exterior shows age despite new siding, front yard needs landscaping, basement ro |
+| [fr-le-clat-house-84k-qhq5](https://realhunt.co/deal/fr-le-clat-house-84k-qhq5) | 72 | 68 | False | False | exterior facade stained and weathered, needs cosmetic updates, dated kitchen and |
+| [us-binghamton-house-107k-wccc](https://realhunt.co/deal/us-binghamton-house-107k-wccc) | 72 | 78 | False | False | exterior needs updating - aging siding and old neighboring properties, baseboard |
+| [us-amarillo-house-105k-drvj](https://realhunt.co/deal/us-amarillo-house-105k-drvj) | 72 | 68 | True | False | needs professional flooring refinishing, walls need fresh paint, dated fixtures  |
+| [fr-duffort-house-144k-18y6](https://realhunt.co/deal/fr-duffort-house-144k-18y6) | 72 | 55 | False | False | one building needs complete renovation, mixed condition - only apartment is fini |
+| [us-paris-house-93k-2ciy](https://realhunt.co/deal/us-paris-house-93k-2ciy) | 72 | 65 | True | False | unfinished attic needs completion, vintage 1900s home shows age, minor exterior  |
+| [us-decatur-house-107k-gwwd](https://realhunt.co/deal/us-decatur-house-107k-gwwd) | 72 | 75 | False | False | photo 0 has overcast sky and depressing lighting, driveway shows cracks and wear |
+| [us-hornell-house-112k-xgjq](https://realhunt.co/deal/us-hornell-house-112k-xgjq) | 72 | 65 | True | False | dated yellow kitchen countertops need updating, 1875 house shows age throughout, |
 | [it-san-siro-95k-057133](https://realhunt.co/deal/it-san-siro-95k-057133) | 75 | 72 | False | True | exterior looks aged and weathered, overgrown vegetation and clutter in courtyard |
 | [dk-hurup-66k-a04f4a](https://realhunt.co/deal/dk-hurup-66k-a04f4a) | 75 | 78 | False | True | Cover photo out of focus with obstructed view, Historic 1850s building may feel  |
 | [dk-hygum-90k-715977](https://realhunt.co/deal/dk-hygum-90k-715977) | 75 | 80 | False | True | Photo 0 exterior looks dated and industrial, Brick facade shows weathering, Sett |
@@ -1703,6 +2146,9 @@ Scored now: 1 · total: 2371 · approx cost (Haiku): $0.01
 | [sn-ngaring-bambara-villa-238k-272k](https://realhunt.co/deal/sn-ngaring-bambara-villa-238k-272k) | 78 | 82 | False | True | cover photo lacks curb appeal, gravel driveway uninviting, overgrown landscaping |
 | [tn-houmt-souk-house-135k-96nv](https://realhunt.co/deal/tn-houmt-souk-house-135k-96nv) | 78 | 72 | True | False | interior needs updating and modernization, basic/worn tiled flooring in rooms, m |
 | [dk-sdr-vissing-house-80k-3af9](https://realhunt.co/deal/dk-sdr-vissing-house-80k-3af9) | 78 | 82 | False | False | exterior photo shows weathered facade and aging roof, asking price seems very lo |
+| [th-bang-bua-thong-house-51k-0bip](https://realhunt.co/deal/th-bang-bua-thong-house-51k-0bip) | 78 | 85 | False | True | exterior facade looks plain and unfinished in photo 0, front gate needs aestheti |
+| [pa-la-chorrera-house-130k-7gi5](https://realhunt.co/deal/pa-la-chorrera-house-130k-7gi5) | 78 | 82 | False | True | exterior facade aging, needs refreshing, cover photo too dark and industrial-loo |
+| [us-kewanee-house-56k-yh2k](https://realhunt.co/deal/us-kewanee-house-56k-yh2k) | 78 | 82 | False | True | exterior needs cosmetic updates, dated front porch appearance, cracked driveway, |
 | [es-golf-del-sur-250k-061726](https://realhunt.co/deal/es-golf-del-sur-250k-061726) | 82 | 85 | False | True | Photo 0 interior looks dated and dark, Worn roller blinds need replacement, Olde |
 | [us-aventura-18011-1904-350k](https://realhunt.co/deal/us-aventura-18011-1904-350k) | 82 | 85 | False | True | Marina view in cover photo lacks appeal, Exterior shot not representative of int |
 | [us-pembroke-pines-8956-245k](https://realhunt.co/deal/us-pembroke-pines-8956-245k) | 82 | 85 | False | True | cover photo lacks curb appeal, exterior view uninviting for listing showcase |
