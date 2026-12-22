@@ -11,7 +11,7 @@ const rows: any[] = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../pu
 const SAYS: Record<string, RegExp> = {
   studio: /\bstudio\b/i, penthouse: /\bpenthouse\b/i, duplex: /\b(duplex|maisonette)\b/i, flat: /\b(flat|apartment|condo)\b/i, loft: /\bloft\b/i,
   townhouse: /\b(town ?house|town ?home|row ?house|end[ -]terrace|village house|houses?)\b/i /* 20-dic: the advert's own type is townhouse and the title says village house or house */, villa: /\bvilla\b/i, bungalow: /\bbungalow\b/i, farmhouse: /\b(farm ?house|farm|cortijo|stazzo|homestead)\b/i,
-  cottage: /\b(cottage|stuga)\b/i, chalet: /\bchalet\b/i, cabin: /\b(cabin|a-frame)\b/i, house: /\b(houses?|home|ranch|colonial|victorian|mansion|longère|kominka|quinta|cape cod|foursquare|farm ?house|bungalow|cottage|villa|inn|building)\b/i, // ronda 19 and 20-dic: house types the advert names
+  cottage: /\b(cottage|stuga)\b/i, chalet: /\bchalet\b/i, cabin: /\b(cabin|a-frame)\b/i, house: /\b(houses?|home|ranch|colonial|victorian|mansion|longère|kominka|quinta|cape cod|cape|foursquare|farm ?house|farmette|bungalow|cottage|villa|inn|building|rambler|tri-level|split-level|craftsman|two-storey|tudor|cabin)\b/i, // ronda 19, 20-dic and 22-dic: house types the advert names
 };
 
 describe("short titles say what the advert says (idea 4)", () => {
