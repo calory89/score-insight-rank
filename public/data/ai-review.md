@@ -1,7 +1,7 @@
 ## RealHunt AI score
-Scored now: 511 · total: 2882 · approx cost (Haiku): $3.10
+Scored now: 8 · total: 2890 · approx cost (Haiku): $0.06
 
-### Homes to review (2152)
+### Homes to review (2157)
 | home | beauty | condition | cover ok | keep | flags |
 |---|---|---|---|---|---|
 | [pl-wilkow-house-27k-asfc](https://realhunt.co/deal/pl-wilkow-house-27k-asfc) | 25 | 15 | False | False | needs complete renovation, dilapidated brick facade, boarded windows and doors,  |
@@ -2060,6 +2060,10 @@ Scored now: 511 · total: 2882 · approx cost (Haiku): $3.10
 | [us-paris-house-93k-2ciy](https://realhunt.co/deal/us-paris-house-93k-2ciy) | 72 | 65 | True | False | unfinished attic needs completion, vintage 1900s home shows age, minor exterior  |
 | [us-decatur-house-107k-gwwd](https://realhunt.co/deal/us-decatur-house-107k-gwwd) | 72 | 75 | False | False | photo 0 has overcast sky and depressing lighting, driveway shows cracks and wear |
 | [us-hornell-house-112k-xgjq](https://realhunt.co/deal/us-hornell-house-112k-xgjq) | 72 | 65 | True | False | dated yellow kitchen countertops need updating, 1875 house shows age throughout, |
+| [fi-kemi-house-49k-kv1960](https://realhunt.co/deal/fi-kemi-house-49k-kv1960) | 72 | 75 | False | False | exterior looks dated and weathered, 1960s house needs visual refresh, modest cur |
+| [fi-savonlinna-house-65k-kl1967](https://realhunt.co/deal/fi-savonlinna-house-65k-kl1967) | 72 | 78 | False | False | exterior shows age and wear, gravel driveway appearance, dated modular home aest |
+| [fi-varkaus-house-87k-kk1958](https://realhunt.co/deal/fi-varkaus-house-87k-kk1958) | 72 | 75 | False | False | exterior looks dated and weathered, snow-covered driveway appears unkempt, 1958  |
+| [dk-kvissel-villa-107k-13s248](https://realhunt.co/deal/dk-kvissel-villa-107k-13s248) | 72 | 75 | False | True | exterior looks dated and institutional, 1972 villa shows age in facade, flat roo |
 | [it-san-siro-95k-057133](https://realhunt.co/deal/it-san-siro-95k-057133) | 75 | 72 | False | True | exterior looks aged and weathered, overgrown vegetation and clutter in courtyard |
 | [dk-hurup-66k-a04f4a](https://realhunt.co/deal/dk-hurup-66k-a04f4a) | 75 | 78 | False | True | Cover photo out of focus with obstructed view, Historic 1850s building may feel  |
 | [dk-hygum-90k-715977](https://realhunt.co/deal/dk-hygum-90k-715977) | 75 | 80 | False | True | Photo 0 exterior looks dated and industrial, Brick facade shows weathering, Sett |
@@ -2088,6 +2092,7 @@ Scored now: 511 · total: 2882 · approx cost (Haiku): $3.10
 | [es-castalla-150k-388079](https://realhunt.co/deal/es-castalla-150k-388079) | 75 | 70 | True | False | terracotta flooring shows wear and staining, mixed furniture and decor suggests  |
 | [br-sao-jose-buzios-house-garden-pool-buzios-178k](https://realhunt.co/deal/br-sao-jose-buzios-house-garden-pool-buzios-178k) | 75 | 72 | True | False | pool needs cleaning and maintenance, lawn needs professional landscaping, sparse |
 | [tn-flouka-villa-196k-e26o](https://realhunt.co/deal/tn-flouka-villa-196k-e26o) | 75 | 78 | False | True | exterior photo lacks appeal, garden needs landscaping, bathroom fixtures appear  |
+| [uy-costa-azul-house-131k-ca150](https://realhunt.co/deal/uy-costa-azul-house-131k-ca150) | 75 | 72 | False | False | photo 0 exterior looks tired and dated, some wear visible on building facade, pl |
 | [lake-como-peglio-85000](https://realhunt.co/deal/lake-como-peglio-85000) | 78 | 75 | False | True | exterior arches appear aged and weathered, surrounding village looks somewhat ru |
 | [es-costa-del-silencio-239k-481637](https://realhunt.co/deal/es-costa-del-silencio-239k-481637) | 78 | 82 | False | True | Photo 0 shows dated complex architecture and cluttered pool area, Communal areas |
 | [us-dora-84k-329130](https://realhunt.co/deal/us-dora-84k-329130) | 78 | 82 | False | True | exterior siding appears dated and weathered, cover photo lacks curb appeal, mode |
