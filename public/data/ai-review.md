@@ -1,7 +1,7 @@
 ## RealHunt AI score
-Scored now: 12 · total: 3410 · approx cost (Haiku): $0.07
+Scored now: 13 · total: 3423 · approx cost (Haiku): $0.09
 
-### Homes to review (2486)
+### Homes to review (2494)
 | home | beauty | condition | cover ok | keep | flags |
 |---|---|---|---|---|---|
 | [pl-wilkow-house-27k-asfc](https://realhunt.co/deal/pl-wilkow-house-27k-asfc) | 25 | 15 | False | False | needs complete renovation, dilapidated brick facade, boarded windows and doors,  |
@@ -2381,6 +2381,10 @@ Scored now: 12 · total: 3410 · approx cost (Haiku): $0.07
 | [ca-carbonear-house-182k-cb139](https://realhunt.co/deal/ca-carbonear-house-182k-cb139) | 72 | 65 | True | False | older bathrooms need updating, unfinished basement, awaits finishing touches, so |
 | [ca-point-leamington-house-113k-pl437](https://realhunt.co/deal/ca-point-leamington-house-113k-pl437) | 72 | 75 | False | False | exterior needs fresh paint and maintenance, front yard landscaping sparse and un |
 | [ca-bonne-bay-house-140k-bb718](https://realhunt.co/deal/ca-bonne-bay-house-140k-bb718) | 72 | 75 | True | False | basement needs finishing, not fully move-in ready, elevated on stilts suggests p |
+| [dk-hoerby-villa-66k-hy009](https://realhunt.co/deal/dk-hoerby-villa-66k-hy009) | 72 | 75 | False | True | exterior shows age and wear, modest curb appeal, dated roof condition, small vil |
+| [ca-bishops-falls-house-98k-al013](https://realhunt.co/deal/ca-bishops-falls-house-98k-al013) | 72 | 78 | False | False | exterior looks weathered and industrial, gravel yard lacks curb appeal, elevated |
+| [fi-puolanka-house-49k-hn006](https://realhunt.co/deal/fi-puolanka-house-49k-hn006) | 72 | 75 | False | False | exterior shows age and weathering, cover photo lacks curb appeal, modest/dated e |
+| [no-stongfjorden-villa-211k-sb008](https://realhunt.co/deal/no-stongfjorden-villa-211k-sb008) | 72 | 65 | False | False | needs renovation and modernization, aging exterior siding and roof, overgrown su |
 | [it-san-siro-95k-057133](https://realhunt.co/deal/it-san-siro-95k-057133) | 75 | 72 | False | True | exterior looks aged and weathered, overgrown vegetation and clutter in courtyard |
 | [dk-hurup-66k-a04f4a](https://realhunt.co/deal/dk-hurup-66k-a04f4a) | 75 | 78 | False | True | Cover photo out of focus with obstructed view, Historic 1850s building may feel  |
 | [dk-hygum-90k-715977](https://realhunt.co/deal/dk-hygum-90k-715977) | 75 | 80 | False | True | Photo 0 exterior looks dated and industrial, Brick facade shows weathering, Sett |
@@ -2483,6 +2487,10 @@ Scored now: 12 · total: 3410 · approx cost (Haiku): $0.07
 | [us-alexandria-house-227k-eicg](https://realhunt.co/deal/us-alexandria-house-227k-eicg) | 78 | 75 | True | False | 1920s home needs modernization, visible wear on driveway, aging siding and trim, |
 | [no-folldal-house-93k-st15](https://realhunt.co/deal/no-folldal-house-93k-st15) | 78 | 85 | False | True | exterior looks dated and institutional, snowy, uninviting cover photo, cheap met |
 | [ca-point-leamington-bungalow-117k-pl862](https://realhunt.co/deal/ca-point-leamington-bungalow-117k-pl862) | 78 | 82 | False | False | exterior looks dated and institutional, mobile home aesthetic, modest curb appea |
+| [dk-nordborg-villa-146k-oo007](https://realhunt.co/deal/dk-nordborg-villa-146k-oo007) | 78 | 75 | True | False | needs modernization and updates, 1910 villa requires ongoing maintenance, interi |
+| [no-ytteroya-house-187k-mb025](https://realhunt.co/deal/no-ytteroya-house-187k-mb025) | 78 | 75 | False | False | exterior needs updating and maintenance, agent's condition report not checked, r |
+| [no-mandalen-house-188k-bv101](https://realhunt.co/deal/no-mandalen-house-188k-bv101) | 78 | 75 | True | False | agent's condition report not checked, needs updating and modernization, white ki |
+| [no-syvde-house-196k-hb045](https://realhunt.co/deal/no-syvde-house-196k-hb045) | 78 | 75 | True | False | lower floor older and simpler in style, agent's condition report not checked, lo |
 | [es-golf-del-sur-250k-061726](https://realhunt.co/deal/es-golf-del-sur-250k-061726) | 82 | 85 | False | True | Photo 0 interior looks dated and dark, Worn roller blinds need replacement, Olde |
 | [us-aventura-18011-1904-350k](https://realhunt.co/deal/us-aventura-18011-1904-350k) | 82 | 85 | False | True | Marina view in cover photo lacks appeal, Exterior shot not representative of int |
 | [us-pembroke-pines-8956-245k](https://realhunt.co/deal/us-pembroke-pines-8956-245k) | 82 | 85 | False | True | cover photo lacks curb appeal, exterior view uninviting for listing showcase |
