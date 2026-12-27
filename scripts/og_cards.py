@@ -148,6 +148,18 @@ def default_card(rows):
     dr.rectangle((0, H - 8, W, H), fill=BRAND)
     base.save(os.path.join(ROOT, "public", "og-home.jpg"), "JPEG", quality=82, optimize=True)
 
+def prune_cards(slugs, folder):
+    """27-dic-2026: removes the cards of homes no longer published (their pages answer 404). The Pages project built from
+    public/ (realhunt-top) takes 20,000 files at most: at 20,728 it stopped deploying and new homes had no share card."""
+    old = [f for f in os.listdir(folder) if f.endswith(".jpg") and f[:-4] not in slugs]
+    if len(slugs) >= 2000 and len(old) <= len(slugs) * 0.4:
+        for f in old: os.remove(os.path.join(folder, f))
+        print(f"share cards: {len(old)} of homes no longer published removed")
+    n = sum(len(files) for _, _, files in os.walk(os.path.join(ROOT, "public")))
+    print(f"public/ has {n} files (limit 20,000)")
+    if n > 19500: print(f"::warning::public/ has {n} files and Cloudflare Pages takes 20,000: move photos of unpublished homes to archive/finds")
+
+
 def main():
     rows = [r for r in all_rows() if r.get("image_urls") and r.get("price_eur")]
     outdir = os.path.join(ROOT, "public", "og", "deal"); os.makedirs(outdir, exist_ok=True)
@@ -172,6 +184,7 @@ def main():
     os.makedirs(os.path.join(ROOT, "src", "data"), exist_ok=True)
     json.dump(meta, open(os.path.join(ROOT, "src", "data", "deal-meta.json"), "w"), ensure_ascii=False, indent=0)
     # The sitemap is built from the prerendered pages at build time (seo/prerender.ts), so it only lists pages that exist.
+    prune_cards({d["slug"] for d in rows}, outdir)
     print(f"{len(rows)} homes, {made} new cards")
 
 if __name__ == "__main__":
