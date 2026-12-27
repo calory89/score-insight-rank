@@ -101,8 +101,9 @@ Deno.serve(async (req) => {
     const store = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!).storage.from("realhunt-finds");
     const urls: string[] = [];
     for (const [i, src] of (d.images || []).slice(0, 10).entries()) {
-      const r = await get(String(src), "image/avif,image/webp,image/*");
-      const ct = r?.headers.get("content-type") || "";
+      // The bucket only takes jpeg, png and webp: ask for those (finn.no sent avif) and fix "image/jpg" (thinkspain).
+      const r = await get(String(src), "image/webp,image/jpeg,image/png");
+      const ct = (r?.headers.get("content-type") || "").replace("image/jpg", "image/jpeg");
       if (!r || r.status !== 200 || !ct.startsWith("image/")) continue;
       const buf = new Uint8Array(await r.arrayBuffer());
       if (buf.length < 15000 || buf.length > 8_000_000) continue; // tiny = icon or thumbnail

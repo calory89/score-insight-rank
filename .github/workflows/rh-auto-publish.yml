@@ -31,7 +31,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 80
     steps:
       # Always the latest main: when rh-og-cards calls this right after committing the day's data, the
       # caller's own sha would miss that commit.
@@ -74,6 +74,8 @@ jobs:
           python3 scripts/make_thumbs.py --mark webs/_s/realhunt.co public/data/rh-static.json public/data/rh-static-lite.json
       - name: Build
         env:
+          # 27-dic-2026: with 3,292 homes the build ran out of Node's default 4 GB (run 52003631553); the runner has 16 GB.
+          NODE_OPTIONS: --max-old-space-size=12288
           RH_COMMIT: ${{ steps.head.outputs.sha }}
           VITE_SUPABASE_URL: https://realhunt.co/__sb/realhunt
           VITE_SUPABASE_PUBLISHABLE_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im95a2NzbWV4dGNscGRudWdpeHF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzOTMzNjYsImV4cCI6MjEwNzk2OTM2Nn0.n4lmkzPgZe64B18altwRMYFiQrLQ2Quqg9uV9SoJhAw
