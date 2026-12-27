@@ -138,7 +138,9 @@ describe("which pages the new families get", () => {
     expect(studios(3).pages.find((p) => p.path === "/homes/bulgaria/under-10000")?.cap).toBe(10000);
     // text traits and areas the same way
     const trulli = buildFacets([...rows, ...[0, 1, 2].map((i) => home({ slug: `tr-${i}`, title: `Restored trullo with a garden ${i}`, location_name: `Lecce ${i}, Apulia, Italy`, price_eur: 60000 + i }))]);
-    expect(byPath.has("/cheap-houses/trulli-in-italy")).toBe(false);
+    // 27-dic-2026: with the new homes of Ostuni and Martina Franca there are 3 real trulli, so the page exists by itself
+    const realTrulli = rows.filter((r) => r.country === "Italy" && /\btrull[io]\b/i.test(String(r.title))).length;
+    expect(byPath.has("/cheap-houses/trulli-in-italy")).toBe(realTrulli >= MIN);
     expect(trulli.pages.find((p) => p.path === "/cheap-houses/trulli-in-italy")?.homes.length).toBe(3 + rows.filter((r) => r.country === "Italy" && /\btrull[io]\b/i.test(String(r.title))).length); // the real ones (Ostuni since 1-dic-2026) join them
     const garda = buildFacets([...rows, ...[0, 1, 2].map((i) => home({ slug: `g-${i}`, location_name: `Salò ${i}, Lake Garda, Italy`, price_eur: 90000 + i }))]);
     expect(garda.pages.some((p) => p.path === "/homes/italy/lake-garda")).toBe(true);

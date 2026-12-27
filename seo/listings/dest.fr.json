@@ -166,5 +166,10 @@
   "purchase_costs_breakdown": "Il n'y a ni droits de mutation ni droit de timbre. L'acheteur paie les honoraires du notaire pour l'acte de vente, fixés par la loi selon un barème lié au prix, plus TVA, et la taxe d'État pour l'inscription de la propriété au registre foncier ; l'aide juridique est facultative, et l'agence est en général payée par le vendeur.",
   "annual_property_tax": "Seulement un impôt sur le terrain, jamais sur les bâtiments. Chaque municipalité fixe le taux dans des limites : en 2026, de 0,1 % à 1,0 % par an de la valeur fiscale du terrain résidentiel et de 0,1 % à 0,5 % pour les terres agricoles et la forêt, et la hausse annuelle est plafonnée. Une municipalité peut accorder un allègement jusqu'à 1 000 € sur le terrain sous la maison du propriétaire.",
   "rental_income_tax": "Les revenus locatifs sont imposés au taux unique de l'impôt sur le revenu, 22 % en 2026, pour les résidents comme pour les non-résidents."
+ },
+ "norway": {
+  "can_foreigners_buy": "Oui. Toute personne qui en a les moyens peut acheter un bien en Norvège, et un terrain bâti de 2 décares au plus ne demande normalement ni concession (konsesjon) ni déclaration ; être propriétaire ne donne pas le droit d'y vivre.",
+  "purchase_costs_breakdown": "Droit d'enregistrement (dokumentavgift) de 2,5 % de la valeur de marché, plus des frais d'inscription (tinglysingsgebyr) de 545 NOK pour l'acte et de 545 NOK pour chaque acte hypothécaire ; un appartement en coopérative (borettslag) n'est pas soumis au dokumentavgift ; le vendeur paie en général l'agence.",
+  "annual_property_tax": "Certaines communes prélèvent une taxe foncière (eiendomsskatt), au plus 4 pour mille de la valeur après une réduction d'au moins 30 %, et certaines accordent aussi un abattement de base ; beaucoup ne prélèvent rien."
  }
 }

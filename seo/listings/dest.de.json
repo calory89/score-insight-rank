@@ -166,5 +166,10 @@
   "purchase_costs_breakdown": "Es gibt keine Grunderwerbsteuer und keine Stempelsteuer. Der Käufer zahlt die Notargebühr für den Kaufvertrag, gesetzlich nach dem Preis gestaffelt, zuzüglich Mehrwertsteuer, und die staatliche Gebühr für die Eintragung des Eigentums ins Grundbuch; Rechtsberatung nach Wunsch, den Makler bezahlt in der Regel der Verkäufer.",
   "annual_property_tax": "Nur eine Grundsteuer auf das Land, nie auf Gebäude. Jede Gemeinde legt den Satz innerhalb fester Grenzen fest: 2026 von 0,1 % bis 1,0 % des Steuerwerts von Wohnland im Jahr und von 0,1 % bis 0,5 % für Acker- und Waldland, und der jährliche Anstieg ist gedeckelt. Eine Gemeinde kann für das Land unter dem eigenen Wohnhaus eine Ermäßigung von bis zu 1.000 € gewähren.",
   "rental_income_tax": "Mieteinnahmen werden 2026 mit dem einheitlichen Einkommensteuersatz von 22 % besteuert, für Ansässige und Nichtansässige gleich."
+ },
+ "norway": {
+  "can_foreigners_buy": "Ja. Wer das Geld hat, kann in Norwegen Immobilien kaufen, und für ein bebautes Grundstück von bis zu 2 Dekar ist normalerweise weder eine Konzession (konsesjon) noch eine Eigenerklärung nötig; das Eigentum gibt kein Recht, dort zu wohnen.",
+  "purchase_costs_breakdown": "Dokumentenabgabe (dokumentavgift) von 2,5 % des Marktwerts, dazu eine Eintragungsgebühr (tinglysingsgebyr) von 545 NOK für die Eigentumsurkunde und 545 NOK für jede Hypothekenurkunde; bei einer Wohnung in einer Wohnungsgenossenschaft (borettslag) fällt keine Dokumentenabgabe an; den Makler bezahlt in der Regel der Verkäufer.",
+  "annual_property_tax": "Manche Gemeinden erheben Grundsteuer (eiendomsskatt), höchstens 4 Promille des Werts nach einem Abschlag von mindestens 30 %, und einige gewähren zusätzlich einen Grundfreibetrag; viele erheben gar nichts."
  }
 }

@@ -166,5 +166,10 @@
   "purchase_costs_breakdown": "Er is geen overdrachtsbelasting en geen zegelrecht. De koper betaalt het notarishonorarium voor het koopcontract, wettelijk vastgesteld volgens een schaal naar de prijs, plus btw, en de rijksleges voor de inschrijving van de eigendom in het kadaster; juridisch advies is optioneel, en de makelaar wordt meestal door de verkoper betaald.",
   "annual_property_tax": "Alleen grondbelasting, nooit op gebouwen. Elke gemeente stelt het tarief vast binnen vaste grenzen: in 2026 van 0,1 % tot 1,0 % per jaar van de fiscale waarde van woongrond en van 0,1 % tot 0,5 % voor landbouwgrond en bos, en de jaarlijkse stijging is begrensd. Een gemeente kan een korting tot € 1.000 geven op de grond onder de eigen woning.",
   "rental_income_tax": "Huurinkomsten worden belast tegen het vlakke tarief van de inkomstenbelasting, 22 % in 2026, voor ingezetenen en niet-ingezetenen gelijk."
+ },
+ "norway": {
+  "can_foreigners_buy": "Ja. Iedereen met voldoende geld kan in Noorwegen vastgoed kopen, en voor een bebouwd perceel tot 2 decare is normaal geen concessie (konsesjon) of eigen verklaring nodig; eigendom geeft geen recht om er te wonen.",
+  "purchase_costs_breakdown": "Overdrachtsheffing (dokumentavgift) van 2,5% van de marktwaarde, plus inschrijvingskosten (tinglysingsgebyr) van 545 NOK voor de akte en 545 NOK voor elke hypotheekakte; bij een appartement in een wooncoöperatie (borettslag) is er geen dokumentavgift; de makelaar wordt gewoonlijk door de verkoper betaald.",
+  "annual_property_tax": "Sommige gemeenten heffen onroerendezaakbelasting (eiendomsskatt), hoogstens 4 promille van de waarde na een korting van minstens 30%, en sommige geven ook een basisaftrek; veel gemeenten heffen niets."
  }
 }

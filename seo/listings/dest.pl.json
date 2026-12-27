@@ -166,5 +166,10 @@
   "purchase_costs_breakdown": "Nie ma podatku od przeniesienia własności ani opłaty skarbowej. Kupujący płaci notariuszowi za umowę sprzedaży, według ustawowej skali zależnej od ceny, plus VAT, oraz opłatę państwową za wpis własności do księgi wieczystej; pomoc prawna jest dobrowolna, a pośrednikowi zwykle płaci sprzedający.",
   "annual_property_tax": "Tylko podatek od gruntu, nigdy od budynków. Każda gmina ustala stawkę w określonych granicach: w 2026 roku od 0,1 % do 1,0 % rocznie wartości podatkowej gruntu mieszkalnego i od 0,1 % do 0,5 % dla ziemi rolnej i lasu, a roczny wzrost jest ograniczony. Gmina może przyznać ulgę do 1000 € za grunt pod domem właściciela.",
   "rental_income_tax": "Dochód z najmu opodatkowany jest liniową stawką podatku dochodowego, 22 % w 2026 roku, tak samo dla rezydentów i nierezydentów."
+ },
+ "norway": {
+  "can_foreigners_buy": "Tak. Każdy, kto ma środki, może kupić nieruchomość w Norwegii, a zabudowana działka do 2 dekarów zwykle nie wymaga koncesji (konsesjon) ani oświadczenia własnego; własność nie daje prawa do zamieszkania w tym kraju.",
+  "purchase_costs_breakdown": "Opłata od dokumentu (dokumentavgift) w wysokości 2,5% wartości rynkowej, plus opłata za wpis (tinglysingsgebyr) 545 NOK za akt własności i 545 NOK za każdy dokument hipoteczny; przy mieszkaniu w spółdzielni (borettslag) nie ma dokumentavgift; pośrednika zwykle opłaca sprzedający.",
+  "annual_property_tax": "Niektóre gminy pobierają podatek od nieruchomości (eiendomsskatt), najwyżej 4 promile wartości po obniżce o co najmniej 30%, a część daje też odliczenie podstawowe; wiele gmin nie pobiera nic."
  }
 }
