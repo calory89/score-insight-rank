@@ -179,9 +179,11 @@ jobs:
       - name: Tell search engines (IndexNow)
         run: python3 scripts/indexnow.py || true
       - name: Check the live site (build live, sitemap, key pages, every sitemap URL)
+        timeout-minutes: 12 # 27-dic-2026: the site challenges this runner (403) and the check held the next publication for an hour
         run: python3 scripts/post_publish_check.py "${{ steps.head.outputs.sha }}"
       - name: Check every asset the live pages load (realhunt.co and go.realhunt.co)
         if: ${{ !cancelled() }}
+        timeout-minutes: 8
         run: python3 scripts/check_live_assets.py
       # 15-nov-2026: what a search engine gets from the live site (old addresses in one hop, 50 pages read without
       # scripts as Googlebot, crawlers not challenged, compression, cache). Never blocks: it only reports.
