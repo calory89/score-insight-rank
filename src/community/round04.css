@@ -15,6 +15,7 @@
 /* a soft shade under the "show all photos" pill, so it reads on a white kitchen */
 @media (min-width: 700.02px) {
   .hunt .hv-mosaic { position: relative; }
+  .hunt .hv-mosaic > .hv-mosaic-all { position: absolute; width: auto; height: auto; } /* 27-dic-2026: ".hv-mosaic > button" made it a white bar under the photos on every home page */
   .hunt .hv-mosaic::after { content: ""; position: absolute; right: 0; bottom: 0; width: 46%; height: 34%; pointer-events: none; border-bottom-right-radius: inherit; background: radial-gradient(120% 120% at 100% 100%, rgba(0, 0, 0, .34), rgba(0, 0, 0, 0) 62%); }
   .hunt .hv-mosaic.n1::after { display: none; }
   .hunt .hv-mosaic-all { z-index: 1; }
