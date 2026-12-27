@@ -164,8 +164,13 @@ jobs:
               [ -z "$missing" ] || { echo "folders missing in /$t: $missing"; return 1; }
             done
             # realhunt-media (the photos) is built from _s/realhunt.co on this branch: photos must never go down.
-            ib=$(git ls-tree -r --name-only HEAD~1 -- _s/realhunt.co | grep -ciE '\.(webp|jpe?g|png)$' || true)
-            ia=$(git ls-tree -r --name-only HEAD -- _s/realhunt.co | grep -ciE '\.(webp|jpe?g|png)$' || true)
+            # 27 Dec 2026: the small copies (t/) are counted apart: those of homes no longer published are removed (prune_orphans
+            # in scripts/make_thumbs.py), so they may go down, but never by 40% or more. The photos themselves still may not.
+            ib=$(git ls-tree -r --name-only HEAD~1 -- _s/realhunt.co | grep -v '^_s/realhunt.co/t/' | grep -ciE '\.(webp|jpe?g|png)$' || true)
+            ia=$(git ls-tree -r --name-only HEAD -- _s/realhunt.co | grep -v '^_s/realhunt.co/t/' | grep -ciE '\.(webp|jpe?g|png)$' || true)
+            tb=$(git ls-tree -r --name-only HEAD~1 -- _s/realhunt.co/t | wc -l); ta=$(git ls-tree -r --name-only HEAD -- _s/realhunt.co/t | wc -l)
+            echo "realhunt small copies: $tb -> $ta"
+            [ $((ta * 10)) -ge $((tb * 6)) ] || { echo "too many small copies would go: $tb to $ta"; return 1; }
             echo "realhunt photos: $ib -> $ia"
             [ "$ia" -ge "$ib" ] || { echo "realhunt photos would drop from $ib to $ia"; return 1; }
           }

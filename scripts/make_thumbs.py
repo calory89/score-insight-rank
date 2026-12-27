@@ -53,6 +53,11 @@ addresses, same t/index.txt. That list takes HERE_MAX copies at most, and the la
 first photos (the copy cards show), so whole sets stop first and cards keep their small photo for months longer.
 Still not for ever: at about 20 new homes a day the photos will need object storage in the end.
 
+27-dic-2026: 1,099 homes came in one night and both projects were nearly full, while 3,213 copies were of homes that are
+no longer published (rejected, sold). Copies are no longer add-only: at the start of a publication (RH_PUBLISH=1)
+prune_orphans() removes the copies under t/ whose photo no published home uses and no source file names. Only copies,
+which can always be made again: the photos themselves (finds/, the Supabase bucket) are never touched.
+
 Keep thumb_key() in sync with thumb() and mid() in src/lib/thumbs.ts.
 """
 import io
@@ -79,7 +84,7 @@ PAGES_GUARD, RESERVE = 19750, 100
 # Copies kept in realhunt-media (see the note of 18-dic-2026 above). MEDIA_GUARD is the guard of that project in the
 # workflow; MEDIA_RESERVE is left for the pages of new homes; MEDIA_ASSETS is what its build adds (shared assets).
 HERE_FILE = "_rhbuild/here.txt"
-HERE_MAX, FIRSTS_FLOOR = 6500, 3000
+HERE_MAX, FIRSTS_FLOOR = 8500, 1500 # _rhbuild/assets.py stops at 9,000
 MEDIA_GUARD, MEDIA_RESERVE, MEDIA_ASSETS = 19600, 1500, 1300
 
 
@@ -205,10 +210,56 @@ def first_photos(rows, todo, budget):
     return kept
 
 
+PHOTO_NAME = re.compile(r"([A-Za-z0-9][A-Za-z0-9._-]{0,180})\.(?:webp|jpe?g|png)\b", re.I)
+
+
+def names_in_source(repo_root, folders=("src", "seo", "public/data", "scripts")):
+    """The photo names (without extension) written anywhere in the source and the data files."""
+    out = set()
+    for d in folders:
+        for root, _, files in os.walk(os.path.join(repo_root, d)):
+            for f in files:
+                if f.endswith((".ts", ".tsx", ".js", ".mjs", ".json", ".py", ".html", ".md", ".css", ".txt")):
+                    with open(os.path.join(root, f), encoding="utf-8", errors="ignore") as fh:
+                        out.update(PHOTO_NAME.findall(fh.read()))
+    return out
+
+
+def prune_orphans(rows, site_root, repo_root, min_rows=2000, max_share=0.4):
+    """Removes the copies under t/ of photos that no published home shows and no source file names (27-dic-2026).
+    Does nothing when the snapshot looks short or when it would remove more than `max_share` of the copies."""
+    if len(rows) < min_rows:
+        print(f"prune: only {len(rows)} homes in the snapshot, nothing removed")
+        return 0
+    keep = {k for r in rows for k in (thumb_key(u) for u in (r.get("image_urls") or [])) if k}
+    keep |= {k for k in (thumb_key(u) for u in EXTRA) if k}
+    keep |= {"m/" + k for k in keep}
+    named = names_in_source(repo_root)
+    have, gone = 0, []
+    for sub in ("finds", "sb", "m/finds", "m/sb"):
+        d = os.path.join(site_root, "t", sub)
+        for f in (os.listdir(d) if os.path.isdir(d) else []):
+            if f.endswith(".webp"):
+                have += 1
+                if f"{sub}/{f}" not in keep and f[:-5] not in named:
+                    gone.append(os.path.join(d, f))
+    if len(gone) > have * max_share:
+        print(f"prune: {len(gone)} of {have} copies look unused, too many: nothing removed")
+        return 0
+    for p in gone:
+        os.remove(p)
+    if gone:
+        write_here(site_root, read_here(site_root))
+    print(f"prune: {len(gone)} of {have} copies removed (photos no published home shows)")
+    return len(gone)
+
+
 def main(rows_path, local_dir, site_root):
     with open(rows_path) as fh:
         snap = json.load(fh)
     rows = snap.get("rows", snap) if isinstance(snap, dict) else snap
+    if os.environ.get("RH_PUBLISH") == "1":
+        prune_orphans(rows, site_root, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     urls = [u for r in rows for u in (r.get("image_urls") or [])] + EXTRA
     todo, seen = [], set()
     for u in urls:
@@ -372,6 +423,17 @@ def selftest():
     assert thumb_key(MEDIA + "/finds/x-0.jpg") == "finds/x-0.webp"
     assert thumb_key("https://oykcsmextclpdnugixqz.supabase.co/storage/v1/object/public/realhunt-finds/us-0.webp") == "sb/us-0.webp"
     assert thumb_key("https://cdn.example.com/x.jpg") is None
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:  # 27-dic-2026: unused copies go, used and named ones stay
+        site, repo = os.path.join(d, "site"), os.path.join(d, "repo")
+        os.makedirs(os.path.join(repo, "src")); open(os.path.join(repo, "src", "a.ts"), "w").write('x = "/finds/named-0.webp"')
+        for k in ("finds/used-0", "finds/used-1", "m/finds/used-0", "finds/old-0", "finds/named-0"):
+            os.makedirs(os.path.dirname(os.path.join(site, "t", k)), exist_ok=True); open(os.path.join(site, "t", k + ".webp"), "w").write("x")
+        write_here(site, {"t/finds/old-0.webp", "t/finds/used-1.webp"})
+        r_ = [{"image_urls": ["/finds/used-0.webp", "/finds/used-1.webp"]}]
+        assert prune_orphans(r_, site, repo) == 0 and prune_orphans(r_, site, repo, 1, 0.1) == 0
+        assert prune_orphans(r_, site, repo, 1) == 1 and not os.path.exists(os.path.join(site, "t/finds/old-0.webp"))
+        assert read_here(site) == {"t/finds/used-1.webp"} and "old" not in open(os.path.join(site, HERE_FILE)).read()
     assert thumb_key("/finds/../x.webp") is None
     assert thumb_key("/top/x.webp") is None
     assert mid_key("/finds/a-0.webp") == "m/finds/a-0.webp"
