@@ -30,6 +30,7 @@ const IN_BY_NAME: Record<string, string> = Object.fromEntries(Object.values(COUN
 
 export const PLACES: PlaceWords = {
   map: {
+    "East London": "Ист-Лондон", "North Port": "Норт-Порт", "Palm Coast": "Палм-Кост", "Lake Placid": "Лейк-Плэсид", "South Dakota": "Южная Дакота",
     Varna: "Варна", Kavarna: "Каварна", Pomorie: "Поморие", Byala: "Бяла", Burgas: "Бургас", "Black Sea": "Чёрное море", "Sunny Beach": "Солнечный берег", Nessebar: "Несебр", "Sveti Vlas": "Святой Влас",
     Crete: "Крит", Halkidiki: "Халкидики", Lesbos: "Лесбос", Messinia: "Мессения", "North Evia": "Северная Эвбея", Evia: "Эвбея", Pelion: "Пелион", Rhodes: "Родос", Samos: "Самос", Skopelos: "Скопелос", Sporades: "Спорады", Corfu: "Корфу", Peloponnese: "Пелопоннес",
     Famagusta: "Фамагуста", Paphos: "Пафос", Protaras: "Протарас", "Coral Bay": "Корал-Бэй",

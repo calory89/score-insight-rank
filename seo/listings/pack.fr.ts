@@ -62,6 +62,7 @@ const R: Record<string, [string, string]> = {
   Beja: ["Beja", "dans le district de Beja"], "Bragança": ["Bragança", "dans le district de Bragance"], "Castelo Branco": ["Castelo Branco", "dans le district de Castelo Branco"], Portalegre: ["Portalegre", "dans le district de Portalegre"],
   "Santarém": ["Santarém", "dans le district de Santarém"], Viseu: ["Viseu", "dans le district de Viseu"], "Évora": ["Évora", "dans le district d'Évora"],
   // Bulgaria, Cyprus, Greece
+  "East London": ["East London", "à East London"], "North Port": ["North Port", "à North Port"], "Palm Coast": ["Palm Coast", "à Palm Coast"], "Lake Placid": ["Lake Placid", "à Lake Placid"], "South Dakota": ["Dakota du Sud", "dans le Dakota du Sud"],
   "Black Sea": ["mer Noire", "au bord de la mer Noire"], Famagusta: ["Famagouste", "dans le district de Famagouste"], Paphos: ["Paphos", "dans le district de Paphos"],
   Crete: ["Crète", "en Crète"], Halkidiki: ["Chalcidique", "en Chalcidique"], Lesbos: ["Lesbos", "à Lesbos"], Messinia: ["Messénie", "en Messénie"], "North Evia": ["nord de l'Eubée", "dans le nord de l'Eubée"], Evia: ["Eubée", "en Eubée"],
   Pelion: ["Pélion", "dans le Pélion"], Rhodes: ["Rhodes", "à Rhodes"], Samos: ["Samos", "à Samos"], Sporades: ["Sporades", "dans les Sporades"], Corfu: ["Corfou", "à Corfou"], Peloponnese: ["Péloponnèse", "dans le Péloponnèse"],
