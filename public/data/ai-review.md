@@ -1,7 +1,7 @@
 ## RealHunt AI score
-Scored now: 130 · total: 5038 · approx cost (Haiku): $0.88
+Scored now: 10 · total: 5048 · approx cost (Haiku): $0.08
 
-### Homes to review (3240)
+### Homes to review (3245)
 | home | beauty | condition | cover ok | keep | flags |
 |---|---|---|---|---|---|
 | [pl-wilkow-house-27k-asfc](https://realhunt.co/deal/pl-wilkow-house-27k-asfc) | 25 | 15 | False | False | needs complete renovation, dilapidated brick facade, boarded windows and doors,  |
@@ -3014,6 +3014,10 @@ Scored now: 130 · total: 5038 · approx cost (Haiku): $0.88
 | [pl-wisla-house-247k-jx5wa2](https://realhunt.co/deal/pl-wisla-house-247k-jx5wa2) | 72 | 75 | False | True | Exterior facade aging, red roof needs attention, Photo 0 appears dated and weath |
 | [fr-gensac-house-307k-646159](https://realhunt.co/deal/fr-gensac-house-307k-646159) | 72 | 75 | False | True | exterior photos show dry garden and sparse landscaping, photo 0 has overgrown ya |
 | [it-ispra-villa-300k-800502](https://realhunt.co/deal/it-ispra-villa-300k-800502) | 72 | 65 | False | False | overgrown garden needs maintenance, dated green shutters aesthetic, patio shows  |
+| [se-ostanvik-villa-142k-lf184](https://realhunt.co/deal/se-ostanvik-villa-142k-lf184) | 72 | 70 | True | False | needs renovation and modernization, seller hasn't checked if fireplaces work, se |
+| [se-bracke-villa-115k-lf239](https://realhunt.co/deal/se-bracke-villa-115k-lf239) | 72 | 75 | False | False | exterior needs fresh paint and updates, 1917 villa shows age despite renovations |
+| [se-stenstorp-villa-89k-lf130](https://realhunt.co/deal/se-stenstorp-villa-89k-lf130) | 72 | 68 | True | False | older bathroom needs updating, floors being replaced 2024-26, heat pump installa |
+| [se-hedemora-villa-165k-lf174](https://realhunt.co/deal/se-hedemora-villa-165k-lf174) | 72 | 68 | True | False | energy rating F - poor efficiency, needs modernization despite updates, 1935 vil |
 | [it-san-siro-95k-057133](https://realhunt.co/deal/it-san-siro-95k-057133) | 75 | 72 | False | True | exterior looks aged and weathered, overgrown vegetation and clutter in courtyard |
 | [dk-hurup-66k-a04f4a](https://realhunt.co/deal/dk-hurup-66k-a04f4a) | 75 | 78 | False | True | Cover photo out of focus with obstructed view, Historic 1850s building may feel  |
 | [dk-hygum-90k-715977](https://realhunt.co/deal/dk-hygum-90k-715977) | 75 | 80 | False | True | Photo 0 exterior looks dated and industrial, Brick facade shows weathering, Sett |
@@ -3225,6 +3229,7 @@ Scored now: 130 · total: 5038 · approx cost (Haiku): $0.88
 | [pa-nueva-gorgona-house-243k-aff9gs](https://realhunt.co/deal/pa-nueva-gorgona-house-243k-aff9gs) | 78 | 75 | True | False | needs exterior refreshing, roof shows age and weathering, some paint deteriorati |
 | [it-budoni-townhouse-310k-mp13cy](https://realhunt.co/deal/it-budoni-townhouse-310k-mp13cy) | 78 | 75 | True | False | Small 65m² space for two bedrooms, Needs updating/modernization, Dated furnishin |
 | [ma-tleta-hanchane-house-290k-8hfwcm](https://realhunt.co/deal/ma-tleta-hanchane-house-290k-8hfwcm) | 78 | 75 | True | False | needs modernization and updates, dated interior design, basic furnishings sugges |
+| [se-horby-villa-200k-lf213](https://realhunt.co/deal/se-horby-villa-200k-lf213) | 78 | 82 | False | True | exterior looks weathered and aged, garden needs care, energy rating G (poor), re |
 | [es-golf-del-sur-250k-061726](https://realhunt.co/deal/es-golf-del-sur-250k-061726) | 82 | 85 | False | True | Photo 0 interior looks dated and dark, Worn roller blinds need replacement, Olde |
 | [us-aventura-18011-1904-350k](https://realhunt.co/deal/us-aventura-18011-1904-350k) | 82 | 85 | False | True | Marina view in cover photo lacks appeal, Exterior shot not representative of int |
 | [us-pembroke-pines-8956-245k](https://realhunt.co/deal/us-pembroke-pines-8956-245k) | 82 | 85 | False | True | cover photo lacks curb appeal, exterior view uninviting for listing showcase |
